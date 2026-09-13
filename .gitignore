@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editors / OS
+.DS_Store
+.ipynb_checkpoints/
+
+# Secrets — never commit real values, see .env.example
+.env
+
+# Committed-looking virtualenv — should never have been tracked
+bigram_analysis/venv/
+
+# Backup/scratch directories created ad hoc during past runs
+**/*_bak_*/
