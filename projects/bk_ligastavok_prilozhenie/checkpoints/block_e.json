@@ -1,0 +1,911 @@
+{
+  "meta": {
+    "page_slug": "/shkola-bettinga/prilozhenie-liga-stavok-skachat-na-android-i-ios/",
+    "block": "E",
+    "revision": 1,
+    "generated_at": "2026-09-09T22:46:47.590891Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "pillar"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "four_in_one_yandex_check": {
+    "citation_groups": {
+      "rows": [
+        {
+          "phrase": "лига ставок",
+          "impr_sum": 44035,
+          "min_required": 5,
+          "found_count": 46
+        },
+        {
+          "phrase": "скачать лига",
+          "impr_sum": 18653,
+          "min_required": 5,
+          "found_count": 14
+        },
+        {
+          "phrase": "ставок официальный",
+          "impr_sum": 15836,
+          "min_required": 5,
+          "found_count": 0
+        },
+        {
+          "phrase": "ставок скачать",
+          "impr_sum": 12919,
+          "min_required": 5,
+          "found_count": 0
+        },
+        {
+          "phrase": "на андроид",
+          "impr_sum": 12268,
+          "min_required": 5,
+          "found_count": 6
+        },
+        {
+          "phrase": "лига ставков",
+          "impr_sum": 11402,
+          "min_required": 5,
+          "found_count": 0
+        },
+        {
+          "phrase": "официальный сайт",
+          "impr_sum": 9689,
+          "min_required": 3,
+          "found_count": 3
+        },
+        {
+          "phrase": "ставок сайт",
+          "impr_sum": 8378,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "скачать приложение",
+          "impr_sum": 8341,
+          "min_required": 3,
+          "found_count": 3
+        },
+        {
+          "phrase": "скачать бесплатно",
+          "impr_sum": 8206,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "скачать на",
+          "impr_sum": 8176,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "сайт скачать",
+          "impr_sum": 7703,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "официальный скачать",
+          "impr_sum": 7433,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "приложение лига",
+          "impr_sum": 6913,
+          "min_required": 3,
+          "found_count": 15
+        },
+        {
+          "phrase": "лигу ставок",
+          "impr_sum": 5055,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "лига ставок официальный",
+          "impr_sum": 15836,
+          "min_required": 5,
+          "found_count": 0
+        },
+        {
+          "phrase": "лига ставок скачать",
+          "impr_sum": 12919,
+          "min_required": 5,
+          "found_count": 0
+        },
+        {
+          "phrase": "скачать лига ставков",
+          "impr_sum": 11402,
+          "min_required": 5,
+          "found_count": 0
+        },
+        {
+          "phrase": "ставок официальный сайт",
+          "impr_sum": 8454,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "скачать на андроид",
+          "impr_sum": 8086,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "официальный сайт скачать",
+          "impr_sum": 7703,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "ставок официальный скачать",
+          "impr_sum": 7382,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "скачать лига ставок",
+          "impr_sum": 7023,
+          "min_required": 3,
+          "found_count": 14
+        },
+        {
+          "phrase": "приложение лига ставок",
+          "impr_sum": 6901,
+          "min_required": 3,
+          "found_count": 15
+        },
+        {
+          "phrase": "ставок скачать на",
+          "impr_sum": 6178,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "скачать лигу ставок",
+          "impr_sum": 5028,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "лигу ставок сайт",
+          "impr_sum": 4536,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "скачать приложение лига",
+          "impr_sum": 3921,
+          "min_required": 3,
+          "found_count": 3
+        },
+        {
+          "phrase": "лига ставок сайт",
+          "impr_sum": 3842,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "на андроид бесплатно",
+          "impr_sum": 3727,
+          "min_required": 3,
+          "found_count": 0
+        }
+      ]
+    },
+    "bert_fields": {
+      "fields": [
+        {
+          "field": "title",
+          "text_excerpt": "Скачать Лига Ставок на Андроид: APK 129,6 МБ, версия 200.23.0 в 2026",
+          "query_words_expected": [
+            "скачать",
+            "лига",
+            "ставок"
+          ],
+          "query_words_found": [
+            "скачать",
+            "лига",
+            "ставок"
+          ]
+        },
+        {
+          "field": "headings_h1_h2_60w",
+          "text_excerpt": "Приложение Лига Ставок: установка на Андроид и iPhone Мобильное приложение Лига Ставок: что это и зачем скачивать Как скачать Лига Ставок на Андроид Минимальные системные требования для приложения Лига Ставок на Android Как скачать Лига Ставок на Айфон Системные требования приложения Лига Ставок для iOS Вход и регистрация в приложении Лига Ставок Бонусы за регистрацию в мобильном приложении Лига Ставок",
+          "query_words_expected": [
+            "скачать",
+            "лига",
+            "ставок"
+          ],
+          "query_words_found": [
+            "скачать",
+            "лига",
+            "ставок"
+          ]
+        },
+        {
+          "field": "first_60w_content",
+          "text_excerpt": "Скачать Лига Ставок на андроид в 2026 году вы можете только с официального сайта ligastavok.ru: установочный файл версии 200.23.0 весит 129,6 МБ и работает на Android 7 и выше. Владельцам iPhone файл не нужен — приложение доступно в App Store. Мобильное приложение Лига Ставок — это официальная программа легального российского букмекера, которая заменяет браузерную версию сайта и позволяет вам делать",
+          "query_words_expected": [
+            "скачать",
+            "лига",
+            "ставок"
+          ],
+          "query_words_found": [
+            "скачать",
+            "лига",
+            "ставок"
+          ]
+        },
+        {
+          "field": "meta_description",
+          "text_excerpt": "Скачать Лига Ставок на Андроид можно с сайта ligastavok.ru: версия 200.23.0, 129,6 МБ, Android 7+. Для iPhone — App Store. Депозит от 100 ₽, ставка от 50 ₽.",
+          "query_words_expected": [
+            "скачать",
+            "лига",
+            "ставок"
+          ],
+          "query_words_found": [
+            "скачать",
+            "лига",
+            "ставок"
+          ]
+        }
+      ]
+    },
+    "sentence_based": {
+      "has_single_sentence_with_all_query_words": true,
+      "example_sentence": "Скачать Лига Ставок на Андроид: APK 129,6 МБ, версия 200"
+    },
+    "title_formula": {
+      "title": "Скачать Лига Ставок на Андроид: APK 129,6 МБ, версия 200.23.0 в 2026",
+      "length_chars": 68,
+      "brand_in_first_third": false,
+      "capital_letters_ratio": 0.2368
+    }
+  },
+  "consensus_check": {
+    "rows": [
+      {
+        "fact": "Промокод: BETBOOM",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "high",
+        "action": "БЛОКИРОВАТЬ публикацию до верификации на официальном домене; не выносить в FAQ/atomic answer, при недоступности источника — удалить из текста",
+        "verified": false
+      },
+      {
+        "fact": "Промокод: DRAGONS2627",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "high",
+        "action": "БЛОКИРОВАТЬ публикацию: верифицировать на official-домене (ligastavok.ru) или заменить формулировкой без конкретного кода",
+        "verified": false
+      }
+    ]
+  },
+  "freshness": {
+    "byline_date": {
+      "value": "2026-09-09",
+      "raw_text": null
+    },
+    "semantic_date": {
+      "value": null,
+      "raw_text": null
+    },
+    "last_significant_update": {
+      "value": "2026-09-09",
+      "raw_text": null
+    },
+    "content_date": {
+      "value": "2026-09-09",
+      "raw_text": null
+    },
+    "footer_date": {
+      "value": "2026-09-09",
+      "raw_text": null
+    },
+    "new_h2_added_on_update": true,
+    "author_schema_present": false,
+    "content_attributions": []
+  },
+  "gap_checklist": [],
+  "vertex_audit": {
+    "total_core_impr": 75569,
+    "rows": [
+      {
+        "vertex": "скачать лига ставок",
+        "impr_sum": 11952,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "скачать лига ставков",
+        "impr_sum": 11402,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок скачать на андроид",
+        "impr_sum": 10427,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок официальный сайт скачать",
+        "impr_sum": 6799,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок официальный скачать",
+        "impr_sum": 5608,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать лигу ставок сайт",
+        "impr_sum": 4536,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать приложение лига ставок",
+        "impr_sum": 3350,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "скачать официальное приложение лига ставок",
+        "impr_sum": 2813,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок скачать бесплатно",
+        "impr_sum": 2549,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставка скачать бесплатно официально",
+        "impr_sum": 2002,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "приложение скачать лига ставок сайт",
+        "impr_sum": 1973,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать лига ставок бесплатно сайт",
+        "impr_sum": 1947,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "андроид скачать лига ставок сайт",
+        "impr_sum": 1667,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать лига ставок официальный сайт",
+        "impr_sum": 1655,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставка официальный сайт скачать",
+        "impr_sum": 1184,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок андроид приложение скачать",
+        "impr_sum": 1104,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "приложения лига ставок скачать бесплатно",
+        "impr_sum": 883,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать лигу ставок",
+        "impr_sum": 349,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок скачать версию",
+        "impr_sum": 326,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок мобильная скачать бесплатно",
+        "impr_sum": 315,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать официальную версию лига ставок",
+        "impr_sum": 223,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать лига ставок сайт",
+        "impr_sum": 202,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок скачать регистрация",
+        "impr_sum": 182,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок скачать бесплатно регистрацию",
+        "impr_sum": 180,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать лига ставок на андроид",
+        "impr_sum": 178,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "скачать лига ставка букмекерский",
+        "impr_sum": 177,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать контора лига ставок",
+        "impr_sum": 172,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать бесплатно версию лиги ставок",
+        "impr_sum": 172,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать лигу ставок букмекерская контора",
+        "impr_sum": 170,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок скачать",
+        "impr_sum": 163,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок скачать мобильное",
+        "impr_sum": 146,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок мобильная версия скачать",
+        "impr_sum": 116,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок скачать андроид бесплатно",
+        "impr_sum": 108,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать лига ставок мобильная сайт",
+        "impr_sum": 104,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок скачать на",
+        "impr_sum": 101,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставок мобильная скачать",
+        "impr_sum": 84,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "версию лиги ставок",
+        "impr_sum": 75,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лига ставка официальный сайт",
+        "impr_sum": 51,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать приложение лига ставок бесплатно",
+        "impr_sum": 46,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальное приложение лига ставок",
+        "impr_sum": 40,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать лига ставок на",
+        "impr_sum": 19,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "лига ставок скачать приложение на",
+        "impr_sum": 10,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать лига ставок бесплатно",
+        "impr_sum": 9,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      }
+    ]
+  },
+  "canonical_predicate_report": {
+    "rows": []
+  },
+  "score_audit": {
+    "layers": [
+      {
+        "layer": "L1",
+        "applicable": true,
+        "score_pct": 93.33,
+        "top_issues": []
+      },
+      {
+        "layer": "L2",
+        "applicable": true,
+        "score_pct": 85.71,
+        "top_issues": []
+      },
+      {
+        "layer": "L3",
+        "applicable": true,
+        "score_pct": 94.64,
+        "top_issues": []
+      },
+      {
+        "layer": "L4",
+        "applicable": true,
+        "score_pct": 75.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L5",
+        "applicable": true,
+        "score_pct": 85.45,
+        "top_issues": []
+      },
+      {
+        "layer": "L8",
+        "applicable": false,
+        "score_pct": null,
+        "top_issues": []
+      },
+      {
+        "layer": "L9",
+        "applicable": true,
+        "score_pct": 78.57,
+        "top_issues": []
+      }
+    ]
+  },
+  "structural_baseline_checklist": {
+    "is_ymyl": true,
+    "baseline_4_sections_present": {},
+    "product_ymyl_3_h2_present": {},
+    "decision_support_2_h2_present": {
+      "when_not_to_take": false,
+      "scenario_table": false
+    }
+  },
+  "attribute_coverage": {
+    "is_ymyl": true,
+    "rows": []
+  },
+  "final_checklist": [
+    {
+      "item_id": "v8.2-word-count",
+      "category": "volume",
+      "description": "Объём текста в норме page_type='pillar' (2500-4500 слов)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": "Фактически: 4000 слов"
+    },
+    {
+      "item_id": "5.2-density-entities",
+      "category": "density",
+      "description": ">=6 distinct entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-numbers",
+      "category": "density",
+      "description": ">=5 чисел с unit/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-named",
+      "category": "density",
+      "description": ">=3 named entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-h2",
+      "category": "density",
+      "description": ">=2 H2/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8-technical-markers",
+      "category": "antipattern",
+      "description": "Без утёкших технических меток",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.6b-competitor-promo-codes",
+      "category": "antipattern",
+      "description": "0 чужих промокодов",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-metazachins",
+      "category": "antipattern",
+      "description": "Без метазачинов 'запрос X набирают N раз' (текст про тему, не про SEO-аналитику)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-query-stats",
+      "category": "antipattern",
+      "description": "Без числовой статистики поиска в публикуемом тексте",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-filler-placeholders",
+      "category": "antipattern",
+      "description": "Без фраз-заглушек вместо реальных данных ('уточняется на странице', 'редакция готовит' и т.п.)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-quoted-keywords-norm",
+      "category": "antipattern",
+      "description": "Кавычки вокруг ключей <=5 на текст",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Найдено: 22"
+    },
+    {
+      "item_id": "9.9-canonical-predicates-top7",
+      "category": "triplets",
+      "description": "Top-7 вершин: >=2/3 canonical predicate groups",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.1g-vertex-audit",
+      "category": "vertices",
+      "description": "MISSING-вершины < 5% impr ядра",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "3.12-attribute-coverage",
+      "category": "attributes",
+      "description": "Покрыто >= 9 из 11 классов атрибутов (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.1d-structural-baseline",
+      "category": "structure",
+      "description": "Обязательные baseline-секции присутствуют (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "F-LEAK-1-date-consistency",
+      "category": "freshness",
+      "description": "bylineDate = semanticDate = lastSignificantUpdate",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "9.14-toc-score",
+      "category": "structure",
+      "description": "TOC с якорями для Pillar-страниц 10+ H2 (tocScore)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.1d-answer-type-coverage",
+      "category": "taxonomy",
+      "description": "Все content-H2 имеют определимый answer type (не UNSUPPORTED)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "1.4m-igs-function-coverage",
+      "category": "taxonomy",
+      "description": "Покрыто >=6 из 8 IGS Function Types по странице",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Покрыто: 4/8"
+    },
+    {
+      "item_id": "9.9b-plural-bridge",
+      "category": "taxonomy",
+      "description": "LEAD содержит T_plural_context мостик '[ЕД] — один из N [МН]...'",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "1.4j-question-map-volume",
+      "category": "question-map",
+      "description": "A.13 содержит >=30 question phrases",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": "Найдено: 31"
+    },
+    {
+      "item_id": "1.4j-top10-question-coverage",
+      "category": "question-map",
+      "description": "Top-10 question phrases по impr имеют H2 или закрыты в FAQ",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": "Не закрыто: ['Где скачать лигу ставок?', 'Чем приложение лучше сайта?', 'Что нового?', 'Как скачать и установить приложение?', 'Как делать ставки в приложении?', 'Как скачать и установить «Лига Ставок» на Айфон бесплатно? &nbsp;?', 'Как зарегистрироваться и пополнить баланс?', 'Где скачать приложение «Лига Ставок» на Андроид? &nbsp;?', 'Как скачать «Лига Ставок» на Андроид бесплатно? &nbsp;?', 'Как установить приложение букмекера Liga Stavok на Андроид? &nbsp;?']"
+    },
+    {
+      "item_id": "CC.1-metric",
+      "category": "fspe-aio",
+      "description": "CC.1 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.0"
+    },
+    {
+      "item_id": "AIO.2-metric",
+      "category": "fspe-aio",
+      "description": "AIO.2 >= 0.8 (A.4 PAA-map недоступна)",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.4 PAA-map недоступна"
+    },
+    {
+      "item_id": "AIO.3-metric",
+      "category": "fspe-aio",
+      "description": "AIO.3 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.29"
+    },
+    {
+      "item_id": "GSC.1-metric",
+      "category": "fspe-aio",
+      "description": "GSC.1 >= 0.7 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.0"
+    },
+    {
+      "item_id": "FSM.1-metric",
+      "category": "fspe-aio",
+      "description": "FSM.1 >= 1.0 (A.13 недоступна или пуста (нет FS в SERP-выгрузке))",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.13 недоступна или пуста (нет FS в SERP-выгрузке)"
+    }
+  ],
+  "human_gate": {
+    "status": "not_required",
+    "blocking_fact_refs": [],
+    "reviewer": null,
+    "resolved_at": null
+  },
+  "publication_status": "draft"
+}

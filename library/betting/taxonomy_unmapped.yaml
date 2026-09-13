@@ -1,0 +1,46 @@
+# Автособранные новые предикаты. Разнеси в taxonomy.yaml или удали как мусор.
+categories:
+  APP_BONUS:
+    freebet_validity_period: Срок использования фрибета
+    loyalty_program_cashback: Кэшбэк по программе лояльности
+  APP_TECH:
+    android_app_size: Размер приложения
+    android_app_size_installed: Размер установленного приложения Android
+  COMPANY:
+    awards: Награды бренда
+    brand_ambassadors: Амбассадоры бренда
+    brand_awards: Награды и премии бренда
+    sponsorship_deals: Спонсорские соглашения и партнёрства
+  FEATURES:
+    multi_stream_viewing: Просмотр нескольких трансляций одновременно
+    offline_bet_slip: Возможность делать ставки в офлайн-режиме
+    social_chat: Чат и соцсеть в приложении
+    traffic_saving: Экономия трафика за счёт кэширования
+  LICENSE:
+    license_issue_date: Дата выдачи лицензии
+    license_status: Наличие лицензии
+  MARKETS:
+    total_outcomes_count: Общее число исходов в линии
+  OTHER:
+    age_rating: Возрастное ограничение приложения
+    app_no_pin_code: Отсутствие PIN-кода для входа
+    app_sections: Разделы нижней панели приложения
+    app_update_no_redownload: Обновление без повторного скачивания APK
+    auto_update_support: Поддержка автообновления
+    bet_slip_editor_missing: Отсутствие редактора ставки в купоне
+    cashback_amount: Размер кешбэка
+    combined_bets: Комбинированные и долгосрочные ставки
+    industry_award: Отраслевые награды
+    industry_awards: Отраслевые премии и награды
+    limit_metric_unclear: Показатель «Ограничение» (значение неясно)
+    live_matches_per_day: Число доступных трансляций матчей в день
+    min_balance_for_stream: Минимальный баланс для трансляций
+    no_live_chat_in_app: Отсутствие live-чата в приложении
+    odds_format_selection: Выбор формата коэффициентов
+    registration_fields: Поля регистрации
+    registration_to_deposit_time: Время от регистрации до пополнения баланса
+    self_exclusion_program: Наличие программы самоограничения
+    signal_feature: Функция «Сигнал» (просмотр ставок других игроков)
+    sponsorship_partnerships: Спонсорские и партнёрские соглашения бренда
+  PAYMENTS:
+    withdrawal_commission: Комиссия за вывод средств

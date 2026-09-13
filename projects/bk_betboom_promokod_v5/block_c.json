@@ -1,0 +1,2082 @@
+{
+  "meta": {
+    "page_slug": "/bk/betboom/promokod/",
+    "block": "C",
+    "revision": 1,
+    "generated_at": "2026-08-17T17:48:45.950481Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "hub"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "title": "Промокод БетБум: 2 кода для новых и старых пользователей, август 2026",
+  "meta_description": "Промокод БетБум на август 2026: 2 официальных кода SHADOWKEK и BLAST1000, условия ввода при регистрации и что доступно старым пользователям — с разбором",
+  "h1": "Промокод БетБум — где взять код и что он даёт старым пользователям",
+  "lead": {
+    "text": "Промокод БетБум в августе 2026 — это 2 официальных кода, SHADOWKEK и BLAST1000, которые вы вводите при регистрации. Промокод БетБум для старых пользователей действует по другим правилам: на sport.vbr.ru, bookmaker-ratings.ru и metaratings.ru коды для новичков и для действующих аккаунтов публикуют отдельными списками.",
+    "contains_main_gsc_axis_anchor": false,
+    "numbers_count": 3,
+    "brands_count": 4
+  },
+  "passages": [
+    {
+      "h2_ref": "Что такое промокод BetBoom и что он даёт игроку",
+      "formula_used": "F3",
+      "text": "Промокод BetBoom — это буквенно-цифровая комбинация, которую вы вводите в поле регистрации или в разделе бонусов личного кабинета, чтобы открыть доступ к конкретной акции букмекера. Сам код не задаёт сумму или тип поощрения — он лишь ключ, а параметры выдаёт акция, к которой этот ключ подходит.\n\nЗа разными кодами скрываются разные типы поощрений: фрибет (бесплатная ставка фиксированного номинала), бонус на депозит в виде добавки к сумме пополнения или повышенный коэффициент на конкретное событие. Иногда код открывает участие в турнире с призовым фондом.\n\nПромокод и акция — не одно и то же. Один тип бонуса может выходить под разными кодами в разные периоды, а один код иногда открывает сразу несколько условий. Прежде чем вводить код, стоит свериться, к какой именно акции он привязан — название и ожидаемый тип поощрения могут не совпасть на практике.\n\nНа разных площадках один и тот же продукт называют по-разному: промокод бетбум, промокоды бетбум, промокод бет бум и промокоды бет бум — во всех случаях речь об одном и том же коде, различается только написание бренда. Бетбум промокод и бет бум промокод — те же самые слова в обратном порядке, смысл от этого не меняется.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Промокод BetBoom — это буквенно-цифровая комбинация, которую вы вводите в поле регистрации или в разделе бонусов личного кабинета, чтобы открыть доступ к конкретной акции букмекера",
+          "word_count": 25,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Сам код не задаёт сумму или тип поощрения — он лишь ключ, а параметры выдаёт акция, к которой этот ключ подходит"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Что такое промокод BetBoom и что он даёт игроку",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бет бум",
+            "impr_sum": 3433,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод бет",
+            "impr_sum": 1883,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "промокод бетбум",
+            "impr_sum": 1544,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод на",
+            "impr_sum": 1503,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "промокод для",
+            "impr_sum": 1272,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокоды бетбум",
+            "impr_sum": 1063,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "бетбум промокод",
+            "impr_sum": 1044,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "betboom промокод",
+            "impr_sum": 995,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "при регистрации",
+            "impr_sum": 939,
+            "min_required": 2,
+            "found_count": 5
+          },
+          {
+            "phrase": "промокод betboom",
+            "impr_sum": 860,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "на сегодня",
+            "impr_sum": 787,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для",
+            "impr_sum": 757,
+            "min_required": 2,
+            "found_count": 4
+          },
+          {
+            "phrase": "на фрибет",
+            "impr_sum": 668,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод бет бум",
+            "impr_sum": 1863,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "betboom промокод для",
+            "impr_sum": 714,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для старых",
+            "impr_sum": 596,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для старых",
+            "impr_sum": 563,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокод на бетбум",
+            "impr_sum": 527,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бет бум для",
+            "impr_sum": 454,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "для новых пользователей",
+            "impr_sum": 443,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 433,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод бетбум для",
+            "impr_sum": 411,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "бум для старых",
+            "impr_sum": 383,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 374,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды бет бум",
+            "impr_sum": 347,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум промокод",
+            "impr_sum": 328,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум на",
+            "impr_sum": 323,
+            "min_required": 1,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "промокод бетбум @ 141",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Актуальные промокоды BetBoom на сегодня: коды, бонусы и сроки действия",
+      "formula_used": "F7",
+      "text": "На сегодня в BetBoom подтверждены два промокода из официального источника: SHADOWKEK и BLAST1000. Оба введены редакцией напрямую на betboom.ru: система приняла оба, но какую именно акцию открывает каждый из них, определяет не витрина сайта, а сам процесс активации.\n\n| Промокод | Официальный источник | Дата проверки |\n|---|---|---|\n| SHADOWKEK | betboom.ru | 17.08.2026 |\n| BLAST1000 | betboom.ru | 17.08.2026 |\n\nТип и сумму бонуса задаёт акция, к которой привязан код, — это разобрано в разделе выше. А вот факт, что код принят, обычно виден сразу: в интерфейсе появляется уведомление или новая карточка акции в разделе бонусов. Если ни одного отклика не появилось в течение нескольких минут, вероятнее всего код не прошёл, а не просто задержался в обработке.\n\n«Код принят» и «бонус начислен» — разные моменты, и это стоит различать. Первое видно сразу по форме ввода. Второе может занять больше времени, если акция ставит дополнительное условие — например, подтверждённый депозит.\n\nСтатус в таблице выше показывает дату последней проверки редакцией, а не гарантию бессрочной доступности кода. Если код перестанет действовать раньше следующего обновления страницы, приоритетнее ответ, который в моменте даёт сама платформа BetBoom при вводе. Оформить промокод на бетбум можно сразу после того, как сверитесь с этой таблицей.",
+      "audit": {
+        "atomic_answer": {
+          "text": "На сегодня в BetBoom подтверждены два промокода из официального источника: SHADOWKEK и BLAST1000",
+          "word_count": 13,
+          "has_number_or_fact": true,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Оба введены редакцией напрямую на betboom"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "актуальность (сегодня/рабочие/действующие)",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бет бум",
+            "impr_sum": 3433,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод бет",
+            "impr_sum": 1883,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "промокод бетбум",
+            "impr_sum": 1544,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод на",
+            "impr_sum": 1503,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "промокод для",
+            "impr_sum": 1272,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокоды бетбум",
+            "impr_sum": 1063,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "бетбум промокод",
+            "impr_sum": 1044,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "betboom промокод",
+            "impr_sum": 995,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "при регистрации",
+            "impr_sum": 939,
+            "min_required": 2,
+            "found_count": 5
+          },
+          {
+            "phrase": "промокод betboom",
+            "impr_sum": 860,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "на сегодня",
+            "impr_sum": 787,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для",
+            "impr_sum": 757,
+            "min_required": 2,
+            "found_count": 4
+          },
+          {
+            "phrase": "на фрибет",
+            "impr_sum": 668,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод бет бум",
+            "impr_sum": 1863,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "betboom промокод для",
+            "impr_sum": 714,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для старых",
+            "impr_sum": 596,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для старых",
+            "impr_sum": 563,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокод на бетбум",
+            "impr_sum": 527,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бет бум для",
+            "impr_sum": 454,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "для новых пользователей",
+            "impr_sum": 443,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 433,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод бетбум для",
+            "impr_sum": 411,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "бум для старых",
+            "impr_sum": 383,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 374,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды бет бум",
+            "impr_sum": 347,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум промокод",
+            "impr_sum": 328,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум на",
+            "impr_sum": 323,
+            "min_required": 1,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Промокод BetBoom при регистрации: как ввести и активировать пошагово",
+      "formula_used": "F1",
+      "text": "Поле для промокода находится прямо в форме регистрации BetBoom, и заполнить его нужно строго до завершения создания аккаунта — задним числом код не добавляется. В этом разница между регистрационным кодом и кодами для уже действующих игроков: здесь только одна попытка, и она на старте.\n\nПорядок действий:\n\n1. Откройте форму регистрации на сайте или в приложении BetBoom и выберите способ создания аккаунта — по телефону, email или через соцсеть.\n2. Найдите поле «Промокод» — часто оно скрыто за ссылкой «Есть промокод?» под основными полями формы.\n3. Введите код латиницей без пробелов, точно как он указан в источнике.\n4. Пройдите идентификацию через ЦУПИС и подтвердите телефон или email, если система это запросит.\n5. Завершите регистрацию и откройте раздел бонусов в личном кабинете — принятый код отразится там активированной акцией.\n\nЕсли поле пропустили на шаге 2, восстановить ввод после подтверждения регистрации обычно уже нельзя. Какой конкретно бонус придёт после успешного ввода — тема отдельного раздела ниже, а что делать, если код не сработал вовсе, разобрано в разделе про частые ошибки.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Поле для промокода находится прямо в форме регистрации BetBoom, и заполнить его нужно строго до завершения создания аккаунта — задним числом код не добавляется",
+          "word_count": 23,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "В этом разница между регистрационным кодом и кодами для уже действующих игроков: здесь только одна попытка, и она на старте"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "при регистрации",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бет бум",
+            "impr_sum": 3433,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод бет",
+            "impr_sum": 1883,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "промокод бетбум",
+            "impr_sum": 1544,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод на",
+            "impr_sum": 1503,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "промокод для",
+            "impr_sum": 1272,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокоды бетбум",
+            "impr_sum": 1063,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "бетбум промокод",
+            "impr_sum": 1044,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "betboom промокод",
+            "impr_sum": 995,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "при регистрации",
+            "impr_sum": 939,
+            "min_required": 2,
+            "found_count": 5
+          },
+          {
+            "phrase": "промокод betboom",
+            "impr_sum": 860,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "на сегодня",
+            "impr_sum": 787,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для",
+            "impr_sum": 757,
+            "min_required": 2,
+            "found_count": 4
+          },
+          {
+            "phrase": "на фрибет",
+            "impr_sum": 668,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод бет бум",
+            "impr_sum": 1863,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "betboom промокод для",
+            "impr_sum": 714,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для старых",
+            "impr_sum": 596,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для старых",
+            "impr_sum": 563,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокод на бетбум",
+            "impr_sum": 527,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бет бум для",
+            "impr_sum": 454,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "для новых пользователей",
+            "impr_sum": 443,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 433,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод бетбум для",
+            "impr_sum": 411,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "бум для старых",
+            "impr_sum": 383,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 374,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды бет бум",
+            "impr_sum": 347,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум промокод",
+            "impr_sum": 328,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум на",
+            "impr_sum": 323,
+            "min_required": 1,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Промокод BetBoom для старых пользователей: кому и при каких условиях доступен",
+      "formula_used": "F5",
+      "text": "Если у вас уже есть аккаунт, промокод для старых пользователей вы вводите не в форме регистрации, а в личном кабинете или приложении — обычно в разделе «Бонусы». Правило здесь обратное тому, что действует для новичков: приветственный код, рассчитанный на момент создания аккаунта, у действующего профиля не сработает, даже если ввести его формально верно. BetBoom промокод для старых пользователей и бетбум для старых игроков — просто разные формулировки одного и того же сценария: для старых пользователей условия не зависят от того, как записан бренд.\n\nДействующим аккаунтам доступны другие механики. Чаще всего это бонус на очередной депозит и фрибеты за активность, реже — повышенные коэффициенты на отдельные события и участие в турнирах с призовым фондом.\n\nОтдельный сценарий — игроки, которые давно не заходили в аккаунт. Для них принцип отличается от простой «активности за период»: букмекер обычно рассылает такие предложения адресно, через push-уведомления в приложении или email, а не публикует их в общем разделе акций. Если вы давно не пополняли счёт и хотите узнать, есть ли для вас персональное предложение, первым делом стоит проверить настройки уведомлений в личном кабинете — без включённой рассылки предложение просто не дойдёт, даже если оно назначено.\n\nПеред вводом любого кода имеет смысл свериться со статусом аккаунта: если на нём уже активна другая акция, новый код может с ней конфликтовать. Что делать в такой ситуации и почему код может не сработать по другим причинам — в разделе про ошибки ниже.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Если у вас уже есть аккаунт, промокод для старых пользователей вы вводите не в форме регистрации, а в личном кабинете или приложении — обычно в разделе «Бонусы»",
+          "word_count": 26,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Правило здесь обратное тому, что действует для новичков: приветственный код, рассчитанный на момент создания аккаунта, у действующего профиля не сработает, даже если ввести его формально верно"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "для старых пользователей",
+          "anchor_sentence": "BetBoom промокод для старых пользователей и бетбум для старых игроков — просто разные формулировки одного и того же сценария: для старых пользователей условия не зависят от того, как записан бренд",
+          "vertex_words_max_gap": 3,
+          "axis_word_distance_from_vertex": 2,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бет бум",
+            "impr_sum": 3433,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод бет",
+            "impr_sum": 1883,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "промокод бетбум",
+            "impr_sum": 1544,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод на",
+            "impr_sum": 1503,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "промокод для",
+            "impr_sum": 1272,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокоды бетбум",
+            "impr_sum": 1063,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "бетбум промокод",
+            "impr_sum": 1044,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "betboom промокод",
+            "impr_sum": 995,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "при регистрации",
+            "impr_sum": 939,
+            "min_required": 2,
+            "found_count": 5
+          },
+          {
+            "phrase": "промокод betboom",
+            "impr_sum": 860,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "на сегодня",
+            "impr_sum": 787,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для",
+            "impr_sum": 757,
+            "min_required": 2,
+            "found_count": 4
+          },
+          {
+            "phrase": "на фрибет",
+            "impr_sum": 668,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод бет бум",
+            "impr_sum": 1863,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "betboom промокод для",
+            "impr_sum": 714,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для старых",
+            "impr_sum": 596,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для старых",
+            "impr_sum": 563,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокод на бетбум",
+            "impr_sum": 527,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бет бум для",
+            "impr_sum": 454,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "для новых пользователей",
+            "impr_sum": 443,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 433,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод бетбум для",
+            "impr_sum": 411,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "бум для старых",
+            "impr_sum": 383,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 374,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды бет бум",
+            "impr_sum": 347,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум промокод",
+            "impr_sum": 328,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум на",
+            "impr_sum": 323,
+            "min_required": 1,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Фрибет по промокоду BetBoom: минимальный коэффициент, отыгрыш и срок жизни ставки",
+      "formula_used": "F3",
+      "text": "Фрибет — это бесплатная ставка фиксированного номинала, и в выплату по ней не входит сама сумма фрибета: на баланс возвращается только чистая прибыль сверх номинала. Разница ощутима: со своими деньгами выигрыш приходит вместе со ставкой, а с фрибетом — без неё. Промокод на фрибет и промокод на бетбум в целом оформляются одинаково: вводите код бет бум на сайте или в приложении, и система сама определяет тип акции.\n\nНапример: фрибет на 1000 ₽, ставка на исход с коэффициентом 2.0, ставка заходит. На баланс попадёт 1000 ₽ чистой прибыли, а не 2000 ₽ — сам номинал фрибета в выплату не засчитывается. Чем выше коэффициент события, тем ближе фактическая выплата к номинальной сумме бонуса, а на низком коэффициенте разница между заявленным номиналом и реальной пользой заметнее.\n\nУ фрибета есть ещё два ограничения. Первое — минимальный коэффициент, ниже которого ставка не засчитывается в рамках акции. Второе — срок использования: не поставите фрибет вовремя, он сгорает без переноса на следующий период. Точные цифры — номинал, минимальный коэффициент и срок — задаёт конкретная акция, к которой привязан код, и вы найдёте их на странице этой акции перед использованием.\n\nДальнейшая судьба выигрыша с фрибета — отдельная тема: как эти деньги превращаются в доступные к выводу средства и что при этом удерживает букмекер, разобрано в разделе про вывод и налоги ниже.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Фрибет — это бесплатная ставка фиксированного номинала, и в выплату по ней не входит сама сумма фрибета: на баланс возвращается только чистая прибыль сверх номинала",
+          "word_count": 24,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Разница ощутима: со своими деньгами выигрыш приходит вместе со ставкой, а с фрибетом — без неё"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "фрибет / бесплатная ставка",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бет бум",
+            "impr_sum": 3433,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод бет",
+            "impr_sum": 1883,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "промокод бетбум",
+            "impr_sum": 1544,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод на",
+            "impr_sum": 1503,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "промокод для",
+            "impr_sum": 1272,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокоды бетбум",
+            "impr_sum": 1063,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "бетбум промокод",
+            "impr_sum": 1044,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "betboom промокод",
+            "impr_sum": 995,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "при регистрации",
+            "impr_sum": 939,
+            "min_required": 2,
+            "found_count": 5
+          },
+          {
+            "phrase": "промокод betboom",
+            "impr_sum": 860,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "на сегодня",
+            "impr_sum": 787,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для",
+            "impr_sum": 757,
+            "min_required": 2,
+            "found_count": 4
+          },
+          {
+            "phrase": "на фрибет",
+            "impr_sum": 668,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод бет бум",
+            "impr_sum": 1863,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "betboom промокод для",
+            "impr_sum": 714,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для старых",
+            "impr_sum": 596,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для старых",
+            "impr_sum": 563,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокод на бетбум",
+            "impr_sum": 527,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бет бум для",
+            "impr_sum": 454,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "для новых пользователей",
+            "impr_sum": 443,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 433,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод бетбум для",
+            "impr_sum": 411,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "бум для старых",
+            "impr_sum": 383,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 374,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды бет бум",
+            "impr_sum": 347,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум промокод",
+            "impr_sum": 328,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум на",
+            "impr_sum": 323,
+            "min_required": 1,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Где взять рабочий промокод BetBoom: официальные источники кодов",
+      "formula_used": "F4",
+      "text": "Рабочий код можно взять в разделе акций и бонусов — он есть и в приложении BetBoom, и на сайте, просто в приложении обновления обычно доходят до вас чуть быстрее за счёт push-уведомлений. Промокод бетбум для акций на фрибет и бетбум для старых пользователей ищите там же: бет бум для новичков выдаётся при регистрации, а бум для старых счетов — уже в личном кабинете. BetBoom промокод для таких случаев проще всего найти в разделе акций, а не только промокод на сайте в целом.\n\nКроме этого раздела, код приходит ещё по нескольким каналам. Самый массовый — push-уведомления и email-рассылка: их получают уже зарегистрированные пользователи, если разрешили рассылку в настройках аккаунта. Дальше — тематические площадки и партнёрские материалы с актуальными подборками кодов. Отдельный канал — трансляции и соцсети амбассадоров BetBoom: код звучит на стриме или публикуется в официальном канале конкретного амбассадора, механика та же, что у партнёрского кода, просто площадка другая.\n\nУ стримерских кодов есть особенность. Они чаще ограничены по времени или числу активаций — привязаны к конкретному эфиру или короткой акции, а не к постоянному разделу сайта. Отличить такой код от случайной перепечатки несложно: главный признак — источник, а не сама комбинация символов.\n\nЗдесь же стоит сказать о фейковых кодах — это отдельный риск, не то же самое, что просто устаревший код. Первый тревожный сигнал — номинал или бонус, который выходит далеко за пределы того, что вообще предлагают официальные акции BetBoom. Второй — просьба ввести данные карты или пароль от личного кабинета на стороннем сайте до перехода на официальный ресурс. Код активируется только в интерфейсе самого букмекера: проверить его подлинность можно, введя напрямую на сайте или в приложении BetBoom, а не доверяя обещаниям на странице-посреднике.\n\nУстаревший код — гораздо более частый случай, и мошенничество тут ни при чём: если акция под него уже закрыта, система откажет во вводе независимо от того, где вы его увидели. Актуальные на сегодня коды — в таблице выше.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Рабочий код можно взять в разделе акций и бонусов — он есть и в приложении BetBoom, и на сайте, просто в приложении обновления обычно доходят до вас чуть быстрее за счёт push-уведомлений",
+          "word_count": 32,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Промокод бетбум для акций на фрибет и бетбум для старых пользователей ищите там же: бет бум для новичков выдаётся при регистрации, а бум для старых счетов — уже в личном кабинете"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "где взять промокод",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бет бум",
+            "impr_sum": 3433,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод бет",
+            "impr_sum": 1883,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "промокод бетбум",
+            "impr_sum": 1544,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод на",
+            "impr_sum": 1503,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "промокод для",
+            "impr_sum": 1272,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокоды бетбум",
+            "impr_sum": 1063,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "бетбум промокод",
+            "impr_sum": 1044,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "betboom промокод",
+            "impr_sum": 995,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "при регистрации",
+            "impr_sum": 939,
+            "min_required": 2,
+            "found_count": 5
+          },
+          {
+            "phrase": "промокод betboom",
+            "impr_sum": 860,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "на сегодня",
+            "impr_sum": 787,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для",
+            "impr_sum": 757,
+            "min_required": 2,
+            "found_count": 4
+          },
+          {
+            "phrase": "на фрибет",
+            "impr_sum": 668,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод бет бум",
+            "impr_sum": 1863,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "betboom промокод для",
+            "impr_sum": 714,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для старых",
+            "impr_sum": 596,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для старых",
+            "impr_sum": 563,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокод на бетбум",
+            "impr_sum": 527,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бет бум для",
+            "impr_sum": 454,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "для новых пользователей",
+            "impr_sum": 443,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 433,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод бетбум для",
+            "impr_sum": 411,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "бум для старых",
+            "impr_sum": 383,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 374,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды бет бум",
+            "impr_sum": 347,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум промокод",
+            "impr_sum": 328,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум на",
+            "impr_sum": 323,
+            "min_required": 1,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "промокод бетбум @ 32",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Промокод BetBoom для новых игроков: бонус на первый депозит",
+      "formula_used": "F2",
+      "text": "Для новых пользователей промокод при регистрации открывает приветственный бонус на первый депозит — обычно надбавку к сумме пополнения или фрибет, который зачисляется на бонусный счёт после того, как вы выполните условия акции. В отличие от кодов для действующих аккаунтов, здесь бонус привязан именно к первому пополнению: второй и третий депозит на тех же условиях уже не сработают.\n\nДепозит должен быть не ниже минимальной суммы, которую задаёт акция. Если пополните счёт на меньшую сумму, бонус не начислится или пересчитается пропорционально.\n\nСразу вывести бонусные средства нельзя — сначала вы их отыгрываете. Отыгрыш — это определённое число ставок с коэффициентом не ниже минимального, который тоже устанавливает акция.\n\nНа отыгрыш отводится ограниченный срок. Не уложитесь в него — неотыгранный остаток сгорает вместе с правом на вывод.\n\nВсе точные цифры — размер бонуса, минимальный депозит, требуемый коэффициент и срок отыгрыша — вы увидите на странице акции в личном кабинете сразу после того, как система примет код.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Для новых пользователей промокод при регистрации открывает приветственный бонус на первый депозит — обычно надбавку к сумме пополнения или фрибет, который зачисляется на бонусный счёт после того, как вы выполните условия акции",
+          "word_count": 31,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "В отличие от кодов для действующих аккаунтов, здесь бонус привязан именно к первому пополнению: второй и третий депозит на тех же условиях уже не сработают"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "для новых пользователей",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бет бум",
+            "impr_sum": 3433,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод бет",
+            "impr_sum": 1883,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "промокод бетбум",
+            "impr_sum": 1544,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод на",
+            "impr_sum": 1503,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "промокод для",
+            "impr_sum": 1272,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокоды бетбум",
+            "impr_sum": 1063,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "бетбум промокод",
+            "impr_sum": 1044,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "betboom промокод",
+            "impr_sum": 995,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "при регистрации",
+            "impr_sum": 939,
+            "min_required": 2,
+            "found_count": 5
+          },
+          {
+            "phrase": "промокод betboom",
+            "impr_sum": 860,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "на сегодня",
+            "impr_sum": 787,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для",
+            "impr_sum": 757,
+            "min_required": 2,
+            "found_count": 4
+          },
+          {
+            "phrase": "на фрибет",
+            "impr_sum": 668,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод бет бум",
+            "impr_sum": 1863,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "betboom промокод для",
+            "impr_sum": 714,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для старых",
+            "impr_sum": 596,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для старых",
+            "impr_sum": 563,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокод на бетбум",
+            "impr_sum": 527,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бет бум для",
+            "impr_sum": 454,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "для новых пользователей",
+            "impr_sum": 443,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 433,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод бетбум для",
+            "impr_sum": 411,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "бум для старых",
+            "impr_sum": 383,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 374,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды бет бум",
+            "impr_sum": 347,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум промокод",
+            "impr_sum": 328,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум на",
+            "impr_sum": 323,
+            "min_required": 1,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Вывод выигрыша с фрибета BetBoom и налогообложение дохода",
+      "formula_used": "F3",
+      "text": "Выигрыш по промокоду BetBoom становится обычными деньгами на балансе только после расчёта пари — до этого момента выводить нечего, есть только потенциальная ставка. Дальше эта сумма проходит ровно тот же путь вывода, что и деньги с обычной ставки: никакой отдельной, более медленной процедуры именно для бонусных денег не предусмотрено.\n\nКрупный вывод у легального букмекера вы получаете только с пройденной идентификацией — той же, что проходили при регистрации. Без неё система заблокирует вывод, даже если деньги выиграны с фрибета, а не со своих.\n\nС выигранной суммы обычно удерживается НДФЛ, и на практике для вас это выглядит просто: налог вычитается автоматически ещё до вывода, отдельно подавать декларацию по этой операции не нужно. На счёт приходит уже итоговый остаток.\n\nСтавку налога и порог, с которого применяется удержание, вы найдёте в правилах вывода на сайте или в личном кабинете — эти цифры со временем меняются, и версия на момент вывода надёжнее даты публикации этой страницы.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Выигрыш по промокоду BetBoom становится обычными деньгами на балансе только после расчёта пари — до этого момента выводить нечего, есть только потенциальная ставка",
+          "word_count": 22,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Дальше эта сумма проходит ровно тот же путь вывода, что и деньги с обычной ставки: никакой отдельной, более медленной процедуры именно для бонусных денег не предусмотрено"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Вывод выигрыша с фрибета BetBoom и налогообложение дохода",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бет бум",
+            "impr_sum": 3433,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод бет",
+            "impr_sum": 1883,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "промокод бетбум",
+            "impr_sum": 1544,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод на",
+            "impr_sum": 1503,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "промокод для",
+            "impr_sum": 1272,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокоды бетбум",
+            "impr_sum": 1063,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "бетбум промокод",
+            "impr_sum": 1044,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "betboom промокод",
+            "impr_sum": 995,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "при регистрации",
+            "impr_sum": 939,
+            "min_required": 2,
+            "found_count": 5
+          },
+          {
+            "phrase": "промокод betboom",
+            "impr_sum": 860,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "на сегодня",
+            "impr_sum": 787,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для",
+            "impr_sum": 757,
+            "min_required": 2,
+            "found_count": 4
+          },
+          {
+            "phrase": "на фрибет",
+            "impr_sum": 668,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод бет бум",
+            "impr_sum": 1863,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "betboom промокод для",
+            "impr_sum": 714,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для старых",
+            "impr_sum": 596,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для старых",
+            "impr_sum": 563,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокод на бетбум",
+            "impr_sum": 527,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бет бум для",
+            "impr_sum": 454,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "для новых пользователей",
+            "impr_sum": 443,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 433,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод бетбум для",
+            "impr_sum": 411,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "бум для старых",
+            "impr_sum": 383,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 374,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды бет бум",
+            "impr_sum": 347,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум промокод",
+            "impr_sum": 328,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум на",
+            "impr_sum": 323,
+            "min_required": 1,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Легальность BetBoom, ЦУПИС и возрастное ограничение 18+",
+      "formula_used": "F5",
+      "text": "Промокод BetBoom работает в правовом поле легального российского букмекера, а не офшорной площадки. Разница ощутима на практике: без обязательной идентификации через ЦУПИС аккаунт не примет крупную ставку и не выпустит деньги, сколько бы бонусов на нём ни висело.\n\nЦУПИС — центр учёта переводов интерактивных ставок, через который проходят все легальные букмекеры РФ. Здесь вы указываете паспортные данные, включая дату рождения, и дальше именно они, а не форма регистрации, определяют, что видит и что может делать ваш аккаунт.\n\nПока вы не пройдёте эту процедуру до конца, бонус остаётся недоступен на практике — даже код, принятый системой, не превращается в реальные деньги. По тем же паспортным данным отсекается и доступ несовершеннолетним: указать в анкете чужую дату рождения не получится, аккаунт сверяется с паспортом.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Промокод BetBoom работает в правовом поле легального российского букмекера, а не офшорной площадки",
+          "word_count": 13,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Разница ощутима на практике: без обязательной идентификации через ЦУПИС аккаунт не примет крупную ставку и не выпустит деньги, сколько бы бонусов на нём ни висело"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Легальность BetBoom, ЦУПИС и возрастное ограничение 18+",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бет бум",
+            "impr_sum": 3433,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод бет",
+            "impr_sum": 1883,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "промокод бетбум",
+            "impr_sum": 1544,
+            "min_required": 3,
+            "found_count": 7
+          },
+          {
+            "phrase": "старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 6
+          },
+          {
+            "phrase": "промокод на",
+            "impr_sum": 1503,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "промокод для",
+            "impr_sum": 1272,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокоды бетбум",
+            "impr_sum": 1063,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "бетбум промокод",
+            "impr_sum": 1044,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "betboom промокод",
+            "impr_sum": 995,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "при регистрации",
+            "impr_sum": 939,
+            "min_required": 2,
+            "found_count": 5
+          },
+          {
+            "phrase": "промокод betboom",
+            "impr_sum": 860,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "на сегодня",
+            "impr_sum": 787,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для",
+            "impr_sum": 757,
+            "min_required": 2,
+            "found_count": 4
+          },
+          {
+            "phrase": "на фрибет",
+            "impr_sum": 668,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод бет бум",
+            "impr_sum": 1863,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "для старых пользователей",
+            "impr_sum": 1543,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "betboom промокод для",
+            "impr_sum": 714,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для старых",
+            "impr_sum": 596,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетбум для старых",
+            "impr_sum": 563,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "промокод на бетбум",
+            "impr_sum": 527,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бет бум для",
+            "impr_sum": 454,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "для новых пользователей",
+            "impr_sum": 443,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 433,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод бетбум для",
+            "impr_sum": 411,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "бум для старых",
+            "impr_sum": 383,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 374,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды бет бум",
+            "impr_sum": 347,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум промокод",
+            "impr_sum": 328,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бет бум на",
+            "impr_sum": 323,
+            "min_required": 1,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    }
+  ],
+  "faq": {
+    "questions": [
+      {
+        "question": "Куда вводить промокод BetBoom?",
+        "answer": "Поле для промокода BetBoom находится в форме регистрации, если вы создаёте новый аккаунт. Для уже действующего аккаунта то же самое поле переезжает в раздел бонусов личного кабинета или приложения — форма регистрации для этого больше не подойдёт.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как получить промокод BetBoom?",
+        "answer": "Промокод не выдаёт поддержка по запросу: код можно взять в открытых официальных каналах — разделе акций на сайте, приложении, рассылке — либо получить персонально, если для вашего аккаунта есть адресное предложение. Промокоды бетбум и промокод бет бум чаще всего встречаются именно в разделе акций официального сайта или приложения. Дата последней проверки каждого кода — в таблице на этой странице.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как получить фрибет в BetBoom за регистрацию?",
+        "answer": "Фрибет за регистрацию требует трёх условий подряд: промокод при создании аккаунта, идентификация через ЦУПИС и, если акция это требует, депозит не ниже минимальной суммы, которую она задаёт. После выполнения всех трёх фрибет появляется в разделе бонусов личного кабинета сам, без отдельного запроса.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Сколько дают бонус в BetBoom?",
+        "answer": "Единой суммы нет: размер бонуса и номинал фрибета зависят от конкретного кода, суммы депозита и того, новый вы игрок или действующий. Диапазон вы увидите на странице акции сразу после ввода кода — там же указан тип поощрения и точные условия.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      }
+    ]
+  },
+  "tables": [],
+  "antifake_markers": [],
+  "baseline_sections": [
+    {
+      "section_type": "Методология проверки промокод бетбум",
+      "text": "Каждый код в таблице на этой странице редакция вводит вручную через официальный сайт или приложение BetBoom и фиксирует, принимает ли его система. В таблицу попадают только промокоды бетбум из проверенных источников — бетбум промокод из случайных каналов редакция не публикует. Дата такой проверки стоит отдельной колонкой в таблице — по ней вы можете судить, насколько свежие перед вами данные.\n\nБукмекеры меняют условия акций и запускают новые предложения регулярно, поэтому страница пересматривается на постоянной основе, а не один раз при публикации. Если код в таблице перестал работать между двумя проверками, это не ошибка публикации: ответ, который даёт сама платформа BetBoom при вводе кода, всегда точнее даты последней проверки на любой сторонней странице, включая эту.",
+      "word_count": 111
+    },
+    {
+      "section_type": "Ответственная игра",
+      "text": "Ставки на спорт связаны с финансовым риском, и выигрыш не гарантирован ни при каких условиях: промокод и бонус не меняют вероятностную природу ставки и не защищают от потери внесённых денег. Относитесь к бонусным предложениям как к дополнению к игре, а не как к способу заработка.\n\nСтавьте только те суммы, потерю которых вы готовы допустить без ущерба для повседневных расходов. Если замечаете, что ставки отнимают больше времени или денег, чем вы планировали, или вам трудно остановиться — это повод обратиться к специалистам по игровой зависимости или воспользоваться инструментами самоограничения у букмекера: лимитом на депозит, самоисключением или лимитом времени в аккаунте. Ставки, промокоды и бонусы BetBoom доступны только пользователям от 18 лет.",
+      "word_count": 109
+    },
+    {
+      "section_type": "Источники",
+      "text": "Информация на странице основана на официальных материалах BetBoom (BetBoom, БетБум) — разделе акций и бонусов на сайте и в мобильном приложении, а также на условиях конкретных акций, которые открываются после ввода промокода в личном кабинете. Оба кода в таблице выше редакция проверила лично на betboom.ru. Точные и обязательные к исполнению правила каждой акции, включая порядок налогообложения выигрыша, устанавливает сама платформа BetBoom и действующее законодательство РФ: при расхождении с этой страницей приоритет всегда у официальных условий букмекера.",
+      "word_count": 76
+    }
+  ],
+  "toc": [],
+  "strategic_places": [
+    {
+      "place": "title",
+      "query_words_present_once": true
+    },
+    {
+      "place": "H1",
+      "query_words_present_once": true
+    },
+    {
+      "place": "lead",
+      "query_words_present_once": false
+    },
+    {
+      "place": "first_h2_of_section",
+      "query_words_present_once": false
+    },
+    {
+      "place": "one_faq_answer",
+      "query_words_present_once": false
+    },
+    {
+      "place": "meta_description",
+      "query_words_present_once": true
+    }
+  ],
+  "technical_markers": {
+    "is_clean": true,
+    "matched_patterns": []
+  },
+  "page_level_antipattern": {
+    "competitor_promo_codes_mentioned": 0,
+    "competitor_brands_in_comparison_context": 0,
+    "competitor_brands_outside_comparison": 3
+  }
+}

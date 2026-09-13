@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}История · bigram_analysis{% endblock %}
+{% block content %}
+<h1>Последние анализы</h1>
+
+{% if not items %}
+  <div class="card">
+    <p class="muted">Пока ничего нет. <a href="{{ url_for('new') }}">Запустить первый анализ →</a></p>
+  </div>
+{% else %}
+<table class="hist">
+  <thead>
+    <tr><th>Тема</th><th>Наша страница</th><th>Дата</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for it in items %}
+    <tr data-project="{{ it.project }}">
+      <td class="topic">{{ it.topic }}{% if it.warn %} <span class="warn-dot" title="часть страниц извлечена через bs4_fallback — проверь дамп">⚠</span>{% endif %}</td>
+      <td class="src">{{ it.our }}</td>
+      <td class="muted mono">{{ it.date }}</td>
+      <td class="actions">
+        {% if it.has_dashboard %}<a class="lnk" href="{{ url_for('dash', project=it.project) }}" target="_blank">дашборд</a>{% endif %}
+        {% if it.has_xlsx %}<a class="lnk" href="{{ url_for('xlsx', project=it.project) }}">xlsx</a>{% endif %}
+        {% if it.has_dump %}<a class="lnk" href="{{ url_for('dumpzip', project=it.project) }}">dump.zip</a>{% endif %}
+        <button class="lnk del" data-project="{{ it.project }}">удалить</button>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,444 @@
+{
+  "meta": {
+    "page_slug": "/shkola-bettinga/mobilnoe-prilozhenie-bk-betcity-gde-skachat-i-kak-delat-stavki/",
+    "block": "A",
+    "revision": 1,
+    "generated_at": "2026-09-09T14:45:02.096454Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "pillar"
+  },
+  "niche_config": {
+    "entity_frame": {
+      "main_entity": "приложение бетсити",
+      "entity_type": "продукт",
+      "trigger": "поиск способа скачать и установить мобильное приложение букмекера BetCity на Android или iOS",
+      "context": "YMYL-ниша беттинга: конверсионная страница-инструкция (обзор + скачивание + установка)"
+    },
+    "niche": {
+      "vertical": "беттинг",
+      "is_ymyl": true,
+      "is_geo_page": false,
+      "geo_frame": null,
+      "optimize_for_aio": false,
+      "use_bold_anchor_overlay": false,
+      "page_type": "pillar",
+      "product_pivot": "none"
+    },
+    "target": {
+      "target_query": "скачать приложение бетсити",
+      "url_slug": "/shkola-bettinga/mobilnoe-prilozhenie-bk-betcity-gde-skachat-i-kak-delat-stavki/",
+      "language": "ru",
+      "search_engines": [
+        "google",
+        "yandex"
+      ]
+    },
+    "inputs_available": {
+      "gsc_export": true,
+      "serp_highlights": false,
+      "competitors_list": false,
+      "wordstat_export": false
+    }
+  },
+  "pivot_decision": {
+    "needs_own_page": false,
+    "fanout_axes": [
+      {
+        "axis_type": "definitional",
+        "reformulation": "что такое приложение бетсити"
+      }
+    ],
+    "unique_entities_pct_vs_cluster": null
+  },
+  "a1_gsc_axes": {
+    "available": true,
+    "source": "gsc_ui_export+classifier_agent",
+    "schema_hint": "BlockA1GscAxes",
+    "data": {
+      "core_vertex_query": "бетсити скачать приложение на телефон андроид",
+      "gsc_period_days": 28,
+      "total_impr": 1800,
+      "query_count": 18,
+      "axes": [
+        {
+          "axis_name": "CORE (бренд + скачать/приложение, включая опечатки и синонимы бренда)",
+          "axis_keywords": [
+            "скачать",
+            "бетсити"
+          ],
+          "impr_sum": 800,
+          "impr_pct": 44.44,
+          "morph_groups": [
+            "скачать",
+            "бетсити"
+          ],
+          "second_pass_reclassified": false
+        },
+        {
+          "axis_name": "андроид",
+          "axis_keywords": [
+            "андроид"
+          ],
+          "impr_sum": 500,
+          "impr_pct": 27.78,
+          "morph_groups": [
+            "андроид"
+          ],
+          "second_pass_reclassified": false
+        },
+        {
+          "axis_name": "официальный сайт",
+          "axis_keywords": [
+            "официального"
+          ],
+          "impr_sum": 300,
+          "impr_pct": 16.67,
+          "morph_groups": [
+            "официального"
+          ],
+          "second_pass_reclassified": false
+        },
+        {
+          "axis_name": "бесплатно",
+          "axis_keywords": [
+            "бесплатно"
+          ],
+          "impr_sum": 100,
+          "impr_pct": 5.56,
+          "morph_groups": [
+            "бесплатно"
+          ],
+          "second_pass_reclassified": false
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a2_catalog": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a3_citation_groups": {
+    "available": true,
+    "source": "gsc_ui_export+citation_group_builder",
+    "schema_hint": "BlockA3CitationGroups",
+    "data": {
+      "top_bigrams": [
+        {
+          "phrase": "скачать бетсити",
+          "n_words": 2,
+          "impr_sum": 600
+        },
+        {
+          "phrase": "на андроид",
+          "n_words": 2,
+          "impr_sum": 500
+        },
+        {
+          "phrase": "бетсити скачать",
+          "n_words": 2,
+          "impr_sum": 300
+        },
+        {
+          "phrase": "бетсити на",
+          "n_words": 2,
+          "impr_sum": 300
+        },
+        {
+          "phrase": "скачать приложение",
+          "n_words": 2,
+          "impr_sum": 200
+        },
+        {
+          "phrase": "скачать betcity",
+          "n_words": 2,
+          "impr_sum": 200
+        },
+        {
+          "phrase": "бетсити с",
+          "n_words": 2,
+          "impr_sum": 200
+        },
+        {
+          "phrase": "с официального",
+          "n_words": 2,
+          "impr_sum": 200
+        },
+        {
+          "phrase": "официального сайта",
+          "n_words": 2,
+          "impr_sum": 200
+        },
+        {
+          "phrase": "betcity apk",
+          "n_words": 2,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "бетсити официальный",
+          "n_words": 2,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "официальный сайт",
+          "n_words": 2,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "сайт скачать",
+          "n_words": 2,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "андроид бесплатно",
+          "n_words": 2,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "приложение бетсити",
+          "n_words": 2,
+          "impr_sum": 100
+        }
+      ],
+      "top_trigrams": [
+        {
+          "phrase": "бетсити на андроид",
+          "n_words": 3,
+          "impr_sum": 300
+        },
+        {
+          "phrase": "скачать бетсити на",
+          "n_words": 3,
+          "impr_sum": 200
+        },
+        {
+          "phrase": "скачать бетсити с",
+          "n_words": 3,
+          "impr_sum": 200
+        },
+        {
+          "phrase": "бетсити с официального",
+          "n_words": 3,
+          "impr_sum": 200
+        },
+        {
+          "phrase": "с официального сайта",
+          "n_words": 3,
+          "impr_sum": 200
+        },
+        {
+          "phrase": "бетсити скачать приложение",
+          "n_words": 3,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "бетсити официальный сайт",
+          "n_words": 3,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "официальный сайт скачать",
+          "n_words": 3,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "на андроид бесплатно",
+          "n_words": 3,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "скачать приложение бетсити",
+          "n_words": 3,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "бетсити скачать на",
+          "n_words": 3,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "скачать на андроид",
+          "n_words": 3,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "официального сайта бесплатно",
+          "n_words": 3,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "скачать betcity на",
+          "n_words": 3,
+          "impr_sum": 100
+        },
+        {
+          "phrase": "betcity на андроид",
+          "n_words": 3,
+          "impr_sum": 100
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a4_paa_map": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a5_pfs": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a6_csm": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a7_vertices": {
+    "available": true,
+    "source": "gsc_ui_export+vertex_extractor",
+    "schema_hint": "BlockA7Vertices",
+    "data": {
+      "vertices": [
+        {
+          "vertex": "скачать бетсити с официального сайта",
+          "impr_sum": 200,
+          "n_queries": 2,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "бетсити скачать приложение на телефон",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "бетсити скачать приложение",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "бетсити официальный сайт скачать",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "скачать бетсити на андроид бесплатно",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "скачать приложение бетсити",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "скачать бетсити на андроид",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "бетсити скачать на андроид",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "скачать бетсити",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "бетсити скачать",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "скачать бк бетсити",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "скачать бетсити бесплатно",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "betcity приложение",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "бетсити на андроид",
+          "impr_sum": 100,
+          "n_queries": 1,
+          "primary_h2": ""
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a9_predicate_map": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a10_bold_families": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a11_gap_map": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a12_attribute_map": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a13_question_map": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a16_featured_snippets": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  }
+}

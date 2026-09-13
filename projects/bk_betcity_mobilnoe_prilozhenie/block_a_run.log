@@ -1,0 +1,24 @@
+=== Block A (BetCity): только 18 реальных запросов, нет GSC/SERP/конкурентов ===
+
+Block A gate: passed — Все оси impr>=3% имеют хотя бы одну морфо-группу
+Предупреждения:
+  - Объём выгрузки GSC (18 запросов) ниже нормы для page_type='pillar' (>= 500, правило 9.6e/v8.2 п.2.3) — часть длинного хвоста может быть не видна.
+  - Fan-out осей (0) < 6 — по Шагу 2 (1.2) разумнее не выделять отдельную страницу, а сделать раздел существующей pillar.
+
+Найдено осей: 4
+  - 'CORE (бренд + скачать/приложение, включая опечатки и синонимы бренда)' impr=44.44% class=None keywords=['скачать', 'бетсити'] matched=['скачать', 'бетсити']
+  - 'андроид' impr=27.78% class=None keywords=['андроид'] matched=['андроид']
+  - 'официальный сайт' impr=16.67% class=None keywords=['официального'] matched=['официального']
+  - 'бесплатно' impr=5.56% class=None keywords=['бесплатно'] matched=['бесплатно']
+
+Вершины (a7): ['скачать бетсити с официального сайта', 'бетсити скачать приложение на телефон', 'бетсити скачать приложение', 'бетсити официальный сайт скачать', 'скачать бетсити на андроид бесплатно', 'скачать приложение бетсити', 'скачать бетсити на андроид', 'бетсити скачать на андроид', 'скачать бетсити', 'бетсити скачать', 'скачать бк бетсити', 'скачать бетсити бесплатно', 'betcity приложение', 'бетсити на андроид']
+a5_pfs.available = False
+a6_csm.available = False
+a2_catalog.available = False
+a9_predicate_map.available = False
+a10_bold_families.available = False
+a11_gap_map.available = False
+a13_question_map.available = False
+a16_featured_snippets.available = False
+
+Сохранено: /Users/vasilijpotanihin/AI agent content/projects/bk_betcity_mobilnoe_prilozhenie/checkpoints/block_a.json

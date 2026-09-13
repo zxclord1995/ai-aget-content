@@ -1,0 +1,16 @@
+[Block A] checkpoint найден, пропускаю реальный вызов
+[Block B] checkpoint найден, пропускаю реальный вызов
+[Block C] checkpoint найден, пропускаю реальные вызовы
+[Block D] checkpoint найден, пропускаю реальные вызовы
+
+[Block E] aggregator + gate E->publish ...
+[Block E] gate E->publish: failed — Блокирующие пункты финального чек-листа не пройдены: ['5.1g-vertex-audit']
+
+[Publication dry-run] outcome=not_ready, status=draft
+
+=== ИТОГ ===
+(статусы гейтов A->B..E->publish см. выше по ходу вывода)
+Объём финального текста: 36206 символов
+[TODO] упоминаний: 55
+Артефакты: /Users/vasilijpotanihin/AI agent content/projects/bk_betcity_mobilnoe_prilozhenie/final
+Текст: /Users/vasilijpotanihin/AI agent content/projects/bk_betcity_mobilnoe_prilozhenie/text_v1.md

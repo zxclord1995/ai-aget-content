@@ -1,0 +1,16 @@
+# bigram_analysis.py --dump-text
+# label:       bookmaker-ratings
+# source:      bookmaker-ratings.ru/bonusy-bukmeker/betboom/promokod-betboom/
+# full_url:    https://bookmaker-ratings.ru/bonusy-bukmeker/betboom/promokod-betboom/
+# path:        pages/betboom_promokod_v5/competitors/legalbet_rbmax.html
+# encoding:    utf-8
+# extract via: main_zone_walk
+# coverage:    100% (извлечено / видимо в <main>)
+# chars:       20
+# sentences:   1
+# tokens:      2
+# uniq bigrams: 1
+# ---------- BEGIN TEXT ----------
+
+500.
+Ошибка сервера.

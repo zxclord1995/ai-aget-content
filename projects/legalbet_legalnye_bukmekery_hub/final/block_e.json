@@ -1,0 +1,2288 @@
+{
+  "meta": {
+    "page_slug": "/bukmekerskye-kontory/sets/legalnye-v-rossii/",
+    "block": "E",
+    "revision": 1,
+    "generated_at": "2026-09-11T20:44:13.309624Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "hub"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "four_in_one_yandex_check": {
+    "citation_groups": {
+      "rows": [
+        {
+          "phrase": "в россии",
+          "impr_sum": 30924,
+          "min_required": 5,
+          "found_count": 11
+        },
+        {
+          "phrase": "букмекерские конторы",
+          "impr_sum": 28782,
+          "min_required": 5,
+          "found_count": 5
+        },
+        {
+          "phrase": "на спорт",
+          "impr_sum": 9953,
+          "min_required": 3,
+          "found_count": 1
+        },
+        {
+          "phrase": "конторы в",
+          "impr_sum": 8627,
+          "min_required": 3,
+          "found_count": 4
+        },
+        {
+          "phrase": "ставки на",
+          "impr_sum": 8578,
+          "min_required": 3,
+          "found_count": 2
+        },
+        {
+          "phrase": "легальные букмекерские",
+          "impr_sum": 7002,
+          "min_required": 3,
+          "found_count": 5
+        },
+        {
+          "phrase": "букмекерская контора",
+          "impr_sum": 6548,
+          "min_required": 3,
+          "found_count": 1
+        },
+        {
+          "phrase": "конторы россии",
+          "impr_sum": 5848,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "букмекеры в",
+          "impr_sum": 5135,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "букмекерских контор",
+          "impr_sum": 4964,
+          "min_required": 3,
+          "found_count": 4
+        },
+        {
+          "phrase": "бк в",
+          "impr_sum": 4906,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "официальные букмекеры",
+          "impr_sum": 4525,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "с лицензией",
+          "impr_sum": 4257,
+          "min_required": 3,
+          "found_count": 8
+        },
+        {
+          "phrase": "легальные бк",
+          "impr_sum": 4182,
+          "min_required": 3,
+          "found_count": 1
+        },
+        {
+          "phrase": "официальные букмекерские",
+          "impr_sum": 3820,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "ставки на спорт",
+          "impr_sum": 8539,
+          "min_required": 3,
+          "found_count": 1
+        },
+        {
+          "phrase": "букмекерские конторы в",
+          "impr_sum": 8035,
+          "min_required": 3,
+          "found_count": 4
+        },
+        {
+          "phrase": "конторы в россии",
+          "impr_sum": 7870,
+          "min_required": 3,
+          "found_count": 4
+        },
+        {
+          "phrase": "легальные букмекерские конторы",
+          "impr_sum": 6469,
+          "min_required": 3,
+          "found_count": 5
+        },
+        {
+          "phrase": "букмекерские конторы россии",
+          "impr_sum": 5167,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "бк в россии",
+          "impr_sum": 4192,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "букмекеры в россии",
+          "impr_sum": 4158,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "официальные букмекерские конторы",
+          "impr_sum": 3052,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "официальные ставки на",
+          "impr_sum": 2777,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "официальная букмекерская контора",
+          "impr_sum": 2513,
+          "min_required": 3,
+          "found_count": 0
+        },
+        {
+          "phrase": "на спорт в",
+          "impr_sum": 2297,
+          "min_required": 3,
+          "found_count": 1
+        },
+        {
+          "phrase": "букмекерская контора в",
+          "impr_sum": 2172,
+          "min_required": 3,
+          "found_count": 1
+        },
+        {
+          "phrase": "контора в россии",
+          "impr_sum": 2159,
+          "min_required": 3,
+          "found_count": 1
+        },
+        {
+          "phrase": "россии с лицензией",
+          "impr_sum": 2143,
+          "min_required": 3,
+          "found_count": 1
+        },
+        {
+          "phrase": "контор в россии",
+          "impr_sum": 2109,
+          "min_required": 3,
+          "found_count": 3
+        }
+      ]
+    },
+    "bert_fields": {
+      "fields": [
+        {
+          "field": "title",
+          "text_excerpt": "Легальные букмекерские конторы в России: полный список БК с лицензией",
+          "query_words_expected": [
+            "легальные",
+            "букмекерские",
+            "конторы",
+            "в",
+            "россии"
+          ],
+          "query_words_found": [
+            "легальные",
+            "букмекерские",
+            "конторы",
+            "в",
+            "россии"
+          ]
+        },
+        {
+          "field": "headings_h1_h2_60w",
+          "text_excerpt": "Все легальные БК России с лицензией ФНС: где принимают ставки через ЦУПИС Какие букмекерские конторы считаются легальными в России Список легальных букмекерских контор России: лицензия, ЦУПИС, официальный сайт Как проверить лицензию букмекера и убедиться, что сайт официальный Как зарегистрироваться в легальной БК и пройти идентификацию в ЦУПИС Чем легальные БК отличаются от офшорных букмекеров Ограничения легальных букмекеров: налог с выигрыша,",
+          "query_words_expected": [
+            "легальные",
+            "букмекерские",
+            "конторы",
+            "в",
+            "россии"
+          ],
+          "query_words_found": [
+            "легальные",
+            "букмекерские",
+            "конторы",
+            "в",
+            "россии"
+          ]
+        },
+        {
+          "field": "first_60w_content",
+          "text_excerpt": "Полный список легальных букмекерских контор в России на сентябрь 2026 года — это [TODO: нужен реальный источник] компаний с лицензией ФНС, которые принимают ставки только через ЦУПИС и платят налог на игорный бизнес. Различаются они линией, лимитами и бонусами за регистрацию, а конторы без лицензии правовой защиты вам не дают. Легальная букмекерская контора в России — это компания с лицензией",
+          "query_words_expected": [
+            "легальные",
+            "букмекерские",
+            "конторы",
+            "в",
+            "россии"
+          ],
+          "query_words_found": [
+            "конторы",
+            "в",
+            "россии"
+          ]
+        },
+        {
+          "field": "meta_description",
+          "text_excerpt": "Список легальных букмекерских контор в России на сентябрь 2026 года: какие БК работают с лицензией ФНС и через ЦУПИС, чем отличаются линии, лимиты и бонусы за",
+          "query_words_expected": [
+            "легальные",
+            "букмекерские",
+            "конторы",
+            "в",
+            "россии"
+          ],
+          "query_words_found": [
+            "в",
+            "россии"
+          ]
+        }
+      ]
+    },
+    "sentence_based": {
+      "has_single_sentence_with_all_query_words": true,
+      "example_sentence": "Легальные букмекерские конторы в России: полный список БК с лицензией"
+    },
+    "title_formula": {
+      "title": "Легальные букмекерские конторы в России: полный список БК с лицензией",
+      "length_chars": 69,
+      "brand_in_first_third": false,
+      "capital_letters_ratio": 0.0678
+    }
+  },
+  "consensus_check": {
+    "rows": [
+      {
+        "fact": "Промокод BETTERY (заявлен как консенсус конкурентов; official-домен недоступен)",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "high",
+        "action": "БЛОКИРОВАТЬ публикацию до верификации: убрать значение промокода либо заменить на подтверждённое из официального источника/партнёрской выдачи; в тексте не подавать 'BETTERY' как промокод",
+        "verified": false
+      },
+      {
+        "fact": "Промокод BETBOOM (заявлен как консенсус конкурентов; official-домен недоступен)",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "high",
+        "action": "БЛОКИРОВАТЬ публикацию до верификации: снять значение промокода либо подтвердить у официального источника; при отсутствии подтверждения — переформулировать без указания конкретного кода",
+        "verified": false
+      }
+    ]
+  },
+  "freshness": {
+    "byline_date": {
+      "value": "2026-09-11",
+      "raw_text": null
+    },
+    "semantic_date": {
+      "value": "2026-09-01",
+      "raw_text": "на сентябрь 2026 года"
+    },
+    "last_significant_update": {
+      "value": "2026-09-11",
+      "raw_text": null
+    },
+    "content_date": {
+      "value": "2026-09-11",
+      "raw_text": null
+    },
+    "footer_date": {
+      "value": "2026-09-11",
+      "raw_text": null
+    },
+    "new_h2_added_on_update": true,
+    "author_schema_present": false,
+    "content_attributions": []
+  },
+  "gap_checklist": [],
+  "vertex_audit": {
+    "total_core_impr": 71075,
+    "rows": [
+      {
+        "vertex": "легальные букмекерские конторы в россии",
+        "impr_sum": 3023,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "букмекерские конторы",
+        "impr_sum": 2746,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "официальные букмекерские конторы",
+        "impr_sum": 2213,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "ставки на спорт в россии",
+        "impr_sum": 1872,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "легальные букмекерские конторы",
+        "impr_sum": 1840,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "букмекерские конторы россии",
+        "impr_sum": 1790,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекеры в россии",
+        "impr_sum": 1483,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные бк",
+        "impr_sum": 1449,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "официальные букмекерские конторы в россии",
+        "impr_sum": 1282,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк россии",
+        "impr_sum": 1183,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "легальные букмекеры в россии",
+        "impr_sum": 1082,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк в россии",
+        "impr_sum": 1069,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все букмекерские конторы",
+        "impr_sum": 996,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекеры",
+        "impr_sum": 970,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальная букмекерская контора в россии",
+        "impr_sum": 952,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие букмекерские конторы россии",
+        "impr_sum": 925,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "ставки в россии",
+        "impr_sum": 808,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы онлайн",
+        "impr_sum": 786,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "на спорт официальный букмекер россии",
+        "impr_sum": 745,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все бк россии",
+        "impr_sum": 736,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы ставки на спорт",
+        "impr_sum": 734,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные бк в россии",
+        "impr_sum": 719,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы в россии",
+        "impr_sum": 692,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "в россии ставки на спорт",
+        "impr_sum": 691,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекеры россии",
+        "impr_sum": 683,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие бк россии",
+        "impr_sum": 657,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные ставки на спорт",
+        "impr_sum": 654,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальных букмекерских контор в россии",
+        "impr_sum": 637,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "официальные букмекерские конторы россии",
+        "impr_sum": 623,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все букмекерские конторы россии",
+        "impr_sum": 552,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекеры россии",
+        "impr_sum": 535,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк конторы",
+        "impr_sum": 480,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие букмекерские конторы легальны в",
+        "impr_sum": 444,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекеры россии",
+        "impr_sum": 441,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекерские",
+        "impr_sum": 425,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы разрешенные в россии",
+        "impr_sum": 422,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "рейтинг букмекерских контор в россии",
+        "impr_sum": 422,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекерские конторы рф",
+        "impr_sum": 412,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекеры в россии",
+        "impr_sum": 410,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальный букмекер в россии",
+        "impr_sum": 403,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора в россии",
+        "impr_sum": 399,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бк в россии с лицензией",
+        "impr_sum": 396,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все букмекеры россии",
+        "impr_sum": 393,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекерские конторы с лицензией",
+        "impr_sum": 386,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские компании",
+        "impr_sum": 386,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальная букмекерская контора россии",
+        "impr_sum": 384,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "ли букмекерские конторы в россии",
+        "impr_sum": 382,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк конторы россии",
+        "impr_sum": 379,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекерские конторы в рф",
+        "impr_sum": 362,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы с лицензией",
+        "impr_sum": 360,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекерские конторы онлайн",
+        "impr_sum": 356,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные бк в россии 2026",
+        "impr_sum": 353,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы в россии легальные",
+        "impr_sum": 346,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекерские",
+        "impr_sum": 340,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "все легальные бк в россии",
+        "impr_sum": 335,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальный сайт букмекерской конторы",
+        "impr_sum": 333,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекеров россии",
+        "impr_sum": 330,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекеры россии с лицензией официальные",
+        "impr_sum": 328,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы официальные",
+        "impr_sum": 323,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "разрешенные букмекерские конторы в россии",
+        "impr_sum": 321,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "ставки на спорт конторы",
+        "impr_sum": 319,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальная букмекерская контора в россии",
+        "impr_sum": 313,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "букмекеры в россии легальные",
+        "impr_sum": 312,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные бк рф",
+        "impr_sum": 310,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные бк в россии",
+        "impr_sum": 310,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекерские компании в россии",
+        "impr_sum": 305,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие букмекеры разрешены в россии",
+        "impr_sum": 304,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные бк россии",
+        "impr_sum": 296,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "россии ставки на спорт",
+        "impr_sum": 296,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекеры рф",
+        "impr_sum": 294,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лицензионные букмекерские конторы в россии",
+        "impr_sum": 293,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "надежные легальные букмекеры в россии",
+        "impr_sum": 287,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие букмекерские конторы в россии",
+        "impr_sum": 284,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "ставок на спорт в россии",
+        "impr_sum": 283,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "в россии",
+        "impr_sum": 277,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "сайт букмекерской конторы",
+        "impr_sum": 272,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучший букмекер россии",
+        "impr_sum": 269,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы рф",
+        "impr_sum": 269,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лицензированные букмекерские конторы россии",
+        "impr_sum": 267,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекер в россии",
+        "impr_sum": 267,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лицензированные букмекерские конторы",
+        "impr_sum": 265,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекеров в россии",
+        "impr_sum": 264,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк легальные",
+        "impr_sum": 263,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы в рф",
+        "impr_sum": 262,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "топ букмекерских контор в россии",
+        "impr_sum": 260,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "конторы букмекерские",
+        "impr_sum": 250,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора в россии лицензированные",
+        "impr_sum": 249,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекерские конторы россии",
+        "impr_sum": 246,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерских контор в россии",
+        "impr_sum": 246,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "российские букмекерские конторы",
+        "impr_sum": 238,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "список букмекерских контор россии",
+        "impr_sum": 235,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора лучше в россии",
+        "impr_sum": 235,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк россии официальные",
+        "impr_sum": 230,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "список легальных букмекеров в россии",
+        "impr_sum": 222,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие легальные букмекерские конторы",
+        "impr_sum": 221,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все бк в россии",
+        "impr_sum": 220,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "список легальных бк в россии",
+        "impr_sum": 218,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "проверенные букмекерские конторы",
+        "impr_sum": 218,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "ставки на спорт букмекерские конторы",
+        "impr_sum": 218,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекерские компании",
+        "impr_sum": 209,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные бк конторы в россии",
+        "impr_sum": 206,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лицензированные букмекеры в россии",
+        "impr_sum": 203,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "онлайн букмекерские конторы",
+        "impr_sum": 201,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие есть букмекерские конторы в",
+        "impr_sum": 200,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшая букмекерская контора в россии",
+        "impr_sum": 200,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные ставки на спорт в",
+        "impr_sum": 196,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы российской федерации",
+        "impr_sum": 195,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекеры россии с лицензией",
+        "impr_sum": 191,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекер для ставок в россии",
+        "impr_sum": 191,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы с лицензией рф",
+        "impr_sum": 189,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лицензионные букмекерские конторы",
+        "impr_sum": 187,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк в россии разрешенные",
+        "impr_sum": 187,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы легальные",
+        "impr_sum": 185,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие бк в россии",
+        "impr_sum": 184,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерских контор россии",
+        "impr_sum": 181,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "букмекерские конторы официальные в россии",
+        "impr_sum": 180,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие букмекеры россии",
+        "impr_sum": 179,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные российские букмекеры",
+        "impr_sum": 177,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные бк в рф",
+        "impr_sum": 177,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "список букмекерских контор россии с",
+        "impr_sum": 175,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк конторы в россии",
+        "impr_sum": 175,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "разрешенные бк в россии",
+        "impr_sum": 173,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекеры разрешенные в россии",
+        "impr_sum": 172,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские сайты",
+        "impr_sum": 169,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "рейтинг букмекерских контор россии",
+        "impr_sum": 165,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы в россии с",
+        "impr_sum": 162,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие букмекерские конторы работают в",
+        "impr_sum": 162,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие бк есть в россии",
+        "impr_sum": 159,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы легальные в россии",
+        "impr_sum": 158,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские компании в россии",
+        "impr_sum": 157,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "реальные букмекерские конторы",
+        "impr_sum": 155,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "российские букмекерские конторы с лицензией",
+        "impr_sum": 154,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекеры легальные в россии",
+        "impr_sum": 153,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы зарегистрированные в россии",
+        "impr_sum": 152,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальных букмекерских контор в россии",
+        "impr_sum": 152,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные бк конторы в россии",
+        "impr_sum": 149,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие легальные бк",
+        "impr_sum": 147,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекеры россии список",
+        "impr_sum": 146,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк россии официальные для ставок",
+        "impr_sum": 146,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные бк в россии в",
+        "impr_sum": 145,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские компании в россии официальные",
+        "impr_sum": 141,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какой букмекер лучше в россии",
+        "impr_sum": 140,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы в россии онлайн",
+        "impr_sum": 139,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк контор в россии",
+        "impr_sum": 138,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекеры в россии с",
+        "impr_sum": 137,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "надежные букмекерские конторы в россии",
+        "impr_sum": 137,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все легальные бк",
+        "impr_sum": 135,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "бк разрешенные в россии",
+        "impr_sum": 134,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "российские бк конторы список",
+        "impr_sum": 133,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "список букмекерских контор в россии",
+        "impr_sum": 131,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все букмекерские конторы в россии",
+        "impr_sum": 129,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы букмекеры в россии",
+        "impr_sum": 128,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "список бк в россии",
+        "impr_sum": 127,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие букмекерские конторы",
+        "impr_sum": 126,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "рейтинг бк в россии",
+        "impr_sum": 123,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк для ставок в россии",
+        "impr_sum": 123,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора россии",
+        "impr_sum": 121,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные конторы",
+        "impr_sum": 120,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все букмекерские компании",
+        "impr_sum": 120,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "рейтинг букмекеров разрешенных в россии",
+        "impr_sum": 119,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальный букмекер в россии",
+        "impr_sum": 119,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все легальные букмекерские конторы",
+        "impr_sum": 118,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие букмекеры легальные в россии",
+        "impr_sum": 118,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк официально разрешенные в россии",
+        "impr_sum": 117,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекеры в рф",
+        "impr_sum": 114,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "список бк контор россии",
+        "impr_sum": 114,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все российские букмекерские конторы",
+        "impr_sum": 113,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы россии официальные",
+        "impr_sum": 113,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "русские букмекерские конторы",
+        "impr_sum": 113,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекерские конторы в интернете",
+        "impr_sum": 112,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие букмекерские конторы разрешены в",
+        "impr_sum": 111,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "российские букмекерские конторы список",
+        "impr_sum": 111,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы есть в россии",
+        "impr_sum": 110,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "разрешенные букмекерские конторы",
+        "impr_sum": 109,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы россии список",
+        "impr_sum": 109,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекеры в россии список",
+        "impr_sum": 107,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк конторы все",
+        "impr_sum": 103,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие бк легальны в россии",
+        "impr_sum": 102,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "онлайн букмекерские конторы россии",
+        "impr_sum": 102,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы онлайн ставки",
+        "impr_sum": 102,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные конторы для ставок в",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все бк конторы россии",
+        "impr_sum": 98,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие российские букмекерские конторы онлайн",
+        "impr_sum": 95,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы список",
+        "impr_sum": 95,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие букмекерские конторы",
+        "impr_sum": 94,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "конторы россии",
+        "impr_sum": 86,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные букмекерские конторы россия",
+        "impr_sum": 81,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "надежные букмекерские конторы с",
+        "impr_sum": 79,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "онлайн букмекерские конторы в россии",
+        "impr_sum": 76,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "российские бк конторы",
+        "impr_sum": 75,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы в россии 2025",
+        "impr_sum": 75,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерской конторы",
+        "impr_sum": 68,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальных букмекеров в россии",
+        "impr_sum": 67,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "надежные букмекерские конторы",
+        "impr_sum": 67,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие есть букмекерские конторы",
+        "impr_sum": 66,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "конторы для ставок",
+        "impr_sum": 60,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "онлайн букмекерские",
+        "impr_sum": 54,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы онлайн разрешенные",
+        "impr_sum": 53,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы ставки",
+        "impr_sum": 51,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "конторы рф",
+        "impr_sum": 49,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие российские букмекерские конторы",
+        "impr_sum": 49,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие букмекерские конторы легальны",
+        "impr_sum": 48,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "разрешенные в россии",
+        "impr_sum": 46,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора в россии онлайн",
+        "impr_sum": 46,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "онлайн букмекеры в россии",
+        "impr_sum": 44,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "ставки на спорт букмекерские",
+        "impr_sum": 43,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "конторы россии ставки на спорт",
+        "impr_sum": 43,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "россии ставки",
+        "impr_sum": 42,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие есть букмекерские",
+        "impr_sum": 41,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы россии ставки",
+        "impr_sum": 39,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекерские компании",
+        "impr_sum": 38,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "все бк конторы",
+        "impr_sum": 37,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "какие букмекерские конторы есть",
+        "impr_sum": 36,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальны ли букмекерские конторы",
+        "impr_sum": 35,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы в интернете",
+        "impr_sum": 35,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные бк конторы",
+        "impr_sum": 34,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекерские конторы с",
+        "impr_sum": 34,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "на спорт в россии",
+        "impr_sum": 34,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "конторы ставки на спорт",
+        "impr_sum": 34,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк россии список",
+        "impr_sum": 31,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальный букмекер россии",
+        "impr_sum": 29,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "с лицензией в россии",
+        "impr_sum": 28,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк контор россии",
+        "impr_sum": 26,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "российские букмекерские конторы онлайн",
+        "impr_sum": 22,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "российские букмекерские",
+        "impr_sum": 21,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерские конторы россия",
+        "impr_sum": 20,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальные букмекерские конторы в",
+        "impr_sum": 18,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучшие бк в россии с",
+        "impr_sum": 18,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "разрешены ли букмекерские конторы",
+        "impr_sum": 16,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "лучше в россии",
+        "impr_sum": 16,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "контор в россии",
+        "impr_sum": 16,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "букмекерские конторы есть",
+        "impr_sum": 16,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "надежные легальные букмекеры",
+        "impr_sum": 12,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "легальные ставки",
+        "impr_sum": 12,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      }
+    ]
+  },
+  "canonical_predicate_report": {
+    "rows": []
+  },
+  "score_audit": {
+    "layers": [
+      {
+        "layer": "L1",
+        "applicable": true,
+        "score_pct": 90.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L2",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L3",
+        "applicable": true,
+        "score_pct": 93.75,
+        "top_issues": []
+      },
+      {
+        "layer": "L4",
+        "applicable": true,
+        "score_pct": 50.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L5",
+        "applicable": true,
+        "score_pct": 66.75,
+        "top_issues": []
+      },
+      {
+        "layer": "L8",
+        "applicable": false,
+        "score_pct": null,
+        "top_issues": []
+      },
+      {
+        "layer": "L9",
+        "applicable": true,
+        "score_pct": 0.0,
+        "top_issues": []
+      }
+    ]
+  },
+  "structural_baseline_checklist": {
+    "is_ymyl": true,
+    "baseline_4_sections_present": {
+      "FAQ": true,
+      "Методология проверки": true,
+      "Ответственная игра / Дисклеймер": true,
+      "Источники": true
+    },
+    "product_ymyl_3_h2_present": {},
+    "decision_support_2_h2_present": {
+      "when_not_to_take": false,
+      "scenario_table": false
+    }
+  },
+  "attribute_coverage": {
+    "is_ymyl": true,
+    "rows": []
+  },
+  "final_checklist": [
+    {
+      "item_id": "v8.2-word-count",
+      "category": "volume",
+      "description": "Объём текста в норме page_type='hub' (4500-7000 слов)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 1584 слов"
+    },
+    {
+      "item_id": "5.2-density-entities",
+      "category": "density",
+      "description": ">=6 distinct entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-numbers",
+      "category": "density",
+      "description": ">=5 чисел с unit/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-named",
+      "category": "density",
+      "description": ">=3 named entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-h2",
+      "category": "density",
+      "description": ">=2 H2/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8-technical-markers",
+      "category": "antipattern",
+      "description": "Без утёкших технических меток",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.6b-competitor-promo-codes",
+      "category": "antipattern",
+      "description": "0 чужих промокодов",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-metazachins",
+      "category": "antipattern",
+      "description": "Без метазачинов 'запрос X набирают N раз' (текст про тему, не про SEO-аналитику)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-query-stats",
+      "category": "antipattern",
+      "description": "Без числовой статистики поиска в публикуемом тексте",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-filler-placeholders",
+      "category": "antipattern",
+      "description": "Без фраз-заглушек вместо реальных данных ('уточняется на странице', 'редакция готовит' и т.п.)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-quoted-keywords-norm",
+      "category": "antipattern",
+      "description": "Кавычки вокруг ключей <=5 на текст",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": "Найдено: 0"
+    },
+    {
+      "item_id": "9.9-canonical-predicates-top7",
+      "category": "triplets",
+      "description": "Top-7 вершин: >=2/3 canonical predicate groups",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.1g-vertex-audit",
+      "category": "vertices",
+      "description": "MISSING-вершины < 5% impr ядра",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "3.12-attribute-coverage",
+      "category": "attributes",
+      "description": "Покрыто >= 9 из 11 классов атрибутов (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.1d-structural-baseline",
+      "category": "structure",
+      "description": "Обязательные baseline-секции присутствуют (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "F-LEAK-1-date-consistency",
+      "category": "freshness",
+      "description": "bylineDate = semanticDate = lastSignificantUpdate",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "2.9-cross-passage-redundancy",
+      "category": "antipattern",
+      "description": "Тезисы не дублируются между H2/FAQ/baseline (containment шинглов < 30%)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.11-duplicate-sentences",
+      "category": "antipattern",
+      "description": "Нет предложений, повторяющихся дословно в разных секциях страницы",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.14-toc-score",
+      "category": "structure",
+      "description": "TOC с якорями для Pillar-страниц 10+ H2 (tocScore)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.1d-answer-type-coverage",
+      "category": "taxonomy",
+      "description": "Все content-H2 имеют определимый answer type (не UNSUPPORTED)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "1.4m-igs-function-coverage",
+      "category": "taxonomy",
+      "description": "Покрыто >=6 из 8 IGS Function Types по странице",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Покрыто: 4/8"
+    },
+    {
+      "item_id": "9.9b-plural-bridge",
+      "category": "taxonomy",
+      "description": "LEAD содержит T_plural_context мостик '[ЕД] — один из N [МН]...'",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "1.4j-question-map-volume",
+      "category": "question-map",
+      "description": "A.13 содержит >=30 question phrases",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": "Найдено: 114"
+    },
+    {
+      "item_id": "1.4j-paa-like-coverage",
+      "category": "question-map",
+      "description": "Все GSC-вопросы с impr>=100 (proxy PAA) закрыты в FAQ/H2",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": "Не закрыто: ['Какие букмекерские конторы легальны в россии?', 'Какие букмекеры разрешены в россии?', 'Какие есть букмекерские конторы в россии?', 'Какая букмекерская контора лучше в россии?', 'Какие букмекерские конторы работают в россии?', 'Какие бк есть в россии?', 'Какие букмекеры легальные в россии?', 'Какие букмекерские конторы разрешены в россии?', 'Какие букмекерские конторы есть в россии?', 'Какие букмекеры есть?', 'Какие бк легальны в россии?']"
+    },
+    {
+      "item_id": "1.4j-top10-question-coverage",
+      "category": "question-map",
+      "description": "Top-10 question phrases по impr имеют H2 или закрыты в FAQ",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": "Не закрыто: ['Какие букмекерские конторы легальны в россии?', 'Какие букмекеры разрешены в россии?', 'Какие есть букмекерские конторы в россии?', 'Какая букмекерская контора лучше в россии?', 'Какие букмекерские конторы работают в россии?', 'Какие бк есть в россии?', 'Какие букмекеры легальные в россии?', 'Какие букмекерские конторы разрешены в россии?', 'Какие букмекерские конторы есть в россии?', 'Какие букмекеры есть?']"
+    },
+    {
+      "item_id": "CC.1-metric",
+      "category": "fspe-aio",
+      "description": "CC.1 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.0"
+    },
+    {
+      "item_id": "AIO.2-metric",
+      "category": "fspe-aio",
+      "description": "AIO.2 >= 0.8 (A.4 PAA-map недоступна)",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.4 PAA-map недоступна"
+    },
+    {
+      "item_id": "AIO.3-metric",
+      "category": "fspe-aio",
+      "description": "AIO.3 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.0"
+    },
+    {
+      "item_id": "GSC.1-metric",
+      "category": "fspe-aio",
+      "description": "GSC.1 >= 0.7 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.0"
+    },
+    {
+      "item_id": "FSM.1-metric",
+      "category": "fspe-aio",
+      "description": "FSM.1 >= 1.0 (A.13 недоступна или пуста (нет FS в SERP-выгрузке))",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.13 недоступна или пуста (нет FS в SERP-выгрузке)"
+    }
+  ],
+  "human_gate": {
+    "status": "not_required",
+    "blocking_fact_refs": [],
+    "reviewer": null,
+    "resolved_at": null
+  },
+  "publication_status": "draft"
+}

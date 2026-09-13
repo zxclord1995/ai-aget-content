@@ -1,0 +1,795 @@
+"""
+Пайплайн Блока C: block_a.json + block_b.json -> lead_writer (LLM, 1 вызов) +
+passage_writer (LLM, 1 вызов на content-H2/FAQ-вопрос/non-FAQ baseline-секцию) ->
+counters.py (код, 6 из 7 критериев PassageAuditCriteria) + passage_auditor (LLM,
+batch-вызов на группу пассажей, только текст — без метаданных, ТЗ 2.4) ->
+BlockCArtifact -> gate C->D.
+
+Прямое продолжение agents/block_b/pipeline.py: вход — BlockBArtifact (Skeleton +
+роли строк), плюс тот же BlockAArtifact, из которого Block B уже брал оси/вершины
+(факты/бренды/тематический каталог здесь нужны заново — Block B их не переносил).
+
+Дизайн-решения, зафиксированные здесь (а не в схеме, т.к. это не структурные
+инварианты, а конкретные выборы этого пайплайна):
+
+  - Цитатные группы (2.2c) считаются буквальными вхождениями по ВСЕМУ собранному
+    тексту страницы (lead+пассажи+FAQ+baseline), а не изолированно на пассаж —
+    правило 4.1f формулирует минимумы вхождений на уровне страницы, не секции.
+    Поэтому один и тот же список CitationGroupOccurrence присваивается audit
+    каждого пассажа (см. _CITATION_GROUPS_NOTE ниже).
+  - FAQ-вопросы берутся из A.4 (PAA-карта, приоритет — прямой сигнал спроса),
+    затем добираются из A.13 Question Map (правило 1.4j: GSC-вопросы + вопросы-
+    заголовки конкурентов, отсортировано по impr), пока не наберётся limit=8.
+    Если ни A.4, ни A.13 не дали хотя бы 3 вопросов (схема FaqBlock требует
+    min_length=3), список дополняется generic-заглушками на основе target_query —
+    это явный fallback для проектов без GSC/конкурентов вообще, не подмена
+    реального спроса ниши, когда он есть.
+  - hook.present в итоговом артефакте — это (countable: есть 2-е предложение) AND
+    (semantic: passage_auditor подтвердил, что оно работает как hook). Так и
+    задумано в docstring counters.py: countable часть — код, "работает ли как
+    hook" — отдельный LLM-вызов без общего контекста с генератором.
+  - canonical_predicate каждого пассажа оставлен None: постраничная агрегация
+    canonical predicate coverage (9.9) уже описана как отдельный артефакт в
+    schemas/block_e.schema.py (CanonicalPredicateReport) — она агрегирует по
+    всей странице, а не по одному пассажу, поэтому и живёт в Блоке E.
+  - antifake_markers оставлены пустыми: построение валидного маркера (2.6c/2.6d)
+    требует сопоставления с PAA-мифом + negative-triplet экстракции — отдельная
+    подсистема, не входящая в lead/passage/auditor агентов этого этапа. Явно
+    зафиксированный пробел, не тихая заглушка.
+  - Таблицы (2.4) собираются только там, где структура уже гарантирована Block B
+    (product_ymyl_5_1f, decision_support_5_1h.scenario_table) — реверс-инжиниринг
+    произвольных market/catalog-таблиц из неструктурированного текста пассажа
+    сюда не входит (нет table-writer агента в списке файлов ТЗ).
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+
+import competitor_coverage_agent as competitor_coverage_agent_mod
+import counters as counters_mod
+import editor_agent as editor_agent_mod
+import lead_writer_agent as lead_writer_agent_mod
+import passage_auditor_agent as passage_auditor_agent_mod
+import passage_context as passage_context_mod
+import passage_writer_agent as passage_writer_agent_mod
+import redundancy as redundancy_mod
+
+from schemas import block_a as A
+from schemas import block_b as B
+from schemas import block_c as C
+from schemas.common import PipelineBlock
+
+from orchestrator import gates as gates_mod
+
+_FALLBACK_FAQ_TEMPLATES: tuple[str, ...] = (
+    "Что такое {q}?",
+    "Как получить {q}?",
+    "Актуален ли {q} сейчас?",
+    "Есть ли ограничения у {q}?",
+    "Где взять {q} официально?",
+)
+
+# H2 из Skeleton, у которых генерируется собственный текст (не только спецификация
+# таблицы). Вынесено на уровень модуля — используется и при сборке sibling_briefs,
+# и в цикле генерации ниже.
+_STRUCTURAL_ROLES = frozenset({
+    B.SkeletonSectionRole.PRODUCT_COMPARISON, B.SkeletonSectionRole.PROS_CONS,
+    B.SkeletonSectionRole.SUPPORT_CONTACTS, B.SkeletonSectionRole.DECISION_WHEN_NOT,
+    B.SkeletonSectionRole.DECISION_SCENARIOS,
+})
+
+# Формат вывода для структурных H2 предопределён ролью (2.4/5.1f/5.1h), эвристику
+# по заголовку тут не применяем — сравнение всегда таблицей, сценарии всегда парами.
+_STRUCTURAL_ROLE_FORMAT: dict["B.SkeletonSectionRole", str] = {
+    B.SkeletonSectionRole.PRODUCT_COMPARISON: "comparison_table",
+    B.SkeletonSectionRole.PROS_CONS: "comparison_table",
+    B.SkeletonSectionRole.SUPPORT_CONTACTS: "options_list",
+    B.SkeletonSectionRole.DECISION_WHEN_NOT: "scenario",
+    B.SkeletonSectionRole.DECISION_SCENARIOS: "scenario",
+}
+
+# Аудит пассажей (hook/naturalness/antifake) идёт ОДНИМ batch-вызовом на группу,
+# а не вызовом на пассаж: см. passage_auditor_agent._BATCH_SIZE. Значение по
+# умолчанию для пассажа, которого почему-то нет в ответе аудитора (совпадает со
+# старым StubPassageAuditorClient.default_result).
+_DEFAULT_AUDIT = passage_auditor_agent_mod.SemanticAuditResult(hook_present=False, naturalness_ok=True)
+
+
+def _run_batch_audit(
+    auditor: "passage_auditor_agent_mod.PassageAuditorClient",
+    targets: list[tuple[str, str]],
+    rules: str,
+) -> list["passage_auditor_agent_mod.SemanticAuditResult"]:
+    """targets = [(label, passage_text)]; возвращает результаты в том же порядке.
+
+    Использует auditor.audit_passages (batch), если он есть и вернул ровно столько
+    же результатов, сколько подано; иначе — по одному вызову на пассаж (совместимо
+    с любым клиентом, реализующим только audit_passage)."""
+    if not targets:
+        return []
+    texts = [t for _, t in targets]
+    batch_fn = getattr(auditor, "audit_passages", None)
+    if batch_fn is not None:
+        results = list(batch_fn(passages=texts, rules=rules))
+        if len(results) == len(texts):
+            return results
+    return [auditor.audit_passage(passage_text=t, rules=rules) for t in texts]
+
+
+# ---------------------------------------------------------------------------
+# Извлечение данных из FlexibleSection-секций block_a.json
+# ---------------------------------------------------------------------------
+
+
+def _axes_from_block_a(block_a: "A.BlockAArtifact") -> list[dict]:
+    if not block_a.a1_gsc_axes.available or not isinstance(block_a.a1_gsc_axes.data, dict):
+        return []
+    axes = block_a.a1_gsc_axes.data.get("axes")
+    return axes if isinstance(axes, list) else []
+
+
+def _core_vertex_words(block_a: "A.BlockAArtifact") -> list[str]:
+    if block_a.a1_gsc_axes.available and isinstance(block_a.a1_gsc_axes.data, dict):
+        core = block_a.a1_gsc_axes.data.get("core_vertex_query")
+        if isinstance(core, str) and core.strip():
+            return core.split()
+    return block_a.niche_config.target.target_query.split()
+
+
+def _thematic_catalog_from_block_a(block_a: "A.BlockAArtifact") -> set[str]:
+    if not block_a.a2_catalog.available or not isinstance(block_a.a2_catalog.data, dict):
+        return set()
+    clusters = block_a.a2_catalog.data.get("clusters", [])
+    words: set[str] = set()
+    for cluster in clusters:
+        if not isinstance(cluster, dict):
+            continue
+        for w in cluster.get("main_words", []) or []:
+            if isinstance(w, str):
+                words.add(w.lower())
+    return words
+
+
+def _competitor_codes_from_block_a(block_a: "A.BlockAArtifact") -> list[str]:
+    """Кластеры A.2 с frequency_tier='НЕ упоминать' — чужие промокоды (правило 1.4b)."""
+    if not block_a.a2_catalog.available or not isinstance(block_a.a2_catalog.data, dict):
+        return []
+    clusters = block_a.a2_catalog.data.get("clusters", [])
+    codes: list[str] = []
+    for cluster in clusters:
+        if isinstance(cluster, dict) and cluster.get("frequency_tier") == "НЕ упоминать":
+            codes.extend(w for w in cluster.get("main_words", []) or [] if isinstance(w, str))
+    return codes
+
+
+def _brands_from_block_a(block_a: "A.BlockAArtifact") -> tuple[list[str], list[str]]:
+    """Возвращает (все_бренды, чужие_бренды) — первый = свой (main_entity)."""
+    main_brand = block_a.niche_config.entity_frame.main_entity
+    competitor_brands: list[str] = []
+    if block_a.a6_csm.available and isinstance(block_a.a6_csm.data, dict):
+        for c in block_a.a6_csm.data.get("competitors", []) or []:
+            if isinstance(c, dict) and c.get("competitor_name"):
+                competitor_brands.append(c["competitor_name"])
+    return [main_brand, *competitor_brands], competitor_brands
+
+
+def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 20) -> list[str]:
+    if not block_a.a5_pfs.available or not isinstance(block_a.a5_pfs.data, dict):
+        return []
+    rows = block_a.a5_pfs.data.get("rows", []) or []
+    return [
+        f"{r['parameter']}: {r['value']}"
+        for r in rows[:limit]
+        if isinstance(r, dict) and "parameter" in r and "value" in r
+    ]
+
+
+def _attribute_rows_from_block_a(block_a: "A.BlockAArtifact") -> list[dict]:
+    """A.12 Attribute Map (правило 3.12), если собрана — структурированные атрибуты
+    для писателя пассажа вместо плоских key_facts (тот же аксессор, что в
+    agents/block_e/aggregator.py)."""
+    if not block_a.a12_attribute_map.available or not isinstance(block_a.a12_attribute_map.data, dict):
+        return []
+    return [r for r in (block_a.a12_attribute_map.data.get("rows") or []) if isinstance(r, dict)]
+
+
+def _vertex_hints_from_block_a(block_a: "A.BlockAArtifact", limit: int = 15) -> list[str]:
+    if not block_a.a7_vertices.available or not isinstance(block_a.a7_vertices.data, dict):
+        return []
+    vertices = block_a.a7_vertices.data.get("vertices", []) or []
+    return [v["vertex"] for v in vertices[:limit] if isinstance(v, dict) and "vertex" in v]
+
+
+def _citation_rows_from_block_a(block_a: "A.BlockAArtifact") -> list[dict]:
+    if not block_a.a3_citation_groups.available or not isinstance(block_a.a3_citation_groups.data, dict):
+        return []
+    data = block_a.a3_citation_groups.data
+    rows = (data.get("top_bigrams") or []) + (data.get("top_trigrams") or [])
+    return [r for r in rows if isinstance(r, dict) and "phrase" in r]
+
+
+def _faq_questions_from_block_a(block_a: "A.BlockAArtifact", limit: int = 8) -> list[str]:
+    """
+    Правило 1.4j: FAQ строится из A.13 Question Map (GSC-вопросы + вопросы-
+    заголовки конкурентов), отсортированного по impr — top_questions_by_impr.
+    A.4 PAA-карта (если когда-нибудь появится реальный источник PAA) имеет
+    приоритет, т.к. PAA — это буквально то, что показывает Google под выдачей,
+    более прямой сигнал спроса, чем восстановленный по GSC/заголовкам вопрос.
+    Дедуп по нормализованному тексту — тот же принцип, что question_map_builder.
+    """
+    seen_norm: set[str] = set()
+    result: list[str] = []
+
+    if block_a.a4_paa_map.available and isinstance(block_a.a4_paa_map.data, dict):
+        for q in block_a.a4_paa_map.data.get("questions", []) or []:
+            if isinstance(q, dict) and q.get("question"):
+                text = q["question"]
+                key = text.strip().rstrip("?").lower()
+                if key not in seen_norm:
+                    seen_norm.add(key)
+                    result.append(text)
+
+    if len(result) < limit and block_a.a13_question_map.available and isinstance(block_a.a13_question_map.data, dict):
+        raw_questions = block_a.a13_question_map.data.get("questions", []) or []
+        raw_questions = sorted(raw_questions, key=lambda q: q.get("impr_gsc", 0) if isinstance(q, dict) else 0, reverse=True)
+        for q in raw_questions:
+            if len(result) >= limit:
+                break
+            if not isinstance(q, dict) or not q.get("question_normalized"):
+                continue
+            text = q["question_normalized"]
+            key = text.strip().rstrip("?").lower()
+            if key not in seen_norm:
+                seen_norm.add(key)
+                result.append(text)
+
+    return result[:limit]
+
+
+def _pick_axis_word(axis: dict | None, vertex_words: list[str]) -> str | None:
+    if not axis:
+        return None
+    keywords = axis.get("axis_keywords") or ([axis["axis_name"]] if axis.get("axis_name") else [])
+    vertex_lower = {w.lower() for w in vertex_words}
+    for w in keywords:
+        if isinstance(w, str) and w.lower() not in vertex_lower:
+            return w
+    return keywords[0] if keywords else None
+
+
+_SLUG_STRIP_RE = re.compile(r"[^a-zа-яё0-9]+", re.IGNORECASE)
+
+_TOC_MIN_H2 = 10  # правило 9.14 (tocScore): TOC обязателен для Pillar-страниц 10+ H2
+
+
+def _slugify(heading: str) -> str:
+    """id-атрибут якоря: main-ключ читаем в id (HTML5 разрешает Unicode в id), не 'section-N'."""
+    slug = _SLUG_STRIP_RE.sub("-", heading.lower()).strip("-")
+    return slug or "section"
+
+
+def _build_toc(content_rows: list["B.SkeletonRow"], page_type) -> list["C.TocEntry"]:
+    if page_type != A.PageType.PILLAR or len(content_rows) < _TOC_MIN_H2:
+        return []
+    seen: dict[str, int] = {}
+    entries = []
+    for row in content_rows:
+        base_slug = _slugify(row.heading)
+        n = seen.get(base_slug, 0)
+        seen[base_slug] = n + 1
+        anchor_id = base_slug if n == 0 else f"{base_slug}-{n}"
+        entries.append(C.TocEntry(heading=row.heading, anchor_id=anchor_id))
+    return entries
+
+
+# ---------------------------------------------------------------------------
+# Сборка артефакта
+# ---------------------------------------------------------------------------
+
+
+def build_block_c_artifact(
+    *,
+    page_slug: str,
+    block_a: "A.BlockAArtifact",
+    block_b: "B.BlockBArtifact",
+    lead_writer: "lead_writer_agent_mod.LeadWriterClient",
+    passage_writer: "passage_writer_agent_mod.PassageWriterClient",
+    passage_auditor: "passage_auditor_agent_mod.PassageAuditorClient",
+    revision: int = 1,
+    extra_key_facts: list[str] | None = None,
+    editor: "editor_agent_mod.EditorClient | None" = None,
+    coverage_analyst: "competitor_coverage_agent_mod.CompetitorCoverageClient | None" = None,
+) -> tuple["C.BlockCArtifact", list[str]]:
+    # extra_key_facts — атомарные факты из fact_library (generator_feed.atomic_facts),
+    # форма "ярлык: значение", НЕ готовые предложения. Добавляются в общий пул key_facts
+    # наравне с a5_pfs. Пусто по умолчанию — обратная совместимость.
+    rules_lead = lead_writer_agent_mod.load_rules_slice()
+    rules_passage = passage_writer_agent_mod.load_rules_slice()
+    rules_audit = passage_auditor_agent_mod.load_rules_slice()
+
+    main_entity = block_a.niche_config.entity_frame.main_entity
+    target_query = block_a.niche_config.target.target_query
+    query_words = target_query.split()
+
+    axes = _axes_from_block_a(block_a)
+    axes_by_name = {a["axis_name"]: a for a in axes if isinstance(a, dict) and "axis_name" in a}
+    vertex_words = _core_vertex_words(block_a)
+    thematic_catalog = _thematic_catalog_from_block_a(block_a)
+    competitor_codes = _competitor_codes_from_block_a(block_a)
+    all_brands, competitor_brands = _brands_from_block_a(block_a)
+    key_facts = _key_facts_from_block_a(block_a)
+    for f in extra_key_facts or []:
+        if f not in key_facts:
+            key_facts.append(f)
+    vertex_hints = _vertex_hints_from_block_a(block_a)
+    attribute_rows = _attribute_rows_from_block_a(block_a)  # A.12 (3.12), пусто если не собрана
+
+    semantic_warnings: list[str] = []
+
+    # (label, passage_text) для всех пассажей, требующих семантического аудита.
+    # Собирается по ходу генерации, а аудит идёт ОДНИМ batch-проходом ниже —
+    # вместо вызова passage_auditor на каждый из ~19 пассажей страницы.
+    audit_targets: list[tuple[str, str]] = []
+
+    def _record_audit(label: str, result: "passage_auditor_agent_mod.SemanticAuditResult") -> None:
+        if not result.naturalness_ok:
+            semantic_warnings.append(f"{label}: naturalness issues: {result.naturalness_issues}")
+        if result.contains_antifake_marker and result.antifake_construction == "invalid":
+            semantic_warnings.append(f"{label}: antifake marker invalid: {result.antifake_violation_reason}")
+
+    # --- Lead + Title/H1/Meta (Шаг 8, формула 2.1 / 4.1e / 4.1b) ---
+    main_axis = max(axes, key=lambda a: a.get("impr_pct", 0), default=None)
+    lead_draft = lead_writer.write_lead(
+        main_entity=main_entity,
+        target_query=target_query,
+        main_axis_name=main_axis.get("axis_name") if main_axis else None,
+        main_axis_keywords=main_axis.get("axis_keywords", []) if main_axis else [],
+        key_facts=key_facts,
+        brands=all_brands,
+        rules=rules_lead,
+    )
+    title = counters_mod.fit_title_length(lead_draft.title_draft)
+    meta_description = counters_mod.fit_meta_description_length(lead_draft.meta_description_draft)
+    h1 = lead_draft.h1_draft
+
+    main_axis_word = _pick_axis_word(main_axis, vertex_words)
+    main_anchor = (
+        counters_mod.find_bm25tp_anchor(
+            lead_draft.text, main_axis["axis_name"], vertex_words, main_axis_word, thematic_catalog
+        )
+        if main_axis and main_axis_word
+        else None
+    )
+    lead = C.LeadPassage(
+        text=lead_draft.text,
+        contains_main_gsc_axis_anchor=main_anchor is not None,
+        numbers_count=lead_draft.numbers_count,
+        brands_count=lead_draft.brands_count,
+    )
+    audit_targets.append(("lead", lead_draft.text))
+
+    # --- Content-пассажи (Шаги 9-11, один вызов passage_writer на H2/H3) ---
+    content_rows = [r for r in block_b.skeleton if r.role == B.SkeletonSectionRole.CONTENT]
+    ranked_by_impr = sorted(content_rows, key=lambda r: r.impr_pct or 0, reverse=True)
+    top3_headings = {r.heading for r in ranked_by_impr[:3]}
+
+    # Разбор покрытия темы конкурентами (competitor_coverage_agent, ОДИН LLM-вызов
+    # на страницу) — если клиент передан и есть корпус конкурентов. Результат по
+    # каждому H2: паттерн (формат/тон/факты/пробелы) для писателя пассажа + поле
+    # format перебивает эвристику passage_context.decide_passage_format. Нет
+    # клиента / нет конкурентов -> {} и passage_context падает на строковый срез.
+    coverage_by_heading: dict[str, dict] = {}
+    _competitors_for_coverage = (
+        block_a.a6_csm.data.get("competitors") or []
+        if block_a.a6_csm.available and isinstance(block_a.a6_csm.data, dict)
+        else []
+    )
+    if coverage_analyst is not None and content_rows and _competitors_for_coverage:
+        _coverage_outline = [
+            {
+                "heading": r.heading,
+                "gsc_axis_ref": r.gsc_axis_ref,
+                "formula": r.formula.value if r.formula else None,
+            }
+            for r in content_rows
+        ]
+        _coverage_result = coverage_analyst.analyze_coverage(
+            outline=_coverage_outline,
+            competitors=_competitors_for_coverage,
+            rules=competitor_coverage_agent_mod.load_rules_slice(),
+        )
+        coverage_by_heading = {it.heading: it.model_dump(mode="json") for it in _coverage_result.items}
+
+    # Карта «остальных разделов страницы» для каждого пассажа: заголовок + бриф.
+    # Пассаж пишется изолированно (ТЗ 2.4); без этого списка N писателей тянут из
+    # общего пула key_facts одни и те же тезисы в разные абзацы.
+    page_section_briefs: list[tuple[str, str]] = [
+        (r.heading, r.content_brief or "") for r in content_rows
+    ]
+    if block_b.faq_outline:
+        page_section_briefs += [
+            (f"FAQ: {e.question}", e.content_brief or "") for e in block_b.faq_outline[:8]
+        ]
+    page_section_briefs += [
+        (e.heading, "") for e in block_b.baseline_sections
+        if e.section_type != B.BaselineSectionType.FAQ
+    ]
+    page_section_briefs += [
+        (r.heading, "") for r in block_b.skeleton if r.role in _STRUCTURAL_ROLES
+    ]
+
+    def _siblings_excluding(label: str) -> list[tuple[str, str]]:
+        return [(h, b) for h, b in page_section_briefs if h != label]
+
+    # Раздача фактов. outline_builder (Block B) должен раскладывать must_use_facts
+    # дизъюнктно по H2/FAQ; там, где он этого не сделал, раньше в КАЖДЫЙ пассаж
+    # уходил весь пул key_facts -> один и тот же факт-тезис в разных абзацах.
+    # Теперь: секция со своими must_use_facts получает их + немного глобально
+    # нераспределённых; секция без назначения — только нераспределённый остаток
+    # (а если must_use_facts не проставлены нигде — весь пул, как раньше).
+    _assigned_facts: set[str] = set()
+    for r in content_rows:
+        _assigned_facts.update(r.must_use_facts or [])
+    for e in (block_b.faq_outline or [])[:8]:
+        _assigned_facts.update(e.must_use_facts or [])
+    _unassigned_facts = [f for f in key_facts if f not in _assigned_facts]
+
+    def _facts_for(own: list[str] | None) -> list[str]:
+        if own:
+            return list(own) + [f for f in _unassigned_facts if f not in own][:3]
+        return _unassigned_facts or key_facts
+
+    # Формат вывода (пункт 2) выбирается до генерации и запоминается — им же
+    # помечается C.Passage.passage_format для аудита «формат соблюдён» в Block E.
+    passage_format_by_heading: dict[str, str] = {}
+    # «Разделы, которые читатель уже прошёл» (пункт 5) — накапливается по ходу
+    # генерации content-H2 в порядке скелета.
+    _prior_headings: list[str] = []
+
+    passage_drafts: list[tuple["B.SkeletonRow", str]] = []
+    generated_tables: list["C.TableBlock"] = []
+    for position_index, row in enumerate(content_rows):
+        axis = axes_by_name.get(row.gsc_axis_ref) if row.gsc_axis_ref else None
+        axis_keywords = axis.get("axis_keywords", []) if axis else []
+        _cov_item = coverage_by_heading.get(row.heading)
+        ctx = passage_context_mod.build_passage_context(
+            block_a=block_a,
+            heading=row.heading,
+            gsc_axis_ref=row.gsc_axis_ref,
+            axis_keywords=axis_keywords,
+            formula=row.formula,
+            role="content",
+            impr_pct=row.impr_pct,
+            is_top3=row.heading in top3_headings,
+            position_index=position_index,
+            total_sections=len(content_rows),
+            prior_headings=_prior_headings,
+            sibling_headings=[h for h, _ in _siblings_excluding(row.heading)],
+            attribute_rows=attribute_rows,
+            competitor_codes=competitor_codes,
+            coverage_brief_text=(
+                competitor_coverage_agent_mod.render_coverage_brief(_cov_item) if _cov_item else None
+            ),
+            coverage_format=_cov_item.get("format") if _cov_item else None,
+        )
+        passage_format_by_heading[row.heading] = ctx.passage_format.value
+        draft = passage_writer.write_passage(
+            heading=row.heading,
+            formula=row.formula.value if row.formula else None,
+            gsc_axis_name=row.gsc_axis_ref,
+            gsc_axis_keywords=axis_keywords,
+            vertex_hints=vertex_hints,
+            key_facts=_facts_for(row.must_use_facts),
+            is_top3_by_impr=row.heading in top3_headings,
+            rules=rules_passage,
+            content_brief=row.content_brief,
+            sibling_briefs=_siblings_excluding(row.heading),
+            passage_format=ctx.passage_format.value,
+            competitor_excerpts=ctx.competitor_excerpts,
+            coverage_brief_text=ctx.coverage_brief_text or None,
+            attribute_lines=ctx.attribute_lines,
+            must_answer_questions=ctx.must_answer_questions,
+            reader_position=ctx.reader_position,
+            already_covered_headings=ctx.already_covered_headings,
+            len_band=ctx.len_band,
+            do_not_say=ctx.do_not_say,
+        )
+        audit_targets.append((f"content::{row.heading}", draft.text))
+        passage_drafts.append((row, draft.text))
+        _prior_headings.append(row.heading)
+        generated_tables.extend(
+            passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+        )
+
+    # --- FAQ (2.5): курированный аутлайн из Block B (outline_builder_agent.py —
+    # видит все вопросы разом и схлопывает near-duplicate по смыслу), либо, если
+    # его нет (Stub-тесты/старые артефакты без outline), старый путь через
+    # A.4/A.13 + generic-заглушки ---
+    # FAQ-ответ: короткий формат (SHORT_DEFINITION через is_faq), сам вопрос —
+    # это must_answer_question, объём — минорный. Фрагментов конкурентов по оси
+    # нет (у FAQ нет gsc_axis_ref), но атрибуты/запрет-лист передаём.
+    def _faq_ctx(question: str) -> "passage_context_mod.PassageContext":
+        return passage_context_mod.build_passage_context(
+            block_a=block_a, heading=question, gsc_axis_ref=None, axis_keywords=[],
+            formula=None, role="baseline", impr_pct=None, is_top3=False,
+            position_index=0, total_sections=0, prior_headings=_prior_headings,
+            sibling_headings=[h for h, _ in _siblings_excluding(f"FAQ: {question}")],
+            attribute_rows=attribute_rows, competitor_codes=competitor_codes, is_faq=True,
+        )
+
+    def _write_faq(question: str, own_facts: list[str] | None, brief: str | None) -> str:
+        ctx = _faq_ctx(question)
+        passage_format_by_heading[f"FAQ: {question}"] = ctx.passage_format.value
+        draft = passage_writer.write_passage(
+            heading=question, formula=None, gsc_axis_name=None, gsc_axis_keywords=[],
+            vertex_hints=vertex_hints, key_facts=_facts_for(own_facts) if own_facts is not None else key_facts,
+            is_top3_by_impr=False, rules=rules_passage, content_brief=brief,
+            sibling_briefs=_siblings_excluding(f"FAQ: {question}"),
+            passage_format=ctx.passage_format.value, attribute_lines=ctx.attribute_lines,
+            must_answer_questions=[question if question.strip().endswith("?") else question.strip() + "?"],
+            len_band=ctx.len_band, do_not_say=ctx.do_not_say,
+        )
+        audit_targets.append((f"faq::{question}", draft.text))
+        return draft.text
+
+    if block_b.faq_outline:
+        faq_answers: list[tuple[str, str]] = []
+        for entry in block_b.faq_outline[:8]:
+            faq_answers.append((entry.question, _write_faq(entry.question, entry.must_use_facts, entry.content_brief)))
+    else:
+        faq_questions = _faq_questions_from_block_a(block_a)
+        fallback_idx = 0
+        while len(faq_questions) < 3 and fallback_idx < len(_FALLBACK_FAQ_TEMPLATES):
+            candidate = _FALLBACK_FAQ_TEMPLATES[fallback_idx].format(q=main_entity)
+            if candidate not in faq_questions:
+                faq_questions.append(candidate)
+            fallback_idx += 1
+        faq_questions = faq_questions[:8]
+
+        faq_answers = []
+        for question in faq_questions:
+            faq_answers.append((question, _write_faq(question, None, None)))
+
+    faq = C.FaqBlock(
+        questions=[C.FaqQuestion(question=q, answer=a) for q, a in faq_answers]
+    )
+
+    # --- Семантический аудит всех собранных пассажей ОДНИМ batch-проходом ---
+    audit_labels = [lbl for lbl, _ in audit_targets]
+    audit_results = _run_batch_audit(passage_auditor, audit_targets, rules_audit)
+    audits_by_label = dict(zip(audit_labels, audit_results))
+    for label, result in zip(audit_labels, audit_results):
+        if label.startswith("content::"):
+            disp = label[len("content::") :]
+        elif label.startswith("faq::"):
+            disp = "FAQ: " + label[len("faq::") :]
+        else:
+            disp = label
+        _record_audit(disp, result)
+
+    # Обёртка для секций без GSC-оси (baseline + структурные H2): тот же
+    # обогащённый вход, но без фрагментов-по-оси. fmt переопределяет формат там,
+    # где он предопределён ролью (сравнение/сценарии), иначе — эвристика по заголовку.
+    def _write_sectionless(heading: str, *, fmt: str | None, format_key: str) -> "passage_writer_agent_mod.PassageDraft":
+        ctx = passage_context_mod.build_passage_context(
+            block_a=block_a, heading=heading, gsc_axis_ref=None, axis_keywords=[],
+            formula=None, role="baseline", impr_pct=None, is_top3=False,
+            position_index=0, total_sections=0, prior_headings=_prior_headings,
+            sibling_headings=[h for h, _ in _siblings_excluding(heading)],
+            attribute_rows=attribute_rows, competitor_codes=competitor_codes,
+        )
+        chosen = fmt or ctx.passage_format.value
+        passage_format_by_heading[format_key] = chosen
+        return passage_writer.write_passage(
+            heading=heading, formula=None, gsc_axis_name=None, gsc_axis_keywords=[],
+            vertex_hints=vertex_hints, key_facts=key_facts, is_top3_by_impr=False, rules=rules_passage,
+            sibling_briefs=_siblings_excluding(heading), passage_format=chosen,
+            attribute_lines=ctx.attribute_lines, len_band=ctx.len_band, do_not_say=ctx.do_not_say,
+        )
+
+    # --- Non-FAQ baseline-секции (5.1d: Методология / Отв.игра / Источники) ---
+    baseline_sections: list["C.BaselineSectionContent"] = []
+    for entry in block_b.baseline_sections:
+        if entry.section_type == B.BaselineSectionType.FAQ:
+            continue
+        draft = _write_sectionless(entry.heading, fmt=None, format_key=entry.heading)
+        baseline_sections.append(
+            C.BaselineSectionContent(
+                section_type=entry.section_type.value, text=draft.text, word_count=counters_mod.count_words(draft.text)
+            )
+        )
+
+    # --- Product-YMYL (5.1f) и Decision Support (5.1h) секции — те же 5 строк
+    # Skeleton'а, что дают product_ymyl_5_1f/decision_support_5_1h ниже в "Таблицы",
+    # но САМ ТЕКСТ этих H2 (не только спецификация таблицы) раньше нигде не
+    # генерировался: content_rows выше берёт только role==CONTENT, а эти 5 строк
+    # (PRODUCT_COMPARISON/PROS_CONS/SUPPORT_CONTACTS/DECISION_WHEN_NOT/
+    # DECISION_SCENARIOS) — реальные H2 из Skeleton, которые до этой правки молча
+    # оставались без текста на странице. Найдено по прямому замечанию пользователя
+    # о слишком коротком выходном тексте.
+    for row in block_b.skeleton:
+        if row.role not in _STRUCTURAL_ROLES:
+            continue
+        draft = _write_sectionless(
+            row.heading, fmt=_STRUCTURAL_ROLE_FORMAT.get(row.role), format_key=row.heading
+        )
+        baseline_sections.append(
+            C.BaselineSectionContent(
+                section_type=row.heading, text=draft.text, word_count=counters_mod.count_words(draft.text)
+            )
+        )
+        # Эти секции (сравнение/сценарии выбора) — самое естественное место для
+        # LLM-таблиц (2.4), поэтому их draft.tables тоже собираются сюда, не
+        # только у content_rows выше — тот же паттерн, найденный по замечанию
+        # пользователя о том, что текст не форматируется.
+        generated_tables.extend(
+            passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+        )
+
+    # --- Полный текст страницы (для цитатных групп / технических меток / антипаттернов) ---
+    full_text = "\n".join(
+        [title, h1, meta_description, lead_draft.text]
+        + [text for _, text in passage_drafts]
+        + [a for _, a in faq_answers]
+        + [b.text for b in baseline_sections]
+    )
+
+    citation_rows = _citation_rows_from_block_a(block_a)
+    citation_checks = [
+        C.CitationGroupOccurrence(
+            phrase=row["phrase"],
+            impr_sum=row.get("impr_sum", 0),
+            min_required=counters_mod.min_required_occurrences(row.get("impr_sum", 0)),
+            found_count=counters_mod.count_citation_occurrences(full_text, row["phrase"]),
+        )
+        for row in citation_rows
+    ]
+
+    # --- Собрать финальные Passage с citation_groups (общие для страницы) и hook,
+    #     скорректированным семантическим аудитом (countable AND semantic) ---
+    passages: list["C.Passage"] = []
+    for row, text in passage_drafts:
+        semantic = audits_by_label.get(f"content::{row.heading}", _DEFAULT_AUDIT)
+        sentences = counters_mod.split_sentences(text)
+        atomic = counters_mod.build_atomic_answer_check(sentences[0] if sentences else text, all_brands)
+
+        is_top3 = row.heading in top3_headings
+        hook_present_countable = len(sentences) >= 2
+        hook_present = hook_present_countable and semantic.hook_present and semantic.hook_quality_ok
+        hook = C.HookCheck(
+            is_required=is_top3, present=hook_present, hook_text=sentences[1] if hook_present_countable else None
+        )
+
+        axis = axes_by_name.get(row.gsc_axis_ref) if row.gsc_axis_ref else None
+        axis_word = _pick_axis_word(axis, vertex_words)
+        found_anchor = (
+            counters_mod.find_bm25tp_anchor(
+                text, row.gsc_axis_ref or row.heading, vertex_words, axis_word, thematic_catalog
+            )
+            if axis and axis_word
+            else None
+        )
+        bm25 = found_anchor or C.Bm25TpAnchorCheck(gsc_axis_ref=row.gsc_axis_ref or row.heading)
+
+        thematic_env = counters_mod.find_thematic_environment(text, target_query, thematic_catalog)
+        axis_keywords = axis.get("axis_keywords") if axis else None
+        snippet_score = counters_mod.best_snippet_sentence_score(text, axis_keywords or query_words)
+        antipattern = counters_mod.count_antipatterns(text, competitor_codes, competitor_brands)
+
+        audit = C.PassageAuditCriteria(
+            atomic_answer=atomic, hook=hook, bm25tp_anchor=bm25, citation_groups=citation_checks,
+            thematic_environment=thematic_env, snippet_sentence_score=snippet_score, antipattern=antipattern,
+        )
+        chosen_fmt = passage_format_by_heading.get(row.heading)
+        passages.append(
+            C.Passage(
+                h2_ref=row.heading, formula_used=row.formula,
+                passage_format=C.PassageFormat(chosen_fmt) if chosen_fmt else None,
+                text=text, audit=audit, canonical_predicate=None,
+            )
+        )
+
+    # --- Таблицы (2.4): сгенерированные LLM (реальное содержимое) + там, где
+    # структура уже гарантирована Block B (только row_count/col_count, без ячеек) ---
+    tables: list["C.TableBlock"] = list(generated_tables)
+    comparison_spec = block_b.product_ymyl_5_1f.get("comparison")
+    if isinstance(comparison_spec, B.ComparisonTableSpec):
+        tables.append(
+            C.TableBlock(
+                table_type=C.TableType.COMPARISON,
+                row_count=comparison_spec.competitors_in_table,
+                col_count=comparison_spec.parameters_count + 1,
+            )
+        )
+    pros_cons_spec = block_b.product_ymyl_5_1f.get("pros_cons")
+    if isinstance(pros_cons_spec, B.ProsConsTableSpec):
+        tables.append(C.TableBlock(table_type=C.TableType.DIAGNOSTIC, row_count=pros_cons_spec.rows_count, col_count=2))
+    scenario_spec = block_b.decision_support_5_1h.scenario_table
+    if scenario_spec is not None:
+        tables.append(
+            C.TableBlock(
+                table_type=C.TableType.DECISION, heading="Таблица сценариев выбора",
+                row_count=len(scenario_spec.rows), col_count=3,
+            )
+        )
+
+    # --- 6 стратегических мест (2.7b) ---
+    strategic_places = [
+        counters_mod.check_strategic_place(C.StrategicPlace.TITLE, title, query_words),
+        counters_mod.check_strategic_place(C.StrategicPlace.H1, h1, query_words),
+        counters_mod.check_strategic_place(C.StrategicPlace.LEAD, lead_draft.text, query_words),
+        counters_mod.check_strategic_place(
+            C.StrategicPlace.FIRST_H2_OF_SECTION, content_rows[0].heading if content_rows else "", query_words
+        ),
+        counters_mod.check_strategic_place(
+            C.StrategicPlace.ONE_FAQ_ANSWER, faq_answers[0][1] if faq_answers else "", query_words
+        ),
+        counters_mod.check_strategic_place(C.StrategicPlace.META_DESCRIPTION, meta_description, query_words),
+    ]
+
+    technical_markers = counters_mod.check_technical_markers(full_text)
+    page_level_antipattern = counters_mod.count_antipatterns(full_text, competitor_codes, competitor_brands)
+    toc = _build_toc(content_rows, block_a.niche_config.niche.page_type)
+
+    artifact = C.BlockCArtifact(
+        meta=C.ArtifactMeta(
+            page_slug=page_slug, block=PipelineBlock.C, revision=revision,
+            page_type=block_a.niche_config.niche.page_type,
+        ),
+        title=title, meta_description=meta_description, h1=h1,
+        lead=lead, passages=passages, faq=faq, tables=tables,
+        antifake_markers=[], baseline_sections=baseline_sections,
+        strategic_places=strategic_places, technical_markers=technical_markers,
+        page_level_antipattern=page_level_antipattern, toc=toc,
+    )
+
+    # Кросс-пассажное дублирование тезисов (код-чек, без LLM) — ранний сигнал
+    # прямо в warnings гейта C->D, до Блоков D/E.
+    redundancy = redundancy_mod.build_from_block_c(artifact)
+    for pair in redundancy.redundant_pairs:
+        tag = "сильно дублируют друг друга" if pair.strong else "пересекаются тезисами"
+        semantic_warnings.append(
+            f"redundancy: «{pair.label_a}» и «{pair.label_b}» {tag} "
+            f"(containment {pair.containment:.0%})"
+        )
+    for dup in redundancy.duplicate_sentences:
+        semantic_warnings.append(
+            f"redundancy: предложение повторяется дословно в {dup.labels}: «{dup.sentence[:80]}…»"
+        )
+
+    # Финальный проход «главреда» по всей собранной статье (1 LLM-вызов, опционально).
+    if editor is not None:
+        article_lines = [f"TITLE: {title}", f"H1: {h1}", "", f"LEAD: {lead_draft.text}", ""]
+        for row, text in passage_drafts:
+            article_lines += [f"## {row.heading}", text, ""]
+        for q, a in faq_answers:
+            article_lines += [f"### FAQ: {q}", a, ""]
+        for b in baseline_sections:
+            article_lines += [f"## {b.section_type}", b.text, ""]
+        report = editor.review_article(article_text="\n".join(article_lines), rules=rules_audit)
+        if report.severity and report.severity != "ok":
+            semantic_warnings.append(f"editor[{report.severity}]: {report.overall_assessment}".strip())
+        for issue in report.structural_issues:
+            semantic_warnings.append(f"editor/structure: {issue}")
+        for rt in report.redundant_theses:
+            semantic_warnings.append(f"editor/redundancy: «{rt.thesis}» -> {rt.sections}")
+        for glitch in report.glitches:
+            semantic_warnings.append(f"editor/glitch: {glitch}")
+
+    return artifact, semantic_warnings
+
+
+def run_block_c(**kwargs) -> tuple["C.BlockCArtifact", "gates_mod.GateResult"]:
+    """Удобная обёртка: собрать артефакт, прогнать гейт C->D, приложить warnings
+    аудитора + кросс-пассажного redundancy-чека + (если передан editor) главреда."""
+    artifact, semantic_warnings = build_block_c_artifact(**kwargs)
+    gate_result = gates_mod.gate_c_to_d(artifact)
+    if semantic_warnings:
+        gate_result = gate_result.model_copy(update={"warnings": [*gate_result.warnings, *semantic_warnings]})
+    return artifact, gate_result

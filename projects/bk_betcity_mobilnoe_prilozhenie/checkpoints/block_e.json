@@ -1,0 +1,688 @@
+{
+  "meta": {
+    "page_slug": "/shkola-bettinga/mobilnoe-prilozhenie-bk-betcity-gde-skachat-i-kak-delat-stavki/",
+    "block": "E",
+    "revision": 1,
+    "generated_at": "2026-09-09T15:58:03.924577Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "pillar"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "four_in_one_yandex_check": {
+    "citation_groups": {
+      "rows": [
+        {
+          "phrase": "скачать бетсити",
+          "impr_sum": 600,
+          "min_required": 2,
+          "found_count": 3
+        },
+        {
+          "phrase": "на андроид",
+          "impr_sum": 500,
+          "min_required": 2,
+          "found_count": 2
+        },
+        {
+          "phrase": "бетсити скачать",
+          "impr_sum": 300,
+          "min_required": 1,
+          "found_count": 1
+        },
+        {
+          "phrase": "бетсити на",
+          "impr_sum": 300,
+          "min_required": 1,
+          "found_count": 7
+        },
+        {
+          "phrase": "скачать приложение",
+          "impr_sum": 200,
+          "min_required": 1,
+          "found_count": 20
+        },
+        {
+          "phrase": "скачать betcity",
+          "impr_sum": 200,
+          "min_required": 1,
+          "found_count": 1
+        },
+        {
+          "phrase": "бетсити с",
+          "impr_sum": 200,
+          "min_required": 1,
+          "found_count": 6
+        },
+        {
+          "phrase": "с официального",
+          "impr_sum": 200,
+          "min_required": 1,
+          "found_count": 18
+        },
+        {
+          "phrase": "официального сайта",
+          "impr_sum": 200,
+          "min_required": 1,
+          "found_count": 21
+        },
+        {
+          "phrase": "betcity apk",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "бетсити официальный",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "официальный сайт",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 7
+        },
+        {
+          "phrase": "сайт скачать",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "андроид бесплатно",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "приложение бетсити",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 39
+        },
+        {
+          "phrase": "бетсити на андроид",
+          "impr_sum": 300,
+          "min_required": 1,
+          "found_count": 2
+        },
+        {
+          "phrase": "скачать бетсити на",
+          "impr_sum": 200,
+          "min_required": 1,
+          "found_count": 1
+        },
+        {
+          "phrase": "скачать бетсити с",
+          "impr_sum": 200,
+          "min_required": 1,
+          "found_count": 1
+        },
+        {
+          "phrase": "бетсити с официального",
+          "impr_sum": 200,
+          "min_required": 1,
+          "found_count": 3
+        },
+        {
+          "phrase": "с официального сайта",
+          "impr_sum": 200,
+          "min_required": 1,
+          "found_count": 18
+        },
+        {
+          "phrase": "бетсити скачать приложение",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "бетсити официальный сайт",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "официальный сайт скачать",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "на андроид бесплатно",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "скачать приложение бетсити",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 20
+        },
+        {
+          "phrase": "бетсити скачать на",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "скачать на андроид",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "официального сайта бесплатно",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "скачать betcity на",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        },
+        {
+          "phrase": "betcity на андроид",
+          "impr_sum": 100,
+          "min_required": 0,
+          "found_count": 0
+        }
+      ]
+    },
+    "bert_fields": {
+      "fields": [
+        {
+          "field": "title",
+          "text_excerpt": "Скачать приложение Бетсити: установка на Android и iOS в 2026 году",
+          "query_words_expected": [
+            "скачать",
+            "приложение",
+            "бетсити"
+          ],
+          "query_words_found": [
+            "скачать",
+            "приложение",
+            "бетсити"
+          ]
+        },
+        {
+          "field": "headings_h1_h2_60w",
+          "text_excerpt": "Приложение Бетсити: как загрузить и установить на телефон Мобильное приложение бетсити: что это и зачем его скачивать Как скачать приложение бетсити на Android Минимальные системные требования для приложения бетсити на Android Как скачать приложение бетсити на iPhone Системные требования приложения бетсити для iOS Вход и регистрация в приложении бетсити Бонусы за регистрацию в мобильном приложении бетсити Функционал приложения бетсити Преимущества",
+          "query_words_expected": [
+            "скачать",
+            "приложение",
+            "бетсити"
+          ],
+          "query_words_found": [
+            "скачать",
+            "приложение",
+            "бетсити"
+          ]
+        },
+        {
+          "field": "first_60w_content",
+          "text_excerpt": "Скачать приложение Бетсити в 2026 году вы можете только с официального сайта БК: в Google Play и App Store приложений российских легальных букмекеров нет из-за политики этих магазинов против гэмблинга. Для Android это APK-файл, для iPhone — версия, которая ставится иначе: [TODO: нужен реальный источник]. Мобильное приложение бетсити — это фирменная программа букмекера для смартфона, в которой вы делаете ставки",
+          "query_words_expected": [
+            "скачать",
+            "приложение",
+            "бетсити"
+          ],
+          "query_words_found": [
+            "скачать",
+            "приложение",
+            "бетсити"
+          ]
+        },
+        {
+          "field": "meta_description",
+          "text_excerpt": "Как скачать приложение Бетсити на Android и iPhone в 2026 году: почему его нет в Google Play и App Store, откуда берут APK, чем мобильная версия отличается от",
+          "query_words_expected": [
+            "скачать",
+            "приложение",
+            "бетсити"
+          ],
+          "query_words_found": [
+            "скачать",
+            "приложение",
+            "бетсити"
+          ]
+        }
+      ]
+    },
+    "sentence_based": {
+      "has_single_sentence_with_all_query_words": true,
+      "example_sentence": "Скачать приложение Бетсити: установка на Android и iOS в 2026 году"
+    },
+    "title_formula": {
+      "title": "Скачать приложение Бетсити: установка на Android и iOS в 2026 году",
+      "length_chars": 66,
+      "brand_in_first_third": false,
+      "capital_letters_ratio": 0.098
+    }
+  },
+  "consensus_check": {
+    "rows": []
+  },
+  "freshness": {
+    "byline_date": {
+      "value": "2026-09-09",
+      "raw_text": null
+    },
+    "semantic_date": {
+      "value": null,
+      "raw_text": null
+    },
+    "last_significant_update": {
+      "value": "2026-09-09",
+      "raw_text": null
+    },
+    "content_date": {
+      "value": "2026-09-09",
+      "raw_text": null
+    },
+    "footer_date": {
+      "value": "2026-09-09",
+      "raw_text": null
+    },
+    "new_h2_added_on_update": true,
+    "author_schema_present": false,
+    "content_attributions": []
+  },
+  "gap_checklist": [],
+  "vertex_audit": {
+    "total_core_impr": 1500,
+    "rows": [
+      {
+        "vertex": "скачать бетсити с официального сайта",
+        "impr_sum": 200,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бетсити скачать приложение на телефон",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бетсити скачать приложение",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бетсити официальный сайт скачать",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать бетсити на андроид бесплатно",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать приложение бетсити",
+        "impr_sum": 100,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "скачать бетсити на андроид",
+        "impr_sum": 100,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бетсити скачать на андроид",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать бетсити",
+        "impr_sum": 100,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бетсити скачать",
+        "impr_sum": 100,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "скачать бк бетсити",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "скачать бетсити бесплатно",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "betcity приложение",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бетсити на андроид",
+        "impr_sum": 100,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      }
+    ]
+  },
+  "canonical_predicate_report": {
+    "rows": []
+  },
+  "score_audit": {
+    "layers": [
+      {
+        "layer": "L1",
+        "applicable": true,
+        "score_pct": 90.91,
+        "top_issues": []
+      },
+      {
+        "layer": "L2",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L3",
+        "applicable": true,
+        "score_pct": 98.33,
+        "top_issues": []
+      },
+      {
+        "layer": "L4",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L5",
+        "applicable": true,
+        "score_pct": 97.85,
+        "top_issues": []
+      },
+      {
+        "layer": "L8",
+        "applicable": false,
+        "score_pct": null,
+        "top_issues": []
+      },
+      {
+        "layer": "L9",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      }
+    ]
+  },
+  "structural_baseline_checklist": {
+    "is_ymyl": true,
+    "baseline_4_sections_present": {
+      "FAQ": true,
+      "Методология проверки": true,
+      "Ответственная игра / Дисклеймер": true,
+      "Источники": true
+    },
+    "product_ymyl_3_h2_present": {},
+    "decision_support_2_h2_present": {
+      "when_not_to_take": false,
+      "scenario_table": false
+    }
+  },
+  "attribute_coverage": {
+    "is_ymyl": true,
+    "rows": []
+  },
+  "final_checklist": [
+    {
+      "item_id": "v8.2-word-count",
+      "category": "volume",
+      "description": "Объём текста в норме page_type='pillar' (2500-4500 слов)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 4553 слов"
+    },
+    {
+      "item_id": "5.2-density-entities",
+      "category": "density",
+      "description": ">=6 distinct entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-numbers",
+      "category": "density",
+      "description": ">=5 чисел с unit/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-named",
+      "category": "density",
+      "description": ">=3 named entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-h2",
+      "category": "density",
+      "description": ">=2 H2/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8-technical-markers",
+      "category": "antipattern",
+      "description": "Без утёкших технических меток",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.6b-competitor-promo-codes",
+      "category": "antipattern",
+      "description": "0 чужих промокодов",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-metazachins",
+      "category": "antipattern",
+      "description": "Без метазачинов 'запрос X набирают N раз' (текст про тему, не про SEO-аналитику)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-query-stats",
+      "category": "antipattern",
+      "description": "Без числовой статистики поиска в публикуемом тексте",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-filler-placeholders",
+      "category": "antipattern",
+      "description": "Без фраз-заглушек вместо реальных данных ('уточняется на странице', 'редакция готовит' и т.п.)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-quoted-keywords-norm",
+      "category": "antipattern",
+      "description": "Кавычки вокруг ключей <=5 на текст",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Найдено: 23"
+    },
+    {
+      "item_id": "9.9-canonical-predicates-top7",
+      "category": "triplets",
+      "description": "Top-7 вершин: >=2/3 canonical predicate groups",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.1g-vertex-audit",
+      "category": "vertices",
+      "description": "MISSING-вершины < 5% impr ядра",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "3.12-attribute-coverage",
+      "category": "attributes",
+      "description": "Покрыто >= 9 из 11 классов атрибутов (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.1d-structural-baseline",
+      "category": "structure",
+      "description": "Обязательные baseline-секции присутствуют (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "F-LEAK-1-date-consistency",
+      "category": "freshness",
+      "description": "bylineDate = semanticDate = lastSignificantUpdate",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "9.14-toc-score",
+      "category": "structure",
+      "description": "TOC с якорями для Pillar-страниц 10+ H2 (tocScore)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.1d-answer-type-coverage",
+      "category": "taxonomy",
+      "description": "Все content-H2 имеют определимый answer type (не UNSUPPORTED)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "1.4m-igs-function-coverage",
+      "category": "taxonomy",
+      "description": "Покрыто >=6 из 8 IGS Function Types по странице",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Покрыто: 4/8"
+    },
+    {
+      "item_id": "9.9b-plural-bridge",
+      "category": "taxonomy",
+      "description": "LEAD содержит T_plural_context мостик '[ЕД] — один из N [МН]...'",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "1.4j-question-map-volume",
+      "category": "question-map",
+      "description": "A.13 содержит >=30 question phrases",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Найдено: 0"
+    },
+    {
+      "item_id": "CC.1-metric",
+      "category": "fspe-aio",
+      "description": "CC.1 >= 0.8 (Нет ключевых фактов для consensus check)",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "Нет ключевых фактов для consensus check"
+    },
+    {
+      "item_id": "AIO.2-metric",
+      "category": "fspe-aio",
+      "description": "AIO.2 >= 0.8 (A.4 PAA-map недоступна)",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.4 PAA-map недоступна"
+    },
+    {
+      "item_id": "AIO.3-metric",
+      "category": "fspe-aio",
+      "description": "AIO.3 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.0"
+    },
+    {
+      "item_id": "GSC.1-metric",
+      "category": "fspe-aio",
+      "description": "GSC.1 >= 0.7 (Нет вершин с n_queries>=3)",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "Нет вершин с n_queries>=3"
+    },
+    {
+      "item_id": "FSM.1-metric",
+      "category": "fspe-aio",
+      "description": "FSM.1 >= 1.0 (A.13 недоступна или пуста (нет FS в SERP-выгрузке))",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.13 недоступна или пуста (нет FS в SERP-выгрузке)"
+    }
+  ],
+  "human_gate": {
+    "status": "not_required",
+    "blocking_fact_refs": [],
+    "reviewer": null,
+    "resolved_at": null
+  },
+  "publication_status": "draft"
+}

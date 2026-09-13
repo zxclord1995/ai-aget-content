@@ -1,0 +1,4980 @@
+{
+  "meta": {
+    "topic": "free-bet-bk-bingoboom",
+    "subtitle": "Сравнение словаря с 3 страницами-конкурентами на ту же тему",
+    "our_url_display": "legalbet.ru/bonus/sets/free-bet-bk-bingoboom/",
+    "our_full_url": "https://legalbet.ru/bonus/sets/free-bet-bk-bingoboom/",
+    "competitors_note": "3 конкурентов",
+    "min_freq": 2,
+    "top_n": 300,
+    "date": "2026-06-04"
+  },
+  "pages": [
+    {
+      "id": "legalbet",
+      "label": "legalbet",
+      "type": "our",
+      "source": "legalbet.ru/bonus/sets/free-bet-bk-bingoboom/",
+      "full_url": "https://legalbet.ru/bonus/sets/free-bet-bk-bingoboom/",
+      "chars": 17915,
+      "tokens": 1611,
+      "sentences": 261,
+      "uniq": 1105,
+      "n2plus": 122,
+      "method": "custom_selector",
+      "coverage": 0.971,
+      "encoding": "mhtml(utf-8)",
+      "dump_file": "legalbet__own__1.txt"
+    },
+    {
+      "id": "bookmaker-ratings",
+      "label": "bookmaker-ratings",
+      "type": "comp",
+      "source": "bookmaker-ratings.ru/bonusy-bukmeker/betboom/freebet-betboom/",
+      "full_url": "https://bookmaker-ratings.ru/bonusy-bukmeker/betboom/freebet-betboom/",
+      "chars": 17139,
+      "tokens": 1539,
+      "sentences": 231,
+      "uniq": 1071,
+      "n2plus": 115,
+      "method": "main_zone_walk",
+      "coverage": 0.967,
+      "encoding": "mhtml(utf-8)",
+      "dump_file": "bookmaker-ratings__competitor__1.txt"
+    },
+    {
+      "id": "vbr",
+      "label": "vbr",
+      "type": "comp",
+      "source": "sport.vbr.ru/bk/betboom/promokod/",
+      "full_url": "https://sport.vbr.ru/bk/betboom/promokod/",
+      "chars": 9475,
+      "tokens": 925,
+      "sentences": 120,
+      "uniq": 642,
+      "n2plus": 73,
+      "method": "main_zone_walk",
+      "coverage": 0.988,
+      "encoding": "mhtml(utf-8)",
+      "dump_file": "vbr__competitor__2.txt"
+    },
+    {
+      "id": "metaratings",
+      "label": "metaratings",
+      "type": "comp",
+      "source": "metaratings.ru/bonuses/betboom/promokody/",
+      "full_url": "https://metaratings.ru/bonuses/betboom/promokody/",
+      "chars": 19815,
+      "tokens": 1803,
+      "sentences": 232,
+      "uniq": 1085,
+      "n2plus": 317,
+      "method": "main_zone_walk",
+      "coverage": 0.999,
+      "encoding": "mhtml(utf-8)",
+      "dump_file": "metaratings__competitor__3.txt"
+    }
+  ],
+  "bigrams": [
+    {
+      "bg": "промокод BetBoom",
+      "of": 1,
+      "cf": 46,
+      "cov": 3,
+      "gapScore": 43.183673469387756,
+      "avg_comp_abs": 15.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 13.13,
+      "ratio": 21.2,
+      "direction": "down",
+      "target_abs": 21,
+      "delta_abs": 20,
+      "bookmaker-ratings": 2,
+      "vbr": 26,
+      "metaratings": 18,
+      "cluster": "c00",
+      "natural_form": "промокод betboom",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "первый депозит",
+      "of": 1,
+      "cf": 23,
+      "cov": 3,
+      "gapScore": 20.346153846153847,
+      "avg_comp_abs": 7.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 4.55,
+      "ratio": 7.3,
+      "direction": "down",
+      "target_abs": 7,
+      "delta_abs": 6,
+      "bookmaker-ratings": 4,
+      "vbr": 1,
+      "metaratings": 18,
+      "cluster": "c01",
+      "natural_form": "первый депозит",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "новый игрок",
+      "of": 4,
+      "cf": 24,
+      "cov": 3,
+      "gapScore": 16.0,
+      "avg_comp_abs": 8.0,
+      "our_norm": 2.48,
+      "avg_comp_norm": 5.14,
+      "ratio": 2.1,
+      "direction": "down",
+      "target_abs": 8,
+      "delta_abs": 4,
+      "bookmaker-ratings": 11,
+      "vbr": 2,
+      "metaratings": 11,
+      "cluster": "other",
+      "natural_form": "новых игроков",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет BetBoom",
+      "of": 33,
+      "cf": 43,
+      "cov": 3,
+      "gapScore": 13.021126760563382,
+      "avg_comp_abs": 14.3,
+      "our_norm": 20.48,
+      "avg_comp_norm": 10.8,
+      "ratio": 1.9,
+      "direction": "up",
+      "target_abs": 17,
+      "delta_abs": 0,
+      "bookmaker-ratings": 29,
+      "vbr": 11,
+      "metaratings": 3,
+      "cluster": "c02",
+      "natural_form": "фрибет betboom",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет фрибет",
+      "of": 1,
+      "cf": 14,
+      "cov": 2,
+      "gapScore": 11.529411764705882,
+      "avg_comp_abs": 4.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 3.18,
+      "ratio": 5.1,
+      "direction": "down",
+      "target_abs": 5,
+      "delta_abs": 4,
+      "bookmaker-ratings": 13,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "c06",
+      "natural_form": "фрибеты фрибеты",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бета бум",
+      "of": 1,
+      "cf": 14,
+      "cov": 3,
+      "gapScore": 11.529411764705882,
+      "avg_comp_abs": 4.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 2.83,
+      "ratio": 4.6,
+      "direction": "down",
+      "target_abs": 5,
+      "delta_abs": 4,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 11,
+      "cluster": "other",
+      "natural_form": "бет бум",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "получить фрибет",
+      "of": 3,
+      "cf": 17,
+      "cov": 3,
+      "gapScore": 11.115384615384617,
+      "avg_comp_abs": 5.7,
+      "our_norm": 1.86,
+      "avg_comp_norm": 4.07,
+      "ratio": 2.2,
+      "direction": "down",
+      "target_abs": 7,
+      "delta_abs": 4,
+      "bookmaker-ratings": 7,
+      "vbr": 4,
+      "metaratings": 6,
+      "cluster": "c04",
+      "natural_form": "получить фрибет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "личный кабинет",
+      "of": 0,
+      "cf": 11,
+      "cov": 3,
+      "gapScore": 11.0,
+      "avg_comp_abs": 3.7,
+      "our_norm": 0.0,
+      "avg_comp_norm": 2.8,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 5,
+      "delta_abs": 5,
+      "bookmaker-ratings": 2,
+      "vbr": 4,
+      "metaratings": 5,
+      "cluster": "other",
+      "natural_form": "личном кабинете",
+      "pmiCount": 2,
+      "pmiStars": 1
+    },
+    {
+      "bg": "BetBoom промокод",
+      "of": 0,
+      "cf": 10,
+      "cov": 3,
+      "gapScore": 10.0,
+      "avg_comp_abs": 3.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 3.14,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 5,
+      "delta_abs": 5,
+      "bookmaker-ratings": 2,
+      "vbr": 7,
+      "metaratings": 1,
+      "cluster": "c00",
+      "natural_form": "betboom промокоды",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "ввести промокод",
+      "of": 0,
+      "cf": 9,
+      "cov": 3,
+      "gapScore": 9.0,
+      "avg_comp_abs": 3.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 2.4,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 4,
+      "delta_abs": 4,
+      "bookmaker-ratings": 1,
+      "vbr": 4,
+      "metaratings": 4,
+      "cluster": "other",
+      "natural_form": "ввести промокод",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "промокод бета",
+      "of": 0,
+      "cf": 8,
+      "cov": 3,
+      "gapScore": 8.0,
+      "avg_comp_abs": 2.7,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.72,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 3,
+      "delta_abs": 3,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 5,
+      "cluster": "other",
+      "natural_form": "промокод бет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "получить бонус",
+      "of": 1,
+      "cf": 10,
+      "cov": 3,
+      "gapScore": 7.6923076923076925,
+      "avg_comp_abs": 3.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 2.26,
+      "ratio": 3.6,
+      "direction": "down",
+      "target_abs": 4,
+      "delta_abs": 3,
+      "bookmaker-ratings": 2,
+      "vbr": 2,
+      "metaratings": 6,
+      "cluster": "c04",
+      "natural_form": "получить бонус",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "лига ставка",
+      "of": 3,
+      "cf": 13,
+      "cov": 3,
+      "gapScore": 7.681818181818181,
+      "avg_comp_abs": 4.3,
+      "our_norm": 1.86,
+      "avg_comp_norm": 3.55,
+      "ratio": 1.9,
+      "direction": "down",
+      "target_abs": 6,
+      "delta_abs": 3,
+      "bookmaker-ratings": 3,
+      "vbr": 6,
+      "metaratings": 4,
+      "cluster": "c08",
+      "natural_form": "лига ставок",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус первый",
+      "of": 0,
+      "cf": 7,
+      "cov": 3,
+      "gapScore": 7.0,
+      "avg_comp_abs": 2.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.56,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 3,
+      "delta_abs": 3,
+      "bookmaker-ratings": 3,
+      "vbr": 1,
+      "metaratings": 3,
+      "cluster": "c01",
+      "natural_form": "бонус первый",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "розыгрыш BetBoom",
+      "of": 0,
+      "cf": 7,
+      "cov": 2,
+      "gapScore": 7.0,
+      "avg_comp_abs": 2.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.66,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 3,
+      "delta_abs": 3,
+      "bookmaker-ratings": 6,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "розыгрыш betboom",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "давать фрибет",
+      "of": 0,
+      "cf": 7,
+      "cov": 3,
+      "gapScore": 7.0,
+      "avg_comp_abs": 2.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.88,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 3,
+      "delta_abs": 3,
+      "bookmaker-ratings": 2,
+      "vbr": 3,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "дает фрибет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет рубль",
+      "of": 13,
+      "cf": 20,
+      "cov": 3,
+      "gapScore": 6.779661016949152,
+      "avg_comp_abs": 6.7,
+      "our_norm": 8.07,
+      "avg_comp_norm": 4.24,
+      "ratio": 1.9,
+      "direction": "up",
+      "target_abs": 7,
+      "delta_abs": 0,
+      "bookmaker-ratings": 6,
+      "vbr": 2,
+      "metaratings": 12,
+      "cluster": "c05",
+      "natural_form": "фрибет рублей",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бесплатный ставка",
+      "of": 4,
+      "cf": 13,
+      "cov": 3,
+      "gapScore": 6.759999999999999,
+      "avg_comp_abs": 4.3,
+      "our_norm": 2.48,
+      "avg_comp_norm": 2.86,
+      "ratio": 1.2,
+      "direction": "down",
+      "target_abs": 5,
+      "delta_abs": 1,
+      "bookmaker-ratings": 9,
+      "vbr": 1,
+      "metaratings": 3,
+      "cluster": "other",
+      "natural_form": "бесплатную ставку",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "BetBoom фрибет",
+      "of": 2,
+      "cf": 10,
+      "cov": 3,
+      "gapScore": 6.25,
+      "avg_comp_abs": 3.3,
+      "our_norm": 1.24,
+      "avg_comp_norm": 2.5,
+      "ratio": 2.0,
+      "direction": "down",
+      "target_abs": 4,
+      "delta_abs": 2,
+      "bookmaker-ratings": 4,
+      "vbr": 3,
+      "metaratings": 3,
+      "cluster": "c02",
+      "natural_form": "betboom фрибет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет бонус",
+      "of": 0,
+      "cf": 6,
+      "cov": 2,
+      "gapScore": 6.0,
+      "avg_comp_abs": 2.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 2.02,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 3,
+      "delta_abs": 3,
+      "bookmaker-ratings": 1,
+      "vbr": 5,
+      "metaratings": 0,
+      "cluster": "c06",
+      "natural_form": "фрибеты бонусы",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "сумма рубль",
+      "of": 0,
+      "cf": 6,
+      "cov": 2,
+      "gapScore": 6.0,
+      "avg_comp_abs": 2.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.27,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 5,
+      "vbr": 0,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "сумму рублей",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "регистрация депозит",
+      "of": 0,
+      "cf": 6,
+      "cov": 3,
+      "gapScore": 6.0,
+      "avg_comp_abs": 2.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.52,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 2,
+      "vbr": 2,
+      "metaratings": 2,
+      "cluster": "c12",
+      "natural_form": "регистрацию депозита",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "рубль новый",
+      "of": 1,
+      "cf": 8,
+      "cov": 3,
+      "gapScore": 5.818181818181818,
+      "avg_comp_abs": 2.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.96,
+      "ratio": 3.2,
+      "direction": "down",
+      "target_abs": 3,
+      "delta_abs": 2,
+      "bookmaker-ratings": 4,
+      "vbr": 2,
+      "metaratings": 2,
+      "cluster": "c11",
+      "natural_form": "рублей новым",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "активировать промокод",
+      "of": 1,
+      "cf": 8,
+      "cov": 2,
+      "gapScore": 5.818181818181818,
+      "avg_comp_abs": 2.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.51,
+      "ratio": 2.4,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 1,
+      "vbr": 0,
+      "metaratings": 7,
+      "cluster": "c10",
+      "natural_form": "активировать промокод",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "BetBoom рубль",
+      "of": 11,
+      "cf": 17,
+      "cov": 3,
+      "gapScore": 5.780000000000001,
+      "avg_comp_abs": 5.7,
+      "our_norm": 6.83,
+      "avg_comp_norm": 4.51,
+      "ratio": 1.5,
+      "direction": "up",
+      "target_abs": 7,
+      "delta_abs": 0,
+      "bookmaker-ratings": 10,
+      "vbr": 6,
+      "metaratings": 1,
+      "cluster": "c05",
+      "natural_form": "betboom рублей",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет фонбет",
+      "of": 0,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 5.0,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.2,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 3,
+      "vbr": 1,
+      "metaratings": 1,
+      "cluster": "c13",
+      "natural_form": "фрибет фонбет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "регистрация фрибет",
+      "of": 0,
+      "cf": 5,
+      "cov": 2,
+      "gapScore": 5.0,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.51,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 2,
+      "vbr": 3,
+      "metaratings": 0,
+      "cluster": "c03",
+      "natural_form": "регистрацию фрибеты",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "ставка BetBoom",
+      "of": 0,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 5.0,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.16,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "c09",
+      "natural_form": "ставок betboom",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "промокод регистрация",
+      "of": 0,
+      "cf": 5,
+      "cov": 2,
+      "gapScore": 5.0,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.99,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 2,
+      "vbr": 0,
+      "metaratings": 3,
+      "cluster": "c03",
+      "natural_form": "промокод регистрации",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "BetBoom бонус",
+      "of": 0,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 5.0,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.48,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 3,
+      "metaratings": 1,
+      "cluster": "c02",
+      "natural_form": "бетбум бонусы",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "промокод PARI",
+      "of": 0,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 5.0,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.13,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 3,
+      "cluster": "c07",
+      "natural_form": "промокод pari",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "актуальный промокод",
+      "of": 1,
+      "cf": 7,
+      "cov": 2,
+      "gapScore": 4.8999999999999995,
+      "avg_comp_abs": 2.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 2.0,
+      "ratio": 3.2,
+      "direction": "down",
+      "target_abs": 3,
+      "delta_abs": 2,
+      "bookmaker-ratings": 0,
+      "vbr": 4,
+      "metaratings": 3,
+      "cluster": "other",
+      "natural_form": "актуальные промокоды",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет регистрация",
+      "of": 1,
+      "cf": 7,
+      "cov": 2,
+      "gapScore": 4.8999999999999995,
+      "avg_comp_abs": 2.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 2.09,
+      "ratio": 3.4,
+      "direction": "down",
+      "target_abs": 3,
+      "delta_abs": 2,
+      "bookmaker-ratings": 3,
+      "vbr": 4,
+      "metaratings": 0,
+      "cluster": "c03",
+      "natural_form": "фрибеты регистрацию",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус регистрация",
+      "of": 2,
+      "cf": 8,
+      "cov": 3,
+      "gapScore": 4.571428571428571,
+      "avg_comp_abs": 2.7,
+      "our_norm": 1.24,
+      "avg_comp_norm": 2.39,
+      "ratio": 1.9,
+      "direction": "down",
+      "target_abs": 4,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 5,
+      "metaratings": 2,
+      "cluster": "c03",
+      "natural_form": "бонус регистрацию",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет лига",
+      "of": 0,
+      "cf": 4,
+      "cov": 3,
+      "gapScore": 4.0,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.95,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "c08",
+      "natural_form": "фрибет лиге",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "страховка ставка",
+      "of": 1,
+      "cf": 6,
+      "cov": 2,
+      "gapScore": 4.0,
+      "avg_comp_abs": 2.0,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.14,
+      "ratio": 1.8,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 1,
+      "vbr": 0,
+      "metaratings": 5,
+      "cluster": "other",
+      "natural_form": "страховка ставки",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "раздел акция",
+      "of": 0,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 4.0,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.27,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 0,
+      "vbr": 3,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "разделе акции",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "сайт BetBoom",
+      "of": 0,
+      "cf": 4,
+      "cov": 3,
+      "gapScore": 4.0,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.12,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 1,
+      "cluster": "c18",
+      "natural_form": "сайте betboom",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "использовать промокод",
+      "of": 0,
+      "cf": 4,
+      "cov": 3,
+      "gapScore": 4.0,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.12,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "использовать промокод",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "хороший бонус",
+      "of": 0,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 4.0,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.83,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 3,
+      "vbr": 0,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "лучшие бонусы",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "промокод мелбет",
+      "of": 0,
+      "cf": 4,
+      "cov": 3,
+      "gapScore": 4.0,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.95,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "c14",
+      "natural_form": "промокоды мелбет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "действовать промокод",
+      "of": 0,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 4.0,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.91,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 3,
+      "cluster": "c19",
+      "natural_form": "действующим промокодом",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "активировать код",
+      "of": 0,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 4.0,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.09,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 0,
+      "vbr": 2,
+      "metaratings": 2,
+      "cluster": "c10",
+      "natural_form": "активировать код",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "акция бонус",
+      "of": 0,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 4.0,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 1.27,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 0,
+      "vbr": 3,
+      "metaratings": 1,
+      "cluster": "c20",
+      "natural_form": "акции бонусы",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "PARI бонус",
+      "of": 0,
+      "cf": 4,
+      "cov": 3,
+      "gapScore": 4.0,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.98,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 1,
+      "cluster": "c07",
+      "natural_form": "pari бонус",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "букмекерский контора",
+      "of": 6,
+      "cf": 10,
+      "cov": 3,
+      "gapScore": 3.571428571428572,
+      "avg_comp_abs": 3.3,
+      "our_norm": 3.72,
+      "avg_comp_norm": 2.12,
+      "ratio": 1.8,
+      "direction": "up",
+      "target_abs": 3,
+      "delta_abs": 0,
+      "bookmaker-ratings": 3,
+      "vbr": 1,
+      "metaratings": 6,
+      "cluster": "other",
+      "natural_form": "букмекерской конторы",
+      "pmiCount": 2,
+      "pmiStars": 1
+    },
+    {
+      "bg": "PARI фрибет",
+      "of": 1,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 3.125,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.16,
+      "ratio": 1.9,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "c07",
+      "natural_form": "pari фрибет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "первый ставка",
+      "of": 1,
+      "cf": 5,
+      "cov": 2,
+      "gapScore": 3.125,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.28,
+      "ratio": 2.1,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 2,
+      "metaratings": 3,
+      "cluster": "c01",
+      "natural_form": "первую ставку",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "пополнить счёт",
+      "of": 1,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 3.125,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.13,
+      "ratio": 1.8,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 3,
+      "cluster": "other",
+      "natural_form": "пополнить счет",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "участие акция",
+      "of": 1,
+      "cf": 5,
+      "cov": 2,
+      "gapScore": 3.125,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.66,
+      "ratio": 2.7,
+      "direction": "down",
+      "target_abs": 3,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 4,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "участие акциях",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "повышенный коэффициент",
+      "of": 1,
+      "cf": 5,
+      "cov": 2,
+      "gapScore": 3.125,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.1,
+      "ratio": 1.8,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 4,
+      "cluster": "other",
+      "natural_form": "повышенными коэффициентами",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет промокод",
+      "of": 1,
+      "cf": 5,
+      "cov": 2,
+      "gapScore": 3.125,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.05,
+      "ratio": 1.7,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 4,
+      "vbr": 0,
+      "metaratings": 1,
+      "cluster": "c00",
+      "natural_form": "фрибеты промокод",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "новый клиент",
+      "of": 1,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 3.125,
+      "avg_comp_abs": 1.7,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.34,
+      "ratio": 2.2,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 2,
+      "vbr": 2,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "новым клиентам",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус леон",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.94,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "c15",
+      "natural_form": "бонусы leon",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "приложение BetBoom",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.91,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 2,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "приложение betboom",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет ставка",
+      "of": 2,
+      "cf": 6,
+      "cov": 3,
+      "gapScore": 3.0,
+      "avg_comp_abs": 2.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 1.38,
+      "ratio": 1.1,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 3,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "c09",
+      "natural_form": "фрибетами ставки",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус марафон",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.94,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "бонусы марафон",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фонбет промокод",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.79,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "c13",
+      "natural_form": "фонбет промокод",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "регистрация бонус",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.73,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "c03",
+      "natural_form": "регистрацию бонусы",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "теннис киберспорт",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.73,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "теннис киберспорт",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус мелбет",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.94,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "c14",
+      "natural_form": "бонусы мелбет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "конкурс прогноз",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.59,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 1,
+      "vbr": 0,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "конкурс прогнозов",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "сделать несколько",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.59,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 1,
+      "vbr": 0,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "сделать несколько",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус тенниси",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.94,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "бонусы тенниси",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "прогноз матч",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.79,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "c16",
+      "natural_form": "прогнозы матчи",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "промокод бетсити",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.73,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "c17",
+      "natural_form": "промокод бетсити",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "ставка матч",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.94,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "c16",
+      "natural_form": "ставку матч",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "промокод фрибет",
+      "of": 2,
+      "cf": 6,
+      "cov": 3,
+      "gapScore": 3.0,
+      "avg_comp_abs": 2.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 1.35,
+      "ratio": 1.1,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 3,
+      "cluster": "c00",
+      "natural_form": "промокод фрибет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет леон",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.79,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "c15",
+      "natural_form": "фрибет леон",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус винлайн",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.94,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "бонусы winline",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "игрок получить",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.73,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "c04",
+      "natural_form": "игрокам получить",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "код BetBoom",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.91,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 2,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "коды betboom",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "регистрация личный",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.73,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "регистрации личном",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "возможность получить",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.79,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "возможностью получить",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "комиссия вывод",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.59,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 1,
+      "delta_abs": 1,
+      "bookmaker-ratings": 1,
+      "vbr": 0,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "комиссии вывод",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус бетсити",
+      "of": 0,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 3.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.0,
+      "avg_comp_norm": 0.94,
+      "ratio": null,
+      "direction": "absent",
+      "target_abs": 2,
+      "delta_abs": 2,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "c17",
+      "natural_form": "бонусы бетсити",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "программа лояльность",
+      "of": 7,
+      "cf": 9,
+      "cov": 3,
+      "gapScore": 2.7,
+      "avg_comp_abs": 3.0,
+      "our_norm": 4.35,
+      "avg_comp_norm": 1.93,
+      "ratio": 2.2,
+      "direction": "up",
+      "target_abs": 3,
+      "delta_abs": 0,
+      "bookmaker-ratings": 3,
+      "vbr": 1,
+      "metaratings": 5,
+      "cluster": "other",
+      "natural_form": "программа лояльности",
+      "pmiCount": 2,
+      "pmiStars": 1
+    },
+    {
+      "bg": "бонус BetBoom",
+      "of": 10,
+      "cf": 10,
+      "cov": 3,
+      "gapScore": 2.5,
+      "avg_comp_abs": 3.3,
+      "our_norm": 6.21,
+      "avg_comp_norm": 2.39,
+      "ratio": 2.6,
+      "direction": "up",
+      "target_abs": 4,
+      "delta_abs": 0,
+      "bookmaker-ratings": 6,
+      "vbr": 2,
+      "metaratings": 2,
+      "cluster": "c02",
+      "natural_form": "бонус betboom",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус букмекер",
+      "of": 3,
+      "cf": 6,
+      "cov": 2,
+      "gapScore": 2.4000000000000004,
+      "avg_comp_abs": 2.0,
+      "our_norm": 1.86,
+      "avg_comp_norm": 1.2,
+      "ratio": 1.5,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 3,
+      "vbr": 0,
+      "metaratings": 3,
+      "cluster": "other",
+      "natural_form": "бонусы букмекеров",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "внести депозит",
+      "of": 1,
+      "cf": 4,
+      "cov": 3,
+      "gapScore": 2.2857142857142856,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.98,
+      "ratio": 1.6,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "внести депозит",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "ставка рубль",
+      "of": 1,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 2.2857142857142856,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.8,
+      "ratio": 1.3,
+      "direction": "down",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 0,
+      "metaratings": 2,
+      "cluster": "c05",
+      "natural_form": "ставок рублей",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус бонус",
+      "of": 1,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 2.2857142857142856,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.09,
+      "ratio": 1.8,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 0,
+      "vbr": 2,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "бонусы бонусы",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "BetBoom pass",
+      "of": 1,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 2.2857142857142856,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 1.15,
+      "ratio": 1.9,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 2,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "betboom pass",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус рубль",
+      "of": 1,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 2.2857142857142856,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.91,
+      "ratio": 1.5,
+      "direction": "down",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 3,
+      "cluster": "c05",
+      "natural_form": "бонус рублей",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "день рождение",
+      "of": 1,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 2.2857142857142856,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.91,
+      "ratio": 1.5,
+      "direction": "down",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 3,
+      "cluster": "other",
+      "natural_form": "день рождения",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "общий сумма",
+      "of": 1,
+      "cf": 4,
+      "cov": 3,
+      "gapScore": 2.2857142857142856,
+      "avg_comp_abs": 1.3,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.98,
+      "ratio": 1.6,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "общую сумму",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "условие отыгрыш",
+      "of": 2,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 2.272727272727273,
+      "avg_comp_abs": 1.7,
+      "our_norm": 1.24,
+      "avg_comp_norm": 1.2,
+      "ratio": 1.0,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 3,
+      "vbr": 1,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "условия отыгрыша",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "мобильный приложение",
+      "of": 2,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 2.272727272727273,
+      "avg_comp_abs": 1.7,
+      "our_norm": 1.24,
+      "avg_comp_norm": 1.48,
+      "ratio": 1.2,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 3,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "мобильном приложении",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "приветственный бонус",
+      "of": 2,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 2.272727272727273,
+      "avg_comp_abs": 1.7,
+      "our_norm": 1.24,
+      "avg_comp_norm": 1.13,
+      "ratio": 1.1,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 3,
+      "cluster": "other",
+      "natural_form": "приветственный бонус",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "рубль регистрация",
+      "of": 2,
+      "cf": 5,
+      "cov": 2,
+      "gapScore": 2.272727272727273,
+      "avg_comp_abs": 1.7,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.96,
+      "ratio": 1.3,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 0,
+      "metaratings": 4,
+      "cluster": "c03",
+      "natural_form": "рублей регистрацию",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "BetBoom ставка",
+      "of": 2,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 2.272727272727273,
+      "avg_comp_abs": 1.7,
+      "our_norm": 1.24,
+      "avg_comp_norm": 1.16,
+      "ratio": 1.1,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "c09",
+      "natural_form": "betboom ставки",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет депозит",
+      "of": 2,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 2.272727272727273,
+      "avg_comp_abs": 1.7,
+      "our_norm": 1.24,
+      "avg_comp_norm": 1.34,
+      "ratio": 1.1,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 2,
+      "metaratings": 1,
+      "cluster": "c12",
+      "natural_form": "фрибет депозита",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бездепозитный фрибет",
+      "of": 3,
+      "cf": 5,
+      "cov": 3,
+      "gapScore": 1.785714285714286,
+      "avg_comp_abs": 1.7,
+      "our_norm": 1.86,
+      "avg_comp_norm": 1.2,
+      "ratio": 1.6,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 3,
+      "vbr": 1,
+      "metaratings": 1,
+      "cluster": "c21",
+      "natural_form": "бездепозитный фрибет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "чемпионат мир",
+      "of": 3,
+      "cf": 5,
+      "cov": 2,
+      "gapScore": 1.785714285714286,
+      "avg_comp_abs": 1.7,
+      "our_norm": 1.86,
+      "avg_comp_norm": 1.1,
+      "ratio": 1.7,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 4,
+      "cluster": "other",
+      "natural_form": "чемпионат мира",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "рубль ставка",
+      "of": 7,
+      "cf": 7,
+      "cov": 3,
+      "gapScore": 1.75,
+      "avg_comp_abs": 2.3,
+      "our_norm": 4.35,
+      "avg_comp_norm": 1.74,
+      "ratio": 2.5,
+      "direction": "up",
+      "target_abs": 3,
+      "delta_abs": 0,
+      "bookmaker-ratings": 3,
+      "vbr": 2,
+      "metaratings": 2,
+      "cluster": "c05",
+      "natural_form": "рублей ставки",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "сайт букмекер",
+      "of": 2,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 1.5999999999999996,
+      "avg_comp_abs": 1.3,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.91,
+      "ratio": 1.4,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 3,
+      "cluster": "c18",
+      "natural_form": "сайте букмекера",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "фрибет новый",
+      "of": 2,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 1.5999999999999996,
+      "avg_comp_abs": 1.3,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.83,
+      "ratio": 1.5,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 3,
+      "vbr": 0,
+      "metaratings": 1,
+      "cluster": "c11",
+      "natural_form": "фрибет новых",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "новый бонус",
+      "of": 2,
+      "cf": 4,
+      "cov": 3,
+      "gapScore": 1.5999999999999996,
+      "avg_comp_abs": 1.3,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.95,
+      "ratio": 1.3,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "c11",
+      "natural_form": "новые бонусы",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "выполнение условие",
+      "of": 1,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.5,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.79,
+      "ratio": 1.3,
+      "direction": "down",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "выполнения условий",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "установка приложение",
+      "of": 1,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.5,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.73,
+      "ratio": 1.2,
+      "direction": "down",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "установку приложения",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "рейтинг букмекер",
+      "of": 1,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.5,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.79,
+      "ratio": 1.3,
+      "direction": "down",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "рейтинга букмекеров",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "точный прогноз",
+      "of": 1,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.5,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.79,
+      "ratio": 1.3,
+      "direction": "down",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "точные прогнозы",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус балтбет",
+      "of": 1,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.5,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.94,
+      "ratio": 1.5,
+      "direction": "down",
+      "target_abs": 2,
+      "delta_abs": 1,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "бонусы балтбет",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "розыгрыш приз",
+      "of": 1,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.5,
+      "avg_comp_abs": 1.0,
+      "our_norm": 0.62,
+      "avg_comp_norm": 0.73,
+      "ratio": 1.2,
+      "direction": "down",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "розыгрыш призов",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "выполнить условие",
+      "of": 3,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 1.2307692307692304,
+      "avg_comp_abs": 1.3,
+      "our_norm": 1.86,
+      "avg_comp_norm": 1.15,
+      "ratio": 1.6,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "выполнить условия",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "верный прогноз",
+      "of": 3,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 1.2307692307692304,
+      "avg_comp_abs": 1.3,
+      "our_norm": 1.86,
+      "avg_comp_norm": 1.01,
+      "ratio": 1.8,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 3,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "верные прогнозы",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "рубль фрибет",
+      "of": 3,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 1.2307692307692304,
+      "avg_comp_abs": 1.3,
+      "our_norm": 1.86,
+      "avg_comp_norm": 1.01,
+      "ratio": 1.8,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 3,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "c05",
+      "natural_form": "рублей фрибетами",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "вывод средство",
+      "of": 3,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 1.2307692307692304,
+      "avg_comp_abs": 1.3,
+      "our_norm": 1.86,
+      "avg_comp_norm": 0.8,
+      "ratio": 2.3,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 0,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "вывод средств",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "действовать игрок",
+      "of": 2,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.79,
+      "ratio": 1.6,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "c19",
+      "natural_form": "действующих игроков",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "обратиться служба",
+      "of": 2,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.59,
+      "ratio": 2.1,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 0,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "обратитесь службу",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "старый игрок",
+      "of": 2,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.59,
+      "ratio": 2.1,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 0,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "старым игрокам",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "спортивный событие",
+      "of": 2,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.62,
+      "ratio": 2.0,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 0,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "спортивные события",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "условие получение",
+      "of": 2,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.79,
+      "ratio": 1.6,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "условия получения",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "нажать кнопка",
+      "of": 2,
+      "cf": 3,
+      "cov": 3,
+      "gapScore": 1.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.76,
+      "ratio": 1.6,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "нажмите кнопку",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бонус PARI",
+      "of": 2,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.94,
+      "ratio": 1.3,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 2,
+      "metaratings": 0,
+      "cluster": "c07",
+      "natural_form": "бонус pari",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "тип бонус",
+      "of": 2,
+      "cf": 3,
+      "cov": 3,
+      "gapScore": 1.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.76,
+      "ratio": 1.6,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "тип бонуса",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "служба поддержка",
+      "of": 2,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 1.0,
+      "avg_comp_abs": 1.0,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.79,
+      "ratio": 1.6,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 2,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "службу поддержки",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "несколько ставка",
+      "of": 3,
+      "cf": 3,
+      "cov": 2,
+      "gapScore": 0.75,
+      "avg_comp_abs": 1.0,
+      "our_norm": 1.86,
+      "avg_comp_norm": 0.59,
+      "ratio": 3.2,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 0,
+      "metaratings": 2,
+      "cluster": "other",
+      "natural_form": "несколько ставок",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "вид спорт",
+      "of": 7,
+      "cf": 4,
+      "cov": 2,
+      "gapScore": 0.6400000000000001,
+      "avg_comp_abs": 1.3,
+      "our_norm": 4.35,
+      "avg_comp_norm": 1.27,
+      "ratio": 3.4,
+      "direction": "up",
+      "target_abs": 2,
+      "delta_abs": 0,
+      "bookmaker-ratings": 0,
+      "vbr": 3,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "виды спорта",
+      "pmiCount": 1,
+      "pmiStars": 0
+    },
+    {
+      "bg": "мир танк",
+      "of": 2,
+      "cf": 2,
+      "cov": 2,
+      "gapScore": 0.5,
+      "avg_comp_abs": 0.7,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.58,
+      "ratio": 2.2,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "other",
+      "natural_form": "мир танков",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "бездепозитный бонус",
+      "of": 2,
+      "cf": 2,
+      "cov": 2,
+      "gapScore": 0.5,
+      "avg_comp_abs": 0.7,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.55,
+      "ratio": 2.3,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 0,
+      "vbr": 1,
+      "metaratings": 1,
+      "cluster": "c21",
+      "natural_form": "бездепозитные бонусы",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "BetBoom предлагать",
+      "of": 2,
+      "cf": 2,
+      "cov": 2,
+      "gapScore": 0.5,
+      "avg_comp_abs": 0.7,
+      "our_norm": 1.24,
+      "avg_comp_norm": 0.4,
+      "ratio": 3.1,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 0,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "betboom предлагает",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "выполнение задание",
+      "of": 5,
+      "cf": 3,
+      "cov": 3,
+      "gapScore": 0.4999999999999999,
+      "avg_comp_abs": 1.0,
+      "our_norm": 3.1,
+      "avg_comp_norm": 0.76,
+      "ratio": 4.1,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 1,
+      "cluster": "other",
+      "natural_form": "выполнение заданий",
+      "pmiCount": 0,
+      "pmiStars": 0
+    },
+    {
+      "bg": "условие акция",
+      "of": 4,
+      "cf": 2,
+      "cov": 2,
+      "gapScore": 0.2857142857142858,
+      "avg_comp_abs": 0.7,
+      "our_norm": 2.48,
+      "avg_comp_norm": 0.58,
+      "ratio": 4.3,
+      "direction": "up",
+      "target_abs": 1,
+      "delta_abs": 0,
+      "bookmaker-ratings": 1,
+      "vbr": 1,
+      "metaratings": 0,
+      "cluster": "c20",
+      "natural_form": "условия акции",
+      "pmiCount": 0,
+      "pmiStars": 0
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c00",
+      "title": "промокод",
+      "size": 4
+    },
+    {
+      "id": "c01",
+      "title": "первый",
+      "size": 3
+    },
+    {
+      "id": "c02",
+      "title": "BetBoom",
+      "size": 4
+    },
+    {
+      "id": "c03",
+      "title": "регистрация",
+      "size": 6
+    },
+    {
+      "id": "c04",
+      "title": "получить",
+      "size": 3
+    },
+    {
+      "id": "c05",
+      "title": "рубль",
+      "size": 6
+    },
+    {
+      "id": "c06",
+      "title": "фрибет",
+      "size": 2
+    },
+    {
+      "id": "c07",
+      "title": "PARI",
+      "size": 4
+    },
+    {
+      "id": "c08",
+      "title": "лига",
+      "size": 2
+    },
+    {
+      "id": "c09",
+      "title": "ставка",
+      "size": 3
+    },
+    {
+      "id": "c10",
+      "title": "активировать",
+      "size": 2
+    },
+    {
+      "id": "c11",
+      "title": "новый",
+      "size": 3
+    },
+    {
+      "id": "c12",
+      "title": "депозит",
+      "size": 2
+    },
+    {
+      "id": "c13",
+      "title": "фонбет",
+      "size": 2
+    },
+    {
+      "id": "c14",
+      "title": "мелбет",
+      "size": 2
+    },
+    {
+      "id": "c15",
+      "title": "леон",
+      "size": 2
+    },
+    {
+      "id": "c16",
+      "title": "матч",
+      "size": 2
+    },
+    {
+      "id": "c17",
+      "title": "бетсити",
+      "size": 2
+    },
+    {
+      "id": "c18",
+      "title": "сайт",
+      "size": 2
+    },
+    {
+      "id": "c19",
+      "title": "действовать",
+      "size": 2
+    },
+    {
+      "id": "c20",
+      "title": "акция",
+      "size": 2
+    },
+    {
+      "id": "c21",
+      "title": "бездепозитный",
+      "size": 2
+    },
+    {
+      "id": "other",
+      "title": "одиночки и общие",
+      "size": 62
+    }
+  ],
+  "contexts": {
+    "промокод BetBoom": {
+      "legalbet": [
+        "Актуальные промокоды Бетбум на фрибеты собраны здесь."
+      ],
+      "bookmaker-ratings": [
+        "Промокод BetBoom на фрибет обычно предоставляется игрокам компании только за участие в срочных акциях.",
+        "Промокоды Лига Ставок Фонбет промокод Промокоды Pari Бонус коды Леон Промокоды BetBoom Промокоды Мелбет Промокоды Марафон Промокоды Зенит Промокоды Винлайн Промокоды Бет-М.\nПопулярные виды бонусов."
+      ],
+      "vbr": [
+        "Выберу Спорт — Легальные бк России — BetBoom — Промокоды BetBoom.",
+        "Промокод BetBoom.",
+        "Промокод BetBoom — уникальная возможность получить фрибет или бонус за регистрацию в легальной букмекерской конторе.",
+        "Актуальный промокод BetBoom на сегодня — даёт фрибеты до 10000 рублей новым игрокам, чтобы начать игру с бонусами.",
+        "Что такое промокод BetBoom и как он работает."
+      ],
+      "metaratings": [
+        "Промокод Бетбум — это кодовое слово META10 на 5 фрибетов до 10 000 рублей, его могут забрать новые игроки за первый депозит и ставки.",
+        "Забрать 5 фрибетов на 10 000 ₽\n🎁 Промокод БетБум 10000 ₽.",
+        "Промокод BetBoom: фрибет 10000 рублей новым игрокам\nподробнее.",
+        "Что такое промокод в BetBoom?",
+        "⭐ Промокоды BetBoom — это уникальные комбинации из букв и цифр, которые дают игроку бонус."
+      ]
+    },
+    "первый депозит": {
+      "legalbet": [
+        "Условия акции не ограничивают размер первого депозита."
+      ],
+      "bookmaker-ratings": [
+        "Игрокам нужно пройти регистрацию и верифицировать аккаунт, после чего совершить первый депозит на сумму от 100 рублей и выполнить отыгрыш.",
+        "Бонус за первый депозит очень помог стартовать.",
+        "Подтвердите личность после регистрации, внесите первый депозит, делайте ставки и забирайте фрибеты.",
+        "Фрибеты букмекеров Промокоды букмекеров Бонусы на первый депозит Акции букмекерских контор Фрибеты за регистрацию Фрибет без депозита Фрибет без отыгрыша."
+      ],
+      "vbr": [
+        "Коды дают фрибеты, бонусы за первый депозит или участвуют в акциях."
+      ],
+      "metaratings": [
+        "Промокод Бетбум — это кодовое слово META10 на 5 фрибетов до 10 000 рублей, его могут забрать новые игроки за первый депозит и ставки.",
+        "Промокод Pari: бонус 20000 рублей за первый депозит.",
+        "Промокод Pari: фрибет 1337 рублей за первый депозит.",
+        "Фрибет в Лиге Ставок: два бонуса до 7777 рублей на первый депозит.",
+        "Промокод Мелбет: фрибет до 30000 рублей за первый депозит."
+      ]
+    },
+    "новый игрок": {
+      "legalbet": [
+        "Эксклюзивные фрибеты новым игрокам.",
+        "Фрибет BetBoom: до 10000 рублей новым игрокам по промокоду\n#эксклюзив\n#по промокоду.",
+        "Бонус BetBoom: до 10000 рублей по промокоду новым игрокам.",
+        "Все фрибеты можно разделить по статусу клиента:\nФрибеты для новых игроков — предоставляются как бонус за регистрацию и дают возможность сделать первую ставку за счёт букмекера."
+      ],
+      "bookmaker-ratings": [
+        "Фрибет Бетбум 10 000 Р для старых и новых игроков на июнь 2026.",
+        "Обновлено: Вчера, 10:18\n🎁 Фрибет новым игрокам.",
+        "Новым игрокам 16.",
+        "Фрибеты 10 000 ₽ Фрибет БК «BetBoom»: до 10 000 рублей за приглашение новых игроков.",
+        "Фрибеты 10 000 ₽ Промокод на фрибет BetBoom: до 10 000 рублей новым игрокам."
+      ],
+      "vbr": [
+        "Актуальный промокод BetBoom на сегодня — даёт фрибеты до 10000 рублей новым игрокам, чтобы начать игру с бонусами.",
+        "Промокоды BetBoom бывают 2 типов: для новых игроков (например, на 10000₽) и персональные, которые букмекер отправляет действующим клиентам, например, ко дню рождения."
+      ],
+      "metaratings": [
+        "Промокод Бетбум — это кодовое слово META10 на 5 фрибетов до 10 000 рублей, его могут забрать новые игроки за первый депозит и ставки.",
+        "Промокод BetBoom: фрибет 10000 рублей новым игрокам\nподробнее.",
+        "OLIMPBET: гарантированный фрибет до 15000 ₽ для новых игроков.",
+        "Фрибеты до 10000 ₽ в Winline — 10 бонусов по 1000 ₽ для новых игроков\nподробнее »\n85594 98%.",
+        "Прямо сейчас действуют эксклюзивный промокод на фрибет Бет Бум — 10 000 рублей новым игрокам."
+      ]
+    },
+    "фрибет BetBoom": {
+      "legalbet": [
+        "Мы собрали 14 фрибетов БК Бетбум на июнь 2026, включая эксклюзивные предложения от Legalbet.",
+        "Наша команда вручную проверяет и обновляет информацию, чтобы вы могли легко сравнить условия и выбрать лучший фрибет Betboom на сегодня.",
+        "Лучшие фрибеты Бетбум по версии Legalbet.",
+        "Фрибет BetBoom: до 2000000 рублей и призы за участие в мини-игре\n#розыгрыш\n#киберспорт.",
+        "Фрибет BetBoom: до 5000000 и призы в розыгрыше за верные прогнозы на ЧМ-2026 и ставки\n#чм."
+      ],
+      "bookmaker-ratings": [
+        "Фрибет Бетбум 10 000 Р для старых и новых игроков на июнь 2026.",
+        "Фрибеты 10 000 ₽ Фрибет БК «BetBoom»: до 10 000 рублей за приглашение новых игроков.",
+        "Фрибеты 2 000 000 ₽ «Улётный фрибет» от BetBoom: розыгрыш фрибетов до 2 000 000 ₽ и призов за участие в мини-игре.",
+        "Фрибеты 100 000 ₽ Фрибеты BetBoom: до 100 000 ₽ за ставки на «Система 80/80+», «Бой 1/2» и «Линии 1/2» в разделе «Спорт 24/7».",
+        "Фрибеты 50 000 ₽ Фрибеты BetBoom: до 50 000 ₽ за ставки на «Экспресс 36», «Экспресс 37» и «Экспресс 38» в разделе «Спорт 24/7»."
+      ],
+      "vbr": [
+        "Фрибет BetBoom: до 10000 рублей новым клиентам за первые ставки.",
+        "Фрибет BetBoom: до 15 000 рублей за точные прогнозы на матчи сборной России по футболу.",
+        "Фрибет BetBoom: до 100000 ₽ за ставки на матчи BetBoom Team в PGL Masters.",
+        "Фрибет BetBoom: до 199800 рублей за умножение фрибета с коэффициентом до 9,99.",
+        "Фрибеты BetBoom: до 17 500 рублей за ставки на IEM Cologne Major 2026."
+      ],
+      "metaratings": [
+        "Фрибет в BetBoom: 6000 рублей в ППС\nподробнее Получить Фрибет\n#Без отыгрыша.",
+        "Промокод на фрибет БК Бетбум\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете.",
+        "❓ Есть ли промокоды на фрибеты BetBoom в этом месяце?"
+      ]
+    },
+    "фрибет фрибет": {
+      "legalbet": [
+        "Фрибеты: Все фрибеты."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 10 000 ₽ Фрибет БК «BetBoom»: до 10 000 рублей за приглашение новых игроков.",
+        "Фрибеты 15 000 ₽ Фрибеты и ценные призы за верные прогнозы на матчи сборной России по футболу от БК BetBoom.",
+        "Фрибеты 100 000 ₽ Фрибеты BetBoom: до 100 000 ₽ за ставки на «Система 80/80+», «Бой 1/2» и «Линии 1/2» в разделе «Спорт 24/7».",
+        "Фрибеты 50 000 ₽ Фрибеты BetBoom: до 50 000 ₽ за ставки на «Экспресс 36», «Экспресс 37» и «Экспресс 38» в разделе «Спорт 24/7».",
+        "Фрибеты 200 000 ₽ Фрибеты BetBoom: до 200 000 рублей за ставки на киберспорт."
+      ],
+      "vbr": [
+        "Фрибеты Фрибет в Winline Фрибет в Фонбет Фрибет в Лига Ставок Фрибеты в PARI Фрибет в BetBoom Фрибет в Мелбет Фрибет в Бетсити Фрибет в Леон Фрибет в Балтбет Фрибет в Olimpbet Фрибет в Марафон Фрибет в Тенниси Фрибеты за регистрацию Фрибеты без депозита."
+      ]
+    },
+    "бета бум": {
+      "legalbet": [
+        "Фрибеты Бет Бум до 15 000₽ для новых и старых пользователей - июнь 2026."
+      ],
+      "bookmaker-ratings": [
+        "Промокод «Бет Бум» на фрибет и другие бонусы компании доступны только для одноразового использования.",
+        "Фрибеты 1000 ₽ Промокод Бет Бум на бездепозитный фрибет: 1000 рублей новым игрокам - RBMAX."
+      ],
+      "vbr": [
+        "Промокод Бет Бум активирует серию фрибетов на общую сумму 10000 руб. за первое пополнение игрового счета и игру в БК."
+      ],
+      "metaratings": [
+        "Промокоды Бет Бум на сегодня ИЮНЬ 2026\n1 действующий промокод , обновлено: 03.06.2026.",
+        "Промокоды Бет Бум позволяют игрокам получить повышенный бонус, принять участие в эксклюзивной акции, увеличить коэффициенты и многое другое.",
+        "Актуальные промокоды Бет Бум на фрибет.",
+        "Какие бонус-коды можно найти в Бет Бум?",
+        "Прямо сейчас действуют эксклюзивный промокод на фрибет Бет Бум — 10 000 рублей новым игрокам."
+      ]
+    },
+    "получить фрибет": {
+      "legalbet": [
+        "Получить фрибет.",
+        "❓ Как получить фрибет в БК БетБум не внося депозит?",
+        "Например, можно получить фрибет до 10 000 рублей за регистрацию и кешбэк в виде бесплатного пари за активность."
+      ],
+      "bookmaker-ratings": [
+        "По состоянию на 2026 год в БК «БетБум» у игроков не очень много возможностей получить фрибет.",
+        "Получить\n🎁 Фрибеты на киберспорт.",
+        "Как получить фрибет БетБум новому игроку?",
+        "Этап 1: Заключите пари на 1000 ₽. получите фрибет 1000 ₽.",
+        "Этап 4: Заключите пари на 10 000 ₽. получите фрибет 1500 ₽."
+      ],
+      "vbr": [
+        "Промокод BetBoom — уникальная возможность получить фрибет или бонус за регистрацию в легальной букмекерской конторе.",
+        "BetBoom регулярно проводит акции, позволяющие получить фрибеты, бонусы без депозита и другие поощрения.",
+        "Например, при использовании промокода на футбол игрок может получить фрибет за ставку на матч РПЛ или Лиги чемпионов.",
+        "BetBoom промокоды — способ получить фрибеты, бонусы за регистрацию или участие в акциях."
+      ],
+      "metaratings": [
+        "BetBoom: умножение фрибет-баланса в мобильном приложении\nдо 31 декабря подробнее Получить Фрибет\n#Акции.",
+        "Фрибет в BetBoom: 6000 рублей в ППС\nподробнее Получить Фрибет\n#Без отыгрыша.",
+        "Такой промокод действует только один раз, то есть каждый участник может получить только по одному фрибету.",
+        "Получил фрибет на 10к за купон в акции с пальбой по курице, был уверен, что ничего не светит, даже забыл, что купоны навыбивал, а оказалось вот так.",
+        "✔️ Активируй промокод META10 при регистрации и получи фрибет 10000 рублей."
+      ]
+    },
+    "личный кабинет": {
+      "bookmaker-ratings": [
+        "Войти в личный кабинет и нажать кнопку «Вывести».",
+        "Зайдите в личный кабинет и нажмите «Вывод средств»."
+      ],
+      "vbr": [
+        "Промокод BetBoom — специальная комбинация символов, которую игрок вводит при регистрации или в личном кабинете, чтобы активировать бонус.",
+        "Уже зарегистрированные пользователи активируют коды в разделе «Акции и бонусы» личного кабинета.",
+        "Активировать код для действующих игроков можно в личном кабинете после авторизации:\nВойти в профиль.",
+        "Ввести код можно при регистрации или в разделе «Акции и бонусы» личного кабинета."
+      ],
+      "metaratings": [
+        "Их нужно активировать во время регистрации или в личном кабинете после авторизации.",
+        "Он не сработает, если вы будете вводить его после в личном кабинете.",
+        "Перейдите в личный кабинет Далее прочитайте, какие условия у букмекера: нужно ли вносить депозит или заключать пари на специальные события.",
+        "Промокод на фрибет БК Бетбум\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете.",
+        "Это можно сделать во время регистрации или в личном кабинете, если клиент действующий."
+      ]
+    },
+    "BetBoom промокод": {
+      "bookmaker-ratings": [
+        "Акции Розыгрыш от БК BetBoom: 100 промокодов на 10 000 голды в «Мире Танков» за ставку.",
+        "Промокоды Лига Ставок Фонбет промокод Промокоды Pari Бонус коды Леон Промокоды BetBoom Промокоды Мелбет Промокоды Марафон Промокоды Зенит Промокоды Винлайн Промокоды Бет-М.\nПопулярные виды бонусов."
+      ],
+      "vbr": [
+        "Выберу Спорт — Легальные бк России — BetBoom — Промокоды BetBoom.",
+        "Розыгрыш BetBoom: 100 промокодов на 10 000 голды в «Мире Танков» за одиночную ставку от 1 000 ₽.",
+        "Бонусы и акции BetBoom по промокоду.",
+        "BetBoom промокод без условий отыгрыша — редкость.",
+        "BetBoom промокод на киберспорт используют в акциях типа BetBoom Pass: пользователь ставит на CS2, Valorant или Dota 2 и зарабатывает фрибеты и скины."
+      ],
+      "metaratings": [
+        "BetBoom Промокоды."
+      ]
+    },
+    "ввести промокод": {
+      "bookmaker-ratings": [
+        "Букмекерская контора предлагает новым клиентам ввести промокод при регистрации для получения бонуса в размере 5 фрибетов: 1000 ₽, 1000 ₽, 1500 ₽, 1500 ₽ и 5000 ₽ ."
+      ],
+      "vbr": [
+        "Как ввести промокод BetBoom.",
+        "Как ввести промокод BetBoom на сайте:\nПерейти на сайт betboom.ru.",
+        "Ввести промокод BetBoom в приложении и получить бонусы после выполнения условий БК.",
+        "Ввести промокод вручную или скопировать без пробелов на Выберу Спорт."
+      ],
+      "metaratings": [
+        "Куда ввести промокод при регистрации БК Бетбум?",
+        "Новые игроки могут ввести промокод во время регистрации в анкете.",
+        "Ввести промокод в BetBoom.",
+        "Промокод на фрибет БК Бетбум\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете."
+      ]
+    },
+    "промокод бета": {
+      "bookmaker-ratings": [
+        "Промокод «Бет Бум» на фрибет и другие бонусы компании доступны только для одноразового использования.",
+        "Фрибеты 1000 ₽ Промокод Бет Бум на бездепозитный фрибет: 1000 рублей новым игрокам - RBMAX."
+      ],
+      "vbr": [
+        "Промокод Бет Бум активирует серию фрибетов на общую сумму 10000 руб. за первое пополнение игрового счета и игру в БК."
+      ],
+      "metaratings": [
+        "Промокоды Бет Бум на сегодня ИЮНЬ 2026\n1 действующий промокод , обновлено: 03.06.2026.",
+        "Промокоды Бет Бум позволяют игрокам получить повышенный бонус, принять участие в эксклюзивной акции, увеличить коэффициенты и многое другое.",
+        "Актуальные промокоды Бет Бум на фрибет.",
+        "Актуальные промокоды Бет Бум готовит для всех своих клиентов.",
+        "❓ Сколько действует промокод 10 000 от Бет Бум?"
+      ]
+    },
+    "получить бонус": {
+      "legalbet": [
+        "Получить бонус."
+      ],
+      "bookmaker-ratings": [
+        "Получить бонус.",
+        "Я даже получил бонус на деп первый ."
+      ],
+      "vbr": [
+        "Ввести промокод BetBoom в приложении и получить бонусы после выполнения условий БК.",
+        "После активации необходимо выполнить условия (депозит, ставки) — и получить бонус."
+      ],
+      "metaratings": [
+        "BetBoom повышает приветственный бонус в клубах до 10000 рублей\nподробнее Получить бонус.",
+        "Получить бонус META6\n#Бездепозитные подробнее »\n#За депозит подробнее ».",
+        "Фонбет: фрибеты до 200000 ₽ за ставки на спортивные симуляторы\n853 100% Получить бонус.",
+        "Как правило, полученный бонус отыгрывают тоже на смартфонах или планшетах.",
+        "Полученный бонус нужно отыгрывать по установленным правилам: сумму бета, минимальный коэффициент, тип ставки, сроки отыгрыша."
+      ]
+    },
+    "лига ставка": {
+      "legalbet": [
+        "Бонус Лиги Ставок: розыгрыш 5000000 рублей фрибетами за верные прогнозы на ЧМ по футболу.",
+        "Бонус Лиги Ставок: розыгрыш 200000 рублей фрибетами за ставки на шорт-хоккей\n#хоккей.",
+        "Бонус Лиги Ставок: 2500 рублей фрибетом за ставку на IEM Cologne Major 2026 по промокоду."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты Лига Ставок Фрибеты Фонбет Фрибеты Леон Фрибеты BetBoom Фрибеты Pari Фрибеты Мелбет Фрибеты Балтбет Фрибеты Марафон Бет Фрибеты Беттери Фрибеты Зенит.",
+        "Промокоды Лига Ставок Фонбет промокод Промокоды Pari Бонус коды Леон Промокоды BetBoom Промокоды Мелбет Промокоды Марафон Промокоды Зенит Промокоды Винлайн Промокоды Бет-М.\nПопулярные виды бонусов.",
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "Бонусы Лига Ставок.",
+        "Букмекеры Winline Фонбет Лига Ставок PARI BetBoom Мелбет Бетсити LEON Балтбет Olimpbet Марафон Тенниси Букмекеры на киберспорт Рейтинг букмекеров.",
+        "Фрибеты Фрибет в Winline Фрибет в Фонбет Фрибет в Лига Ставок Фрибеты в PARI Фрибет в BetBoom Фрибет в Мелбет Фрибет в Бетсити Фрибет в Леон Фрибет в Балтбет Фрибет в Olimpbet Фрибет в Марафон Фрибет в Тенниси Фрибеты за регистрацию Фрибеты без депозита.",
+        "Промокоды Промокод Winline Промокоды Фонбет Промокод Лига Ставок Промокод PARI Промокод BetBoom Промокоды Мелбет Промокоды Бетсити Промокод LEON Промокод Балтбет Промокоды Olimpbet Промокод Марафон Промокод Тенниси.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ],
+      "metaratings": [
+        "Фрибет в Лиге Ставок: два бонуса до 7777 рублей на первый депозит.",
+        "Открыть промокод BONUS5K.\nФрибет в Лиге Ставок: 30000 рублей за регистрацию\nподробнее Открыть промокод.",
+        "Pari, Мелбет, Марафон, Лига Ставок, Балтбет, Зенит, Фонбет, Олимпбет, BetBoom, Бет-М, Леон, Tennisi, Винлайн, Astrabet, Paribet, Melbet.com, GG Bet, БЕТСИТИ, Bettery, Bwin.ru (ЦУПИС), 1хСтавка, 888, Pin-Up.ru, GGbet, Париматч, ВулканБет, Столото, Poolbet, Bet365, Бинго Бум, Ivanbet,…"
+      ]
+    },
+    "бонус первый": {
+      "bookmaker-ratings": [
+        "Бонус за первый депозит очень помог стартовать.",
+        "Хотите узнавать о новых бонусах первым?",
+        "Фрибеты букмекеров Промокоды букмекеров Бонусы на первый депозит Акции букмекерских контор Фрибеты за регистрацию Фрибет без депозита Фрибет без отыгрыша."
+      ],
+      "vbr": [
+        "Коды дают фрибеты, бонусы за первый депозит или участвуют в акциях."
+      ],
+      "metaratings": [
+        "Бывает, что БК предлагает игрокам получить повышенный бонус на первый депозит.",
+        "Такие комбинации приносят повышенный бонус на первый депозит, допускают к эксклюзивным акциям компании.",
+        "У букмекерской конторы есть постоянное предложение для новых игроков — приветственный бонус на первый депозит."
+      ]
+    },
+    "розыгрыш BetBoom": {
+      "bookmaker-ratings": [
+        "Фрибеты 5 000 000 ₽ Розыгрыш BetBoom: путешествие в страну чемпиона и ценные призы за ставки и прогнозы на ЧМ-2026.",
+        "Акции Розыгрыш от БК BetBoom: 100 промокодов на 10 000 голды в «Мире Танков» за ставку.",
+        "Похожие розыгрыши у «БетБум» были и на более весомые суммы – например, 1 000 000 рублей фрибетами для новых игроков.",
+        "Фрибеты Розыгрыш от BetBoom: 1 000 000 рублей в виде фрибетов за участие в квизе.",
+        "Фрибеты 1000 ₽ Розыгрыш от BetBoom: фрибет 1000 рублей к Дню букмекера."
+      ],
+      "vbr": [
+        "Розыгрыш BetBoom: 100 промокодов на 10 000 голды в «Мире Танков» за одиночную ставку от 1 000 ₽."
+      ]
+    },
+    "давать фрибет": {
+      "bookmaker-ratings": [
+        "Когда БетБум дает фрибет?",
+        "Почему БетБум не дает фрибет?"
+      ],
+      "vbr": [
+        "Актуальный промокод BetBoom на сегодня — даёт фрибеты до 10000 рублей новым игрокам, чтобы начать игру с бонусами.",
+        "Коды дают фрибеты, бонусы за первый депозит или участвуют в акциях.",
+        "Актуальный промокод BetBoom на сегодня — даёт до 10000₽ фрибетами за регистрацию и активность."
+      ],
+      "metaratings": [
+        "⭐ Самый выгодный промокод — это тот, который дает фрибет 10 000 рублей.",
+        "Ответов : 1\n🔥 Эксклюзивный промокод META10 дает фрибет 10 000 рублей."
+      ]
+    },
+    "фрибет рубль": {
+      "legalbet": [
+        "Уже зарегистрированным пользователям стоит обратить внимание на другие акции: программу лояльности или фрибеты до 10 000 рублей за приглашённых друзей .",
+        "Фрибеты до 10000 рублей.",
+        "Бонус BetBoom: призы и фрибеты до 2000000 рублей за участие в мини-игре.",
+        "Бонус BetBoom: розыгрыш фрибетов до 17500 рублей за ставки на Blast Slam VII по Dota 2.",
+        "Бонус BetBoom: розыгрыш фрибетов до 200000 рублей за ставки на киберспорт."
+      ],
+      "bookmaker-ratings": [
+        "Ниже представлены полные условия отыгрыша фрибета до 10 000 рублей от « БетБум ».",
+        "Таким образом, для получения фрибетов на 10 000 рублей нужно в течение семи дней заключить пари на сумму не менее 68 500 рублей.",
+        "Зарегистрируйтесь в БК BetBoom и получите фрибеты до 10 000 рублей.",
+        "💵 Фрибеты на 10 000 рублей.",
+        "Фрибеты 1000 ₽ Розыгрыш от BetBoom: фрибет 1000 рублей к Дню букмекера."
+      ],
+      "vbr": [
+        "Фрибет до 10 000 рублей за приглашение друзей и выполнение порога ставок от BetBoom.",
+        "Актуальный промокод BetBoom на сегодня — даёт фрибеты до 10000 рублей новым игрокам, чтобы начать игру с бонусами."
+      ],
+      "metaratings": [
+        "Промокод Бетбум — это кодовое слово META10 на 5 фрибетов до 10 000 рублей, его могут забрать новые игроки за первый депозит и ставки.",
+        "Промокод BetBoom: фрибет 10000 рублей новым игрокам\nподробнее.",
+        "Промокод БЕТСИТИ: фрибет на 2000 рублей за ставку\nдо 31 декабря подробнее.",
+        "Промокод Pari: фрибет 1337 рублей за первый депозит.",
+        "Промокод Мелбет: фрибет до 30000 рублей за первый депозит."
+      ]
+    },
+    "бесплатный ставка": {
+      "legalbet": [
+        "Бесплатные ставки — отличный способ попробовать игру без риска для банкролла, но важно грамотно подходить к их выбору и использованию.",
+        "Контора предоставляет игроку бесплатную ставку, поэтому ему не требуется использовать собственные средства.",
+        "Более простой вариант: БК выдаёт бесплатную ставку за квалификационное пари.",
+        "На момент написания материала у букмекера BetBoom нет бездепозитных бесплатных ставок."
+      ],
+      "bookmaker-ratings": [
+        "Что такое БетБум-фрибет, какие бонусные предложения доступны клиентам компании, особенности бесплатных ставок BetBoom в 2026 году – разбор «Рейтинга Букмекеров».",
+        "Фрибеты 15 000 ₽ Промокод Фонбет на бесплатную ставку для новых игроков.",
+        "💰 Фрибет БетБум – это бесплатная ставка без вложений, которую можно получить от букмекера за соблюдение определенных условий на сумму от 1000 до 5000 рублей, с возможностью получить ставку без риска и реально вывести выигрыш.",
+        "Рассмотренные виды бесплатных ставок вы сможете увидеть в БК «БетБум», а информацию о классификации фрибетов можно прочитать в специальном материале «РБ».",
+        "Недавно «БетБум» раздавал фрибеты за ставки на CS:GO, устраивал хоккейные и футбольные турниры с розыгрышем бесплатных ставок."
+      ],
+      "vbr": [
+        "Для постоянных игроков доступны персональные промо-акции с розыгрышами бесплатных ставок."
+      ],
+      "metaratings": [
+        "Промокод на фрибет БК Бетбум\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете.",
+        "За депозит, Большие, 1000, Сегодня, Без регистрации, За регистрацию без депозита, Без паспорта, Безусловные, Лучшие, 50000, Экспрессы, За ставку на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Без отыгрыша, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Бездепозитные, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 1 Большие 0 1000 0 Сегодня 0 Без регистра…"
+      ]
+    },
+    "BetBoom фрибет": {
+      "legalbet": [
+        "Сравнение фрибетов Бетбум с фрибетами других букмекеров.",
+        "Актуальные промокоды Бетбум на фрибеты собраны здесь."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 17 500 ₽ Режим «Арены» в BetBoom – фрибеты от 300 до 17 500 ₽ за выигрышные ставки.",
+        "Промокод BetBoom на фрибет обычно предоставляется игрокам компании только за участие в срочных акциях.",
+        "Фрибеты 1000 ₽ Розыгрыш от BetBoom: фрибет 1000 рублей к Дню букмекера.",
+        "Фрибеты Лига Ставок Фрибеты Фонбет Фрибеты Леон Фрибеты BetBoom Фрибеты Pari Фрибеты Мелбет Фрибеты Балтбет Фрибеты Марафон Бет Фрибеты Беттери Фрибеты Зенит."
+      ],
+      "vbr": [
+        "Промокод BetBoom на фрибет поможет активировать текущие предложения и начать игру с дополнительными преимуществами.",
+        "Новые промокоды BetBoom на фрибет в официальных источниках помогут не пропустить выгодное предложение и начать игру с бонусом уже сегодня.",
+        "Фрибеты Фрибет в Winline Фрибет в Фонбет Фрибет в Лига Ставок Фрибеты в PARI Фрибет в BetBoom Фрибет в Мелбет Фрибет в Бетсити Фрибет в Леон Фрибет в Балтбет Фрибет в Olimpbet Фрибет в Марафон Фрибет в Тенниси Фрибеты за регистрацию Фрибеты без депозита."
+      ],
+      "metaratings": [
+        "Промокод BetBoom: фрибет 10000 рублей новым игрокам\nподробнее.",
+        "Промокод на фрибет БК Бетбум\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете.",
+        "Подробнее о промокоде БетБум на фрибет."
+      ]
+    },
+    "фрибет бонус": {
+      "bookmaker-ratings": [
+        "Промокод «Бет Бум» на фрибет и другие бонусы компании доступны только для одноразового использования."
+      ],
+      "vbr": [
+        "Промокод BetBoom — уникальная возможность получить фрибет или бонус за регистрацию в легальной букмекерской конторе.",
+        "Коды дают фрибеты, бонусы за первый депозит или участвуют в акциях.",
+        "BetBoom регулярно проводит акции, позволяющие получить фрибеты, бонусы без депозита и другие поощрения.",
+        "В зависимости от события букмекер предлагает фрибеты, бонусы на экспрессы и участие в акциях с розыгрышами призов.",
+        "BetBoom промокоды — способ получить фрибеты, бонусы за регистрацию или участие в акциях."
+      ]
+    },
+    "сумма рубль": {
+      "bookmaker-ratings": [
+        "Игрокам нужно пройти регистрацию и верифицировать аккаунт, после чего совершить первый депозит на сумму от 100 рублей и выполнить отыгрыш.",
+        "Сразу после выполнения условий бетторам будут поочередно доступны 5 фрибетов на общую сумму 10 000 рублей.",
+        "💰 Фрибет БетБум – это бесплатная ставка без вложений, которую можно получить от букмекера за соблюдение определенных условий на сумму от 1000 до 5000 рублей, с возможностью получить ставку без риска и реально вывести выигрыш.",
+        "Таким образом, для получения фрибетов на 10 000 рублей нужно в течение семи дней заключить пари на сумму не менее 68 500 рублей.",
+        "Главное преимущество фрибета БетБум за регистрацию заключается в том, что фрибетов сразу 5 и их общая сумма – 10 000 рублей."
+      ],
+      "metaratings": [
+        "Сделать одну или несколько ставок на общую сумму от 1000 рублей с коэффициентом от 1.30 для спорта и киберспорта."
+      ]
+    },
+    "регистрация депозит": {
+      "bookmaker-ratings": [
+        "Бетторам доступно приветственное предложение, в рамках которого можно получить до 10 000 рублей для бесплатной ставки за регистрацию, депозит и ставки .",
+        "Фрибет за регистрацию без депозита."
+      ],
+      "vbr": [
+        "Регистрация без депозита 15000 ₽ Забрать.",
+        "Регистрация и депозит от 1000 ₽ 10000 ₽ Забрать\n3 бонуса."
+      ],
+      "metaratings": [
+        "За депозит, Большие, 1000, Сегодня, Без регистрации, За регистрацию без депозита, Без паспорта, Безусловные, Лучшие, 50000, Экспрессы, За ставку на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Без отыгрыша, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Бездепозитные, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 1 Большие 0 1000 0 Сегодня 0 Без регистрации 0 За регистрацию без депозита 0 Б…"
+      ]
+    },
+    "рубль новый": {
+      "legalbet": [
+        "Фрибет BetBoom: до 10000 рублей новым игрокам по промокоду\n#эксклюзив\n#по промокоду."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 10 000 ₽ Промокод на фрибет BetBoom: до 10 000 рублей новым игрокам.",
+        "Фрибеты 3000 ₽ Фрибет без депозита от «Балтбет»: до 3000 рублей для новых игроков.",
+        "Фрибеты 1500 ₽ Бездепозитный фрибет от «Бетсити»: до 1500 рублей новым игрокам.",
+        "Фрибеты 1000 ₽ Промокод Бет Бум на бездепозитный фрибет: 1000 рублей новым игрокам - RBMAX."
+      ],
+      "vbr": [
+        "Фрибет BetBoom: до 10000 рублей новым клиентам за первые ставки.",
+        "Актуальный промокод BetBoom на сегодня — даёт фрибеты до 10000 рублей новым игрокам, чтобы начать игру с бонусами."
+      ],
+      "metaratings": [
+        "Промокод BetBoom: фрибет 10000 рублей новым игрокам\nподробнее.",
+        "Прямо сейчас действуют эксклюзивный промокод на фрибет Бет Бум — 10 000 рублей новым игрокам."
+      ]
+    },
+    "активировать промокод": {
+      "legalbet": [
+        "После этого активируйте промокод LEGALBET , прописав его в строку «У меня есть промокод»."
+      ],
+      "bookmaker-ratings": [
+        "Активировать промокод\n🎮 Выполняй задания в BetBoom Pass — забирай скины и фрибеты\n🚀 Программа лояльности с кэшбэком до 20% на постоянной основе."
+      ],
+      "metaratings": [
+        "Активируйте только промокоды, полученные из официальных источников.",
+        "Активировать промокод в БетБум.",
+        "Активировать промокод в BetBoom.",
+        "Бывает, что активировать промокод можно только через приложение BetBoom.",
+        "❓ Как активировать промокод в БетБум?"
+      ]
+    },
+    "BetBoom рубль": {
+      "legalbet": [
+        "Фрибет BetBoom: до 2000000 рублей и призы за участие в мини-игре\n#розыгрыш\n#киберспорт.",
+        "Фрибет BetBoom: до 200000 рублей за ставки на спорт\n#фрибет.",
+        "Фрибет BetBoom: до 17500 рублей в розыгрыше за ставки на Blast Slam VII по Dota 2.",
+        "Фрибет BetBoom: до 10000 рублей новым игрокам по промокоду\n#эксклюзив\n#по промокоду.",
+        "Фрибет BetBoom: до 200000 рублей за ставки на киберспорт."
+      ],
+      "bookmaker-ratings": [
+        "Бонус BetBoom 10 000 рублей.",
+        "Фрибеты 10 000 ₽ Фрибет БК «BetBoom»: до 10 000 рублей за приглашение новых игроков.",
+        "Фрибеты 200 000 ₽ Фрибеты BetBoom: до 200 000 рублей за ставки на киберспорт.",
+        "Фрибеты 200 000 ₽ Фрибеты BetBoom: до 200 000 рублей за ставки на спорт.",
+        "Фрибеты 60 000 ₽ Фрибеты BetBoom: до 60 000 рублей за ставки на игры в разделе «Спорт 24/7»."
+      ],
+      "vbr": [
+        "Фрибет BetBoom: до 10000 рублей новым клиентам за первые ставки.",
+        "Фрибет BetBoom: до 15 000 рублей за точные прогнозы на матчи сборной России по футболу.",
+        "Фрибет BetBoom: до 199800 рублей за умножение фрибета с коэффициентом до 9,99.",
+        "Фрибеты BetBoom: до 17 500 рублей за ставки на IEM Cologne Major 2026.",
+        "Фрибет BetBoom: до 52 500 рублей за ставки на Чемпионат мира 2026 по футболу."
+      ],
+      "metaratings": [
+        "Фрибет в BetBoom: 6000 рублей в ППС\nподробнее Получить Фрибет\n#Без отыгрыша."
+      ]
+    },
+    "фрибет фонбет": {
+      "bookmaker-ratings": [
+        "Фрибеты 15 000 ₽ Бездепозитный фрибет Фонбет: от 100 до 15 000 рублей за регистрацию по промокоду.",
+        "Фрибеты 15 000 ₽ Фонбет: Промокод при регистрации на фрибет до 15 000 р – RBMAX.",
+        "Фрибеты Лига Ставок Фрибеты Фонбет Фрибеты Леон Фрибеты BetBoom Фрибеты Pari Фрибеты Мелбет Фрибеты Балтбет Фрибеты Марафон Бет Фрибеты Беттери Фрибеты Зенит."
+      ],
+      "vbr": [
+        "Фрибеты Фрибет в Winline Фрибет в Фонбет Фрибет в Лига Ставок Фрибеты в PARI Фрибет в BetBoom Фрибет в Мелбет Фрибет в Бетсити Фрибет в Леон Фрибет в Балтбет Фрибет в Olimpbet Фрибет в Марафон Фрибет в Тенниси Фрибеты за регистрацию Фрибеты без депозита."
+      ],
+      "metaratings": [
+        "Бездепозитный фрибет Фонбет: до 15000 рублей за регистрацию."
+      ]
+    },
+    "регистрация фрибет": {
+      "bookmaker-ratings": [
+        "Фрибеты 15 000 ₽ Фонбет: Промокод при регистрации на фрибет до 15 000 р – RBMAX.",
+        "Фрибеты букмекеров Промокоды букмекеров Бонусы на первый депозит Акции букмекерских контор Фрибеты за регистрацию Фрибет без депозита Фрибет без отыгрыша."
+      ],
+      "vbr": [
+        "Фрибеты без депозита Бонусы за регистрацию Фрибеты за регистрацию Бонусы 1000 рублей.",
+        "Промокоды Бетбум открывают доступ к бонусам за регистрацию, фрибетам, участию в конкурсах, повышенным коэффициентам и другим акциям на спорт и киберспорт.",
+        "Фрибеты Фрибет в Winline Фрибет в Фонбет Фрибет в Лига Ставок Фрибеты в PARI Фрибет в BetBoom Фрибет в Мелбет Фрибет в Бетсити Фрибет в Леон Фрибет в Балтбет Фрибет в Olimpbet Фрибет в Марафон Фрибет в Тенниси Фрибеты за регистрацию Фрибеты без депозита."
+      ]
+    },
+    "ставка BetBoom": {
+      "bookmaker-ratings": [
+        "Что такое БетБум-фрибет, какие бонусные предложения доступны клиентам компании, особенности бесплатных ставок BetBoom в 2026 году – разбор «Рейтинга Букмекеров».",
+        "Эти действия помогут получить 5 бонусных ставок от БетБум."
+      ],
+      "vbr": [
+        "Фрибет до 10 000 рублей за приглашение друзей и выполнение порога ставок от BetBoom."
+      ],
+      "metaratings": [
+        "Билеты на матч «Локомотива» за ставку в BetBoom\n#За ставку на специальные события.",
+        "Забрать 10 000 ₽\n5 фрибетов за ставки\n🎁Фрибеты БетБум 🎁Все бонусы БетБум."
+      ]
+    },
+    "промокод регистрация": {
+      "bookmaker-ratings": [
+        "Фрибеты 15 000 ₽ Фонбет: Промокод при регистрации на фрибет до 15 000 р – RBMAX.",
+        "Букмекерская контора предлагает новым клиентам ввести промокод при регистрации для получения бонуса в размере 5 фрибетов: 1000 ₽, 1000 ₽, 1500 ₽, 1500 ₽ и 5000 ₽ ."
+      ],
+      "metaratings": [
+        "Куда ввести промокод при регистрации БК Бетбум?",
+        "Промокод на фрибет БК Бетбум\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете.",
+        "Промокод за регистрацию в BetBoom."
+      ]
+    },
+    "BetBoom бонус": {
+      "bookmaker-ratings": [
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "BetBoom бонусы без депозита не требуют финансовых вложений и выгодны новичкам.",
+        "BetBoom бонус на спорт по промокоду позволит получить дополнительную выгоду к любимым матчам.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ],
+      "metaratings": [
+        "Забрать 10 000 ₽\n5 фрибетов за ставки\n🎁Фрибеты БетБум 🎁Все бонусы БетБум."
+      ]
+    },
+    "промокод PARI": {
+      "bookmaker-ratings": [
+        "Промокоды Лига Ставок Фонбет промокод Промокоды Pari Бонус коды Леон Промокоды BetBoom Промокоды Мелбет Промокоды Марафон Промокоды Зенит Промокоды Винлайн Промокоды Бет-М.\nПопулярные виды бонусов."
+      ],
+      "vbr": [
+        "Промокоды Промокод Winline Промокоды Фонбет Промокод Лига Ставок Промокод PARI Промокод BetBoom Промокоды Мелбет Промокоды Бетсити Промокод LEON Промокод Балтбет Промокоды Olimpbet Промокод Марафон Промокод Тенниси."
+      ],
+      "metaratings": [
+        "Промокод Pari: бонус 20000 рублей за первый депозит.",
+        "Промокод Pari: фрибет 1337 рублей за первый депозит.",
+        "Промокод в Pari: фрибет до 5000 рублей за первый депозит."
+      ]
+    },
+    "актуальный промокод": {
+      "legalbet": [
+        "Актуальные промокоды Бетбум на фрибеты собраны здесь."
+      ],
+      "vbr": [
+        "Актуальный промокод BetBoom на сегодня — даёт фрибеты до 10000 рублей новым игрокам, чтобы начать игру с бонусами.",
+        "Актуальные промокоды BetBoom на сегодня.",
+        "Актуальный промокод BetBoom на сегодня — даёт до 10000 рублей фрибетами за регистрацию и первые ставки.",
+        "Актуальный промокод BetBoom на сегодня — даёт до 10000₽ фрибетами за регистрацию и активность."
+      ],
+      "metaratings": [
+        "Актуальные промокоды Бет Бум на фрибет.",
+        "Актуальные промокоды Бет Бум готовит для всех своих клиентов.",
+        "Часто задаваемые вопросы\n❓ Где взять актуальный промокод БетБум?"
+      ]
+    },
+    "фрибет регистрация": {
+      "legalbet": [
+        "Фрибеты за регистрацию."
+      ],
+      "bookmaker-ratings": [
+        "Бонусная программа тоже порадовала – фрибеты за регистрацию были щедрыми, но и так не обижают.",
+        "Фрибет за регистрацию без депозита.",
+        "Фрибеты букмекеров Промокоды букмекеров Бонусы на первый депозит Акции букмекерских контор Фрибеты за регистрацию Фрибет без депозита Фрибет без отыгрыша."
+      ],
+      "vbr": [
+        "Фрибеты без депозита Бонусы за регистрацию Фрибеты за регистрацию Бонусы 1000 рублей.",
+        "Актуальный промокод BetBoom на сегодня — даёт до 10000 рублей фрибетами за регистрацию и первые ставки.",
+        "Актуальный промокод BetBoom на сегодня — даёт до 10000₽ фрибетами за регистрацию и активность.",
+        "Фрибеты Фрибет в Winline Фрибет в Фонбет Фрибет в Лига Ставок Фрибеты в PARI Фрибет в BetBoom Фрибет в Мелбет Фрибет в Бетсити Фрибет в Леон Фрибет в Балтбет Фрибет в Olimpbet Фрибет в Марафон Фрибет в Тенниси Фрибеты за регистрацию Фрибеты без депозита."
+      ]
+    },
+    "бонус регистрация": {
+      "legalbet": [
+        "Все фрибеты можно разделить по статусу клиента:\nФрибеты для новых игроков — предоставляются как бонус за регистрацию и дают возможность сделать первую ставку за счёт букмекера.",
+        "Бонусы за регистрацию."
+      ],
+      "bookmaker-ratings": [
+        "Использовать бонус за регистрацию можно, сделав ставку на любое событие с коэффициентом от 1,30 до 3,50 из раздела «Спорт» или «Киберспорт»."
+      ],
+      "vbr": [
+        "Фрибеты без депозита Бонусы за регистрацию Фрибеты за регистрацию Бонусы 1000 рублей.",
+        "Промокод BetBoom — уникальная возможность получить фрибет или бонус за регистрацию в легальной букмекерской конторе.",
+        "BetBoom промокоды — способ получить фрибеты, бонусы за регистрацию или участие в акциях.",
+        "Промокоды Бетбум открывают доступ к бонусам за регистрацию, фрибетам, участию в конкурсах, повышенным коэффициентам и другим акциям на спорт и киберспорт.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ],
+      "metaratings": [
+        "Бонус за регистрацию от Бет-М: до 7000 рублей по промокоду.",
+        "Регистрация простая, дали бонус за регистрацию, дальше все по обычной схеме."
+      ]
+    },
+    "фрибет лига": {
+      "bookmaker-ratings": [
+        "Фрибеты Лига Ставок Фрибеты Фонбет Фрибеты Леон Фрибеты BetBoom Фрибеты Pari Фрибеты Мелбет Фрибеты Балтбет Фрибеты Марафон Бет Фрибеты Беттери Фрибеты Зенит."
+      ],
+      "vbr": [
+        "Фрибеты Фрибет в Winline Фрибет в Фонбет Фрибет в Лига Ставок Фрибеты в PARI Фрибет в BetBoom Фрибет в Мелбет Фрибет в Бетсити Фрибет в Леон Фрибет в Балтбет Фрибет в Olimpbet Фрибет в Марафон Фрибет в Тенниси Фрибеты за регистрацию Фрибеты без депозита."
+      ],
+      "metaratings": [
+        "Фрибет в Лиге Ставок: два бонуса до 7777 рублей на первый депозит.",
+        "Открыть промокод BONUS5K.\nФрибет в Лиге Ставок: 30000 рублей за регистрацию\nподробнее Открыть промокод."
+      ]
+    },
+    "страховка ставка": {
+      "legalbet": [
+        "Страховки ставок."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 3000 ₽ Промокод Леон: приветственная страховка ставки до 3000 рублей – STRAHOVKA."
+      ],
+      "metaratings": [
+        "Букмекер мотивирует и уже действующих пользователей: им положены страховки ставок, подарки на День рождения и многое другое.",
+        "Приветственные, Фрибеты, Cashback, Промокоды, Акции, Повышенные коэффициенты, Программа лояльности, Розыгрыш, Призы, ВИП-бонусы, Лотереи, Страховка ставки,\nПриветственные 0 Фрибеты 3 Cashback 1 Промокоды 1 Акции 3 Повышенные коэффициенты 1 Программа лояльности 1 Розыгрыш 1 Призы 1 ВИП-бонусы 0 Лотереи 0 Страховка ставки 0.",
+        "…на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Без отыгрыша, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Бездепозитные, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 1 Большие 0 1000 0 Сегодня 0 Без регистрации 0 За регистрацию без депозита 0 Без паспорта 0 Безусловные 0 Лучшие 0 50000 0 Экспрессы 0 За ставку на специальные события 0 За регистрацию 0 Конкурсы 0 Бесплатные ставки 0 Без отыгрыша 0 Бону…"
+      ]
+    },
+    "раздел акция": {
+      "vbr": [
+        "Уже зарегистрированные пользователи активируют коды в разделе «Акции и бонусы» личного кабинета.",
+        "Открыть раздел «Акции и бонусы».",
+        "Ввести код можно при регистрации или в разделе «Акции и бонусы» личного кабинета."
+      ],
+      "metaratings": [
+        "В разделе «Акции и бонусы» администрация рассказывает о предстоящих промо-предложениях, публикует коды."
+      ]
+    },
+    "сайт BetBoom": {
+      "bookmaker-ratings": [
+        "Чтобы принять участие в акции, необходимо:\nЗарегистрироваться на сайте betboom.ru после начала акции."
+      ],
+      "vbr": [
+        "Как ввести промокод BetBoom на сайте:\nПерейти на сайт betboom.ru.",
+        "Актуальные коды публикуют на официальном сайте BetBoom, у партнёров букмекера, в Telegram-канале и в рассылке по email."
+      ],
+      "metaratings": [
+        "❓ Как проверить фрибет на сайте betboom.ru?"
+      ]
+    },
+    "использовать промокод": {
+      "bookmaker-ratings": [
+        "Например, если игрок не выполнил все условия для получения подарочного пари (не сделал нужную ставку, не внес депозит, не использовал промокод и т. д.)."
+      ],
+      "vbr": [
+        "Как выбрать и использовать промокод с максимальной выгодой.",
+        "Как использовать промокод BetBoom?"
+      ],
+      "metaratings": [
+        "БК Бет Бум использует промокоды с целью привлечения новых игроков."
+      ]
+    },
+    "хороший бонус": {
+      "bookmaker-ratings": [
+        "Лучшие бонусы от РБ 3.",
+        "Мне бетбум не столько для ставок нужно, сколько для того чтобы смотреть трансляции популярных турниров прямо в приложении, включая киберспорт) очень удобно) ну а так линия широкая, хорошие бонусы для игроков, отсутствие комиссии на вывод выигрыша… много плюсов у бука.",
+        "Алексей Максимов\n21 Мая 2025\nпростая регистрация, хороший бонус для новеньких, удобное приложение. не заметил недостатков, норм букмекер.\nалексей клюев\nбук адекватный. кэфы хорошие, по лимитам все ок, не подрезают . фрибеты раньше чаще приходили, сейчас уже не так. но тоже бывают. играть стал реже, раньше почти…"
+      ],
+      "metaratings": [
+        "Лучшие бонусы за июнь."
+      ]
+    },
+    "промокод мелбет": {
+      "bookmaker-ratings": [
+        "Промокоды Лига Ставок Фонбет промокод Промокоды Pari Бонус коды Леон Промокоды BetBoom Промокоды Мелбет Промокоды Марафон Промокоды Зенит Промокоды Винлайн Промокоды Бет-М.\nПопулярные виды бонусов."
+      ],
+      "vbr": [
+        "Промокоды Промокод Winline Промокоды Фонбет Промокод Лига Ставок Промокод PARI Промокод BetBoom Промокоды Мелбет Промокоды Бетсити Промокод LEON Промокод Балтбет Промокоды Olimpbet Промокод Марафон Промокод Тенниси."
+      ],
+      "metaratings": [
+        "Промокод в Мелбет: бонус до 30000 рублей за регистрацию.",
+        "Промокод Мелбет: фрибет до 30000 рублей за первый депозит."
+      ]
+    },
+    "действовать промокод": {
+      "vbr": [
+        "Предложение доступно новым клиентам при регистрации с действующим промокодом Бетбум и после идентификации аккаунта."
+      ],
+      "metaratings": [
+        "Промокоды Бет Бум на сегодня ИЮНЬ 2026\n1 действующий промокод , обновлено: 03.06.2026.",
+        "Там действуют другие промокоды.",
+        "❓ Сколько действует промокод 10 000 от Бет Бум?"
+      ]
+    },
+    "активировать код": {
+      "vbr": [
+        "Уже зарегистрированные пользователи активируют коды в разделе «Акции и бонусы» личного кабинета.",
+        "Активировать код для действующих игроков можно в личном кабинете после авторизации:\nВойти в профиль."
+      ],
+      "metaratings": [
+        "Активируй код во время регистрации, чтобы получить эксклюзивный бонус.",
+        "Активировать код для новых игроков нужно только во время регистрации."
+      ]
+    },
+    "акция бонус": {
+      "vbr": [
+        "Уже зарегистрированные пользователи активируют коды в разделе «Акции и бонусы» личного кабинета.",
+        "Открыть раздел «Акции и бонусы».",
+        "Ввести код можно при регистрации или в разделе «Акции и бонусы» личного кабинета."
+      ],
+      "metaratings": [
+        "В разделе «Акции и бонусы» администрация рассказывает о предстоящих промо-предложениях, публикует коды."
+      ]
+    },
+    "PARI бонус": {
+      "bookmaker-ratings": [
+        "Промокоды Лига Ставок Фонбет промокод Промокоды Pari Бонус коды Леон Промокоды BetBoom Промокоды Мелбет Промокоды Марафон Промокоды Зенит Промокоды Винлайн Промокоды Бет-М.\nПопулярные виды бонусов.",
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ],
+      "metaratings": [
+        "Промокод Pari: бонус 20000 рублей за первый депозит."
+      ]
+    },
+    "букмекерский контора": {
+      "legalbet": [
+        "Как мы отбираем и проверяем фрибеты букмекерской конторы Betboom.",
+        "Краткая информация о букмекерской конторе BetBoom.",
+        "Рассмотрим это на примере приветственного бонуса:\nЗайдите на сайт или в приложение букмекерской конторы, нажмите кнопку «Вход», а затем перейдите во вкладку «Регистрация».",
+        "В некоторых акциях букмекерская контора бонус без депозита выдаёт с задержкой в 1–2 дня — это указано в правилах букмекера.",
+        "BetBoom — легальная российская букмекерская контора, работающая с 2011 года (ранее «Бинго Бум»)."
+      ],
+      "bookmaker-ratings": [
+        "…чаще приходили, сейчас уже не так. но тоже бывают. играть стал реже, раньше почти ежедневно заходил. приложение не тупит, матч грузит без подвисаний. техподдержка работает, причем живые люди отвечают, а не бот\nярослав зенкин\n25 Мар 2025\nмоя любимая букмекерская контора!",
+        "Букмекерская контора предлагает новым клиентам ввести промокод при регистрации для получения бонуса в размере 5 фрибетов: 1000 ₽, 1000 ₽, 1500 ₽, 1500 ₽ и 5000 ₽ .",
+        "Фрибеты букмекеров Промокоды букмекеров Бонусы на первый депозит Акции букмекерских контор Фрибеты за регистрацию Фрибет без депозита Фрибет без отыгрыша."
+      ],
+      "vbr": [
+        "Промокод BetBoom — уникальная возможность получить фрибет или бонус за регистрацию в легальной букмекерской конторе."
+      ],
+      "metaratings": [
+        "Также покажу, что предлагает букмекерская контора активным клиентам за ставки.",
+        "Теперь останется пройти идентификацию и внести депозит, если этого требуют правила букмекерской конторы.",
+        "БетБум, как и многие другие букмекерские конторы, готовит промокоды для привлечения игроков.",
+        "У него простые условия:\nЗарегистрируйся в букмекерской конторе по нашей ссылке с промокодом META10.",
+        "У букмекерской конторы есть постоянное предложение для новых игроков — приветственный бонус на первый депозит."
+      ]
+    },
+    "PARI фрибет": {
+      "legalbet": [
+        "Бонус Pari: фрибеты до 5000 рублей за ставки на спорт\nдо 3."
+      ],
+      "bookmaker-ratings": [
+        "Если вы заключили пари на фрибет и оно сыграло – чистый выигрыш будет зачислен на ваш основной баланс.",
+        "Фрибеты Лига Ставок Фрибеты Фонбет Фрибеты Леон Фрибеты BetBoom Фрибеты Pari Фрибеты Мелбет Фрибеты Балтбет Фрибеты Марафон Бет Фрибеты Беттери Фрибеты Зенит."
+      ],
+      "vbr": [
+        "Фрибеты Фрибет в Winline Фрибет в Фонбет Фрибет в Лига Ставок Фрибеты в PARI Фрибет в BetBoom Фрибет в Мелбет Фрибет в Бетсити Фрибет в Леон Фрибет в Балтбет Фрибет в Olimpbet Фрибет в Марафон Фрибет в Тенниси Фрибеты за регистрацию Фрибеты без депозита."
+      ],
+      "metaratings": [
+        "Промокод Pari: фрибет 1337 рублей за первый депозит.",
+        "Промокод в Pari: фрибет до 5000 рублей за первый депозит."
+      ]
+    },
+    "первый ставка": {
+      "legalbet": [
+        "Все фрибеты можно разделить по статусу клиента:\nФрибеты для новых игроков — предоставляются как бонус за регистрацию и дают возможность сделать первую ставку за счёт букмекера."
+      ],
+      "vbr": [
+        "Фрибет BetBoom: до 10000 рублей новым клиентам за первые ставки.",
+        "Актуальный промокод BetBoom на сегодня — даёт до 10000 рублей фрибетами за регистрацию и первые ставки."
+      ],
+      "metaratings": [
+        "Промокод в БЕТСИТИ: страховка первой ставки до 3000 рублей за регистрацию.",
+        "…Лучшие, 50000, Экспрессы, За ставку на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Без отыгрыша, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Бездепозитные, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 1 Большие 0 1000 0 Сегодня 0 Без регистрации 0 За регистрацию без депозита 0 Без паспорта 0 Безусловные 0 Лучшие 0 50000 0 Экспрессы 0 За ставку на специальные события 0 За регистрацию 0 Конкурс…"
+      ]
+    },
+    "пополнить счёт": {
+      "legalbet": [
+        "Пополните счёт на удобную для вас сумму."
+      ],
+      "bookmaker-ratings": [
+        "Пополните счет и начните отыгрыш для получения фрибетов."
+      ],
+      "vbr": [
+        "Пройти идентификацию и выполнить условия акции – пополнить счёт и играть на ставках."
+      ],
+      "metaratings": [
+        "Пользователю потребуется пополнить счет на определенную сумму и получить процент от нее.",
+        "Удобно, что можно быстро пополнить счет и также быстро закрыть вопрос после игры Плюсы: Для интереса пойдет Минусы: нету.",
+        "Пополнил счет на 1000, сделал несколько ставок."
+      ]
+    },
+    "участие акция": {
+      "legalbet": [
+        "Фрибеты для действующих игроков — выдаются за участие в акциях, выполнение заданий, прогнозы, игровую активность или в рамках программы лояльности."
+      ],
+      "bookmaker-ratings": [
+        "Чтобы принять участие в акции, необходимо:\nЗарегистрироваться на сайте betboom.ru после начала акции."
+      ],
+      "vbr": [
+        "Некоторые акции действуют без депозита — достаточно пройти регистрацию и идентификацию, подтвердить участие в акции и составить верный прогноз.",
+        "В зависимости от события букмекер предлагает фрибеты, бонусы на экспрессы и участие в акциях с розыгрышами призов.",
+        "BetBoom промокоды — способ получить фрибеты, бонусы за регистрацию или участие в акциях.",
+        "Повторное участие в акциях с промокодами запрещено."
+      ]
+    },
+    "повышенный коэффициент": {
+      "legalbet": [
+        "С повышенными коэффициентами."
+      ],
+      "vbr": [
+        "Промокоды Бетбум открывают доступ к бонусам за регистрацию, фрибетам, участию в конкурсах, повышенным коэффициентам и другим акциям на спорт и киберспорт."
+      ],
+      "metaratings": [
+        "BetBoom предлагает поставить на Экспресс дня с бонусным множителем 1,15\n#Повышенные коэффициенты\n#Экспрессы.",
+        "Например, кэшбэком или повышенными коэффициентами на ставки.",
+        "Приветственные, Фрибеты, Cashback, Промокоды, Акции, Повышенные коэффициенты, Программа лояльности, Розыгрыш, Призы, ВИП-бонусы, Лотереи, Страховка ставки,\nПриветственные 0 Фрибеты 3 Cashback 1 Промокоды 1 Акции 3 Повышенные коэффициенты 1 Программа лояльности 1 Розыгрыш 1 Призы 1 ВИП-бонусы 0 Лотереи 0 Страховка ставки 0."
+      ]
+    },
+    "фрибет промокод": {
+      "legalbet": [
+        "Не пропустите новые фрибеты, промокоды и бонусы букмекеров."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 10 000 ₽ Промокод на фрибет BetBoom: до 10 000 рублей новым игрокам.",
+        "Фрибеты 15 000 ₽ Промокод Фонбет на бесплатную ставку для новых игроков.",
+        "Фрибеты 3000 ₽ Промокод Леон: приветственная страховка ставки до 3000 рублей – STRAHOVKA.",
+        "Фрибеты 1000 ₽ Промокод Бет Бум на бездепозитный фрибет: 1000 рублей новым игрокам - RBMAX."
+      ],
+      "metaratings": [
+        "Забрать 5 фрибетов на 10 000 ₽\n🎁 Промокод БетБум 10000 ₽."
+      ]
+    },
+    "новый клиент": {
+      "legalbet": [
+        "Лучшее предложение от БК BetBoom для новых клиентов прямо сейчас — эксклюзивный бонус до 10 000 рублей по промокоду LEGALBET ."
+      ],
+      "bookmaker-ratings": [
+        "Сумма\n🎁 Фрибет для новых клиентов\nдо 10 000 руб.",
+        "Букмекерская контора предлагает новым клиентам ввести промокод при регистрации для получения бонуса в размере 5 фрибетов: 1000 ₽, 1000 ₽, 1500 ₽, 1500 ₽ и 5000 ₽ ."
+      ],
+      "vbr": [
+        "Фрибет BetBoom: до 10000 рублей новым клиентам за первые ставки.",
+        "Предложение доступно новым клиентам при регистрации с действующим промокодом Бетбум и после идентификации аккаунта."
+      ],
+      "metaratings": [
+        "✔️ Это приветственный бонус от БетБум: 100% на первый депозит для каждого нового клиента."
+      ]
+    },
+    "бонус леон": {
+      "bookmaker-ratings": [
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "Бонусы Бет-М.\nБонусы LEON.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ]
+    },
+    "приложение BetBoom": {
+      "vbr": [
+        "Активация промокода BetBoom в приложении:\nСкачать мобильное приложение BetBoom в App Store или на сайте букмекера.",
+        "Мобильные приложения Приложение Winline Приложение Fonbet Приложение Лига Ставок Приложение PARI Приложение BetBoom Приложение Мелбет Приложение Бетсити Приложение Леон Приложение Балтбет Приложение Olimpbet Приложение Марафон Приложение Тенниси"
+      ],
+      "metaratings": [
+        "Бывает, что активировать промокод можно только через приложение BetBoom."
+      ]
+    },
+    "фрибет ставка": {
+      "legalbet": [
+        "Бонус Лиги Ставок: розыгрыш 200000 рублей фрибетами за ставки на шорт-хоккей\n#хоккей.",
+        "Бонус Pari: розыгрыш 1000000 рублей фрибетами за ставки на настольный теннис и симуляторы."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 400 000 ₽ BetBoom «Blast Бокс»: розыгрыш поездки на BLAST Rivals, призов и фрибетов за ставки на Dota 2.",
+        "Недавно «БетБум» раздавал фрибеты за ставки на CS:GO, устраивал хоккейные и футбольные турниры с розыгрышем бесплатных ставок.",
+        "Фрибеты Гарантированный фрибет за ставку на финал Лиги Европы от БК BetBoom."
+      ],
+      "vbr": [
+        "Например, при использовании промокода на футбол игрок может получить фрибет за ставку на матч РПЛ или Лиги чемпионов."
+      ],
+      "metaratings": [
+        "Фонбет: фрибеты до 200000 ₽ за ставки на спортивные симуляторы\n853 100% Получить бонус.",
+        "Забрать 10 000 ₽\n5 фрибетов за ставки\n🎁Фрибеты БетБум 🎁Все бонусы БетБум."
+      ]
+    },
+    "бонус марафон": {
+      "bookmaker-ratings": [
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "Бонусы Марафон.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ]
+    },
+    "фонбет промокод": {
+      "bookmaker-ratings": [
+        "Фрибеты 15 000 ₽ Фонбет: Промокод при регистрации на фрибет до 15 000 р – RBMAX.",
+        "Промокоды Лига Ставок Фонбет промокод Промокоды Pari Бонус коды Леон Промокоды BetBoom Промокоды Мелбет Промокоды Марафон Промокоды Зенит Промокоды Винлайн Промокоды Бет-М.\nПопулярные виды бонусов."
+      ],
+      "vbr": [
+        "Промокоды Промокод Winline Промокоды Фонбет Промокод Лига Ставок Промокод PARI Промокод BetBoom Промокоды Мелбет Промокоды Бетсити Промокод LEON Промокод Балтбет Промокоды Olimpbet Промокод Марафон Промокод Тенниси."
+      ]
+    },
+    "регистрация бонус": {
+      "vbr": [
+        "Фрибеты без депозита Бонусы за регистрацию Фрибеты за регистрацию Бонусы 1000 рублей."
+      ],
+      "metaratings": [
+        "Эксклюзивы, Для новых игроков, Бонусы февраль, Бонусы апрель, Рекорд Овечкина, Скоро истекут, Бонусы на НХЛ, Финал Чемпионата мира, Чемпионат мира 2026, Клубный ЧМ, За регистрацию, Бонусы май, Бонусы март, Бонусы на НБА, Бонусы месяца, Киберспорт, Евро 2024, Ролан Гаррос, ЕВРО-2021, ЧМ по футболу 2022, Для старых игроков, Бонусы на РПЛ, Истекшие, Новогодние, Новые, Бонусы к Олимпиаде, 5 лет Metaratings, Бонусы к финалу Евро, Бонусы к Евро, Топ бонус, Бонусы к ЧМ, Повышенный,\nЭксклюзивы 1 Для но…"
+      ]
+    },
+    "теннис киберспорт": {
+      "vbr": [
+        "Самые популярные направления — футбол, хоккей, теннис и киберспорт."
+      ],
+      "metaratings": [
+        "Хоккей, Футбол, Теннис, Киберспорт, Теннис,\nХоккей 1 Футбол 1 Теннис 1 Киберспорт 1 Теннис 0."
+      ]
+    },
+    "бонус мелбет": {
+      "bookmaker-ratings": [
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "Бонусы Мелбет.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ]
+    },
+    "конкурс прогноз": {
+      "bookmaker-ratings": [
+        "Фрибеты 200 000 ₽ Конкурс прогнозов на матчи Roland-Garros с фрибетами до 200 000 ₽ и призами от БК BetBoom."
+      ],
+      "metaratings": [
+        "…За регистрацию без депозита, Без паспорта, Безусловные, Лучшие, 50000, Экспрессы, За ставку на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Без отыгрыша, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Бездепозитные, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 1 Большие 0 1000 0 Сегодня 0 Без регистрации 0 За регистрацию без депозита 0 Без паспорта 0 Безусловные 0 Лучшие 0 50000 0 Экспрессы 0 За ставку на…"
+      ]
+    },
+    "сделать несколько": {
+      "bookmaker-ratings": [
+        "Чтобы отыграть бесплатную ставку, игроку потребуется после выполнения условий букмекера сделать несколько ставок на сумму от 1000 ₽ до 50 000 ₽ (в зависимости от размера фрибета)."
+      ],
+      "metaratings": [
+        "Сделать одну или несколько ставок на общую сумму от 1000 рублей с коэффициентом от 1.30 для спорта и киберспорта.",
+        "Пополнил счет на 1000, сделал несколько ставок."
+      ]
+    },
+    "бонус тенниси": {
+      "bookmaker-ratings": [
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "Бонусы Тенниси.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ]
+    },
+    "прогноз матч": {
+      "bookmaker-ratings": [
+        "Фрибеты 200 000 ₽ Конкурс прогнозов на матчи Roland-Garros с фрибетами до 200 000 ₽ и призами от БК BetBoom.",
+        "Фрибеты 15 000 ₽ Фрибеты и ценные призы за верные прогнозы на матчи сборной России по футболу от БК BetBoom."
+      ],
+      "vbr": [
+        "Фрибет BetBoom: до 15 000 рублей за точные прогнозы на матчи сборной России по футболу."
+      ]
+    },
+    "промокод бетсити": {
+      "vbr": [
+        "Промокоды Промокод Winline Промокоды Фонбет Промокод Лига Ставок Промокод PARI Промокод BetBoom Промокоды Мелбет Промокоды Бетсити Промокод LEON Промокод Балтбет Промокоды Olimpbet Промокод Марафон Промокод Тенниси."
+      ],
+      "metaratings": [
+        "Промокод БЕТСИТИ: фрибет на 2000 рублей за ставку\nдо 31 декабря подробнее.",
+        "Промокод в БЕТСИТИ: страховка первой ставки до 3000 рублей за регистрацию."
+      ]
+    },
+    "ставка матч": {
+      "bookmaker-ratings": [
+        "Фрибеты 2026 ₽ Фрибет от BetBoom: 2026 рублей за точные прогнозы и ставку на матч «Спартак» – «Краснодар»."
+      ],
+      "vbr": [
+        "Фрибет BetBoom: до 100000 ₽ за ставки на матчи BetBoom Team в PGL Masters.",
+        "Например, при использовании промокода на футбол игрок может получить фрибет за ставку на матч РПЛ или Лиги чемпионов."
+      ]
+    },
+    "промокод фрибет": {
+      "legalbet": [
+        "❓ Где найти промокод на фрибет БетБум?",
+        "Промокоды на фрибет."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 10 000 ₽ Промокод на фрибет BetBoom: до 10 000 рублей новым игрокам.",
+        "Есть ли промокоды для фрибетов?"
+      ],
+      "vbr": [
+        "Следить за новыми промокодами на фрибет BetBoom, которые появляются к турнирам и крупным событиям, можно на Выберу Спорт."
+      ],
+      "metaratings": [
+        "Прямо сейчас действуют эксклюзивный промокод на фрибет Бет Бум — 10 000 рублей новым игрокам.",
+        "Промокод на фрибет БК Бетбум\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете.",
+        "❓ Есть ли промокоды на фрибеты BetBoom в этом месяце?"
+      ]
+    },
+    "фрибет леон": {
+      "bookmaker-ratings": [
+        "Фрибеты 1000 ₽ Фрибет от БК «Леон»: 1000 рублей на киберспорт без депозита всем игрокам.",
+        "Фрибеты Лига Ставок Фрибеты Фонбет Фрибеты Леон Фрибеты BetBoom Фрибеты Pari Фрибеты Мелбет Фрибеты Балтбет Фрибеты Марафон Бет Фрибеты Беттери Фрибеты Зенит."
+      ],
+      "vbr": [
+        "Фрибеты Фрибет в Winline Фрибет в Фонбет Фрибет в Лига Ставок Фрибеты в PARI Фрибет в BetBoom Фрибет в Мелбет Фрибет в Бетсити Фрибет в Леон Фрибет в Балтбет Фрибет в Olimpbet Фрибет в Марафон Фрибет в Тенниси Фрибеты за регистрацию Фрибеты без депозита."
+      ]
+    },
+    "бонус винлайн": {
+      "bookmaker-ratings": [
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "Бонусы Winline.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ]
+    },
+    "игрок получить": {
+      "vbr": [
+        "Например, при использовании промокода на футбол игрок может получить фрибет за ставку на матч РПЛ или Лиги чемпионов."
+      ],
+      "metaratings": [
+        "Промокоды Бет Бум позволяют игрокам получить повышенный бонус, принять участие в эксклюзивной акции, увеличить коэффициенты и многое другое.",
+        "Бывает, что БК предлагает игрокам получить повышенный бонус на первый депозит."
+      ]
+    },
+    "код BetBoom": {
+      "vbr": [
+        "Достаточно скопировать комбинацию на Выберу Спорт и ввести в поле при регистрации на сайте или в мобильном приложении, чтобы использовать бонус код BetBoom.",
+        "Некоторые акционные коды BetBoom можно использовать только в приложении или при участии в конкурсах букмекера."
+      ],
+      "metaratings": [
+        "❓ Когда будут новые коды от BetBoom?"
+      ]
+    },
+    "регистрация личный": {
+      "vbr": [
+        "Промокод BetBoom — специальная комбинация символов, которую игрок вводит при регистрации или в личном кабинете, чтобы активировать бонус."
+      ],
+      "metaratings": [
+        "Их нужно активировать во время регистрации или в личном кабинете после авторизации.",
+        "Это можно сделать во время регистрации или в личном кабинете, если клиент действующий."
+      ]
+    },
+    "возможность получить": {
+      "bookmaker-ratings": [
+        "💰 Фрибет БетБум – это бесплатная ставка без вложений, которую можно получить от букмекера за соблюдение определенных условий на сумму от 1000 до 5000 рублей, с возможностью получить ставку без риска и реально вывести выигрыш.",
+        "По состоянию на 2026 год в БК «БетБум» у игроков не очень много возможностей получить фрибет."
+      ],
+      "vbr": [
+        "Промокод BetBoom — уникальная возможность получить фрибет или бонус за регистрацию в легальной букмекерской конторе."
+      ]
+    },
+    "комиссия вывод": {
+      "bookmaker-ratings": [
+        "Мне бетбум не столько для ставок нужно, сколько для того чтобы смотреть трансляции популярных турниров прямо в приложении, включая киберспорт) очень удобно) ну а так линия широкая, хорошие бонусы для игроков, отсутствие комиссии на вывод выигрыша… много плюсов у бука."
+      ],
+      "metaratings": [
+        "Кстати комиссии при выводе нет, это жирный плюс Плюсы: Нет комиссии за вывод, дали бонусы Минусы: Нет."
+      ]
+    },
+    "бонус бетсити": {
+      "bookmaker-ratings": [
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "Бонусы Бетсити.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ]
+    },
+    "программа лояльность": {
+      "legalbet": [
+        "Уже зарегистрированным пользователям стоит обратить внимание на другие акции: программу лояльности или фрибеты до 10 000 рублей за приглашённых друзей .",
+        "Программа лояльности.",
+        "Фрибет BetBoom: кешбэк до 20% за ставки\n#программа лояльности.",
+        "BetBoom предлагает не только фрибеты, но и кешбэк, розыгрыши и программу лояльности.",
+        "Фрибеты для действующих игроков — выдаются за участие в акциях, выполнение заданий, прогнозы, игровую активность или в рамках программы лояльности."
+      ],
+      "bookmaker-ratings": [
+        "Активировать промокод\n🎮 Выполняй задания в BetBoom Pass — забирай скины и фрибеты\n🚀 Программа лояльности с кэшбэком до 20% на постоянной основе.",
+        "Программы лояльности 20 % «Boom Статус» – программа лояльности BetBoom с кэшбэком до 20%."
+      ],
+      "vbr": [
+        "Программа лояльности BetBoom: кэшбэк до 20% за ставки."
+      ],
+      "metaratings": [
+        "BetBoom запускает программу лояльности в клубах с кэшбэком до 15%\n#Программа лояльности.",
+        "Приветственные, Фрибеты, Cashback, Промокоды, Акции, Повышенные коэффициенты, Программа лояльности, Розыгрыш, Призы, ВИП-бонусы, Лотереи, Страховка ставки,\nПриветственные 0 Фрибеты 3 Cashback 1 Промокоды 1 Акции 3 Повышенные коэффициенты 1 Программа лояльности 1 Розыгрыш 1 Призы 1 ВИП-бонусы 0 Лотереи 0 Страховка ставки 0.",
+        "Лучшая программа лояльности"
+      ]
+    },
+    "бонус BetBoom": {
+      "legalbet": [
+        "Подборка бонусов от БК BetBoom для ставок на все виды спорта Все бонусы BetBoom.",
+        "Другие бонусы BetBoom Все.",
+        "Бонус BetBoom: розыгрыш 10000 голды за ставку на Мир Танков.",
+        "Бонус BetBoom: призы и фрибеты до 2000000 рублей за участие в мини-игре.",
+        "Бонус BetBoom: розыгрыш призов и фрибетов до 5000000 за верные прогнозы на ЧМ-2026 и ставки."
+      ],
+      "bookmaker-ratings": [
+        "Бонусы BetBoom.",
+        "Бонус BetBoom 10 000 рублей.",
+        "Другие бонусы БК BetBoom.",
+        "Отзывы о бонусах БК BetBoom 307\n4.8.",
+        "Все бонусы BetBoom."
+      ],
+      "vbr": [
+        "Другие бонусы BetBoom.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ],
+      "metaratings": [
+        "Забрать 10 000 ₽\n5 фрибетов за ставки\n🎁Фрибеты БетБум 🎁Все бонусы БетБум.",
+        "✔️ Это приветственный бонус от БетБум: 100% на первый депозит для каждого нового клиента."
+      ]
+    },
+    "бонус букмекер": {
+      "legalbet": [
+        "Фрибет БетБум — один из ключевых видов бонусов букмекера.",
+        "Наша рассылка охватывает бонусы всех букмекеров без исключения.",
+        "Не пропустите новые фрибеты, промокоды и бонусы букмекеров."
+      ],
+      "bookmaker-ratings": [
+        "Доступ к прогнозам и бонусам букмекеров в режиме 24/7.",
+        "Бонусы букмекеров.",
+        "Поэтому обращайте внимание на анонсы бонусов букмекера, чтобы не пропустить новое предложение, в рамках которого необходима активация бонус-кода."
+      ],
+      "metaratings": [
+        "Бонусы букмекеров.",
+        "Василий Морошинский, главный по бонусам букмекеров.",
+        "Василий Морошинский Главный по бонусам букмекеров."
+      ]
+    },
+    "внести депозит": {
+      "legalbet": [
+        "Важно: вывод возможен только на тот платёжный метод, с которого был внесён депозит."
+      ],
+      "bookmaker-ratings": [
+        "Внести депозит.",
+        "Например, если игрок не выполнил все условия для получения подарочного пари (не сделал нужную ставку, не внес депозит, не использовал промокод и т. д.)."
+      ],
+      "vbr": [
+        "Например, чтобы активировать фрибет по коду , необходимо зарегистрироваться, подтвердить личность и возраст, внести депозит от 100₽ и оформлять спортивные ставки с коэффициентом от 1.30."
+      ],
+      "metaratings": [
+        "Теперь останется пройти идентификацию и внести депозит, если этого требуют правила букмекерской конторы."
+      ]
+    },
+    "ставка рубль": {
+      "legalbet": [
+        "Бонус Лиги Ставок: 2500 рублей фрибетом за ставку на IEM Cologne Major 2026 по промокоду."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 3000 ₽ Промокод Леон: приветственная страховка ставки до 3000 рублей – STRAHOVKA.",
+        "Также БК разыгрывала ставку на 100 000 рублей за верный прогноз на испанское эль-класико."
+      ],
+      "metaratings": [
+        "Промокод в БЕТСИТИ: страховка первой ставки до 3000 рублей за регистрацию.",
+        "Открыть промокод BONUS5K.\nФрибет в Лиге Ставок: 30000 рублей за регистрацию\nподробнее Открыть промокод."
+      ]
+    },
+    "бонус бонус": {
+      "legalbet": [
+        "Бонусы: Все бонусы."
+      ],
+      "vbr": [
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ],
+      "metaratings": [
+        "Эксклюзивы, Для новых игроков, Бонусы февраль, Бонусы апрель, Рекорд Овечкина, Скоро истекут, Бонусы на НХЛ, Финал Чемпионата мира, Чемпионат мира 2026, Клубный ЧМ, За регистрацию, Бонусы май, Бонусы март, Бонусы на НБА, Бонусы месяца, Киберспорт, Евро 2024, Ролан Гаррос, ЕВРО-2021, ЧМ по футболу 2022, Для старых игроков, Бонусы на РПЛ, Истекшие, Новогодние, Новые, Бонусы к Олимпиаде, 5 лет Metaratings, Бонусы к финалу Евро, Бонусы к Евро, Топ бонус, Бонусы к ЧМ, Повышенный,\nЭксклюзивы 1 Для но…"
+      ]
+    },
+    "BetBoom pass": {
+      "legalbet": [
+        "BetBoom Pass ."
+      ],
+      "bookmaker-ratings": [
+        "Активировать промокод\n🎮 Выполняй задания в BetBoom Pass — забирай скины и фрибеты\n🚀 Программа лояльности с кэшбэком до 20% на постоянной основе.",
+        "Фрибеты BetBoom Pass: скины и фрибеты за выполнение киберспортивных заданий от БК BetBoom."
+      ],
+      "vbr": [
+        "Фрибет BetBoom Pass: до 10000 ₽ за выполнение заданий.",
+        "BetBoom промокод на киберспорт используют в акциях типа BetBoom Pass: пользователь ставит на CS2, Valorant или Dota 2 и зарабатывает фрибеты и скины."
+      ]
+    },
+    "бонус рубль": {
+      "legalbet": [
+        "Лучшее предложение от БК BetBoom для новых клиентов прямо сейчас — эксклюзивный бонус до 10 000 рублей по промокоду LEGALBET ."
+      ],
+      "vbr": [
+        "Фрибеты без депозита Бонусы за регистрацию Фрибеты за регистрацию Бонусы 1000 рублей."
+      ],
+      "metaratings": [
+        "Промокод Pari: бонус 20000 рублей за первый депозит.",
+        "Промокод в Мелбет: бонус до 30000 рублей за регистрацию.",
+        "Фрибет в Лиге Ставок: два бонуса до 7777 рублей на первый депозит."
+      ]
+    },
+    "день рождение": {
+      "legalbet": [
+        "На День рождения."
+      ],
+      "vbr": [
+        "Промокоды BetBoom бывают 2 типов: для новых игроков (например, на 10000₽) и персональные, которые букмекер отправляет действующим клиентам, например, ко дню рождения."
+      ],
+      "metaratings": [
+        "Букмекер мотивирует и уже действующих пользователей: им положены страховки ставок, подарки на День рождения и многое другое.",
+        "За депозит, Большие, 1000, Сегодня, Без регистрации, За регистрацию без депозита, Без паспорта, Безусловные, Лучшие, 50000, Экспрессы, За ставку на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Без отыгрыша, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Бездепозитные, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 1 Большие 0 1000 0 Сегодня 0 Без регистрации 0 За регистрацию без депозита 0 Без паспорта 0…"
+      ]
+    },
+    "общий сумма": {
+      "legalbet": [
+        "При расчёте выплаты номинал фрибета вычитается из общей суммы выигрыша."
+      ],
+      "bookmaker-ratings": [
+        "Сразу после выполнения условий бетторам будут поочередно доступны 5 фрибетов на общую сумму 10 000 рублей.",
+        "Главное преимущество фрибета БетБум за регистрацию заключается в том, что фрибетов сразу 5 и их общая сумма – 10 000 рублей."
+      ],
+      "vbr": [
+        "Промокод Бет Бум активирует серию фрибетов на общую сумму 10000 руб. за первое пополнение игрового счета и игру в БК."
+      ],
+      "metaratings": [
+        "Сделать одну или несколько ставок на общую сумму от 1000 рублей с коэффициентом от 1.30 для спорта и киберспорта."
+      ]
+    },
+    "условие отыгрыш": {
+      "legalbet": [
+        "Следить за сроками действия и условиями отыгрыша.",
+        "Для успешного вывода средств сначала необходимо полностью выполнить условия отыгрыша — иначе вывод будет недоступен."
+      ],
+      "bookmaker-ratings": [
+        "В большинстве случаев букмекер выставляет легкие условия по отыгрышу бонусов, что является неоспоримым преимуществом перед множеством конкурентов.",
+        "Условия отыгрыша.",
+        "Ниже представлены полные условия отыгрыша фрибета до 10 000 рублей от « БетБум »."
+      ],
+      "vbr": [
+        "BetBoom промокод без условий отыгрыша — редкость."
+      ],
+      "metaratings": [
+        "Промокоды добровольны: вы можете их и не активировать, если условия отыгрыша покажутся сложными."
+      ]
+    },
+    "мобильный приложение": {
+      "legalbet": [
+        "Фрибет BetBoom: умножение бонуса в мобильном приложении.",
+        "Компания принимает ставки на спорт онлайн через сайт, мобильное приложение и широкую сеть наземных пунктов по всей стране."
+      ],
+      "bookmaker-ratings": [
+        "В мобильном приложении разобрался моментально – все просто и понятно."
+      ],
+      "vbr": [
+        "Достаточно скопировать комбинацию на Выберу Спорт и ввести в поле при регистрации на сайте или в мобильном приложении, чтобы использовать бонус код BetBoom.",
+        "Активация промокода BetBoom в приложении:\nСкачать мобильное приложение BetBoom в App Store или на сайте букмекера.",
+        "Мобильные приложения Приложение Winline Приложение Fonbet Приложение Лига Ставок Приложение PARI Приложение BetBoom Приложение Мелбет Приложение Бетсити Приложение Леон Приложение Балтбет Приложение Olimpbet Приложение Марафон Приложение Тенниси"
+      ],
+      "metaratings": [
+        "BetBoom: умножение фрибет-баланса в мобильном приложении\nдо 31 декабря подробнее Получить Фрибет\n#Акции."
+      ]
+    },
+    "приветственный бонус": {
+      "legalbet": [
+        "Рассмотрим это на примере приветственного бонуса:\nЗайдите на сайт или в приложение букмекерской конторы, нажмите кнопку «Вход», а затем перейдите во вкладку «Регистрация».",
+        "Приветственные бонусы нельзя ставить в играх «Форсаж», «Сапёр», «Повышай», «Нарды», «Нарды 36» и «Нарды Club»."
+      ],
+      "bookmaker-ratings": [
+        "Пришел в BetBoom из-за приветственного бонуса и не разочаровался!"
+      ],
+      "vbr": [
+        "Приветственные бонусы."
+      ],
+      "metaratings": [
+        "BetBoom повышает приветственный бонус в клубах до 10000 рублей\nподробнее Получить бонус.",
+        "У букмекерской конторы есть постоянное предложение для новых игроков — приветственный бонус на первый депозит.",
+        "✔️ Это приветственный бонус от БетБум: 100% на первый депозит для каждого нового клиента."
+      ]
+    },
+    "рубль регистрация": {
+      "legalbet": [
+        "Например, можно получить фрибет до 10 000 рублей за регистрацию и кешбэк в виде бесплатного пари за активность.",
+        "Ответов: 2\n🎯 Фрибет до 10 000 рублей за регистрацию по промокоду LEGALBET\n🎮 Фрибеты за киберспортивные задания — выполняйте и зарабатывайте бонусы!"
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 15 000 ₽ Бездепозитный фрибет Фонбет: от 100 до 15 000 рублей за регистрацию по промокоду."
+      ],
+      "metaratings": [
+        "Бездепозитный фрибет Фонбет: до 15000 рублей за регистрацию.",
+        "Промокод в Мелбет: бонус до 30000 рублей за регистрацию.",
+        "Промокод в БЕТСИТИ: страховка первой ставки до 3000 рублей за регистрацию.",
+        "Открыть промокод BONUS5K.\nФрибет в Лиге Ставок: 30000 рублей за регистрацию\nподробнее Открыть промокод."
+      ]
+    },
+    "BetBoom ставка": {
+      "legalbet": [
+        "Подборка бонусов от БК BetBoom для ставок на все виды спорта Все бонусы BetBoom.",
+        "Фрибет BetBoom за ставки и выполнение заданий в CS 2 и Dota 2."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 100 000 ₽ Фрибеты BetBoom: до 100 000 ₽ за ставки на «Система 80/80+», «Бой 1/2» и «Линии 1/2» в разделе «Спорт 24/7».",
+        "Фрибеты 50 000 ₽ Фрибеты BetBoom: до 50 000 ₽ за ставки на «Экспресс 36», «Экспресс 37» и «Экспресс 38» в разделе «Спорт 24/7»."
+      ],
+      "vbr": [
+        "Фрибет BetBoom: до 100000 ₽ за ставки на матчи BetBoom Team в PGL Masters."
+      ],
+      "metaratings": [
+        "Билеты на матч «Локомотива» за ставку в BetBoom\n#За ставку на специальные события.",
+        "Кэшбэк в BetBoom: до 20% за ставки\n#Cashback."
+      ]
+    },
+    "фрибет депозит": {
+      "legalbet": [
+        "Фрибеты за депозит.",
+        "Фрибет без депозита."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 3000 ₽ Фрибет без депозита от «Балтбет»: до 3000 рублей для новых игроков.",
+        "Фрибеты букмекеров Промокоды букмекеров Бонусы на первый депозит Акции букмекерских контор Фрибеты за регистрацию Фрибет без депозита Фрибет без отыгрыша."
+      ],
+      "vbr": [
+        "Фрибеты без депозита Бонусы за регистрацию Фрибеты за регистрацию Бонусы 1000 рублей.",
+        "Фрибеты Фрибет в Winline Фрибет в Фонбет Фрибет в Лига Ставок Фрибеты в PARI Фрибет в BetBoom Фрибет в Мелбет Фрибет в Бетсити Фрибет в Леон Фрибет в Балтбет Фрибет в Olimpbet Фрибет в Марафон Фрибет в Тенниси Фрибеты за регистрацию Фрибеты без депозита."
+      ],
+      "metaratings": [
+        "Работает! - проверено 29082 активаций за неделю\n97 0\n#Фрибеты\n#За депозит\n10 000 ₽."
+      ]
+    },
+    "бездепозитный фрибет": {
+      "legalbet": [
+        "Бездепозитный фрибет.",
+        "На сегодня отсутствует бездепозитный фрибет.",
+        "Сейчас акция в архиве, но все актуальные фрибеты и бездепозитные бонусы легальных букмекеров собраны на соответствующей странице:\n🚀 Бездепозитные фрибеты до 15 000 рублей."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 1500 ₽ Бездепозитный фрибет от «Бетсити»: до 1500 рублей новым игрокам.",
+        "Фрибеты 15 000 ₽ Бездепозитный фрибет Фонбет: от 100 до 15 000 рублей за регистрацию по промокоду.",
+        "Фрибеты 1000 ₽ Промокод Бет Бум на бездепозитный фрибет: 1000 рублей новым игрокам - RBMAX."
+      ],
+      "vbr": [
+        "Обычно даже бездепозитные фрибеты нужно использовать в ставках с определённым коэффициентом и в ограниченный срок до 7 дней."
+      ],
+      "metaratings": [
+        "Бездепозитный фрибет Фонбет: до 15000 рублей за регистрацию."
+      ]
+    },
+    "чемпионат мир": {
+      "legalbet": [
+        "Фрибет BetBoom: до 52500 рублей за ставки на Чемпионат Мира по футболу.",
+        "Фрибеты начисляются за квалификационные пари и успешные прогнозы на выбранные матчи — чаще в рамках крупных турниров: чемпионаты мира, Лига чемпионов и другие.",
+        "На турниры: На чемпионат мира по футболу."
+      ],
+      "vbr": [
+        "Фрибет BetBoom: до 52 500 рублей за ставки на Чемпионат мира 2026 по футболу."
+      ],
+      "metaratings": [
+        "Эксклюзивы, Для новых игроков, Бонусы февраль, Бонусы апрель, Рекорд Овечкина, Скоро истекут, Бонусы на НХЛ, Финал Чемпионата мира, Чемпионат мира 2026, Клубный ЧМ, За регистрацию, Бонусы май, Бонусы март, Бонусы на НБА, Бонусы месяца, Киберспорт, Евро 2024, Ролан Гаррос, ЕВРО-2021, ЧМ по футболу 2022, Для старых игроков, Бонусы на РПЛ, Истекшие, Новогодние, Новые, Бонусы к Оли…"
+      ]
+    },
+    "рубль ставка": {
+      "legalbet": [
+        "Фрибет BetBoom: до 200000 рублей за ставки на спорт\n#фрибет.",
+        "Фрибет BetBoom: до 200000 рублей за ставки на киберспорт.",
+        "Фрибет BetBoom: до 52500 рублей за ставки на Чемпионат Мира по футболу.",
+        "Бонус BetBoom: до 200000 рублей за ставки на спорт.",
+        "Бонус BetBoom: розыгрыш фрибетов до 17500 рублей за ставки на Blast Slam VII по Dota 2."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 200 000 ₽ Фрибеты BetBoom: до 200 000 рублей за ставки на киберспорт.",
+        "Фрибеты 200 000 ₽ Фрибеты BetBoom: до 200 000 рублей за ставки на спорт.",
+        "Фрибеты 60 000 ₽ Фрибеты BetBoom: до 60 000 рублей за ставки на игры в разделе «Спорт 24/7»."
+      ],
+      "vbr": [
+        "Фрибеты BetBoom: до 17 500 рублей за ставки на IEM Cologne Major 2026.",
+        "Фрибет BetBoom: до 52 500 рублей за ставки на Чемпионат мира 2026 по футболу."
+      ],
+      "metaratings": [
+        "Промокод БЕТСИТИ: фрибет на 2000 рублей за ставку\nдо 31 декабря подробнее.",
+        "Фрибет Марафон по промокоду: до 22000 рублей за ставки экспрессами\nдо 30 июня подробнее."
+      ]
+    },
+    "сайт букмекер": {
+      "legalbet": [
+        "Для этого:\nОткройте приложение или сайт букмекера.",
+        "Свежая информация об условиях акций публикуется на соответствующих страницах в бонусном разделе Legalbet, а также доступна на сайте букмекера."
+      ],
+      "vbr": [
+        "Активация промокода BetBoom в приложении:\nСкачать мобильное приложение BetBoom в App Store или на сайте букмекера."
+      ],
+      "metaratings": [
+        "На сайте букмекера.",
+        "Следите за обновлениями на сайте букмекера, чтобы не пропустить выгодное предложение.",
+        "✔️ Зарегистрируйтесь на сайте букмекера, чтобы получать оповещения об акциях на почту."
+      ]
+    },
+    "фрибет новый": {
+      "legalbet": [
+        "Эксклюзивные фрибеты новым игрокам.",
+        "Все фрибеты можно разделить по статусу клиента:\nФрибеты для новых игроков — предоставляются как бонус за регистрацию и дают возможность сделать первую ставку за счёт букмекера."
+      ],
+      "bookmaker-ratings": [
+        "Обновлено: Вчера, 10:18\n🎁 Фрибет новым игрокам.",
+        "Похожие розыгрыши у «БетБум» были и на более весомые суммы – например, 1 000 000 рублей фрибетами для новых игроков.",
+        "Сумма\n🎁 Фрибет для новых клиентов\nдо 10 000 руб."
+      ],
+      "metaratings": [
+        "OLIMPBET: гарантированный фрибет до 15000 ₽ для новых игроков."
+      ]
+    },
+    "новый бонус": {
+      "legalbet": [
+        "Новые бонусы.",
+        "Новые бонусы По сумме Истекающие Просмотр бонуса."
+      ],
+      "bookmaker-ratings": [
+        "Хотите узнавать о новых бонусах первым?"
+      ],
+      "vbr": [
+        "Новые бонусы."
+      ],
+      "metaratings": [
+        "Эксклюзивы, Для новых игроков, Бонусы февраль, Бонусы апрель, Рекорд Овечкина, Скоро истекут, Бонусы на НХЛ, Финал Чемпионата мира, Чемпионат мира 2026, Клубный ЧМ, За регистрацию, Бонусы май, Бонусы март, Бонусы на НБА, Бонусы месяца, Киберспорт, Евро 2024, Ролан Гаррос, ЕВРО-2021, ЧМ по футболу 2022, Для старых игроков, Бонусы на РПЛ, Истекшие, Новогодние, Новые, Бонусы к Олимпиаде, 5 лет Metaratings, Бонусы к финалу Евро, Бонусы к Евро, Топ бонус, Бонусы к ЧМ, Повышенный,\nЭксклюзивы 1 Для но…"
+      ]
+    },
+    "выполнение условие": {
+      "legalbet": [
+        "После выполнения всех условий вы сможете забрать бонус в размере 1000 рублей."
+      ],
+      "bookmaker-ratings": [
+        "Сразу после выполнения условий бетторам будут поочередно доступны 5 фрибетов на общую сумму 10 000 рублей.",
+        "Чтобы отыграть бесплатную ставку, игроку потребуется после выполнения условий букмекера сделать несколько ставок на сумму от 1000 ₽ до 50 000 ₽ (в зависимости от размера фрибета)."
+      ],
+      "vbr": [
+        "Ввести промокод BetBoom в приложении и получить бонусы после выполнения условий БК."
+      ]
+    },
+    "установка приложение": {
+      "legalbet": [
+        "За установку приложения."
+      ],
+      "vbr": [
+        "Периодически доступны бонусы за установку приложения, участие в турнирах или прогнозах на топ-события."
+      ],
+      "metaratings": [
+        "…Экспрессы, За ставку на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Без отыгрыша, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Бездепозитные, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 1 Большие 0 1000 0 Сегодня 0 Без регистрации 0 За регистрацию без депозита 0 Без паспорта 0 Безусловные 0 Лучшие 0 50000 0 Экспрессы 0 За ставку на специальные события 0 За регистрацию 0 Конкурсы 0 Бесплатные ставки 0 Б…"
+      ]
+    },
+    "рейтинг букмекер": {
+      "legalbet": [
+        "Букмекер занимает высокое место в Рейтинге букмекеров по надёжности Legalbet и оперативно решает обращения пользователей."
+      ],
+      "bookmaker-ratings": [
+        "Что такое БетБум-фрибет, какие бонусные предложения доступны клиентам компании, особенности бесплатных ставок BetBoom в 2026 году – разбор «Рейтинга Букмекеров».",
+        "Если у вас возникнут вопросы, Служба поддержки «Рейтинга Букмекеров» будет рада помочь вам разобраться."
+      ],
+      "vbr": [
+        "Букмекеры Winline Фонбет Лига Ставок PARI BetBoom Мелбет Бетсити LEON Балтбет Olimpbet Марафон Тенниси Букмекеры на киберспорт Рейтинг букмекеров."
+      ]
+    },
+    "точный прогноз": {
+      "legalbet": [
+        "На наш взгляд, самые удачные фрибеты у BetBoom — те, что выдаются за активность: точные прогнозы, выполнение заданий, участие в турнирах и квизах, потому что они появляются чаще приветственных, и условия у них обычно проще."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 3000 ₽ Фрибет от BetBoom: 3000 ₽ за точный прогноз на минуту первого гола.",
+        "Фрибеты 2026 ₽ Фрибет от BetBoom: 2026 рублей за точные прогнозы и ставку на матч «Спартак» – «Краснодар»."
+      ],
+      "vbr": [
+        "Фрибет BetBoom: до 15 000 рублей за точные прогнозы на матчи сборной России по футболу."
+      ]
+    },
+    "бонус балтбет": {
+      "legalbet": [
+        "Бонус Балтбет за выполнение заданий по ставкам на спорт."
+      ],
+      "bookmaker-ratings": [
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "Бонусы Балтбет.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ]
+    },
+    "розыгрыш приз": {
+      "legalbet": [
+        "Бонус BetBoom: розыгрыш призов и фрибетов до 5000000 за верные прогнозы на ЧМ-2026 и ставки."
+      ],
+      "vbr": [
+        "В зависимости от события букмекер предлагает фрибеты, бонусы на экспрессы и участие в акциях с розыгрышами призов."
+      ],
+      "metaratings": [
+        "Приветственные, Фрибеты, Cashback, Промокоды, Акции, Повышенные коэффициенты, Программа лояльности, Розыгрыш, Призы, ВИП-бонусы, Лотереи, Страховка ставки,\nПриветственные 0 Фрибеты 3 Cashback 1 Промокоды 1 Акции 3 Повышенные коэффициенты 1 Программа лояльности 1 Розыгрыш 1 Призы 1 ВИП-бонусы 0 Лотереи 0 Страховка ставки 0."
+      ]
+    },
+    "выполнить условие": {
+      "legalbet": [
+        "Чтобы активировать фрибет, необходимо выполнить условия конкретной акции.",
+        "Для успешного вывода средств сначала необходимо полностью выполнить условия отыгрыша — иначе вывод будет недоступен.",
+        "Убедитесь, что вы полностью выполнили условия акции: проставили необходимую сумму с указанными коэффициентами, соблюдали допустимые типы ставок и уложились в сроки."
+      ],
+      "bookmaker-ratings": [
+        "После того как участник выполнил все условия и все ставки были рассчитаны, он получит на свой счет призовые фрибеты.",
+        "Например, если игрок не выполнил все условия для получения подарочного пари (не сделал нужную ставку, не внес депозит, не использовал промокод и т. д.)."
+      ],
+      "vbr": [
+        "Пройти идентификацию и выполнить условия акции – пополнить счёт и играть на ставках.",
+        "После активации необходимо выполнить условия (депозит, ставки) — и получить бонус."
+      ]
+    },
+    "верный прогноз": {
+      "legalbet": [
+        "Фрибет BetBoom: до 5000000 и призы в розыгрыше за верные прогнозы на ЧМ-2026 и ставки\n#чм.",
+        "Бонус BetBoom: розыгрыш призов и фрибетов до 5000000 за верные прогнозы на ЧМ-2026 и ставки.",
+        "Бонус Лиги Ставок: розыгрыш 5000000 рублей фрибетами за верные прогнозы на ЧМ по футболу."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 15 000 ₽ Фрибеты и ценные призы за верные прогнозы на матчи сборной России по футболу от БК BetBoom.",
+        "Также БК разыгрывала ставку на 100 000 рублей за верный прогноз на испанское эль-класико.",
+        "Фрибеты 1500 ₽ Фрибет от BetBoom: 1500 рублей за верные прогнозы и ставку на Формулу-1."
+      ],
+      "vbr": [
+        "Некоторые акции действуют без депозита — достаточно пройти регистрацию и идентификацию, подтвердить участие в акции и составить верный прогноз."
+      ]
+    },
+    "рубль фрибет": {
+      "legalbet": [
+        "Бонус Лиги Ставок: розыгрыш 5000000 рублей фрибетами за верные прогнозы на ЧМ по футболу.",
+        "Бонус Лиги Ставок: розыгрыш 200000 рублей фрибетами за ставки на шорт-хоккей\n#хоккей.",
+        "Бонус Pari: розыгрыш 1000000 рублей фрибетами за ставки на настольный теннис и симуляторы."
+      ],
+      "bookmaker-ratings": [
+        "Похожие розыгрыши у «БетБум» были и на более весомые суммы – например, 1 000 000 рублей фрибетами для новых игроков.",
+        "В случае выигрыша на основной счет поступит 1000 рублей (2000 — 1000), а сам фрибет сгорит.",
+        "Фрибеты 2025 ₽ Конкурс BetBoom к FISSURE Playground 1: 20250 рублей фрибетами."
+      ],
+      "vbr": [
+        "Актуальный промокод BetBoom на сегодня — даёт до 10000 рублей фрибетами за регистрацию и первые ставки."
+      ]
+    },
+    "вывод средство": {
+      "legalbet": [
+        "Для успешного вывода средств сначала необходимо полностью выполнить условия отыгрыша — иначе вывод будет недоступен.",
+        "Перейдите в раздел вывода средств.",
+        "Раздел для оформления вывода средств."
+      ],
+      "bookmaker-ratings": [
+        "Вывод средств быстрый, обычно деньги приходят в течение суток.",
+        "Зайдите в личный кабинет и нажмите «Вывод средств»."
+      ],
+      "metaratings": [
+        "Вывод средств.",
+        "Вывод средств оформлял пару раз - все пришло."
+      ]
+    },
+    "действовать игрок": {
+      "legalbet": [
+        "Фрибеты BetBoom для действующих игроков.",
+        "Фрибеты для действующих игроков — выдаются за участие в акциях, выполнение заданий, прогнозы, игровую активность или в рамках программы лояльности."
+      ],
+      "bookmaker-ratings": [
+        "Действующим игрокам 15.",
+        "Betboom-фрибет без депозита недоступен для действующих игроков компании, поэтому рассчитывать на получение вознаграждения можно только после первого пополнения счета."
+      ],
+      "vbr": [
+        "Активировать код для действующих игроков можно в личном кабинете после авторизации:\nВойти в профиль."
+      ]
+    },
+    "обратиться служба": {
+      "legalbet": [
+        "Обратиться в службу поддержки и описать ситуацию — быстрее всего это сделать через онлайн-чат.",
+        "При возникновении вопросов к BetBoom можно обратиться в службу поддержки через live-чат на сайте или в приложении, по телефону 8-800-505-43-43, а также по электронной почте support@betboom.ru\n❓ Где узнать актуальные условия бонусов?"
+      ],
+      "bookmaker-ratings": [
+        "Если фрибет не был зачислен – обратитесь в службу поддержки компании для выяснения обстоятельств."
+      ],
+      "metaratings": [
+        "Если промокод не срабатывает, но вы все сделали правильно, обратитесь в службу техподдержки.",
+        "Если комбинация не срабатывает, обратитесь в службу техподдержки."
+      ]
+    },
+    "старый игрок": {
+      "legalbet": [
+        "Старым игрокам.",
+        "Старым игрокам."
+      ],
+      "bookmaker-ratings": [
+        "Также старым игрокам доступен еженедельный кэшбэк."
+      ],
+      "metaratings": [
+        "…Рекорд Овечкина, Скоро истекут, Бонусы на НХЛ, Финал Чемпионата мира, Чемпионат мира 2026, Клубный ЧМ, За регистрацию, Бонусы май, Бонусы март, Бонусы на НБА, Бонусы месяца, Киберспорт, Евро 2024, Ролан Гаррос, ЕВРО-2021, ЧМ по футболу 2022, Для старых игроков, Бонусы на РПЛ, Истекшие, Новогодние, Новые, Бонусы к Олимпиаде, 5 лет Metaratings, Бонусы к финалу Евро, Бонусы к Евро, Топ бонус, Бонусы к ЧМ, Повышенный,\nЭксклюзивы 1 Для новых игроков 1 Бонусы февраль 0 Бонусы апрель 0 Рекорд Овечкина 0 Скоро ис…"
+      ]
+    },
+    "спортивный событие": {
+      "legalbet": [
+        "Фрибеты можно использовать на спортивные события и быстрые игры.",
+        "Выберите вид спорта и соревнование — подойдёт любое спортивное событие."
+      ],
+      "bookmaker-ratings": [
+        "Порадовало обилие спортивных событий и глубокий выбор ставок в лайве.",
+        "Коэффициенты на основные спортивные события средние по рынку, но в лайве иногда бывают выгодные варианты."
+      ],
+      "metaratings": [
+        "Однако, как правило, коды дают лояльные бонусы, которые можно поставить на любые спортивные события."
+      ]
+    },
+    "условие получение": {
+      "legalbet": [
+        "Только после успешного прохождения всех проверок бонус публикуется на сайте с полной информацией о промокоде, условиях получения и сроках действия.",
+        "Большие фрибеты выглядят заманчиво, но если условия получения или отыгрыша слишком жёсткие — лучше выбрать более простое предложение."
+      ],
+      "bookmaker-ratings": [
+        "В настоящее время есть несколько условий для получения бесплатных пари:\nС перечнем актуальных фрибетов вы можете ознакомиться на этой странице.",
+        "Например, если игрок не выполнил все условия для получения подарочного пари (не сделал нужную ставку, не внес депозит, не использовал промокод и т. д.)."
+      ],
+      "vbr": [
+        "Условия получения и использования промокодов."
+      ]
+    },
+    "нажать кнопка": {
+      "legalbet": [
+        "Рассмотрим это на примере приветственного бонуса:\nЗайдите на сайт или в приложение букмекерской конторы, нажмите кнопку «Вход», а затем перейдите во вкладку «Регистрация».",
+        "Зайдите в «Профиль» и в разделе «Баланс» нажмите кнопку «Вывести»."
+      ],
+      "bookmaker-ratings": [
+        "Войти в личный кабинет и нажать кнопку «Вывести»."
+      ],
+      "vbr": [
+        "Нажать кнопку «Регистрация»."
+      ],
+      "metaratings": [
+        "Для этого нажмите на кнопку «Регистрация» в приложении или десктопной версии и введи бонус-код в поле «У меня есть промокод»."
+      ]
+    },
+    "бонус PARI": {
+      "legalbet": [
+        "Бонус Pari: фрибеты до 5000 рублей за ставки на спорт\nдо 3.",
+        "Бонус Pari: розыгрыш 1000000 рублей фрибетами за ставки на настольный теннис и симуляторы."
+      ],
+      "bookmaker-ratings": [
+        "Бонусы Мелбет Бонусы Бетбум Бонусы Пари Бонусы Бетсити Бонусы Винлайн Бонусы Леон Фонбет Лига Ставок Бонусы Марафон Бонусы Тенниси Бонусы Спортбет Бонусы Бк Зенит Бонусы Балтбет"
+      ],
+      "vbr": [
+        "Бонусы PARI.",
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ]
+    },
+    "тип бонус": {
+      "legalbet": [
+        "Тип бонуса.",
+        "По типу бонуса: Эксклюзивы."
+      ],
+      "bookmaker-ratings": [
+        "По состоянию на июнь 2026 года «БетБум» не располагает такого типа бонусами."
+      ],
+      "vbr": [
+        "Условия промокода BetBoom зависят от акции и типа бонуса."
+      ],
+      "metaratings": [
+        "Типы бонуса 12."
+      ]
+    },
+    "служба поддержка": {
+      "legalbet": [
+        "Обратиться в службу поддержки и описать ситуацию — быстрее всего это сделать через онлайн-чат.",
+        "При возникновении вопросов к BetBoom можно обратиться в службу поддержки через live-чат на сайте или в приложении, по телефону 8-800-505-43-43, а также по электронной почте support@betboom.ru\n❓ Где узнать актуальные условия бонусов?"
+      ],
+      "bookmaker-ratings": [
+        "Если фрибет не был зачислен – обратитесь в службу поддержки компании для выяснения обстоятельств.",
+        "Если у вас возникнут вопросы, Служба поддержки «Рейтинга Букмекеров» будет рада помочь вам разобраться."
+      ],
+      "vbr": [
+        "Если всё верно, но код не активируется, необходимо написать в службу поддержки на сайте или в приложении."
+      ]
+    },
+    "несколько ставка": {
+      "legalbet": [
+        "Возможность разделить фрибет на несколько ставок.",
+        "Допускается поставить всю сумму сразу или распределить её на несколько ставок.",
+        "Делите сумму на несколько ставок."
+      ],
+      "bookmaker-ratings": [
+        "Чтобы отыграть бесплатную ставку, игроку потребуется после выполнения условий букмекера сделать несколько ставок на сумму от 1000 ₽ до 50 000 ₽ (в зависимости от размера фрибета)."
+      ],
+      "metaratings": [
+        "Сделать одну или несколько ставок на общую сумму от 1000 рублей с коэффициентом от 1.30 для спорта и киберспорта.",
+        "Пополнил счет на 1000, сделал несколько ставок."
+      ]
+    },
+    "вид спорт": {
+      "legalbet": [
+        "Подборка бонусов от БК BetBoom для ставок на все виды спорта Все бонусы BetBoom.",
+        "Бесплатное пари — шанс попробовать новые подходы или виды спорта без затрат.",
+        "В описании акции БК указываются основные моменты, которые следует учитывать:\nвозможность деления;\nподходящие типы ставок;\nразрешённые виды спорта;\nкоэффициенты пари.",
+        "Выберите вид спорта и соревнование — подойдёт любое спортивное событие.",
+        "В Беттинг-центре и разделе « Прогнозы » вы найдёте подробную аналитику матчей по футболу, хоккею, теннису и другим видам спорта."
+      ],
+      "vbr": [
+        "В БК доступны бонусы на за ставки и прогнозы на различные виды спорта — от футбола до спортивной рыбалки.",
+        "Промокоды BetBoom для разных видов спорта.",
+        "Промокоды BetBoom активно применяют для ставок на разные виды спорта."
+      ],
+      "metaratings": [
+        "Вид спорта 4."
+      ]
+    },
+    "мир танк": {
+      "legalbet": [
+        "Бонус BetBoom: розыгрыш 10000 голды за ставку на Мир Танков.",
+        "Начисление очков за выполнение заданий в CS2, Dota 2, LoL и Мир Танков."
+      ],
+      "bookmaker-ratings": [
+        "Акции Розыгрыш от БК BetBoom: 100 промокодов на 10 000 голды в «Мире Танков» за ставку."
+      ],
+      "vbr": [
+        "Розыгрыш BetBoom: 100 промокодов на 10 000 голды в «Мире Танков» за одиночную ставку от 1 000 ₽."
+      ]
+    },
+    "бездепозитный бонус": {
+      "legalbet": [
+        "Сейчас акция в архиве, но все актуальные фрибеты и бездепозитные бонусы легальных букмекеров собраны на соответствующей странице:\n🚀 Бездепозитные фрибеты до 15 000 рублей.",
+        "Бездепозитные бонусы."
+      ],
+      "vbr": [
+        "Бонусы Бонусы Winline Бонусы Фонбет Бонусы Лига Ставок Бонусы PARI Бонусы BetBoom Бонусы Мелбет Бонусы Бетсити Бонусы LEON Бонусы Балтбет Бонусы Olimpbet Бонусы Марафон Бонусы Тенниси Бездепозитные бонусы Бонусы за депозит Бонусы за регистрацию."
+      ],
+      "metaratings": [
+        "Так, новички получают существенные прибавки к первому депозиту или и вовсе бездепозитные бонусы."
+      ]
+    },
+    "BetBoom предлагать": {
+      "legalbet": [
+        "BetBoom предлагает разнообразные бонусы для активного старта или продолжения игры.",
+        "BetBoom предлагает не только фрибеты, но и кешбэк, розыгрыши и программу лояльности."
+      ],
+      "bookmaker-ratings": [
+        "Также BetBoom предлагает всем клиентам, которые делают ставки на спорт и/или участвуют в быстрых играх, получать дополнительные фрибеты, а также еженедельный кэшбэк до 20% в виде бесплатных пари и денежных средств ."
+      ],
+      "metaratings": [
+        "BetBoom предлагает поставить на Экспресс дня с бонусным множителем 1,15\n#Повышенные коэффициенты\n#Экспрессы."
+      ]
+    },
+    "выполнение задание": {
+      "legalbet": [
+        "Фрибет BetBoom за ставки и выполнение заданий в CS 2 и Dota 2.",
+        "Бонус Балтбет за выполнение заданий по ставкам на спорт.",
+        "Фрибеты для действующих игроков — выдаются за участие в акциях, выполнение заданий, прогнозы, игровую активность или в рамках программы лояльности.",
+        "Начисление очков за выполнение заданий в CS2, Dota 2, LoL и Мир Танков.",
+        "На наш взгляд, самые удачные фрибеты у BetBoom — те, что выдаются за активность: точные прогнозы, выполнение заданий, участие в турнирах и квизах, потому что они появляются чаще приветственных, и условия у них обычно проще."
+      ],
+      "bookmaker-ratings": [
+        "Фрибеты 250 000 ₽ Розыгрыш от BetBoom: Apple MacBook Air, фрибеты и другие призы за выполнение заданий."
+      ],
+      "vbr": [
+        "Фрибет BetBoom Pass: до 10000 ₽ за выполнение заданий."
+      ],
+      "metaratings": [
+        "Первый полноценный год как отыгрывал через бб пасс, тратил не сильно много времени на выполнение заданий, но в рамках года фарм получился неплохим, скинами вышло в районе 15к, доволен."
+      ]
+    },
+    "условие акция": {
+      "legalbet": [
+        "Условия акции не ограничивают размер первого депозита.",
+        "Найдите нужный матч и выберите исход с коэффициентом, соответствующим условиям акции.",
+        "Убедитесь, что вы полностью выполнили условия акции: проставили необходимую сумму с указанными коэффициентами, соблюдали допустимые типы ставок и уложились в сроки.",
+        "Свежая информация об условиях акций публикуется на соответствующих страницах в бонусном разделе Legalbet, а также доступна на сайте букмекера."
+      ],
+      "bookmaker-ratings": [
+        "Клиент может не получить фрибеты БетБум по нескольким причинам:\nНарушение условий акции ."
+      ],
+      "vbr": [
+        "Пройти идентификацию и выполнить условия акции – пополнить счёт и играть на ставках."
+      ]
+    }
+  },
+  "tfidf": {
+    "legalbet": [
+      [
+        "вид спорт",
+        0.12101608041103451
+      ],
+      [
+        "использовать фрибет",
+        0.10677066772291645
+      ],
+      [
+        "ставка спорт",
+        0.10677066772291645
+      ],
+      [
+        "betboom розыгрыш",
+        0.08541653417833316
+      ],
+      [
+        "срок действие",
+        0.08541653417833316
+      ],
+      [
+        "привести друг",
+        0.08125503212611537
+      ],
+      [
+        "изучать условие",
+        0.08125503212611537
+      ],
+      [
+        "промокод legalbet",
+        0.08125503212611537
+      ],
+      [
+        "использование фрибет",
+        0.08125503212611537
+      ],
+      [
+        "ординар экспресс",
+        0.08125503212611537
+      ]
+    ],
+    "bookmaker-ratings": [
+      [
+        "фрибет фрибет",
+        0.2275469496587788
+      ],
+      [
+        "делать ставка",
+        0.1371139490501409
+      ],
+      [
+        "розыгрыш betboom",
+        0.1297226548070378
+      ],
+      [
+        "фрибет розыгрыш",
+        0.1096911592401127
+      ],
+      [
+        "раздел спорт",
+        0.10810221233919816
+      ],
+      [
+        "сумма рубль",
+        0.10810221233919816
+      ],
+      [
+        "заключить pari",
+        0.08648176987135853
+      ],
+      [
+        "еженедельный кэшбэк",
+        0.08226836943008453
+      ],
+      [
+        "фрибет приз",
+        0.08226836943008453
+      ],
+      [
+        "фрибет мочь",
+        0.08226836943008453
+      ]
+    ],
+    "vbr": [
+      [
+        "betboom промокод",
+        0.16176822216080286
+      ],
+      [
+        "выбрать спорт",
+        0.1448235313743981
+      ],
+      [
+        "фрибет бонус",
+        0.1427256694960937
+      ],
+      [
+        "бонус депозит",
+        0.1427256694960937
+      ],
+      [
+        "betboom сегодня",
+        0.11418053559687495
+      ],
+      [
+        "сегодня давать",
+        0.10861764853079857
+      ],
+      [
+        "начать игра",
+        0.10861764853079857
+      ],
+      [
+        "доступный бонус",
+        0.10861764853079857
+      ],
+      [
+        "betboom приложение",
+        0.10861764853079857
+      ],
+      [
+        "участие акция",
+        0.09243898409188733
+      ]
+    ],
+    "metaratings": [
+      [
+        "открыть промокод",
+        0.25449953226969396
+      ],
+      [
+        "рубль первый",
+        0.16966635484646267
+      ],
+      [
+        "время регистрация",
+        0.12724976613484698
+      ],
+      [
+        "специальный событие",
+        0.10604147177903918
+      ],
+      [
+        "игрок бонус",
+        0.10604147177903918
+      ],
+      [
+        "промокод meta10",
+        0.10604147177903918
+      ],
+      [
+        "активировать промокод",
+        0.09475885694660044
+      ],
+      [
+        "ставка специальный",
+        0.08483317742323133
+      ],
+      [
+        "личный кабинет",
+        0.0676848978190003
+      ],
+      [
+        "страховка ставка",
+        0.0676848978190003
+      ]
+    ]
+  },
+  "pmi": {
+    "legalbet": [
+      [
+        "янис плиско",
+        9.068778277985412
+      ],
+      [
+        "ординар экспресс",
+        8.653740778706569
+      ],
+      [
+        "чемпионат мир",
+        8.331812683819205
+      ],
+      [
+        "пригласить друг",
+        8.068778277985412
+      ],
+      [
+        "программа лояльность",
+        7.846385856648964
+      ],
+      [
+        "букмекерский контора",
+        7.6537407787065685
+      ],
+      [
+        "срок действие",
+        7.483815777264256
+      ],
+      [
+        "выполнение задание",
+        7.390706372872774
+      ],
+      [
+        "верный прогноз",
+        7.331812683819206
+      ],
+      [
+        "привести друг",
+        7.331812683819206
+      ]
+    ],
+    "bookmaker-ratings": [
+      [
+        "еженедельный кэшбэк",
+        8.58777751632821
+      ],
+      [
+        "программа лояльность",
+        8.265849421440848
+      ],
+      [
+        "букмекерский контора",
+        8.172740017049366
+      ],
+      [
+        "верный прогноз",
+        7.417852514885897
+      ],
+      [
+        "экспресс экспресс",
+        7.002815015607053
+      ],
+      [
+        "раздел спорт",
+        6.932425687715656
+      ],
+      [
+        "заключить PARI",
+        6.680886920719691
+      ],
+      [
+        "условие отыгрыш",
+        5.780422594270605
+      ],
+      [
+        "первый депозит",
+        5.510961919277379
+      ],
+      [
+        "новый игрок",
+        5.346769416824415
+      ]
+    ],
+    "vbr": [
+      [
+        "личный кабинет",
+        7.8533095554036745
+      ],
+      [
+        "начать игра",
+        7.8533095554036745
+      ],
+      [
+        "сегодня давать",
+        6.794415866350106
+      ],
+      [
+        "вид спорт",
+        6.531381460516312
+      ],
+      [
+        "раздел акция",
+        5.946418959795156
+      ],
+      [
+        "выбрать спорт",
+        5.724026538458708
+      ],
+      [
+        "мобильный приложение",
+        5.531381460516312
+      ],
+      [
+        "участие акция",
+        5.139064037737552
+      ],
+      [
+        "лига ставка",
+        5.04595463334607
+      ],
+      [
+        "актуальный промокод",
+        3.67340046538874
+      ]
+    ],
+    "metaratings": [
+      [
+        "обратить внимание",
+        9.231221180711186
+      ],
+      [
+        "служба техподдержка",
+        9.231221180711186
+      ],
+      [
+        "пополнить счёт",
+        8.816183681432342
+      ],
+      [
+        "чемпионат мир",
+        8.816183681432342
+      ],
+      [
+        "бонусный очки",
+        8.49425558654498
+      ],
+      [
+        "день рождение",
+        8.49425558654498
+      ],
+      [
+        "личный кабинет",
+        8.49425558654498
+      ],
+      [
+        "программа лояльность",
+        8.49425558654498
+      ],
+      [
+        "букмекерский контора",
+        8.231221180711186
+      ],
+      [
+        "специальный событие",
+        7.745794353540943
+      ]
+    ]
+  },
+  "diag": {
+    "coverage_pct": 27,
+    "coverage_color": "red",
+    "coverage_sub": "7 из 26 биграмм общего словаря — на уровне медианы или выше",
+    "density_pct": 105,
+    "density_color": "green",
+    "density_sub": "1 611 слов · медиана конкурентов 1 539",
+    "gap_count": 108,
+    "gap_color": "red",
+    "gap_sub": "биграмм с разрывом · топ-30 закрывает 55% дельты",
+    "verdict": "Топ-3 пропуска: «промокод BetBoom», «первый депозит», «новый игрок»",
+    "verdict_detail": "Топ-30 биграмм по разрыву покрывают <b>55%</b> всей дельты (281 из 513). Объём текста — <b>105%</b> от медианы. Полные контексты и все биграммы — в xlsx-экспорте.",
+    "top_n_pct": 55,
+    "n_uniq_universe": 523
+  },
+  "explainer": [
+    {
+      "title": "Биграмма",
+      "paragraphs": [
+        "Пара соседних слов после нормализации (лемматизации, удаления стоп-слов). Не пересекает границы предложений. Например: «букмекерская контора», «программа лояльности», «срок отыгрыша»."
+      ]
+    },
+    {
+      "title": "Universe (поле анализа)",
+      "paragraphs": [
+        "Все биграммы со всех страниц, у которых частота <b>≥ 2 хотя бы у одной страницы</b>. Одиночные исключаются — они часто опечатки или артефакты парсинга. На текущем кейсе — <b>523</b> биграмм."
+      ]
+    },
+    {
+      "title": "Общий словарь темы",
+      "paragraphs": [
+        "Биграммы, которые встречаются <b>у всех 3 конкурентов с частотой ≥ 2 у каждого</b>. Это то, что вся ниша считает обязательным."
+      ]
+    },
+    {
+      "title": "Покрытие словаря",
+      "paragraphs": [
+        "Доля биграмм общего словаря, которых у нас <b>не меньше медианы конкурентов</b>. 7 из 26 биграмм общего словаря — на уровне медианы или выше"
+      ]
+    },
+    {
+      "title": "Разрыв",
+      "paragraphs": [
+        "Во сколько раз меньше упоминаний биграммы у нас по сравнению со средним конкурентом, нормированно на 1000 слов текста.",
+        "!ratio = avg_comp_norm / our_norm",
+        "где our_norm = of × 1000 / (наши слова), avg_comp_norm — среднее по нормированным частотам конкурентов. Нормировка позволяет честно сравнивать страницы разной длины."
+      ]
+    },
+    {
+      "title": "Пример расчёта",
+      "paragraphs": [
+        "!У нас: 11 на 3337 слов = 3.3/1000<br>У конкурентов: 15/1075, 38/2890, 17/3507 = 13.95 + 13.15 + 4.85<br>Среднее на 1000 слов: 10.6<br><b>Разрыв: 10.6 / 3.3 = ×3.2↓</b>"
+      ]
+    },
+    {
+      "title": "Точка роста",
+      "paragraphs": [
+        "Биграмма с разрывом &gt; 1 — значимое отставание. На странице — <b>108</b> точек роста. Топ-30 закрывает <b>55%</b> всей дельты."
+      ]
+    }
+  ]
+}

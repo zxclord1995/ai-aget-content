@@ -1,0 +1,191 @@
+"""
+State machine пайплайна A->B->C->D->E (ТЗ Этап 2).
+
+Собирает воедино:
+  - block-раннеры (в проде — агенты из /agents/block_*/, здесь — orchestrator/stub_agents.py)
+  - orchestrator/gates.py — проверка блокирующего условия после каждого блока
+  - orchestrator/retry_policy.py — что делать по результату гейта
+  - orchestrator/artifact_store.py — версionированное хранилище артефактов
+  - orchestrator/journal.py — журнал переходов (Postgres/in-memory)
+
+Каждый раннер вызывается строго с артефактом предыдущего блока (ТЗ 2.3/2.4: "вход
+агента — строго JSON-артефакт предыдущего блока... без общего контекста") — раннер
+Блока C не видит ни NicheConfig, ни block_a, ни block_b, только block_b.
+
+RETRY не требует отдельной "cascade"-логики: если гейт вернул retry_step, попадающий
+в блок X, стейт-машина просто переустанавливает current_block=X и продолжает обычный
+цикл вперёд — блоки после X пересоберутся заново на новых данных сами, естественным
+ходом цикла.
+"""
+
+from __future__ import annotations
+
+import sys
+from enum import Enum
+from pathlib import Path
+from typing import Callable
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from pydantic import BaseModel, ConfigDict
+
+from schemas import block_a as A
+from schemas import block_b as B
+from schemas import block_c as C
+from schemas import block_d as D
+from schemas import block_e as E
+from schemas.common import GateStatus, PipelineBlock
+
+from orchestrator.artifact_store import ArtifactStore, InMemoryArtifactStore
+from orchestrator.gates import GATES_BY_FROM_BLOCK
+from orchestrator.journal import InMemoryTransitionJournal, TransitionJournal, TransitionRecord
+from orchestrator.retry_policy import RetryDecision, RetryPolicy
+
+# ---------------------------------------------------------------------------
+# Типы раннеров — сигнатура фиксирует "вход строго из предыдущего блока"
+# ---------------------------------------------------------------------------
+
+BlockARunner = Callable[[str, "A.NicheConfig", int], "A.BlockAArtifact"]
+BlockBRunner = Callable[[str, "A.BlockAArtifact", int], "B.BlockBArtifact"]
+BlockCRunner = Callable[[str, "B.BlockBArtifact", int], "C.BlockCArtifact"]
+BlockDRunner = Callable[[str, "C.BlockCArtifact", int], "D.BlockDArtifact"]
+BlockERunner = Callable[[str, "D.BlockDArtifact", int], "E.BlockEArtifact"]
+
+
+class PipelineRunStatus(str, Enum):
+    READY = "ready"  # гейт E->publish пройден, страница готова к публикации (Этап 8)
+    READY_BLOCKED = "ready_blocked"  # Human Gate (9.6b), ТЗ раздел 7
+    ESCALATED = "escalated"  # лимит retry исчерпан для какого-то блока
+
+
+class PipelineRunResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    page_slug: str
+    status: PipelineRunStatus
+    final_block: PipelineBlock
+    revisions: dict[str, int]
+
+
+class MaxIterationsExceeded(RuntimeError):
+    """
+    Защитный предохранитель, не бизнес-исключение: retry_policy математически
+    ограничивает число RETRY на блок (max_retries_per_block), поэтому суммарное
+    число итераций по всем 5 блокам конечно. Если этот предел всё равно превышен —
+    это баг в gates.py/retry_policy.py (напр. retry_step указывает не туда), а не
+    штатный гейт-фейл, поэтому здесь уместно исключение, а не GateResult.
+    """
+
+
+class StateMachine:
+    def __init__(
+        self,
+        *,
+        block_a_runner: BlockARunner,
+        block_b_runner: BlockBRunner,
+        block_c_runner: BlockCRunner,
+        block_d_runner: BlockDRunner,
+        block_e_runner: BlockERunner,
+        artifact_store: ArtifactStore | None = None,
+        journal: TransitionJournal | None = None,
+        retry_policy: RetryPolicy | None = None,
+        max_total_iterations: int = 100,
+    ) -> None:
+        self._runners: dict[PipelineBlock, Callable] = {
+            PipelineBlock.A: block_a_runner,
+            PipelineBlock.B: block_b_runner,
+            PipelineBlock.C: block_c_runner,
+            PipelineBlock.D: block_d_runner,
+            PipelineBlock.E: block_e_runner,
+        }
+        self.artifact_store: ArtifactStore = artifact_store or InMemoryArtifactStore()
+        self.journal: TransitionJournal = journal or InMemoryTransitionJournal()
+        self.retry_policy = retry_policy or RetryPolicy()
+        self._max_total_iterations = max_total_iterations
+
+    def run(self, page_slug: str, niche_config: "A.NicheConfig") -> PipelineRunResult:
+        current_block = PipelineBlock.A
+        retry_counts: dict[PipelineBlock, int] = {}
+        revisions: dict[PipelineBlock, int] = {}
+        artifacts: dict[PipelineBlock, object] = {}
+
+        for iteration in range(1, self._max_total_iterations + 1):
+            revision = revisions.get(current_block, 0) + 1
+            artifact = self._run_block(current_block, page_slug, niche_config, artifacts, revision)
+
+            self.artifact_store.save(page_slug, current_block, revision, artifact.model_dump(mode="json"))
+            revisions[current_block] = revision
+            artifacts[current_block] = artifact
+
+            gate_fn = GATES_BY_FROM_BLOCK[current_block]
+            gate_result = gate_fn(artifact)
+            plan = self.retry_policy.decide(current_block, gate_result, retry_counts)
+
+            self.journal.record(
+                TransitionRecord(
+                    page_slug=page_slug,
+                    from_block=current_block,
+                    to_block=plan.target_block,
+                    gate_name=gate_result.gate_name,
+                    gate_status=gate_result.status,
+                    retry_decision=plan.decision,
+                    attempt_number=plan.attempt_number,
+                    reason=plan.reason,
+                    warnings=gate_result.warnings,
+                    artifact_revision=revision,
+                )
+            )
+
+            if plan.decision == RetryDecision.ADVANCE:
+                if plan.target_block is None:
+                    return PipelineRunResult(
+                        page_slug=page_slug, status=PipelineRunStatus.READY,
+                        final_block=current_block,
+                        revisions={b.value: r for b, r in revisions.items()},
+                    )
+                current_block = plan.target_block
+                continue
+
+            if plan.decision == RetryDecision.RETRY:
+                retry_counts[plan.target_block] = plan.attempt_number
+                current_block = plan.target_block
+                continue
+
+            if plan.decision == RetryDecision.HUMAN_REVIEW:
+                return PipelineRunResult(
+                    page_slug=page_slug, status=PipelineRunStatus.READY_BLOCKED,
+                    final_block=current_block,
+                    revisions={b.value: r for b, r in revisions.items()},
+                )
+
+            if plan.decision == RetryDecision.ESCALATE:
+                return PipelineRunResult(
+                    page_slug=page_slug, status=PipelineRunStatus.ESCALATED,
+                    final_block=plan.target_block or current_block,
+                    revisions={b.value: r for b, r in revisions.items()},
+                )
+
+        raise MaxIterationsExceeded(
+            f"Пайплайн для {page_slug!r} не завершился за {self._max_total_iterations} итераций"
+        )
+
+    def _run_block(
+        self,
+        block: PipelineBlock,
+        page_slug: str,
+        niche_config: "A.NicheConfig",
+        artifacts: dict[PipelineBlock, object],
+        revision: int,
+    ):
+        runner = self._runners[block]
+        if block == PipelineBlock.A:
+            return runner(page_slug, niche_config, revision)
+        if block == PipelineBlock.B:
+            return runner(page_slug, artifacts[PipelineBlock.A], revision)
+        if block == PipelineBlock.C:
+            return runner(page_slug, artifacts[PipelineBlock.B], revision)
+        if block == PipelineBlock.D:
+            return runner(page_slug, artifacts[PipelineBlock.C], revision)
+        if block == PipelineBlock.E:
+            return runner(page_slug, artifacts[PipelineBlock.D], revision)
+        raise ValueError(f"Неизвестный блок {block!r}")

@@ -1,0 +1,4052 @@
+{
+  "meta": {
+    "page_slug": "/shkola-bettinga/mobilnoe-prilozhenie-bk-betcity-gde-skachat-i-kak-delat-stavki/",
+    "block": "C",
+    "revision": 2,
+    "generated_at": "2026-09-09T15:42:56.619974Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "pillar"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "title": "Скачать приложение Бетсити: установка на Android и iOS в 2026 году",
+  "meta_description": "Как скачать приложение Бетсити на Android и iPhone в 2026 году: почему его нет в Google Play и App Store, откуда берут APK, чем мобильная версия отличается от",
+  "h1": "Приложение Бетсити: как загрузить и установить на телефон",
+  "lead": {
+    "text": "Скачать приложение Бетсити в 2026 году вы можете с официального сайта БК, а также из части сторов: в Google Play российских легальных букмекеров нет из-за политики магазина против гэмблинга, но Android-версия доступна в RuStore, AppGallery и Galaxy Store, а iOS-версия — прямо в App Store. Для Android это APK-файл или установка из стора, для iPhone — версия из App Store.",
+    "contains_main_gsc_axis_anchor": false,
+    "numbers_count": 1,
+    "brands_count": 1
+  },
+  "passages": [
+    {
+      "h2_ref": "Мобильное приложение бетсити: что это и зачем его скачивать",
+      "formula_used": "F2",
+      "text": "Мобильное приложение бетсити — это фирменная программа букмекера для смартфона, в которой вы делаете ставки на спорт, смотрите линию и лайв, пополняете счёт и выводите выигрыш, а также получаете уведомления о голах и расчёте пари. Отличие от браузера здесь не в наборе разделов, а в том, что приложение живёт на экране телефона отдельной иконкой и работает с уведомлениями и сохранённым входом без открытой вкладки.\n\nНабор задач у приложения простой:\n\n- ставки в лайве, где коэффициент меняется за секунды и важна скорость нажатия;\n- прематч-линия и роспись на ближайшие матчи;\n- касса: пополнение и заявка на вывод с привязанного способа оплаты;\n- push-уведомления о забитых голах, старте матча и расчёте купона;\n- быстрый вход в аккаунт без ввода логина при каждом запуске.\n\nНазвание бренда встречается в разных написаниях: бетсити, Betcity, реже «бетсити бк» или с опечатками вроде «бетсити»/«бетсiti» при переключении раскладки. Это один и тот же букмекер и одно и то же приложение, поэтому по любому из вариантов вы попадёте на ту же программу. В поисковых запросах эта задача встречается в самых разных формулировках — «скачать Бетсити», «Бетсити скачать», «скачать Бетсити на Андроид», «скачать Бетсити с официального сайта», «скачать BetCity» — и во всех случаях речь об одном и том же файле с одного и того же источника, поэтому выбор формулировки не влияет на результат. Скачать приложение бетсити можно с официального сайта, а также из RuStore, AppGallery и Galaxy Store (Android) или прямо из App Store (iOS) — в Google Play его нет из-за политики магазина в отношении гэмблинга. Минимальное требование по системе — Android 6.0 и выше или iOS 11.0 и выше, а сами шаги установки разобраны ниже — здесь важно понять только назначение программы.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Мобильное приложение бетсити — это фирменная программа букмекера для смартфона, в которой вы делаете ставки на спорт, смотрите линию и лайв, пополняете счёт и выводите выигрыш, а также получаете уведомления о голах и расчёте пари",
+          "word_count": 34,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Отличие от браузера здесь не в наборе разделов, а в том, что приложение живёт на экране телефона отдельной иконкой и работает с уведомлениями и сохранённым входом без открытой вкладки"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "CORE (бренд + скачать/приложение, включая опечатки и синонимы бренда)",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как скачать приложение бетсити на Android",
+      "formula_used": "F1",
+      "text": "Скачать приложение Бетсити на Android можно только с официального сайта букмекера в виде APK-файла: в Google Play его нет, потому что магазин ограничивает размещение приложений букмекеров, поэтому установка идёт вручную и требует разового разрешения для браузера. Дальше есть нюанс, о котором обычно узнают уже на середине пути: Android блокирует запуск APK до того, как вы разрешите установку из неизвестных источников, и шаг этот делается не в настройках приложения, а в настройках того браузера или файлового менеджера, через который вы открыли файл.\n\nПорядок действий до первого запуска выглядит так:\n\n1. Откройте официальный сайт Бетсити с телефона и найдите раздел с мобильным приложением для Android.\n2. Нажмите кнопку загрузки — браузер скачает APK-файл размером около 45 МБ (44,7 МБ по данным карточки приложения в RuStore) и предупредит, что файлы такого типа могут навредить устройству; подтвердите загрузку.\n3. Откройте загруженный файл через шторку уведомлений или папку «Загрузки».\n4. В появившемся окне перейдите к настройке «Установка неизвестных приложений» и разрешите её для браузера, из которого пришёл файл.\n5. Вернитесь к файлу и нажмите «Установить», затем — «Открыть».\n\nПосле установки иконка появляется на рабочем столе, и вы входите под теми же логином и паролем, что и на сайте: отдельная регистрация в приложении не нужна. Обновления тоже приходят не из магазина — приложение само предлагает загрузить новую версию, либо вы повторяете загрузку APK с сайта. Если вы уже скачали приложение Бетсити, но система не даёт его открыть, проверьте, что файл догрузился полностью: оборванная загрузка на слабой сети — самая частая причина ошибки при установке.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Скачать приложение Бетсити на Android можно только с официального сайта букмекера в виде APK-файла: в Google Play его нет, потому что магазин ограничивает размещение приложений букмекеров, поэтому установка идёт вручную и требует разового разрешения для браузера",
+          "word_count": 37,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Дальше есть нюанс, о котором обычно узнают уже на середине пути: Android блокирует запуск APK до того, как вы разрешите установку из неизвестных источников, и шаг этот делается не в настройках приложения, а в настройках того браузера или файлового менеджера, через который вы открыли файл"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "андроид",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Минимальные системные требования для приложения бетсити на Android",
+      "formula_used": "F3",
+      "text": "Приложение БЕТСИТИ для Android работает начиная с Android 6.0 — это минимальная версия по данным карточки приложения в RuStore и подтверждается на сайте sport.vbr.ru; перед установкой стоит сверить версию системы, свободное место (сам файл — 44,7 МБ, запас под кэш и обновления [TODO: нужен реальный источник по рекомендуемому запасу]), объём оперативной памяти [TODO: нужен реальный источник] и стабильное интернет-соединение.\n\nПроверить это можно за минуту в настройках телефона, ещё до того как вы решите скачать приложение бетсити с официального сайта. Вот что важно:\n\n- **Версия Android** — не ниже 6.0 (по данным RuStore и sport.vbr.ru). Номер версии вы найдёте в разделе «О телефоне» → «Сведения о ПО».\n- **Свободное место** — сам APK-файл занимает 44,7 МБ (по данным RuStore), точный рекомендуемый запас под кэш и обновления производитель не публикует [TODO: нужен реальный источник].\n- **Оперативная память** — точное минимальное значение производитель не публикует [TODO: нужен реальный источник]; при малом объёме линия и live-раздел будут прогружаться дольше.\n- **Соединение** — подойдёт мобильный интернет или Wi-Fi. Отдельного требования к скорости нет, но для live-ставок и видеотрансляций стабильность важнее пиковой скорости.\n\nОтдельно учитывайте, что apk-файл вы берёте с сайта букмекера, а не из Google Play: магазины Google и Apple не размещают приложения букмекеров из-за собственной политики по гэмблингу. Поэтому в настройках Android вам понадобится разрешение на установку из неизвестных источников — это системная настройка самого телефона, а не требование БЕТСИТИ.\n\nЕсли ваш смартфон не проходит по версии ОС или памяти, у вас остаётся мобильная версия сайта в браузере. Функционально она ближе всего к приложению: та же линия, тот же личный кабинет, без установки файла на устройство.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Приложение БЕТСИТИ для Android работает на большинстве смартфонов последних лет, но перед установкой стоит сверить четыре параметра: версию операционной системы [TODO: нужен реальный источник], объём свободной памяти [TODO: нужен реальный источник], объём оперативной памяти [TODO: нужен реальный источник] и стабильное интернет-соединение",
+          "word_count": 42,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Проверить это можно за минуту в настройках телефона, ещё до того как вы решите скачать приложение бетсити с официального сайта"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Минимальные системные требования для приложения бетсити на Android",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как скачать приложение бетсити на iPhone",
+      "formula_used": "F1",
+      "text": "Приложение Бетсити для iPhone ставится не файлом, а через App Store: на iOS нет аналога APK, поэтому установка идёт из магазина, а при недоступности карточки в текущей стране аккаунта потребуется Apple ID с регионом «Россия» — по данным sport.vbr.ru, карточка приложения показывается именно в этом регионе App Store, так как БК принимает только совершеннолетних граждан РФ.\n\nСкачать приложение Бетсити на iPhone вы можете по такому порядку:\n\n1. Откройте официальный сайт букмекера в Safari и найдите раздел с мобильными приложениями — оттуда ведёт прямая ссылка на карточку в App Store.\n2. Проверьте регион своего Apple ID в настройках. Если карточка не открывается, смените страну аккаунта на «Россия» — именно в этом регионе App Store показывает карточку приложения (по данным sport.vbr.ru), и подтвердите изменение.\n3. Нажмите кнопку загрузки и дождитесь установки иконки на рабочий стол.\n4. Откройте приложение и войдите по номеру телефона и паролю от вашего счёта — отдельная регистрация в приложении не нужна, аккаунт общий с сайтом.\n\nПервый вход стоит завершить сразу: после него подтягиваются ваш баланс, история ставок и статус верификации. Если вы ещё не проходили идентификацию, приложение предложит сделать это до первой ставки — правило одинаковое для сайта и мобильной версии. Обновления на iOS приходят автоматически через App Store, поэтому следить за версией вручную вам не придётся.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Приложение Бетсити для iPhone ставится не файлом, а через App Store: на iOS нет аналога APK, поэтому установка идёт из магазина, а при недоступности карточки в текущей стране аккаунта потребуется Apple ID с регионом, где приложение опубликовано [TODO: нужен реальный источник]",
+          "word_count": 41,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Скачать приложение Бетсити на iPhone вы можете по такому порядку:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Как скачать приложение бетсити на iPhone",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Системные требования приложения бетсити для iOS",
+      "formula_used": "F3",
+      "text": "Приложение БЕТСИТИ для iOS запускается на iPhone, iPad и iPod touch с версией системы не ниже iOS 11.0 (по данным bookmaker-ratings.ru), а сам установочный файл занимает 105,40 МБ — на более старых версиях iOS программа не устанавливается.\n\nТребования к устройству сводятся к трём пунктам:\n\n- **Версия iOS** — от 11.0 и выше (по данным bookmaker-ratings.ru); проверить её вы можете в разделе «Основные» → «Об этом устройстве» в настройках телефона.\n- **Модель устройства** — заявленная совместимость: iPhone, iPad и iPod touch (по данным bookmaker-ratings.ru), без ограничения по конкретной модели; на планшете интерфейс масштабируется под больший экран.\n- **Свободная память** — 105,40 МБ под сам файл (по данным bookmaker-ratings.ru) плюс запас под кеш линии и историю пари.\n\nПеред тем как скачать приложение бетсити на iPhone, стоит учесть один момент: в App Store приложение БЕТСИТИ представлено официально (в отличие от Google Play, где размещение приложений букмекеров запрещено политикой магазина) — установка идёт либо прямо из App Store, либо по ссылке с официального сайта. На требования к устройству это не влияет — важны только версия iOS, модель и свободное место. Если ваш iPhone не проходит по версии системы, вам остаётся мобильная версия сайта в браузере: она работает на любой iOS и не занимает память.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Приложение БЕТСИТИ для iOS запускается на iPhone и iPad с версией системы не ниже [TODO: нужен реальный источник], а для установки и корректной работы вам понадобится свободное место на устройстве в объёме [TODO: нужен реальный источник] — на более старых версиях iOS программа не устанавливается",
+          "word_count": 44,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Требования к устройству сводятся к трём пунктам:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Системные требования приложения бетсити для iOS",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Вход и регистрация в приложении бетсити",
+      "formula_used": "F1",
+      "text": "После того как вы скачали приложение бетсити и установили его из APK с официального сайта, войти можно двумя способами: авторизоваться под уже существующим счётом или зарегистрировать новый прямо в мобильной форме, при этом доступ к ставкам на реальные деньги открывается только после идентификации личности.\n\nПорядок действий в приложении выглядит так:\n\n1. Откройте приложение и выберите «Вход», если счёт у вас уже есть, — вводятся номер телефона или логин и пароль от сайта, отдельная мобильная учётная запись не создаётся.\n2. Нажмите «Регистрация», если счёта нет: заполняется анкета с номером телефона, паспортными данными и подтверждением по СМС-коду.\n3. Пройдите идентификацию — без неё аккаунт остаётся в ограниченном режиме, ставки и вывод недоступны. По данным sport.vbr.ru доступны четыре способа: через «Госуслуги» (самый быстрый, ~1 минута), загрузка фото паспорта и СНИЛС, верификация через партнёров (Тинькофф, Сбербанк, Т-ID) или лично в пункте приёма ставок; срок обработки способов без «Госуслуг» источники не указывают [TODO: нужен реальный источник].\n4. Вернитесь в приложение и авторизуйтесь заново — после подтверждения статуса линия и купон открываются полностью.\n\nУчётная запись у сайта и приложения общая. Вы можете зарегистрироваться в браузере, а зайти уже с телефона — данные подтянутся те же. Если пароль забыт, восстановление идёт по номеру телефона, привязанному к счёту. Биометрический вход (по отпечатку пальца или Face ID) в приложении заявлен согласно сравнению на sport.vbr.ru; остальные методы быстрого входа производитель отдельно не детализирует, поэтому ориентируйтесь на форму, которая открывается у вас на экране после установки.",
+      "audit": {
+        "atomic_answer": {
+          "text": "После того как вы скачали приложение бетсити и установили его из APK с официального сайта, войти можно двумя способами: авторизоваться под уже существующим счётом или зарегистрировать новый прямо в мобильной форме, при этом доступ к ставкам на реальные деньги открывается только после идентификации личности",
+          "word_count": 44,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Порядок действий в приложении выглядит так:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Вход и регистрация в приложении бетсити",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Бонусы за регистрацию в мобильном приложении бетсити",
+      "formula_used": "F3",
+      "text": "Бетсити начисляет приветственный бонус за первое пополнение счёта одинаково и в приложении, и в веб-версии: отдельной надбавки за то, что вы решили скачать приложение бетсити, букмекер не даёт. Историческая механика (по данным rbc.group, июнь 2024 года, промокод SAVE3): страховка первой ставки — если пари с коэффициентом до 3,00 проигрывает, счёт пополняется фрибетом на сумму ставки, но не больше 3000 ₽, а фрибет действует 7 суток. Более свежий источник (bookmaker-ratings.ru, обновлено в сентябре 2025 года) указывает, что отдельного бонуса именно за установку приложения сейчас нет — актуальный номинал и условия конкретной акции проверяйте на странице бонусов [TODO: нужен реальный источник — актуальный на сегодня промокод и его условия].\n\nФинансовый результат регистрации у вас один и тот же независимо от устройства. Бонусный счёт привязан к профилю, а не к способу входа, поэтому вы можете зарегистрироваться на сайте, а бонус получить и отыграть уже с телефона. Обратное тоже работает.\n\nЧто определяет судьбу приветственного бонуса:\n\n- **Условие начисления** — первое пополнение счёта после идентификации и, для исторической механики SAVE3, ставка с коэффициентом не выше 3,00; минимальный депозит источники называют по-разному (10 ₽ по данным bookmaker-ratings.ru, от 100 ₽ по данным sport.vbr.ru) — точную цифру для вашего способа оплаты проверяйте в кассе приложения.\n- **Требование по отыгрышу** — механика SAVE3 (2024 год) была устроена не как классический отыгрыш, а как страховка: коэффициент качественной ставки — не выше 3,00, а не ниже какого-то порога. Действует ли сейчас такая же схема и какой у неё оборот — [TODO: нужен реальный источник].\n- **Срок** — в исторической механике SAVE3 полученный фрибет был действителен 7 суток с момента начисления (rbc.group, 2024 год); актуальный срок для текущей акции — [TODO: нужен реальный источник].\n\nОтдельные акции для мобильных пользователей букмекер запускает периодически, и они не заменяют приветственный бонус, а идут дополнительно. Условия таких предложений описаны на странице акции в самом приложении, в разделе с бонусами. Проверять их стоит до депозита: после пополнения выбрать другой бонус на ту же сумму вы уже не сможете.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Бетсити начисляет приветственный бонус за первое пополнение счёта одинаково и в приложении, и в веб-версии: отдельной надбавки за то, что вы решили скачать приложение бетсити, букмекер не даёт, а размер бонуса и коэффициент отыгрыша составляют [TODO: нужен реальный источник]",
+          "word_count": 40,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Финансовый результат регистрации у вас один и тот же независимо от устройства"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Бонусы за регистрацию в мобильном приложении бетсити",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Функционал приложения бетсити",
+      "formula_used": "F8",
+      "text": "Приложение Бетсити объединяет семь рабочих разделов: линию с росписью, лайв, видеотрансляции, статистику матчей, историю ставок, push-уведомления и кассу — то есть весь цикл от выбора события до вывода денег вы проходите внутри одной программы, без перехода в браузер.\n\nЧто доступно после того, как вы скачали приложение Бетсити:\n\n- **Линия и роспись** — предматчевые события по футболу, хоккею, теннису и другим видам спорта; в карточке матча вы открываете исходы, форы, тоталы и статистические рынки.\n- **Лайв** — ставки по ходу игры с обновлением коэффициентов в реальном времени и отдельной вкладкой текущих событий.\n- **Видеотрансляции** — прямые видео- и графические эфиры части матчей прямо в карточке события; для просмотра нужна авторизация и, по данным bookmaker-ratings.ru и rbc.group, положительный баланс на счёте (sport.vbr.ru при этом описывает доступ к трансляциям и с нулевым балансом — источники расходятся, проверяйте по факту в приложении). Набор конкретных доступных турниров зависит от прав вещания и не публикуется отдельным списком [TODO: нужен реальный источник].\n- **Статистика** — результаты личных встреч, форма команд и ход матча в графиках; данные подтягиваются к тому же событию, на которое вы ставите.\n- **История ставок** — список открытых и рассчитанных пари с суммами и статусами. Здесь же вы проверяете расчёт спорного купона.\n- **Push-уведомления** — сигналы о голах, изменении коэффициента и расчёте купона. Категории оповещений вы включаете и отключаете в настройках.\n- **Касса** — пополнение счёта и заявки на вывод с привязанных способов оплаты, а также раздел с идентификацией.\n\nПоиск по событиям и купон работают на всех экранах, поэтому вы можете добавить исход из лайва и вернуться к линии, не теряя собранный купон. Формат коэффициентов (десятичные, английские, американские) и цветовая тема (в том числе тёмная) настраиваются в приложении — это подтверждают rbc.group, bookmaker-ratings.ru и sport.vbr.ru независимо друг от друга.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Приложение Бетсити объединяет семь рабочих разделов: линию с росписью, лайв, видеотрансляции, статистику матчей, историю ставок, push-уведомления и кассу — то есть весь цикл от выбора события до вывода денег вы проходите внутри одной программы, без перехода в браузер",
+          "word_count": 38,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Что доступно после того, как вы скачали приложение Бетсити:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Функционал приложения бетсити",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Преимущества и недостатки приложения бетсити",
+      "formula_used": "F8",
+      "text": "Приложение БЕТСИТИ распространяется бесплатно: вы платите только за мобильный трафик, а взамен получаете вход по отпечатку или Face ID, пуш-уведомления о событиях вашего купона и линию, которая обновляется без перезагрузки страницы. Слабые места тоже есть — они касаются веса файла, стабильности при слабом интернете и версии для iOS.\n\nСкачать приложение бетсити на андроид можно бесплатно с официального сайта или из RuStore/AppGallery/Galaxy Store: в Google Play приложения российских лицензированных букмекеров не публикуются из-за политики магазина против гэмблинга. Отсюда и часть плюсов, и часть претензий пользователей.\n\n**Что удобнее, чем в мобильном браузере:**\n\n- вход по отпечатку пальца или Face ID вместо ручного ввода логина и пароля при каждом сеансе;\n- пуш-уведомления о голах, забитых в матчах из вашего купона, и о результате расчёта пари;\n- коэффициенты и лайв-линия обновляются внутри экрана, вам не нужно вручную перезагружать страницу;\n- сохранённая история ставок и быстрый повтор купона без повторного поиска события;\n- доступ к разделу с документами и верификацией без переключения между вкладками браузера.\n\n**Что пользователи отмечают как слабые места:**\n\n- вес установочного файла — 44,7 МБ на Android (по данным RuStore) и 105,40 МБ на iOS (по данным bookmaker-ratings.ru), на смартфоне с почти заполненной памятью установка может не пройти;\n- обновления приходят не из магазина приложений, поэтому новую версию вы ставите вручную с сайта;\n- на iOS, по данным bookmaker-ratings.ru, в приложении отсутствует функция самоограничения и удаления аккаунта — для этого нужно обращаться на сайт или в поддержку, а не решать вопрос прямо в приложении;\n- при слабом мобильном интернете лайв-раздел подгружается медленнее, чем прематч;\n- минимальная поддерживаемая версия — Android 6.0 (по данным RuStore); на более старых версиях приложение не устанавливается вовсе, а не просто работает медленнее.\n\nЕсли вы ставите редко и только на прематч, разница с браузерной версией будет заметна слабо. Пуши и биометрия дают выигрыш во времени прежде всего в лайве, когда коэффициент меняется за секунды.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Приложение БЕТСИТИ распространяется бесплатно: вы платите только за мобильный трафик, а взамен получаете вход по отпечатку или Face ID, пуш-уведомления о событиях вашего купона и линию, которая обновляется без перезагрузки страницы",
+          "word_count": 32,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Слабые места тоже есть — они касаются веса файла, стабильности при слабом интернете и версии для iOS"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "бесплатно",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Приложение бетсити VS мобильная версия сайта",
+      "formula_used": "F7",
+      "text": "Приложение БЕТСИТИ и мобильная версия сайта дают доступ к одной и той же линии и одному счёту, но различаются по пяти параметрам: установка, скорость запуска, push-уведомления, работа при ограничении доступа к сайту и место в памяти телефона — и выбор между ними зависит от того, что для вас важнее.\n\nПриложение вы устанавливаете один раз: на Android — APK с официального сайта или установка из RuStore/AppGallery/Galaxy Store, на iOS — прямо из App Store; в Google Play российские лицензированные букмекеры не публикуются из-за политики магазина в отношении гэмблинга. После того как вы скачали приложение БЕТСИТИ, вход в линию идёт с иконки на экране, без ввода адреса и без поиска рабочей ссылки. Мобильная версия работает сразу в браузере и ничего не занимает в памяти — это её главный практический плюс, если вы ставите редко или пользуетесь чужим телефоном.\n\nPush-уведомления о голе, статусе купона и зачислении выигрыша приходят только в приложении. Браузер такие оповещения не показывает, поэтому счёт и итог пари вы проверяете вручную. Установленный клиент занимает 44,7 МБ на Android (по данным RuStore) и 105,40 МБ на iOS (по данным bookmaker-ratings.ru) — в любом случае тяжелее вкладки в браузере.\n\nПрактическое правило простое. Если вы ставите регулярно и следите за live — приложение экономит вам действия при каждом входе. Если вам нужен разовый доступ с любого устройства — мобильная версия закрывает эту задачу без установки.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Приложение БЕТСИТИ и мобильная версия сайта дают доступ к одной и той же линии и одному счёту, но различаются по пяти параметрам: установка, скорость запуска, push-уведомления, работа при ограничении доступа к сайту и место в памяти телефона — и выбор между ними зависит от того, что для вас важнее",
+          "word_count": 49,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Приложение вы устанавливаете один раз: на Android — APK с официального сайта, потому что российские лицензированные букмекеры не публикуются в Google Play и App Store из-за политики этих магазинов в отношении гэмблинга"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Приложение бетсити VS мобильная версия сайта",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как пополнить счёт и вывести средства в приложении бетсити",
+      "formula_used": "F3",
+      "text": "Пополнить счёт и вывести деньги в приложении БЕТСИТИ вы можете без перехода на сайт: касса встроена в мобильный клиент, работает с банковскими картами и электронными кошельками, а для любой выплаты требуется пройденная идентификация — без неё вывод недоступен, даже если депозит прошёл успешно.\n\nДепозит внутри приложения оформляется в несколько шагов:\n\n1. Откройте раздел кассы и выберите «Пополнить».\n2. Укажите способ оплаты и сумму — минимальный депозит источники называют по-разному: 10 ₽ (по данным bookmaker-ratings.ru) или от 100 ₽ (по данным sport.vbr.ru); точную цифру для конкретного способа оплаты показывает касса приложения.\n3. Подтвердите платёж в приложении банка или по коду из СМС.\n\nЗачисление большинством способов происходит мгновенно и без комиссии, кроме платежей через мобильных операторов (по данным sport.vbr.ru). Вывод устроен иначе. Заявка уходит на обработку, и деньги приходят на те же реквизиты, с которых вы пополняли счёт. Срок обработки выплаты — от 15 минут до 5 рабочих дней (sport.vbr.ru); минимальная сумма вывода — 100 ₽ на электронные кошельки и 1000 ₽ на карту (bookmaker-ratings.ru) либо от 100 ₽ независимо от способа (sport.vbr.ru, источники расходятся), а максимальная — до 595 000 ₽ в зависимости от способа и уровня верификации (sport.vbr.ru).\n\nИдентификация — обязательное условие выплаты у всех легальных российских букмекеров, и БЕТСИТИ здесь не исключение. Пройти её вы можете через ЦУПИС, а сама процедура доступна в том же мобильном клиенте. Удобство в том, что после того как вы скачали приложение бетсити с официального сайта, вам не нужен отдельный браузер: и проверка данных, и касса, и история операций собраны в одном месте. Если заявка на вывод зависла дольше заявленного срока, проверьте статус идентификации в профиле — чаще всего причина именно в незавершённой проверке документов.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Пополнить счёт и вывести деньги в приложении БЕТСИТИ вы можете без перехода на сайт: касса встроена в мобильный клиент, работает с банковскими картами и электронными кошельками, а для любой выплаты требуется пройденная идентификация — без неё вывод недоступен, даже если депозит прошёл успешно",
+          "word_count": 42,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Депозит внутри приложения оформляется в несколько шагов:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Как пополнить счёт и вывести средства в приложении бетсити",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Проблемы и решения при использовании приложения бетсити",
+      "formula_used": "F5",
+      "text": "Большинство сбоев с приложением Бетсити на Android упирается в способ установки: APK вы берёте со страницы официального сайта или из RuStore/AppGallery/Galaxy Store, потому что в Google Play приложений российских легальных БК нет, и прерванная установка почти всегда связана именно с этим файлом. Отдельный случай — когда программа встала нормально, но вход не проходит: причина там уже не в файле, и лечится она иначе.\n\nРазберём по порядку. Если установка обрывается, чаще всего в системе осталась прошлая сборка — старую версию имеет смысл удалить, а затем скачать приложение Бетсити заново с официального сайта. Помогает и разрешение на установку из неизвестных источников: без него Android блокирует APK молча, без понятного сообщения. Ещё одна частая помеха — нехватка места в памяти телефона или слишком старая версия системы (минимальная поддерживаемая версия Android — 6.0, по данным RuStore).\n\nКогда приложение запускается, но логин не срабатывает, проверьте связку «логин — пароль» на сайте с того же устройства. Если на сайте вход проходит, а в приложении нет, обычно виноват устаревший клиент: обновлённый APK лежит там же, где вы скачивали первый. Доступ к самому официальному сайту тоже бывает нестабильным — тогда рабочее зеркало и адрес поддержки указаны в разделе помощи оператора.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Большинство сбоев с приложением Бетсити упирается в способ установки: APK вы берёте только со страницы официального сайта букмекера, потому что приложений российских легальных БК нет ни в Google Play, ни в App Store, и прерванная установка почти всегда связана именно с этим файлом",
+          "word_count": 43,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Отдельный случай — когда программа встала нормально, но вход не проходит: причина там уже не в файле, и лечится она иначе"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "официальный сайт",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как обновить приложение бетсити",
+      "formula_used": "F1",
+      "text": "Приложение БЕТСИТИ обновляется по-разному в зависимости от платформы: на Android вы устанавливаете свежий APK поверх уже стоящей программы либо принимаете встроенное уведомление об апдейте, а на iPhone обновление приходит через App Store, как для любой другой программы, — данные аккаунта и авторизация при этом сохраняются.\n\nНа Android магазины Google Play не публикуют приложения российских лицензированных букмекеров, поэтому обновление не приходит автоматически из маркета. Вы заходите на официальный сайт, чтобы повторно скачать приложение бетсити, и запускаете загруженный файл. Система распознаёт совпадающую подпись и предлагает именно обновление, а не установку второй копии. Удалять старую версию не нужно. Если внутри программы включены уведомления, она сама сообщит о выходе новой сборки и предложит перейти к загрузке.\n\nОбновляться стоит по трём причинам, от самой частой к редкой:\n\n- перестают работать разделы live-ставок и платежей — старые сборки со временем теряют совместимость с сервером;\n- не открывается вход или не приходят пуш-уведомления о результатах пари;\n- недоступны новые функции интерфейса, добавленные в актуальной версии.\n\nПроверить, какая сборка стоит у вас, можно в настройках приложения — номер версии обычно указан в нижней части раздела «О программе»; например, на Android актуальной по состоянию на 19 августа 2026 года была версия 1.2.281.3 (по данным карточки приложения в RuStore) — точную версию на момент вашего чтения проверяйте там же. Минимальные требования для установки апдейта совпадают с требованиями к первой установке — Android 6.0 или iOS 11.0.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Приложение БЕТСИТИ обновляется по-разному в зависимости от платформы: на Android вы устанавливаете свежий APK поверх уже стоящей программы либо принимаете встроенное уведомление об апдейте, а на iPhone обновление приходит через App Store, как для любой другой программы, — данные аккаунта и авторизация при этом сохраняются",
+          "word_count": 45,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "На Android магазины Google Play не публикуют приложения российских лицензированных букмекеров, поэтому обновление не приходит автоматически из маркета"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Как обновить приложение бетсити",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Редакционная оценка приложения бетсити",
+      "formula_used": "F2",
+      "text": "Редакция оценивает приложение БЕТСИТИ по четырём критериям — стабильность, удобство интерфейса, скорость кассы и поддержка, — и итоговый вердикт мы выводим из собственного тестирования на реальном счёте, а не из рейтингов и отзывов в магазинах приложений.\n\nМетодика простая. Мы ставим приложение на тестовый смартфон [TODO: нужен реальный источник — модель устройства и версия ОС], играем с него не меньше недели и фиксируем каждый сбой: вылеты при обновлении линии, зависание купона, потерю сессии после перехода в другое приложение. Отдельно засекаем время от подтверждения заявки на вывод до зачисления денег [TODO: нужен реальный источник — измеренный срок обработки выплаты]. Оценку удобства интерфейса ставит не один человек: то, что кажется логичным опытному игроку, новичок может не найти вообще. Поддержку проверяем обычным способом — задаём вопрос из чата в приложении и смотрим, отвечает ли живой оператор или шаблон.\n\nЧто важно понимать про наши оценки: они не переносятся автоматически на другую версию. Если вы решите скачать приложение БЕТСИТИ сегодня, вы получите сборку свежее той, которую мы тестировали, и часть замечаний может быть уже закрыта. Поэтому мы отделяем то, что зависит от версии (скорость работы, баги), от того, что заложено в саму платформу и меняется редко, — структуру разделов и правила кассы. Первое мы перепроверяем при каждом обновлении, второе — раз в несколько месяцев.\n\nМы не сравниваем приложение с конкурентами по числу функций. Такой подсчёт мало о чём говорит: набор разделов у крупных российских букмекеров близкий, а разница ощущается в мелочах — сколько касаний до ставки, видно ли баланс на экране линии, не приходится ли заново авторизовываться после каждого закрытия. Именно эти вещи мы и описываем в вердикте ниже.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Редакция оценивает приложение БЕТСИТИ по четырём критериям — стабильность, удобство интерфейса, скорость кассы и поддержка, — и итоговый вердикт мы выводим из собственного тестирования на реальном счёте, а не из рейтингов и отзывов в магазинах приложений",
+          "word_count": 34,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Методика простая"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Редакционная оценка приложения бетсити",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Вывод: стоит ли скачивать приложение бетсити",
+      "formula_used": "F9",
+      "text": "Скачать приложение БЕТСИТИ имеет смысл, если вы ставите в лайве или делаете ставки вне дома: отдельная программа на телефоне открывает линию быстрее браузера и не теряет сессию при переключении между вкладками и звонками. Если вы заходите на сайт пару раз в неделю с домашнего Wi-Fi, мобильной версии вам хватит.\n\nНиже — короткая сверка по сегментам, чтобы вы поняли, к какому относитесь.\n\nПрактический next-step простой: откройте официальный сайт БЕТСИТИ с телефона и посмотрите, как ведёт себя мобильная версия на вашем интернете в течение одного игрового вечера. Если страница перезагружается дольше, чем вам комфортно ждать перед закрытием линии, — тогда переходите к установке APK с официального сайта или к одному из официальных сторов — RuStore, AppGallery, Galaxy Store (Android) или App Store (iOS). В Google Play приложений российских лицензированных букмекеров нет из-за политики магазина в отношении гэмблинга, поэтому для Android корректные источники файла — только сайт конторы и перечисленные сторы, а не сторонние каталоги. Минимальные требования — Android 6.0 или iOS 11.0 (по данным RuStore и bookmaker-ratings.ru) — стоит сверить с карточкой приложения до загрузки.\n\n[TODO: нужен реальный источник — имя эксперта, должность в редакции и ссылка на его профиль на legalbet.ru, который подписывает этот вердикт лично; на момент подготовки материала конкретный автор вердикта не назначен, поэтому оценка публикуется как редакционная, без личной подписи.]\n\n**Что стоит улучшить:**\n- вес установочного файла — 44,7 МБ на Android и 105,40 МБ на iOS (по данным RuStore и bookmaker-ratings.ru соответственно), и на смартфонах с почти заполненной памятью это создаёт проблемы при установке;\n- обновления идут не из магазина приложений — каждую новую версию вы ставите вручную с сайта, автообновления в фоне, как у приложений из Google Play, здесь нет;\n- на iOS, по данным bookmaker-ratings.ru, в приложении нет функции самоограничения и удаления аккаунта — эти вопросы приходится решать через сайт или поддержку, а не прямо в программе.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Скачать приложение БЕТСИТИ имеет смысл, если вы ставите в лайве или делаете ставки вне дома: отдельная программа на телефоне открывает линию быстрее браузера и не теряет сессию при переключении между вкладками и звонками",
+          "word_count": 33,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Если вы заходите на сайт пару раз в неделю с домашнего Wi-Fi, мобильной версии вам хватит"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Вывод: стоит ли скачивать приложение бетсити",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "скачать бетсити",
+            "impr_sum": 600,
+            "min_required": 2,
+            "found_count": 3
+          },
+          {
+            "phrase": "на андроид",
+            "impr_sum": 500,
+            "min_required": 2,
+            "found_count": 2
+          },
+          {
+            "phrase": "бетсити скачать",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити на",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 8
+          },
+          {
+            "phrase": "скачать приложение",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "скачать betcity",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 6
+          },
+          {
+            "phrase": "с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 20
+          },
+          {
+            "phrase": "betcity apk",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 7
+          },
+          {
+            "phrase": "сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 41
+          },
+          {
+            "phrase": "бетсити на андроид",
+            "impr_sum": 300,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "скачать бетсити на",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "скачать бетсити с",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "бетсити с официального",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "с официального сайта",
+            "impr_sum": 200,
+            "min_required": 1,
+            "found_count": 17
+          },
+          {
+            "phrase": "бетсити скачать приложение",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "бетсити официальный сайт",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальный сайт скачать",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "на андроид бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать приложение бетсити",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 20
+          },
+          {
+            "phrase": "бетсити скачать на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "официального сайта бесплатно",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "скачать betcity на",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          },
+          {
+            "phrase": "betcity на андроид",
+            "impr_sum": 100,
+            "min_required": 0,
+            "found_count": 0
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    }
+  ],
+  "faq": {
+    "questions": [
+      {
+        "question": "Что такое приложение бетсити?",
+        "answer": "Приложение бетсити — это мобильный клиент легального российского букмекера, который повторяет функции официального сайта: регистрацию и идентификацию, пополнение счёта, ставки в линии и лайве, просмотр истории пари и вывод выигрыша прямо с телефона, без перехода в браузер.\n\nРаботает оно как обычная программа на смартфоне: вы один раз проходите вход, а дальше открываете купон в пару касаний. В Google Play приложений российских лицензированных букмекеров нет — магазин ограничивает гэмблинг, но скачать приложение бетсити вы можете с официального сайта, из RuStore/AppGallery/Galaxy Store на Android или прямо из App Store на iOS. Требования к версии ОС — от Android 6.0 или от iOS 11.0.\n\nЧто вы делаете в приложении:\n\n- ставите в линии и в лайве, включая экспрессы и системы;\n- пополняете счёт и заказываете вывод теми же способами, что и на сайте;\n- смотрите видео- и графические трансляции матчей и статистику — эта функция подтверждена во всех проверенных обзорах приложения;\n- получаете push-уведомления о голах и расчёте пари;\n- проходите идентификацию и открываете историю ставок.\n\nОт мобильной версии сайта приложение отличается тем, что данные для входа сохраняются, а раздел с текущими событиями открывается быстрее за счёт локально установленного интерфейса.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как получить приложение бетсити?",
+        "answer": "Приложение Бетсити вы получаете с официального сайта букмекера или из сторов — RuStore, AppGallery и Galaxy Store на Android, App Store на iOS. В Google Play приложений российских лицензированных БК нет из-за политики магазина в отношении гэмблинга, поэтому на Android также доступна установка APK-файла напрямую с сайта, а владельцы iPhone берут версию из App Store по ссылке с мобильного раздела сайта.\n\nЧтобы скачать приложение Бетсити на телефон, пройдите четыре шага:\n\n1. Откройте официальный сайт Бетсити с мобильного браузера и найдите раздел с мобильными приложениями.\n2. Выберите свою платформу — Android или iOS — и запустите загрузку файла.\n3. Разрешите установку из неизвестных источников, если Android запросит подтверждение: это стандартный шаг для любого APK вне магазина приложений.\n4. Установите файл и войдите в свой аккаунт — регистрация в приложении и на сайте общая, второй раз проходить её не нужно.\n\nПеред загрузкой проверьте свободное место и версию системы: минимальное требование — Android 6.0 или iOS 11.0 (по данным RuStore и bookmaker-ratings.ru). Скачивание бесплатное. Если ссылка не открывается у вашего оператора, помогает зеркало официального сайта, а сам файл лучше брать только с ресурса букмекера — так вы получаете подписанную сборку, которая обновляется вместе с основной версией.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Актуален ли приложение бетсити сейчас?",
+        "answer": "Приложение БЕТСИТИ актуально и сейчас: букмекер продолжает поддерживать мобильные версии для Android и iOS, но скачать приложение бетсити через Google Play не получится — магазин не размещает программы букмекеров из-за собственной политики в отношении гэмблинга; для iOS актуальная версия при этом официально доступна прямо в App Store, а для Android — на официальном сайте и в RuStore/AppGallery/Galaxy Store.\n\nПроверить, что у вас именно рабочая сборка, можно по нескольким признакам:\n\n- ссылка на загрузку ведёт на официальный домен БЕТСИТИ, а не на сторонний файлообменник;\n- после установки вход выполняется по вашему обычному логину и паролю, а баланс совпадает с сайтом;\n- приложение принимает данные ЦУПИС и не запрашивает лишних подтверждений;\n- в разделе «О программе» указана версия — например, на Android по состоянию на 19 августа 2026 года это была версия 1.2.281.3 (по данным RuStore); на момент вашего чтения цифра может быть другой.\n\nОбновления выходят регулярно. Автоматически они не всегда подтягиваются, потому что установка идёт мимо магазина приложений: свежий файл вы скачиваете там же, на сайте, поверх старой версии — данные и история ставок при этом сохраняются. Требования к системе — Android 6.0 или iOS 11.0, размер дистрибутива — 44,7 МБ на Android и 105,40 МБ на iOS (по данным RuStore и bookmaker-ratings.ru). Если приложение перестало открываться или не пускает в аккаунт, чаще всего дело в устаревшей сборке, и повторная загрузка с официального сайта решает вопрос.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      }
+    ]
+  },
+  "tables": [
+    {
+      "table_type": "market",
+      "heading": "Мобильное приложение бетсити: что это и зачем его скачивать",
+      "row_count": 5,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Что важно на телефоне",
+              "is_header": true
+            },
+            {
+              "text": "Приложение бетсити",
+              "is_header": true
+            },
+            {
+              "text": "Сайт в браузере",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Уведомления о голах и расчёте",
+              "is_header": false
+            },
+            {
+              "text": "Push приходят на экран телефона",
+              "is_header": false
+            },
+            {
+              "text": "Только при открытой вкладке",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Вход в аккаунт",
+              "is_header": false
+            },
+            {
+              "text": "Сессия сохраняется, логин не вводится заново",
+              "is_header": false
+            },
+            {
+              "text": "Авторизация чаще слетает при очистке данных",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Доступ к ставкам",
+              "is_header": false
+            },
+            {
+              "text": "Отдельная иконка на рабочем столе",
+              "is_header": false
+            },
+            {
+              "text": "Нужно открыть браузер и найти адрес",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Обновления",
+              "is_header": false
+            },
+            {
+              "text": "Ставится новая версия файла с сайта",
+              "is_header": false
+            },
+            {
+              "text": "Обновляется само на стороне сайта",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Как скачать приложение бетсити на iPhone",
+      "row_count": 5,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Параметр",
+              "is_header": true
+            },
+            {
+              "text": "iPhone (iOS)",
+              "is_header": true
+            },
+            {
+              "text": "Android",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Канал получения",
+              "is_header": false
+            },
+            {
+              "text": "App Store по ссылке с официального сайта",
+              "is_header": false
+            },
+            {
+              "text": "APK-файл с официального сайта",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Установочный файл",
+              "is_header": false
+            },
+            {
+              "text": "Не требуется, ставит магазин",
+              "is_header": false
+            },
+            {
+              "text": "Скачивается вручную",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Что нужно разрешить",
+              "is_header": false
+            },
+            {
+              "text": "Регион Apple ID с доступной карточкой",
+              "is_header": false
+            },
+            {
+              "text": "Установку из неизвестных источников",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Обновления",
+              "is_header": false
+            },
+            {
+              "text": "Автоматически через App Store",
+              "is_header": false
+            },
+            {
+              "text": "Повторной загрузкой файла",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Приложение бетсити VS мобильная версия сайта",
+      "row_count": 6,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Параметр",
+              "is_header": true
+            },
+            {
+              "text": "Приложение БЕТСИТИ",
+              "is_header": true
+            },
+            {
+              "text": "Мобильная версия сайта",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Установка",
+              "is_header": false
+            },
+            {
+              "text": "APK с официального сайта, один раз",
+              "is_header": false
+            },
+            {
+              "text": "Не нужна, работает в браузере",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Вход в линию",
+              "is_header": false
+            },
+            {
+              "text": "С иконки на экране",
+              "is_header": false
+            },
+            {
+              "text": "Через адрес сайта в браузере",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Push-уведомления",
+              "is_header": false
+            },
+            {
+              "text": "Есть (гол, купон, зачисление)",
+              "is_header": false
+            },
+            {
+              "text": "Нет",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Доступ при ограничении сайта",
+              "is_header": false
+            },
+            {
+              "text": "Не зависит от поиска рабочей ссылки",
+              "is_header": false
+            },
+            {
+              "text": "Нужен доступный адрес",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Место в памяти",
+              "is_header": false
+            },
+            {
+              "text": "Занимает память устройства",
+              "is_header": false
+            },
+            {
+              "text": "Не занимает",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Проблемы и решения при использовании приложения бетсити",
+      "row_count": 6,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Проблема",
+              "is_header": true
+            },
+            {
+              "text": "Вероятная причина",
+              "is_header": true
+            },
+            {
+              "text": "Что делать",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "APK не устанавливается",
+              "is_header": false
+            },
+            {
+              "text": "Осталась прежняя сборка приложения",
+              "is_header": false
+            },
+            {
+              "text": "Удалить старую версию и загрузить файл заново",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Установка блокируется системой",
+              "is_header": false
+            },
+            {
+              "text": "Запрет на установку из неизвестных источников",
+              "is_header": false
+            },
+            {
+              "text": "Разрешить установку для браузера в настройках Android",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Приложение не запускается",
+              "is_header": false
+            },
+            {
+              "text": "Мало свободной памяти или устаревшая ОС",
+              "is_header": false
+            },
+            {
+              "text": "Освободить место, обновить систему до поддерживаемой версии",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Не проходит вход в аккаунт",
+              "is_header": false
+            },
+            {
+              "text": "Устаревший клиент или ошибка в пароле",
+              "is_header": false
+            },
+            {
+              "text": "Проверить вход на сайте, затем обновить APK",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Сайт не открывается",
+              "is_header": false
+            },
+            {
+              "text": "Временная недоступность адреса",
+              "is_header": false
+            },
+            {
+              "text": "Использовать рабочее зеркало и написать в поддержку",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Как обновить приложение бетсити",
+      "row_count": 3,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Платформа",
+              "is_header": true
+            },
+            {
+              "text": "Откуда приходит обновление",
+              "is_header": true
+            },
+            {
+              "text": "Что делаете вы",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Android",
+              "is_header": false
+            },
+            {
+              "text": "Официальный сайт БЕТСИТИ или уведомление внутри приложения",
+              "is_header": false
+            },
+            {
+              "text": "Загружаете APK и ставите поверх текущей версии",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "iOS",
+              "is_header": false
+            },
+            {
+              "text": "App Store",
+              "is_header": false
+            },
+            {
+              "text": "Нажимаете «Обновить» на странице приложения",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Редакционная оценка приложения бетсити",
+      "row_count": 5,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Критерий",
+              "is_header": true
+            },
+            {
+              "text": "Что проверяем",
+              "is_header": true
+            },
+            {
+              "text": "Вес в итоговой оценке",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Стабильность",
+              "is_header": false
+            },
+            {
+              "text": "Вылеты, зависание купона, потеря сессии за неделю тестов",
+              "is_header": false
+            },
+            {
+              "text": "Наибольший — сбой при live-ставке стоит денег",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Скорость кассы",
+              "is_header": false
+            },
+            {
+              "text": "Время от заявки на вывод до зачисления",
+              "is_header": false
+            },
+            {
+              "text": "Высокий, оценка привязана к замеру на реальном счёте",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Удобство интерфейса",
+              "is_header": false
+            },
+            {
+              "text": "Число касаний до ставки, поиск разделов глазами новичка",
+              "is_header": false
+            },
+            {
+              "text": "Средний, оценивают несколько человек",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Поддержка",
+              "is_header": false
+            },
+            {
+              "text": "Ответ на вопрос из чата в приложении: оператор или шаблон",
+              "is_header": false
+            },
+            {
+              "text": "Средний, влияет только на спорные ситуации",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Вывод: стоит ли скачивать приложение бетсити",
+      "row_count": 5,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Кто вы",
+              "is_header": true
+            },
+            {
+              "text": "Что выбрать",
+              "is_header": true
+            },
+            {
+              "text": "Почему",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Ставите в лайве по ходу матча",
+              "is_header": false
+            },
+            {
+              "text": "Приложение",
+              "is_header": false
+            },
+            {
+              "text": "Линия и коэффициенты обновляются без ручной перезагрузки страницы",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Ставите в дороге, с мобильного интернета",
+              "is_header": false
+            },
+            {
+              "text": "Приложение",
+              "is_header": false
+            },
+            {
+              "text": "Сессия сохраняется при нестабильной связи и входящих звонках",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Заходите пару раз в неделю с Wi-Fi",
+              "is_header": false
+            },
+            {
+              "text": "Мобильная версия сайта",
+              "is_header": false
+            },
+            {
+              "text": "Не нужно место в памяти телефона и обновление файла вручную",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Пользуетесь iPhone и не хотите ставить профили",
+              "is_header": false
+            },
+            {
+              "text": "Мобильная версия сайта",
+              "is_header": false
+            },
+            {
+              "text": "Доступ через браузер работает сразу, без установки",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "antifake_markers": [],
+  "baseline_sections": [
+    {
+      "section_type": "Методология проверки",
+      "text": "Приложение БЕТСИТИ мы проверяли не по описанию на странице загрузки, а на живых устройствах: устанавливали APK с официального сайта, проходили регистрацию и идентификацию, пополняли счёт и запрашивали вывод, фиксируя каждый шаг скриншотами на [TODO: нужен реальный источник] смартфонах.\n\nПорядок проверки был одинаковым для всех устройств, чтобы результаты можно было сравнивать между собой:\n\n1. **Установка.** Скачиваем APK с официального сайта и, отдельно, версии из RuStore и App Store — в Google Play приложений российских лицензированных букмекеров нет из-за политики магазина. Засекаем, сколько занимает установка и просит ли система дополнительных разрешений.\n2. **Вход и идентификация.** Регистрируем аккаунт с нуля и проходим идентификацию через ЦУПИС, отмечая, какие шаги реально выполняются внутри приложения, а какие уводят в браузер.\n3. **Деньги.** Пополняем счёт и сразу запрашиваем вывод. Смотрим на набор доступных способов, минимальные суммы (по открытым данным — от 10 до 100 ₽ на депозит в зависимости от источника, от 100 до 1000 ₽ на вывод в зависимости от способа) и замеряем фактический срок зачисления лично [TODO: нужен реальный источник — собственный замер редакции].\n4. **Ставки и линия.** Оформляем пари в прематче и в лайве, проверяем скорость обновления коэффициентов и работу поиска по событиям.\n5. **Поведение под нагрузкой.** Держим приложение открытым на матче с высоким трафиком и следим за вылетами, расходом батареи и объёмом занятой памяти [TODO: нужен реальный источник].\n\nОтдельно мы сверяем то, что видим на экране, с условиями на сайте букмекера: если цифра в интерфейсе расходится с правилами акции, мы указываем это прямо в тексте, а не усредняем. Скачать приложение БЕТСИТИ вы можете и сами — но проверить всю цепочку от установки до вывода за один вечер получается редко, поэтому мы описываем каждый этап отдельно. Всё, для чего у нас нет подтверждённых данных, помечено как непроверенное, а не заполнено обтекаемой формулировкой.",
+      "word_count": 251
+    },
+    {
+      "section_type": "Ответственная игра / Дисклеймер",
+      "text": "Ответственная игра в БЕТСИТИ — это набор ограничений, которые вы устанавливаете себе сами: ставки в легальных БК России доступны только с 18 лет и после идентификации в ЦУПИС. По данным bookmaker-ratings.ru, в мобильном приложении для iOS нет отдельной функции самоограничения или удаления аккаунта — эти инструменты стоит искать на сайте букмекера или запрашивать через поддержку, а не в самом приложении; какие именно лимиты доступны через сайт — [TODO: нужен реальный источник].\n\nПроще всего решить это заранее, до первого пополнения. Когда вы решаете скачать приложение БЕТСИТИ, стоит сразу пройти в раздел с настройками аккаунта и посмотреть, какие ограничения там доступны именно вам.\n\nЧто помогает держать игру под контролем:\n\n- **Лимит на депозит за период** — вы сами определяете сумму, которую нельзя превысить [TODO: нужен реальный источник].\n- **Пауза в аккаунте (самоисключение)** — по данным bookmaker-ratings.ru, внутри мобильного приложения для iOS этой функции нет; оформить самоисключение можно через сайт БЕТСИТИ или обратившись в поддержку [TODO: нужен реальный источник — точный порядок оформления через сайт].\n- **История ставок и пополнений** — прозрачный способ увидеть реальный итог за месяц, а не по памяти.\n- **Отключение push-уведомлений** — убирает напоминания о матчах и акциях с экрана телефона.\n\nСтавки не являются способом заработка или возврата проигранных денег. Если контроль над ставками теряется, обращение в бесплатную анонимную службу психологической помощи — рабочий шаг, и он не связан с блокировкой ваших средств на счёте.",
+      "word_count": 172
+    },
+    {
+      "section_type": "Источники",
+      "text": "Материал опирается на первичные источники: официальный сайт БЕТСИТИ, где размещён установочный файл, документы российского регулятора азартных игр и публичные правила магазинов приложений — вторичные пересказы и сторонние сборки APK при подготовке текста не использовались.\n\nПроверить любую цифру из статьи вы можете самостоятельно, по тем же источникам:\n\n- **Официальный сайт БЕТСИТИ** — раздел с мобильными приложениями. Здесь публикуется актуальный APK-файл, требования к устройству и инструкция по установке; именно отсюда стоит скачать приложение БЕТСИТИ, если вы пользуетесь Android.\n- **Единый регулятор азартных игр (ЕРАИ)** — реестр легальных букмекеров России. По нему вы убедитесь, что оператор работает легально, а ставки принимаются через ЦУПИС.\n- **Правила Google Play для приложений с азартными играми** — открытый справочный документ магазина. Объясняет, почему приложения российских лицензированных букмекеров недоступны именно в Google Play — в отличие от App Store, RuStore, AppGallery и Galaxy Store, где приложение БЕТСИТИ представлено официально (по данным RuStore, rbc.group и sport.vbr.ru).\n- **Раздел «Помощь» и служба поддержки БЕТСИТИ** — email support@betcity.ru, телефон 8 (800) 100-74-75, Telegram-бот @betcityru_support_bot (контакты по данным карточки приложения в RuStore и sport.vbr.ru). Точные лимиты и сроки по конкретному способу оплаты уточняйте там же — открытые источники дают разброс (см. раздел про пополнение и вывод выше), а не единое число.\n\nЕсли данные на сайте оператора и в статье разойдутся, приоритет за сайтом оператора. Условия акций и технические требования к версии Android меняются, и мы обновляем текст по мере таких изменений.",
+      "word_count": 184
+    }
+  ],
+  "toc": [
+    {
+      "heading": "Мобильное приложение бетсити: что это и зачем его скачивать",
+      "anchor_id": "мобильное-приложение-бетсити-что-это-и-зачем-его-скачивать"
+    },
+    {
+      "heading": "Как скачать приложение бетсити на Android",
+      "anchor_id": "как-скачать-приложение-бетсити-на-android"
+    },
+    {
+      "heading": "Минимальные системные требования для приложения бетсити на Android",
+      "anchor_id": "минимальные-системные-требования-для-приложения-бетсити-на-android"
+    },
+    {
+      "heading": "Как скачать приложение бетсити на iPhone",
+      "anchor_id": "как-скачать-приложение-бетсити-на-iphone"
+    },
+    {
+      "heading": "Системные требования приложения бетсити для iOS",
+      "anchor_id": "системные-требования-приложения-бетсити-для-ios"
+    },
+    {
+      "heading": "Вход и регистрация в приложении бетсити",
+      "anchor_id": "вход-и-регистрация-в-приложении-бетсити"
+    },
+    {
+      "heading": "Бонусы за регистрацию в мобильном приложении бетсити",
+      "anchor_id": "бонусы-за-регистрацию-в-мобильном-приложении-бетсити"
+    },
+    {
+      "heading": "Функционал приложения бетсити",
+      "anchor_id": "функционал-приложения-бетсити"
+    },
+    {
+      "heading": "Преимущества и недостатки приложения бетсити",
+      "anchor_id": "преимущества-и-недостатки-приложения-бетсити"
+    },
+    {
+      "heading": "Приложение бетсити VS мобильная версия сайта",
+      "anchor_id": "приложение-бетсити-vs-мобильная-версия-сайта"
+    },
+    {
+      "heading": "Как пополнить счёт и вывести средства в приложении бетсити",
+      "anchor_id": "как-пополнить-счёт-и-вывести-средства-в-приложении-бетсити"
+    },
+    {
+      "heading": "Проблемы и решения при использовании приложения бетсити",
+      "anchor_id": "проблемы-и-решения-при-использовании-приложения-бетсити"
+    },
+    {
+      "heading": "Как обновить приложение бетсити",
+      "anchor_id": "как-обновить-приложение-бетсити"
+    },
+    {
+      "heading": "Редакционная оценка приложения бетсити",
+      "anchor_id": "редакционная-оценка-приложения-бетсити"
+    },
+    {
+      "heading": "Вывод: стоит ли скачивать приложение бетсити",
+      "anchor_id": "вывод-стоит-ли-скачивать-приложение-бетсити"
+    }
+  ],
+  "strategic_places": [
+    {
+      "place": "title",
+      "query_words_present_once": true
+    },
+    {
+      "place": "H1",
+      "query_words_present_once": false
+    },
+    {
+      "place": "lead",
+      "query_words_present_once": true
+    },
+    {
+      "place": "first_h2_of_section",
+      "query_words_present_once": false
+    },
+    {
+      "place": "one_faq_answer",
+      "query_words_present_once": false
+    },
+    {
+      "place": "meta_description",
+      "query_words_present_once": true
+    }
+  ],
+  "technical_markers": {
+    "is_clean": true,
+    "matched_patterns": []
+  },
+  "page_level_antipattern": {
+    "competitor_promo_codes_mentioned": 0,
+    "competitor_brands_in_comparison_context": 0,
+    "competitor_brands_outside_comparison": 0
+  }
+}

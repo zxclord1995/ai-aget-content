@@ -1,0 +1,890 @@
+{
+  "meta": {
+    "page_slug": "/bk/betboom/promokod/",
+    "block": "E",
+    "revision": 2,
+    "generated_at": "2026-08-05T23:23:20.105448Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "hub"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "four_in_one_yandex_check": {
+    "citation_groups": {
+      "rows": []
+    },
+    "bert_fields": {
+      "fields": [
+        {
+          "field": "title",
+          "text_excerpt": "Промокод бетбум 2026: 4 кода — от фрибета 10 000 ₽ до бонуса 25 000 ₽",
+          "query_words_expected": [
+            "промокод",
+            "бетбум"
+          ],
+          "query_words_found": [
+            "промокод",
+            "бетбум"
+          ]
+        },
+        {
+          "field": "headings_h1_h2_60w",
+          "text_excerpt": "Промокод бетбум: какой код выбрать в 2026 году Что такое промокод бетбум Действующие промокоды бетбум Где получить промокод бетбум Как активировать промокод бетбум при регистрации Куда вводить промокод бетбум Промокод бетбум на фрибет Промокод бетбум на бонус за депозит Промокод бетбум для старых пользователей Промокод бетбум для новых пользователей Промокод бетбум без депозита Промокод бетбум на сегодня Отыгрыш и вывод",
+          "query_words_expected": [
+            "промокод",
+            "бетбум"
+          ],
+          "query_words_found": [
+            "промокод",
+            "бетбум"
+          ]
+        },
+        {
+          "field": "first_60w_content",
+          "text_excerpt": "BetBoom в июле 2026 года заменяет стандартный welcome-фрибет 10 000 ₽ на один из четырёх промокодов — от безотыгрышного SPORTS до бонуса 25 000 ₽ по коду BETNBET — точная выгода зависит от суммы депозита и готовности отыгрывать бонус. Промокод бетбум — это буквенно-цифровая комбинация, которую игрок вводит в отдельное поле формы регистрации на betboom.ru, чтобы заменить стандартный приветственный фрибет",
+          "query_words_expected": [
+            "промокод",
+            "бетбум"
+          ],
+          "query_words_found": [
+            "промокод",
+            "бетбум"
+          ]
+        },
+        {
+          "field": "meta_description",
+          "text_excerpt": "Промокод бетбум на июль 2026: 4 действующих кода SPORTS, LUXURY, BETNBET, STAVKATV. Таблица сравнения, условия отыгрыша, активация и частые ошибки при вводе.",
+          "query_words_expected": [
+            "промокод",
+            "бетбум"
+          ],
+          "query_words_found": [
+            "промокод",
+            "бетбум"
+          ]
+        }
+      ]
+    },
+    "sentence_based": {
+      "has_single_sentence_with_all_query_words": true,
+      "example_sentence": "Промокод бетбум 2026: 4 кода — от фрибета 10 000 ₽ до бонуса 25 000 ₽"
+    },
+    "title_formula": {
+      "title": "Промокод бетбум 2026: 4 кода — от фрибета 10 000 ₽ до бонуса 25 000 ₽",
+      "length_chars": 69,
+      "brand_in_first_third": true,
+      "capital_letters_ratio": 0.0286
+    }
+  },
+  "consensus_check": {
+    "rows": [
+      {
+        "fact": "Сумма фрибета: 10000 рублей",
+        "occurrences_in_top10": 1,
+        "verdict": "full_consensus",
+        "risk_level": "low",
+        "action": "Оставить",
+        "verified": false
+      }
+    ]
+  },
+  "freshness": {
+    "byline_date": {
+      "value": "2026-08-05",
+      "raw_text": null
+    },
+    "semantic_date": {
+      "value": "2026-07-01",
+      "raw_text": "на июль 2026"
+    },
+    "last_significant_update": {
+      "value": "2026-08-05",
+      "raw_text": null
+    },
+    "content_date": {
+      "value": "2026-08-05",
+      "raw_text": null
+    },
+    "footer_date": {
+      "value": "2026-08-05",
+      "raw_text": null
+    },
+    "new_h2_added_on_update": true,
+    "author_schema_present": false,
+    "content_attributions": []
+  },
+  "gap_checklist": [],
+  "vertex_audit": {
+    "total_core_impr": 11799,
+    "rows": [
+      {
+        "vertex": "промокод бет бум",
+        "impr_sum": 1346,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "betboom промокод",
+        "impr_sum": 1214,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокоды бетбум",
+        "impr_sum": 894,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бетбум",
+        "impr_sum": 854,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "бетбум промокод",
+        "impr_sum": 819,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод betboom",
+        "impr_sum": 555,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод на бетбум",
+        "impr_sum": 538,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "betboom промокод для старых пользователей",
+        "impr_sum": 454,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод при регистрации",
+        "impr_sum": 388,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бет бум для старых",
+        "impr_sum": 371,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бетбум для старых пользователей",
+        "impr_sum": 315,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "промокоды бетбум для старых пользователей",
+        "impr_sum": 236,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод betboom на сегодня",
+        "impr_sum": 219,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод на бет бум",
+        "impr_sum": 215,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бет бум промокод",
+        "impr_sum": 213,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бет бум на сегодня",
+        "impr_sum": 208,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод на фрибет",
+        "impr_sum": 202,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бетбум при регистрации",
+        "impr_sum": 184,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бетбум на сегодня",
+        "impr_sum": 177,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "betboom промокод для новых пользователей",
+        "impr_sum": 155,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "bet boom промокод",
+        "impr_sum": 151,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бетбум для новых пользователей",
+        "impr_sum": 150,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "промокод для бетбум",
+        "impr_sum": 146,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бетбум промокод для старых пользователей",
+        "impr_sum": 140,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод bb",
+        "impr_sum": 128,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бетбум промокоды",
+        "impr_sum": 108,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод на фрибет бетбум",
+        "impr_sum": 104,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод на",
+        "impr_sum": 103,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бет бум промокод на",
+        "impr_sum": 101,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод betboom при регистрации",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "betboom промокод на",
+        "impr_sum": 95,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "betboom промокод для фрибета",
+        "impr_sum": 86,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод на betboom",
+        "impr_sum": 84,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бет бум на",
+        "impr_sum": 84,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод в бетбум",
+        "impr_sum": 75,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бетбум фрибет",
+        "impr_sum": 65,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бет бум для",
+        "impr_sum": 60,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод для",
+        "impr_sum": 59,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "при регистрации бетбум",
+        "impr_sum": 48,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бетбум для новых пользователей",
+        "impr_sum": 41,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "промокод для старых пользователей",
+        "impr_sum": 31,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бетбум при регистрации",
+        "impr_sum": 31,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "на фрибет бетбум",
+        "impr_sum": 30,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод для новых пользователей",
+        "impr_sum": 29,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бет",
+        "impr_sum": 22,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "промокод в",
+        "impr_sum": 19,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "betboom промокод для старых",
+        "impr_sum": 19,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бетбум на",
+        "impr_sum": 18,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "промокод фрибет",
+        "impr_sum": 16,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бум промокод",
+        "impr_sum": 16,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "фрибет бетбум",
+        "impr_sum": 16,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод для бет",
+        "impr_sum": 14,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокоды бетбум для старых",
+        "impr_sum": 11,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бетбум на",
+        "impr_sum": 9,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "на бетбум",
+        "impr_sum": 8,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод на 1000",
+        "impr_sum": 5,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокоды бетбум для",
+        "impr_sum": 4,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бетбум для",
+        "impr_sum": 3,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бетбум для старых",
+        "impr_sum": 3,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бетбум для старых пользователей",
+        "impr_sum": 2,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "boom промокод",
+        "impr_sum": 2,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод betboom на",
+        "impr_sum": 2,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бетбум для старых",
+        "impr_sum": 2,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "в бетбум",
+        "impr_sum": 2,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      }
+    ]
+  },
+  "canonical_predicate_report": {
+    "rows": [
+      {
+        "vertex": "промокод бет бум",
+        "impr_rank": 1,
+        "canonical_groups_covered": 0,
+        "gap_predicate_used": false
+      },
+      {
+        "vertex": "betboom промокод",
+        "impr_rank": 2,
+        "canonical_groups_covered": 0,
+        "gap_predicate_used": false
+      },
+      {
+        "vertex": "промокоды бетбум",
+        "impr_rank": 3,
+        "canonical_groups_covered": 1,
+        "gap_predicate_used": false
+      },
+      {
+        "vertex": "промокод бетбум",
+        "impr_rank": 4,
+        "canonical_groups_covered": 1,
+        "gap_predicate_used": false
+      },
+      {
+        "vertex": "бетбум промокод",
+        "impr_rank": 5,
+        "canonical_groups_covered": 0,
+        "gap_predicate_used": false
+      },
+      {
+        "vertex": "промокод betboom",
+        "impr_rank": 6,
+        "canonical_groups_covered": 0,
+        "gap_predicate_used": false
+      }
+    ]
+  },
+  "score_audit": {
+    "layers": [
+      {
+        "layer": "L1",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L2",
+        "applicable": true,
+        "score_pct": 87.5,
+        "top_issues": []
+      },
+      {
+        "layer": "L3",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L4",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L5",
+        "applicable": true,
+        "score_pct": 97.5,
+        "top_issues": []
+      },
+      {
+        "layer": "L8",
+        "applicable": false,
+        "score_pct": null,
+        "top_issues": []
+      },
+      {
+        "layer": "L9",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      }
+    ]
+  },
+  "structural_baseline_checklist": {
+    "is_ymyl": true,
+    "baseline_4_sections_present": {},
+    "product_ymyl_3_h2_present": {},
+    "decision_support_2_h2_present": {
+      "when_not_to_take": false,
+      "scenario_table": false
+    }
+  },
+  "attribute_coverage": {
+    "is_ymyl": true,
+    "rows": []
+  },
+  "final_checklist": [
+    {
+      "item_id": "v8.2-word-count",
+      "category": "volume",
+      "description": "Объём текста в норме page_type='hub' (4500-7000 слов)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 2923 слов"
+    },
+    {
+      "item_id": "5.2-density-entities",
+      "category": "density",
+      "description": ">=6 distinct entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-numbers",
+      "category": "density",
+      "description": ">=5 чисел с unit/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-named",
+      "category": "density",
+      "description": ">=3 named entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-h2",
+      "category": "density",
+      "description": ">=2 H2/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8-technical-markers",
+      "category": "antipattern",
+      "description": "Без утёкших технических меток",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.6b-competitor-promo-codes",
+      "category": "antipattern",
+      "description": "0 чужих промокодов",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-metazachins",
+      "category": "antipattern",
+      "description": "Без метазачинов 'запрос X набирают N раз' (текст про тему, не про SEO-аналитику)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-query-stats",
+      "category": "antipattern",
+      "description": "Без числовой статистики поиска в публикуемом тексте",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-quoted-keywords-norm",
+      "category": "antipattern",
+      "description": "Кавычки вокруг ключей <=5 на текст",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Найдено: 21"
+    },
+    {
+      "item_id": "9.9-canonical-predicates-top7",
+      "category": "triplets",
+      "description": "Top-7 вершин: >=2/3 canonical predicate groups",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "5.1g-vertex-audit",
+      "category": "vertices",
+      "description": "MISSING-вершины < 5% impr ядра",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "3.12-attribute-coverage",
+      "category": "attributes",
+      "description": "Покрыто >= 9 из 11 классов атрибутов (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.1d-structural-baseline",
+      "category": "structure",
+      "description": "Обязательные baseline-секции присутствуют (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "F-LEAK-1-date-consistency",
+      "category": "freshness",
+      "description": "bylineDate = semanticDate = lastSignificantUpdate",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "9.14-toc-score",
+      "category": "structure",
+      "description": "TOC с якорями для Pillar-страниц 10+ H2 (tocScore)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.1d-answer-type-coverage",
+      "category": "taxonomy",
+      "description": "Все content-H2 имеют определимый answer type (не UNSUPPORTED)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "1.4m-igs-function-coverage",
+      "category": "taxonomy",
+      "description": "Покрыто >=6 из 8 IGS Function Types по странице",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Покрыто: 5/8"
+    },
+    {
+      "item_id": "9.9b-plural-bridge",
+      "category": "taxonomy",
+      "description": "LEAD содержит T_plural_context мостик '[ЕД] — один из N [МН]...'",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "CC.1-metric",
+      "category": "fspe-aio",
+      "description": "CC.1 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": "Значение: 1.0"
+    },
+    {
+      "item_id": "AIO.2-metric",
+      "category": "fspe-aio",
+      "description": "AIO.2 >= 0.8 (A.4 PAA-map недоступна)",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.4 PAA-map недоступна"
+    },
+    {
+      "item_id": "AIO.3-metric",
+      "category": "fspe-aio",
+      "description": "AIO.3 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.12"
+    },
+    {
+      "item_id": "GSC.1-metric",
+      "category": "fspe-aio",
+      "description": "GSC.1 >= 0.7 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.68"
+    },
+    {
+      "item_id": "FSM.1-metric",
+      "category": "fspe-aio",
+      "description": "FSM.1 >= 1.0 (A.13 недоступна или пуста (нет FS в SERP-выгрузке))",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.13 недоступна или пуста (нет FS в SERP-выгрузке)"
+    },
+    {
+      "item_id": "X.8-bold-anchor-coverage",
+      "category": "bold-anchor",
+      "description": "Bold-anchor из B.5 присутствуют в тексте дословно, в первых 1-3 предложениях",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "0/5 найдено (0.0%)"
+    },
+    {
+      "item_id": "X.1-bold-anchor-anatomy",
+      "category": "bold-anchor",
+      "description": "Назначенные Bold-anchor проходят проверку анатомии (длина/кавычки/связки)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    }
+  ],
+  "human_gate": {
+    "status": "not_required",
+    "blocking_fact_refs": [],
+    "reviewer": null,
+    "resolved_at": null
+  },
+  "publication_status": "draft"
+}

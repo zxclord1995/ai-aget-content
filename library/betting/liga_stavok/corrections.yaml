@@ -1,0 +1,159 @@
+# Ручные правки поверх автоизвлечения. Ключ = Fact.id. Применяются последними.
+# Источник значений ниже — карточка приложения в RuStore
+# (https://www.rustore.ru/catalog/app/ru.ligastavok.android), актуальна на дату
+# обновления 28 авг 2026. RuStore — официальный канал дистрибуции в РФ -> OSL.
+#
+# Применить:  python3 -m fact_library.apply_corrections betting "Лига Ставок"
+
+liga_stavok/APP_TECH/min_android_version:
+  value: "7"
+  predicate_label: Минимальная версия Android
+  statement_ru: "Минимальная версия Android для приложения «Лига Ставок» — 7."
+  verification: OSL
+  locked: true
+  note: "RuStore, поле «Минимальная версия Android» (агрегаторы указывали 5.0 — устарело)"
+
+liga_stavok/APP_TECH/android_apk_size:
+  value: "129.6"
+  unit: "МБ"
+  predicate_label: Размер приложения для Android
+  statement_ru: "Размер приложения «Лига Ставок» для Android — 129,6 МБ."
+  verification: OSL
+  locked: true
+  note: "RuStore, поле «Размер»"
+
+liga_stavok/APP_TECH/app_version_current:
+  value: "200.23.0"
+  predicate_label: Актуальная версия приложения
+  statement_ru: "Актуальная версия приложения «Лига Ставок» для Android — 200.23.0 (обновление от 28 августа 2026 года)."
+  verification: OSL
+  locked: true
+  note: "RuStore, раздел «Что нового», дата 28 авг 2026"
+
+liga_stavok/APP_TECH/app_update_date:
+  value_text: "28 августа 2026"
+  predicate_label: Дата последнего обновления
+  statement_ru: "Последнее обновление приложения «Лига Ставок» для Android вышло 28 августа 2026 года."
+  verification: OSL
+  locked: true
+  note: "RuStore, раздел «Что нового»"
+
+liga_stavok/SUPPORT/support_channels:
+  value_text: "info@ligastavok.ru, техническая поддержка 24/7"
+  predicate_label: Каналы поддержки
+  statement_ru: "Поддержка приложения «Лига Ставок» доступна по адресу info@ligastavok.ru и работает круглосуточно."
+  verification: OSL
+  locked: true
+  note: "RuStore, блок «Поддержка приложения» + описание"
+
+liga_stavok/RATING/downloads_count:
+  value_text: "2 млн+"
+  predicate_label: Число загрузок
+  statement_ru: "Приложение «Лига Ставок» в RuStore установили более 2 млн раз."
+  verification: OSL
+  locked: true
+  note: "RuStore, счётчик скачиваний"
+
+liga_stavok/RATING/reviews_count:
+  value: "1807"
+  predicate_label: Число отзывов
+  statement_ru: "У приложения «Лига Ставок» в RuStore 1807 отзывов пользователей."
+  verification: OSL
+  locked: true
+  note: "RuStore, блок «Оценки и отзывы»"
+
+liga_stavok/OTHER/age_rating:
+  value: "18+"
+  predicate_label: Возрастное ограничение
+  statement_ru: "Возрастное ограничение приложения «Лига Ставок» — 18+."
+  verification: OSL
+  locked: true
+  note: "RuStore, поле «Возраст»"
+
+liga_stavok/INSTALL/android_source:
+  value_text: "официальный сайт (APK) и сторонние сторы RuStore, AppGallery, Galaxy Store"
+  predicate_label: Откуда ставится Android-версия
+  statement_ru: "Приложение «Лига Ставок» для Android можно поставить двумя путями: скачать APK с официального сайта ligastavok.ru либо установить через сторонний стор — RuStore, AppGallery или Galaxy Store. В Google Play приложение не публикуется."
+  verification: OSL
+  locked: true
+  note: >
+    Основной OSL-факт (официальная страница) называл только официальный сайт, но это
+    было неполно: собственная карточка приложения в RuStore ("Установить с помощью
+    RuStore") + независимое подтверждение sport.vbr.ru (App Store/RuStore/AppGallery/
+    Galaxy Store) дают консенсус >=2 независимых источников на полный список. Раньше
+    альтернативные сторы лежали в conflicts[] как будто расходящееся мнение — это была
+    ошибка: перечисление сторов, а не взаимоисключающие значения. См. backlog п.3 (enum).
+
+liga_stavok/PAYMENTS/deposit_methods:
+  value_text: "банковские карты (Visa/Mastercard/МИР), СБП, SberPay, ЮMoney, Кошелёк ЦУПИС, мобильные операторы (МТС/Билайн/Мегафон/Tele2), терминал Элекснет"
+  predicate_label: Способы пополнения
+  statement_ru: "Пополнить счёт в приложении «Лига Ставок» можно банковской картой (Visa, Mastercard, МИР), через СБП, SberPay, ЮMoney, электронный кошелёк ЦУПИС, счёт мобильного оператора или в терминале Элекснет."
+  verification: OSL
+  locked: true
+  note: >
+    Официальная страница называла только карту/СБП/кошельки — сокращённо. 4 независимых
+    источника (sport.vbr.ru, 2 iOS-обзора, bookmaker-ratings.ru) сходятся на полном
+    списке, отличаясь только порядком перечисления — это не расхождение значений, а
+    разная полнота одного и того же перечня. См. backlog п.3.
+
+liga_stavok/PAYMENTS/withdrawal_methods:
+  value_text: "на тот же способ пополнения (карта/СБП/кошелёк), быстрее всего — СБП, SberPay, T-Pay"
+  predicate_label: Способы вывода
+  statement_ru: "Вывод из «Лиги Ставок» идёт на тот же способ, которым вы пополняли счёт; быстрее всего обрабатываются заявки через СБП, SberPay и T-Pay."
+  verification: SERP-1-2
+  locked: true
+  note: "iOS-обзор: 'пополнение и вывод денежных средств выполняется быстрее (СБП, SberPay, T-Pay)'; комиссия за вывод — нет (sport.vbr.ru)"
+
+liga_stavok/PAYMENTS/withdrawal_commission:
+  value: "нет"
+  predicate_label: Комиссия за вывод
+  statement_ru: "Комиссию за вывод средств «Лига Ставок» не взимает."
+  verification: SERP-1-2
+  locked: true
+  note: "sport.vbr.ru: 'Комиссия: отсутствует'"
+
+liga_stavok/APP_TECH/update_mechanism:
+  value_text: "автоматически, если приложение установлено из стора (RuStore/AppGallery/Galaxy Store); вручную — только для пути через APK с официального сайта"
+  predicate_label: Как обновляется приложение на Android
+  statement_ru: "Обновление приложения «Лига Ставок» на Android зависит от способа установки: через RuStore, AppGallery или Galaxy Store оно приходит автоматически, как и любое другое приложение из стора; вручную скачивать новую версию нужно только тем, кто ставил APK с официального сайта."
+  verification: OSL
+  locked: true
+  note: >
+    Прямое следствие исправления android_source (см. выше) — раньше текст считал APK
+    единственным путём на Android и поэтому писал "обновления только вручную", что стало
+    неверным после того, как в install_source добавили сторы. Добавлено отдельным фактом,
+    чтобы явно закрыть эту логическую связку для генератора, а не полагаться на то, что
+    модель сама выведет следствие из android_source.
+
+liga_stavok/APP_TECH/min_ios_version:
+  value: "15.0"
+  predicate_label: Минимальная версия iOS
+  statement_ru: "Минимальная версия iOS для приложения «Лига Ставок» — 15.0."
+  verification: OWN
+  locked: true
+  note: "Внесено пользователем вручную при редактуре BlockC_v2.docx (не из сохранённых страниц конкурентов — proверить при следующем прогоне с App Store)"
+
+liga_stavok/APP_TECH/ios_app_size:
+  value: "235.4"
+  unit: "МБ"
+  predicate_label: Размер приложения для iOS
+  statement_ru: "Размер приложения «Лига Ставок» для iOS — 235,4 МБ."
+  verification: OWN
+  locked: true
+  note: "Внесено пользователем вручную при редактуре BlockC_v2.docx"
+
+liga_stavok/IDENTITY/registration_time:
+  value_text: "около 5 минут"
+  predicate_label: Время регистрации
+  statement_ru: "Регистрация в приложении «Лига Ставок» занимает около 5 минут."
+  verification: OWN
+  locked: true
+  note: "Внесено пользователем вручную при редактуре BlockC_v2.docx"
+
+liga_stavok/COMPANY/founded_year:
+  value: "2008"
+  predicate_label: Год начала работы
+  statement_ru: "БК «Лига Ставок» работает с 2008 года."
+  verification: OSL
+  locked: true
+  note: "RuStore, описание приложения"

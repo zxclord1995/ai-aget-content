@@ -1,0 +1,267 @@
+=== [2026-09-11 00:59:26] v4 full run START ===
+--- [1/4] build_fact_library_betcity.py ---
+=== Fact library BetCity: 12 документ(ов), extractor=OpenRouter ===
+  - _Приложение «БЕТСИТИ – Ставки на спорт!» — App Store.html
+  - БЕТ1СИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html
+  - БЕТСИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html
+  - Бетсити скачать на Андроид бесплатно_ приложение Betcity APK.html
+  - Как бесплатно скачать и установить мобильное приложение БЕТСТИТИ для Андроид.html
+  - Скачать 1Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html
+  - Скачать Бетсити на Айфон - бесплатное приложение для iOS (2026).html
+  - Скачать Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html
+  - Скачать Бетсити на Андроид — бесплатное приложение БК Betcity (APK) 2025.html
+  - Скачать Бетсити_ приложение БК BetCity для мобильных устройств.html
+  - Скачать мобильное приложение Бетсити на Андроид бесплатно с официального сайта. Скачать Бетсити на Android.html
+  - Скачать мобильное приложение Бетсити на Андроид и Айфон _ Выберу Спорт.html
+[ingest] 12 документ(ов): _Приложение «БЕТСИТИ – Ставки на спорт!» — App Store.html(140c), БЕТ1СИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html(4946c), БЕТСИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html(4970c), Бетсити скачать на Андроид бесплатно_ приложение Betcity APK.html(14239c), Как бесплатно скачать и установить мобильное приложение БЕТСТИТИ для Андроид.html(0c), Скачать 1Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html(13593c), Скачать Бетсити на Айфон - бесплатное приложение для iOS (2026).html(8625c), Скачать Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html(13571c), Скачать Бетсити на Андроид — бесплатное приложение БК Betcity (APK) 2025.html(13727c), Скачать Бетсити_ приложение БК BetCity для мобильных устройств.html(10078c), Скачать мобильное приложение Бетсити на Андроид бесплатно с официального сайта. Скачать Бетсити на Android.html(0c), Скачать мобильное приложение Бетсити на Андроид и Айфон _ Выберу Спорт.html(5944c)
+[extract] _Приложение «БЕТСИТИ – Ставки на спорт!» — App Store.html: 2 фактов, 2 про сущность
+[extract] БЕТ1СИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html: 20 фактов, 18 про сущность
+[extract] БЕТСИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html: 20 фактов, 18 про сущность
+[extract] Бетсити скачать на Андроид бесплатно_ приложение Betcity APK.html: 20 фактов, 19 про сущность
+[extract] Как бесплатно скачать и установить мобильное приложение БЕТСТИТИ для Андроид.html: 13 фактов, 13 про сущность
+[extract] Скачать 1Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html: 18 фактов, 17 про сущность
+[extract] Скачать Бетсити на Айфон - бесплатное приложение для iOS (2026).html: 23 фактов, 23 про сущность
+[extract] Скачать Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html: 20 фактов, 19 про сущность
+[extract] Скачать Бетсити на Андроид — бесплатное приложение БК Betcity (APK) 2025.html: 20 фактов, 19 про сущность
+[extract] Скачать Бетсити_ приложение БК BetCity для мобильных устройств.html: 20 фактов, 20 про сущность
+[extract] Скачать мобильное приложение Бетсити на Андроид бесплатно с официального сайта. Скачать Бетсити на Android.html: 0 фактов, 0 про сущность
+[extract] Скачать мобильное приложение Бетсити на Андроид и Айфон _ Выберу Спорт.html: 19 фактов, 17 про сущность
+[verify] 55 факт(ов) прошли порог, 0 отброшено, 4 новых предикатов
+[write] /Users/vasilijpotanihin/AI agent content/library/betting/betcity/facts.jsonl  (+ facts.xlsx, taxonomy_unmapped.yaml)
+
+=== BuildReport ===
+{
+  "vertical": "betting",
+  "entity": "BetCity",
+  "docs_ingested": 12,
+  "raw_facts": 195,
+  "facts_after_normalize": 185,
+  "merged_active": 56,
+  "merged_conflicted": 15,
+  "dropped": 0,
+  "new_predicates": [
+    "APP_TECH/android_app_size_installed",
+    "OTHER/auto_update_support",
+    "OTHER/min_balance_for_stream",
+    "OTHER/registration_fields"
+  ],
+  "warnings": []
+}
+
+=== Факты, попавшие в библиотеку (ACTIVE/CONFLICTED) ===
+  SERP-1-2 x1 betcity/APP_BONUS/bonus_wager_requirement
+           Фрибет по акции БЕТСИТИ необходимо использовать в течение 7 дней на событие с коэффициентом не выше 3.00.
+  SERP-1-2 x1 betcity/APP_BONUS/bonuses_count
+           В приложении Бетсити доступно 6 различных бонусов.
+  SERP-3+  x3 betcity/APP_BONUS/install_bonus_amount
+           На текущий момент букмекерская контора BetCity не предоставляет специальных бонусов за установку мобильного приложения. [CONFLICT: 3000]
+  SERP-1-2 x1 betcity/APP_BONUS/install_freebet_amount
+           Новым пользователям BetCity доступен фрибет до 2000 рублей за первую ставку по промокоду 2000BET. [CONFLICT: до 3 000, 100000, 1500]
+  SERP-1-2 x1 betcity/APP_BONUS/loyalty_program_cashback
+           Программа лояльности BetCity предусматривает кэшбэк до 25% фрибетами.
+  SERP-1-2 x2 betcity/APP_BONUS/promo_code_app
+           Для получения приветственного бонуса в приложении БЕТСИТИ необходимо использовать промокод SAVE3. [CONFLICT: SAVE3, NEW3]
+  SERP-1-2 x2 betcity/APP_TECH/android_apk_size
+           Размер установочного файла приложения BetCity для Android составляет 44.7 МБ. [CONFLICT: 44.70, 38, 49.30]
+  SERP-1-2 x1 betcity/APP_TECH/android_app_size
+           Размер установленного приложения BetCity на устройстве составляет 42,38 МБ.
+  SERP-1-2 x1 betcity/APP_TECH/android_app_size_installed
+           Размер установленного приложения BetCity на устройстве составляет 42,38 МБ.
+  SERP-1-2 x2 betcity/APP_TECH/app_version_current
+           Актуальная версия приложения BetCity для Android — 1.2.281.3. [CONFLICT: 1.2.218.12, 1.9.83, 1.2.275.3]
+  SERP-1-2 x2 betcity/APP_TECH/ios_app_size
+           Размер мобильного приложения BetCity для iOS составляет 105,40 MB. [CONFLICT: 133.9]
+  SERP-3+  x3 betcity/APP_TECH/languages
+           Язык интерфейса мобильного приложения БЕТСИТИ — русский. [CONFLICT: Русский, английский]
+  SERP-1-2 x2 betcity/APP_TECH/min_android_version
+           Для работы приложения BetCity требуется Android версии 6 или выше. [CONFLICT: 6.0, 7.0, 5.0]
+  SERP-1-2 x2 betcity/APP_TECH/min_ios_version
+           Для установки приложения BetCity требуется версия iOS 11.0 или более поздняя. [CONFLICT: 15.0]
+  SERP-1-2 x1 betcity/APP_TECH/ram_requirement
+           Для работы приложения BetCity необходимо не менее 2 ГБ оперативной памяти.
+  SERP-1-2 x1 betcity/APP_TECH/supported_os
+           Приложение BetCity поддерживает iOS, iPadOS, macOS (с чипом M1) и visionOS. [CONFLICT: iOS, Android, iOS, Android, iOS]
+  SERP-1-2 x1 betcity/COMPANY/brand_owner
+           Разработчиком и владельцем приложения BetCity является ООО «ФОРТУНА».
+  SERP-1-2 x2 betcity/COMPANY/founded_year
+           Букмекерская компания BetCity принимает ставки на спорт с 2003 года.
+  SERP-1-2 x1 betcity/COMPANY/official_website
+           Официальный сайт букмекерской компании BetCity — betcity.ru.
+  SERP-1-2 x1 betcity/FEATURES/app_load_speed
+           Мобильное приложение БЕТСИТИ работает быстрее, чем мобильная версия сайта.
+  SERP-1-2 x1 betcity/FEATURES/biometric_login
+           Приложение BetCity поддерживает быстрый вход в личный кабинет по отпечатку пальца. [CONFLICT: Нет, есть, есть]
+  SERP-3+  x3 betcity/FEATURES/cashout
+           Приложение БЕТСИТИ поддерживает функцию выкупа ставки (Cash Out). [CONFLICT: есть, есть, Да]
+  SERP-1-2 x2 betcity/FEATURES/dark_theme
+           Приложение БЕТСИТИ поддерживает различные цветовые темы, включая темную. [CONFLICT: есть, Есть]
+  SERP-1-2 x1 betcity/FEATURES/fast_games
+           В приложении BetCity доступны быстрые игры с круглосуточным доступом и мгновенным расчетом. [CONFLICT: есть, Да]
+  SERP-1-2 x1 betcity/FEATURES/live_betting
+           В приложении BetCity доступен раздел для ставок на события в прямом эфире (лайв). [CONFLICT: Да]
+  SERP-3+  x3 betcity/FEATURES/live_stream
+           Зарегистрированные пользователи с положительным балансом могут смотреть видеотрансляции в приложении BetCity. [CONFLICT: есть, есть, Да, есть, есть]
+  SERP-1-2 x1 betcity/FEATURES/notifications
+           Пользователи приложения БЕТСИТИ могут настроить получение Push-уведомлений и сообщений на электронную почту.
+  SERP-1-2 x1 betcity/FEATURES/one_click_bet
+           В мобильном приложении БЕТСИТИ доступна функция «Быстрая ставка» для оперативного заключения пари. [CONFLICT: есть]
+  SERP-1-2 x1 betcity/FEATURES/statistics
+           В приложении BetCity есть встроенный «Матч-центр» с результатами и статистикой встреч. [CONFLICT: Есть, есть, Есть]
+  SERP-1-2 x1 betcity/FEATURES/vip_bets
+           В BetCity предусмотрена возможность заключения VIP-пари на повышенную сумму. [CONFLICT: есть, есть, Да, Есть]
+  SERP-1-2 x2 betcity/IDENTITY/identification_in_app
+           Пользователи могут пройти полную регистрацию и идентификацию личности непосредственно в приложении BetCity. [CONFLICT: да]
+  SERP-1-2 x1 betcity/IDENTITY/identification_methods
+           Идентификацию в БЕТСИТИ можно пройти через Госуслуги, T-ID или загрузив фотографии паспорта в приложении. [CONFLICT: онлайн, Госуслуги, ППС, Госуслуги, по документам, Госуслуги, фото паспорта, Сбербанк, Т-ID, ППС]
+  SERP-1-2 x1 betcity/INSTALL/android_source
+           Скачать приложение BetCity на Android можно только с официального сайта компании. [CONFLICT: Официальный сайт, RuStore, Samsung Galaxy Store, Huawei AppGallery, сайт, Galaxy Store, NashStore, GetApps, AppGallery, RuStore, Сайт, RuStore, Samsung Galaxy Store, Huawei App Gallery, betcity.ru, RuStore, NashStore, GetApps, AppGallery, Galaxy Store]
+  SERP-1-2 x1 betcity/INSTALL/apk_install_steps
+           Установка APK-файла приложения BetCity на Android состоит из 5 шагов.
+  SERP-1-2 x2 betcity/INSTALL/appstore_region
+           Для установки приложения BetCity в настройках устройства Apple должен быть указан российский регион.
+  SERP-3+  x4 betcity/INSTALL/google_play_available
+           Приложение БЕТСИТИ отсутствует в официальном магазине Google Play из-за политики Google в отношении азартных игр. [CONFLICT: нет]
+  SERP-3+  x3 betcity/INSTALL/ios_source
+           Загрузка официального мобильного приложения БЕТСИТИ для iOS осуществляется через магазин App Store. [CONFLICT: App Store]
+  SERP-1-2 x1 betcity/INSTALL/rustore_available
+           Приложение BetCity доступно для установки через магазин RuStore.
+  SERP-3+  x3 betcity/INSTALL/unknown_sources_toggle
+           Для установки приложения БЕТСИТИ на Android необходимо разрешить установку приложений из неизвестных источников в настройках устройства.
+  SERP-1-2 x1 betcity/LICENSE/cupis_type
+           Все финансовые операции в БК BetCity проходят через Единый ЦУПИС.
+  SERP-1-2 x2 betcity/LICENSE/is_legal_rf
+           Букмекерская контора Бетсити имеет лицензию для легальной работы в России. [CONFLICT: Да, да]
+  SERP-1-2 x2 betcity/LICENSE/legal_entity
+           Юридическим лицом букмекерской конторы BetCity является ООО «Фортуна». [CONFLICT: ООО «ФОРТУНА»]
+  SERP-1-2 x2 betcity/LICENSE/license_issue_date
+           Лицензия на осуществление деятельности BetCity была выдана 30.06.2009 года.
+  SERP-1-2 x2 betcity/LICENSE/license_number
+           BetCity осуществляет деятельность по лицензии № Л027-00108-61/00395481. [CONFLICT: ЛО27-00108-61/00395481]
+  SERP-1-2 x1 betcity/LICENSE/license_status
+           Букмекерская контора BetCity работает на основании официальной лицензии.
+  SERP-1-2 x1 betcity/LIMITS/max_payout
+           Максимальная сумма вывода средств из Бетсити составляет 595 000 рублей за одну операцию.
+  SERP-3+  x4 betcity/LIMITS/min_bet
+           Минимальная сумма для совершения быстрой ставки в приложении БЕТСИТИ составляет 10 рублей.
+  SERP-3+  x4 betcity/LIMITS/min_deposit
+           Минимальная сумма пополнения счета в приложении BetCity составляет 100 рублей. [CONFLICT: 10]
+  SERP-3+  x4 betcity/LIMITS/min_withdrawal
+           Минимальная сумма вывода в BetCity составляет 100 рублей для электронных кошельков и 1000 рублей для банковских карт. [CONFLICT: 100 — 1000]
+  SERP-1-2 x1 betcity/LIMITS/withdrawal_time
+           Срок вывода средств из Бетсити составляет от 15 минут до 5 рабочих дней.
+  SERP-1-2 x2 betcity/MARKETS/bet_variants_per_match
+           Роспись BetCity предлагает до 2000 вариантов ставок на один матч. [CONFLICT: 2000]
+  SERP-1-2 x2 betcity/MARKETS/betting_line_size
+           Линия BetCity включает более 12 000 турниров в год.
+  SERP-1-2 x1 betcity/MARKETS/sports_count
+           В линии BetCity представлено 65 видов спорта. [CONFLICT: 65, 30+]
+  SERP-1-2 x1 betcity/OTHER/age_rating
+           Приложение BetCity имеет возрастное ограничение 18+.
+  SERP-1-2 x1 betcity/OTHER/app_no_pin_code
+           В приложении BetCity отсутствует возможность установить PIN-код для безопасного входа.
+  SERP-1-2 x1 betcity/OTHER/app_update_no_redownload
+           Приложение BetCity обновляется без необходимости повторного скачивания APK-файла.
+  SERP-1-2 x1 betcity/OTHER/auto_update_support
+           Приложение БЕТСИТИ поддерживает обновление без необходимости повторного ручного скачивания файла APK.
+  SERP-1-2 x1 betcity/OTHER/combined_bets
+           Приложение BetCity поддерживает комбинированные ставки и долгосрочные пари.
+  SERP-1-2 x1 betcity/OTHER/industry_awards
+           БЕТСИТИ регулярно получает российские и международные отраслевые премии, включая звание лучшего букмекера по версии «Спорт и Россия» в 2024 году.
+  SERP-1-2 x1 betcity/OTHER/min_balance_for_stream
+           Для просмотра трансляций в BetCity достаточно иметь на счету 10 копеек.
+  SERP-1-2 x1 betcity/OTHER/odds_format_selection
+           В приложении BetCity можно выбрать вид коэффициентов: десятичные, английские или американские.
+  SERP-1-2 x1 betcity/OTHER/registration_fields
+           Для регистрации в приложении БЕТСИТИ нужно указать номер телефона, дату рождения и придумать пароль.
+  SERP-1-2 x1 betcity/OTHER/sponsorship_partnerships
+           БЕТСИТИ является титульным и официальным партнёром ряда спортивных клубов и организаций, включая ФК «Динамо» (Москва), РФС и Fight Nights.
+  SERP-1-2 x1 betcity/PAYMENTS/deposit_methods
+           BetCity поддерживает пополнение счета через банковские карты, электронные кошельки, СБП и терминалы. [CONFLICT: Карты, Электронные кошельки, Платежные системы, Мобильные операторы, Терминалы, карты, кошельки, СБП, мобильные, терминалы, карты, СБП, SberPay, Tinkoff Pay, Mir Pay, ЮMoney, ЦУПИС, мобильные, терминалы]
+  SERP-1-2 x1 betcity/PAYMENTS/sbp_support
+           BetCity поддерживает пополнение и вывод средств через СБП.
+  SERP-1-2 x2 betcity/PAYMENTS/withdrawal_methods
+           Для вывода средств из BetCity доступны банковские карты Visa, MasterCard, МИР, а также кошельки ЦУПИС, ЮMoney и WebMoney. [CONFLICT: карты, кошельки, перевод, СБП]
+  SERP-1-2 x1 betcity/RATING/downloads_count
+           Количество скачиваний приложения BetCity превышает 600 тысяч. [CONFLICT: 600000]
+  SERP-1-2 x2 betcity/RATING/reviews_count
+           На приложение BetCity в RuStore оставлено 569 отзывов. [CONFLICT: 84, 2064, 2064]
+  SERP-1-2 x2 betcity/RATING/store_rating
+           Оценка приложения BetCity в магазине RuStore составляет 3,8 звёзд.
+  SERP-1-2 x2 betcity/SUPPORT/support_channels
+           В приложении BetCity предусмотрен лайв-чат для обращения в службу поддержки. [CONFLICT: Email, VK, email, VK, сайт, Чат, email, телефон, Чат, чат, Telegram, телефон, почта, чат, телефон, Telegram-бот]
+  SERP-1-2 x1 betcity/SUPPORT/support_phone
+           Связаться со службой поддержки Бетсити можно по телефону 8 (800) 100-74-75.
+
+По verification: {'SERP-1-2': 61, 'SERP-3+': 10}
+
+SQLite-индекс: /Users/vasilijpotanihin/AI agent content/library/betting/index.db
+Канон:        /Users/vasilijpotanihin/AI agent content/library/betting/betcity/facts.jsonl
+Отброшено:    /Users/vasilijpotanihin/AI agent content/library/betting/betcity/dropped.jsonl
+--- [2/4] prep_betcity_v3_inputs.py ---
+=== prep v3: 73 строк Wordstat, топ: ('скачать бетсити', 4735) ===
+[gsc] 73 запросов -> gsc_from_wordstat_v3.xlsx (Impressions = реальное «Число запросов» Wordstat)
+[serp 1/14] 'скачать бетсити' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 2/14] 'скачать бетсити на андроид' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 3/14] 'скачать бетсити бесплатно' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 4/14] 'бетсити официальный скачать' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 5/14] 'бетсити официальный сайт скачать' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 6/14] 'скачать сайт бетсити' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 7/14] 'скачать приложение бетсити' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 8/14] 'скачать бетсити на андроид бесплатно' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 9/14] 'бетсити букмекерская скачать' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 10/14] 'скачать бетсити на айфон' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 11/14] 'бетсити букмекерская контора скачать' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 12/14] 'скачать бетсити контора' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 13/14] 'бетсити официальный сайт скачать бесплатно' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp 14/14] 'бетсити букмекерская контора официальный скачать' ...
+  ! ошибка xmlriver: xmlriver code=101: Сервис сбора данных на обновлении. Попробуйте чуть позже.
+[serp] 0 строк по 14 запросам -> serp_export_xmlriver_v3.xlsx
+[serp] 0 PAA/AI-строк -> serp_paa_v3.txt
+
+Готово. Дальше: python3 scripts/run_end_to_end_betcity_app_v3.py
+--- [3/4] copy inputs -> _v4 ---
+--- [4/4] run_end_to_end_betcity_app_v4.py ---
+[Block A] OpenRouter-классификатор + xmlriver-SERP + 12 страниц конкурентов:
+  - _Приложение «БЕТСИТИ – Ставки на спорт!» — App Store.html
+  - БЕТ1СИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html
+  - БЕТСИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html
+  - Бетсити скачать на Андроид бесплатно_ приложение Betcity APK.html
+  - Как бесплатно скачать и установить мобильное приложение БЕТСТИТИ для Андроид.html
+  - Скачать 1Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html
+  - Скачать Бетсити на Айфон - бесплатное приложение для iOS (2026).html
+  - Скачать Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html
+  - Скачать Бетсити на Андроид — бесплатное приложение БК Betcity (APK) 2025.html
+  - Скачать Бетсити_ приложение БК BetCity для мобильных устройств.html
+  - Скачать мобильное приложение Бетсити на Андроид бесплатно с официального сайта. Скачать Бетсити на Android.html
+  - Скачать мобильное приложение Бетсити на Андроид и Айфон _ Выберу Спорт.html
+Traceback (most recent call last):
+  File "/Users/vasilijpotanihin/AI agent content/scripts/run_end_to_end_betcity_app_v4.py", line 538, in <module>
+    main()
+  File "/Users/vasilijpotanihin/AI agent content/scripts/run_end_to_end_betcity_app_v4.py", line 456, in main
+    block_a = _run_block_a()
+              ^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/scripts/run_end_to_end_betcity_app_v4.py", line 269, in _run_block_a
+    block_a, gate_a = block_a_pipeline.run_block_a(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_a/pipeline.py", line 520, in run_block_a
+    artifact, pivot_warnings = build_block_a_artifact(**kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_a/pipeline.py", line 189, in build_block_a_artifact
+    serp_rows = collector_serp_mod.parse_serp_bold_export(serp_export_path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_a/collector_serp.py", line 108, in parse_serp_bold_export
+    raise ValueError(
+ValueError: Не найден лист с колонками query/url/domain в /Users/vasilijpotanihin/AI agent content/projects/bk_betcity_mobilnoe_prilozhenie/input/serp_export_xmlriver_v4.xlsx. Проверенные листы: ['results']

@@ -1,0 +1,1448 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bigram Analysis</title>
+<style>
+  :root {
+    --bg-base: #0d1117;
+    --bg-panel: #161b22;
+    --bg-panel-2: #1c2128;
+    --bg-hover: #21262d;
+    --border: #30363d;
+    --border-soft: #21262d;
+    --text: #e6edf3;
+    --text-soft: #8b949e;
+    --text-faint: #6e7681;
+    --text-mute: #4d5760;
+    --accent: #58a6ff;
+    --accent-soft: #1f6feb;
+    --our: #3fb950;
+    --our-soft: rgba(63, 185, 80, 0.18);
+    --comp: #f78166;
+    --comp-soft: rgba(247, 129, 102, 0.16);
+    --gap: #d2a8ff;
+    --gap-soft: rgba(210, 168, 255, 0.15);
+    --warn: #d29922;
+    --danger: #f85149;
+    --mono: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg-base); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+  }
+  .mono { font-family: var(--mono); }
+  .num  { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--text-soft); }
+  .faint { color: var(--text-faint); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--border); padding: 20px 0 18px;
+    background: linear-gradient(180deg, #11161d 0%, var(--bg-base) 100%); }
+  .h-top { display: flex; justify-content: flex-end; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .h-tag { display: inline-block; padding: 2px 8px; background: var(--accent-soft); color: #fff;
+    border-radius: 3px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; }
+  h1 { margin-top: 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  h1 .em { color: var(--accent); }
+  .h-sub { margin-top: 4px; color: var(--text-soft); font-size: 13px; }
+  .h-meta { margin-top: 12px; display: flex; gap: 18px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11px; color: var(--text-faint); }
+  .h-meta span b { color: var(--text); font-weight: 500; }
+  .diag { background: var(--bg-panel); border-bottom: 1px solid var(--border); padding: 18px 0; }
+  .diag-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 900px) { .diag-grid { grid-template-columns: repeat(3, 1fr) 1.4fr; } }
+  .diag-cell { background: var(--bg-panel-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .diag-cell.green  { border-left: 3px solid var(--our); }
+  .diag-cell.yellow { border-left: 3px solid var(--warn); }
+  .diag-cell.red    { border-left: 3px solid var(--danger); }
+  .diag-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
+  .diag-val { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; margin-top: 4px; }
+  .diag-val.green  { color: var(--our); }
+  .diag-val.yellow { color: var(--warn); }
+  .diag-val.red    { color: var(--danger); }
+  .diag-sub { font-size: 11px; color: var(--text-soft); font-family: var(--mono); margin-top: 2px; }
+  .diag-summary {
+    background: linear-gradient(135deg, rgba(210,168,255,0.08), rgba(247,129,102,0.08));
+    border: 1px solid rgba(210,168,255,0.35); border-radius: 6px; padding: 14px 16px;
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  }
+  .diag-verdict { font-size: 14px; font-weight: 600; color: var(--text); }
+  .diag-detail { font-size: 12px; color: var(--text-soft); line-height: 1.45; }
+  nav.tabs { background: var(--bg-base); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 30; }
+  .tabs-inner { display: flex; overflow-x: auto; gap: 0; }
+  .tab-btn { background: transparent; color: var(--text-soft); border: none;
+    padding: 12px 16px; font-size: 13px; font-family: inherit; cursor: pointer;
+    border-bottom: 2px solid transparent; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px; transition: color .12s, border-color .12s; }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn .count { font-family: var(--mono); font-size: 10px; color: var(--text-faint);
+    background: var(--bg-panel-2); padding: 2px 6px; border-radius: 8px; }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+  .tab-btn.active .count { background: var(--accent-soft); color: #fff; }
+  .tab-btn.primary.active { border-bottom-color: var(--gap); }
+  .tab-btn.primary.active .count { background: var(--gap); color: var(--bg-base); }
+  main { padding: 24px 0 48px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .panel { background: var(--bg-panel); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden; }
+  .panel + .panel { margin-top: 20px; }
+  .panel-head { padding: 12px 16px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; background: var(--bg-panel-2); }
+  .panel-title { font-size: 13px; font-weight: 600; }
+  .panel-sub { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+  .panel-body { padding: 16px; }
+  .panel-body.flush { padding: 0; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px; background: var(--border); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden; }
+  .stat-cell { background: var(--bg-panel); padding: 14px 16px; }
+  .stat-label { font-size: 10px; color: var(--text-faint); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 6px; }
+  .stat-val { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat-val.accent { color: var(--accent); }
+  .stat-val.gap-color { color: var(--gap); }
+  .stat-sub { font-size: 11px; color: var(--text-soft); margin-top: 2px; font-family: var(--mono); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .scroll-x { overflow-x: auto; }
+  thead th { color: var(--text-faint); text-align: left; padding: 10px 12px;
+    font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+    background: var(--bg-panel-2); border-bottom: 1px solid var(--border); }
+  thead th.sortable { cursor: pointer; user-select: none; }
+  thead th.sortable:hover { color: var(--text); }
+  thead th.sortable::after { content: ' ↕'; color: var(--text-mute); font-size: 10px; }
+  thead th.sort-asc::after  { content: ' ↑'; color: var(--accent); }
+  thead th.sort-desc::after { content: ' ↓'; color: var(--accent); }
+  thead th.right { text-align: right; }
+  thead th.center { text-align: center; }
+  tbody td { padding: 8px 12px; border-bottom: 1px solid var(--border-soft); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-hover); }
+  td.right { text-align: right; }
+  td.center { text-align: center; }
+  td.mono, .td-mono { font-family: var(--mono); font-size: 12px; }
+  .tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px;
+    border-radius: 10px; font-size: 10px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.04em; }
+  .tag-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .tag.our  { background: var(--our-soft);  color: var(--our);  }
+  .tag.our  .tag-dot { background: var(--our); }
+  .tag.comp { background: var(--comp-soft); color: var(--comp); }
+  .tag.comp .tag-dot { background: var(--comp); }
+  .tag.rank { background: var(--bg-panel-2); color: var(--text-soft); }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; width: 100%; }
+  .filter-input { background: var(--bg-base); border: 1px solid var(--border);
+    color: var(--text); padding: 6px 10px; border-radius: 4px;
+    font-size: 12px; font-family: inherit; min-width: 200px; }
+  .filter-input::placeholder { color: var(--text-mute); }
+  .filter-input:focus { outline: none; border-color: var(--accent); }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+    background: var(--bg-base); border: 1px solid var(--border); border-radius: 4px;
+    font-size: 11px; cursor: pointer; user-select: none; color: var(--text-soft); }
+  .toggle:hover { color: var(--text); }
+  .toggle input { accent-color: var(--accent); margin: 0; }
+  .toggle.on { background: rgba(88,166,255,0.10); border-color: var(--accent); color: var(--text); }
+  .btn { padding: 6px 12px; background: var(--accent-soft); color: #fff;
+    border: 1px solid var(--accent); border-radius: 4px; font-size: 12px;
+    font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .btn:hover { background: var(--accent); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; background: var(--bg-panel-2); border-color: var(--border); }
+  .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text-soft); }
+  .btn.ghost:hover { background: var(--bg-hover); color: var(--text); }
+  .cluster { border: 1px solid var(--border); border-radius: 6px;
+    margin-top: 12px; overflow: hidden; background: var(--bg-panel); }
+  .cluster:first-of-type { margin-top: 0; }
+  .cluster-head { padding: 12px 16px; background: var(--bg-panel-2);
+    border-bottom: 1px solid var(--border); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; user-select: none; }
+  .cluster-head:hover { background: var(--bg-hover); }
+  .cluster.collapsed .cluster-body { display: none; }
+  .cluster.collapsed .cluster-head { border-bottom: none; }
+  .cluster.collapsed .cluster-arrow { transform: rotate(-90deg); }
+  .cluster-arrow { display: inline-block; color: var(--text-faint);
+    transition: transform .15s; font-size: 10px; }
+  .cluster-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .cluster-meta { font-family: var(--mono); font-size: 11px; color: var(--text-soft);
+    display: flex; gap: 14px; }
+  .cluster-meta b { color: var(--gap); font-weight: 500; }
+  .cluster-body { overflow-x: auto; }
+  .cluster-body table thead th { background: var(--bg-panel); border-bottom: 1px solid var(--border-soft); }
+  .gap-row.checked td:first-child { box-shadow: inset 3px 0 0 var(--gap); }
+  td.check-cell { width: 32px; }
+  td.check-cell input { accent-color: var(--gap); cursor: pointer; }
+  .bg-label { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+  .stars { display: inline-block; margin-left: 6px; color: var(--warn);
+    font-size: 11px; letter-spacing: 1px; cursor: help; }
+  .ratio-bar { display: inline-flex; align-items: center; gap: 8px; width: 100%; min-width: 140px; }
+  .ratio-track { flex: 1; height: 6px; background: var(--bg-panel-2);
+    border-radius: 3px; overflow: hidden; display: flex; align-items: stretch; }
+  .ratio-fill { display: block; }
+  .ratio-fill.comp { background: var(--comp); }
+  .ratio-fill.our  { background: var(--our); }
+  /* Полоска распределения по конкурентам (заменяет aggregate-бар) */
+  .dist { position: relative; height: 18px; min-width: 150px; }
+  .dist-track { position: absolute; left: 0; right: 0; top: 50%;
+    height: 2px; background: var(--bg-panel-2); transform: translateY(-50%); border-radius: 2px; }
+  .dist-dot { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--comp); transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px var(--bg-panel); cursor: help; }
+  .dist-me { position: absolute; top: 50%; width: 3px; height: 14px; margin-top: -7px;
+    background: var(--our); transform: translateX(-50%); border-radius: 1px;
+    box-shadow: 0 0 0 1px var(--bg-panel); cursor: help; }
+  .skew-badge { margin-left: 6px; color: var(--warn); cursor: help; font-size: 12px; }
+  .cov-cell { display: inline-flex; align-items: center; gap: 6px; }
+  .cov-dots { display: inline-flex; gap: 2px; }
+  .cov-dot { width: 7px; height: 7px; border-radius: 50%;
+    background: var(--bg-panel-2); border: 1px solid var(--border); }
+  .cov-dot.on { background: var(--comp); border-color: var(--comp); }
+  .gap-score-cell { font-family: var(--mono); font-weight: 600; color: var(--gap);
+    font-variant-numeric: tabular-nums; }
+  .gap-score-bar { display: block; height: 3px; background: var(--gap);
+    border-radius: 2px; margin-top: 3px; opacity: 0.7; }
+  .heat { display: block; padding: 4px 8px; font-family: var(--mono);
+    font-size: 11px; font-variant-numeric: tabular-nums; text-align: right;
+    border-radius: 2px; color: var(--text); }
+  .heat-0 { background: transparent; color: var(--text-mute); }
+  .heat-1 { background: rgba(247,129,102,0.08); }
+  .heat-2 { background: rgba(247,129,102,0.18); }
+  .heat-3 { background: rgba(247,129,102,0.32); }
+  .heat-4 { background: rgba(247,129,102,0.52); }
+  .heat-5 { background: rgba(247,129,102,0.72); color: #fff; }
+  /* НАША колонка — красная шкала дефицита (инвертирована) */
+  .heat-our-0 { background: rgba(63,185,80,0.18); color: var(--our); }     /* нет дефицита — зелёная */
+  .heat-our-1 { background: rgba(248,81,73,0.10); }
+  .heat-our-2 { background: rgba(248,81,73,0.22); }
+  .heat-our-3 { background: rgba(248,81,73,0.40); color: #fff; }
+  .heat-our-4 { background: rgba(248,81,73,0.62); color: #fff; font-weight: 500; }
+  .heat-our-5 { background: rgba(248,81,73,0.82); color: #fff; font-weight: 600; }
+  .heat-delta { display: inline-block; margin-left: 4px; font-size: 10px;
+    opacity: 0.8; font-variant-numeric: tabular-nums; }
+  /* Legacy our-N (используются в легенде через .legend-sw.heat) */
+  .heat.our-0 { background: transparent; color: var(--text-mute); }
+  .heat.our-1 { background: rgba(248,81,73,0.10); }
+  .heat.our-2 { background: rgba(248,81,73,0.22); }
+  .heat.our-3 { background: rgba(248,81,73,0.40); color: #fff; }
+  .heat.our-4 { background: rgba(248,81,73,0.62); color: #fff; font-weight: 500; }
+  .heat.our-5 { background: rgba(248,81,73,0.82); color: #fff; font-weight: 600; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .mini-card { background: var(--bg-panel-2); border: 1px solid var(--border);
+    border-radius: 5px; overflow: hidden; }
+  .mini-head { padding: 10px 12px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mini-title { font-size: 12.5px; font-weight: 500; font-family: var(--mono); }
+  .mini-list { padding: 8px 12px; }
+  .mini-item { display: flex; justify-content: space-between; align-items: baseline;
+    padding: 4px 0; border-bottom: 1px dashed var(--border-soft); font-size: 12px; }
+  .mini-item:last-child { border-bottom: none; }
+  .mini-item .bg { font-family: var(--mono); }
+  .mini-item .score { font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); }
+  .toast { position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--bg-panel); border: 1px solid var(--our); color: var(--our);
+    padding: 10px 18px; border-radius: 6px; font-size: 12px; font-weight: 500;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4); opacity: 0;
+    transition: opacity .2s, transform .2s; z-index: 100; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer { border-top: 1px solid var(--border); padding: 18px 0; margin-top: 32px;
+    color: var(--text-faint); font-size: 11px; font-family: var(--mono); }
+  .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg-base); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--bg-hover); }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .spacer { flex: 1; }
+  .selected-count { font-family: var(--mono); font-size: 11px; color: var(--gap);
+    padding: 5px 10px; background: var(--gap-soft);
+    border: 1px solid rgba(210,168,255,0.3); border-radius: 4px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--text-soft); }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-sw { width: 12px; height: 8px; border-radius: 2px; }
+
+  /* CONTEXTS row */
+  tr.ctx-row > td { padding: 0 !important; background: var(--bg-base); }
+  .ctx-wrap { padding: 12px 16px 14px 50px; background: var(--bg-row-alt, #12161c); border-bottom: 1px solid var(--border-soft); }
+  .ctx-page { margin-bottom: 10px; }
+  .ctx-page:last-child { margin-bottom: 0; }
+  .ctx-page-head { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-faint); margin-bottom: 4px; font-family: var(--mono); }
+  .ctx-page-head.our { color: var(--our); }
+  .ctx-example { font-size: 12px; color: var(--text-soft); line-height: 1.5; margin: 2px 0 6px; padding-left: 10px; border-left: 2px solid var(--border); }
+  .ctx-example mark { background: rgba(210,168,255,0.25); color: var(--text); padding: 1px 3px; border-radius: 2px; }
+  .ctx-empty { color: var(--text-mute); font-size: 11px; font-style: italic; }
+  .ctx-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--text-soft);
+    padding: 2px 8px; border-radius: 3px; font-size: 11px; cursor: pointer;
+    font-family: var(--mono); transition: all .12s;
+  }
+  .ctx-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .ctx-btn.open { background: var(--gap-soft); border-color: var(--gap); color: var(--gap); }
+
+
+  /* Explainer block */
+  .explainer { background: var(--bg-panel); border-bottom: 1px solid var(--border); }
+  .explainer-box { padding: 0; }
+  .explainer-head {
+    padding: 12px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--text-soft);
+    font-size: 12px;
+    user-select: none;
+  }
+  .explainer-head::-webkit-details-marker { display: none; }
+  .explainer-head:hover { color: var(--text); }
+  .explainer-arrow { transition: transform .15s; font-size: 10px; color: var(--text-faint); }
+  details[open] .explainer-arrow { transform: rotate(180deg); }
+  .explainer-body { padding: 8px 0 18px; }
+  .explainer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 22px; }
+  .explainer-grid h4 { font-size: 12px; color: var(--gap); margin-bottom: 4px; }
+  .explainer-grid p { font-size: 12px; color: var(--text-soft); line-height: 1.55; margin-bottom: 4px; }
+  .explainer-grid p:last-child { margin-bottom: 0; }
+  .explainer-grid p b { color: var(--text); font-weight: 500; }
+  .explainer-formula {
+    font-family: var(--mono) !important;
+    font-size: 11px !important;
+    background: var(--bg-base);
+    padding: 6px 10px;
+    border-radius: 4px;
+    border-left: 2px solid var(--accent);
+    margin: 4px 0 !important;
+  }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="h-top">
+      <a href="analysis.xlsx" download
+  style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(63,185,80,0.15);border:1px solid var(--our);color:var(--our);border-radius:4px;font-size:12px;text-decoration:none;font-family:inherit;">
+  📊 Скачать xlsx (полные контексты, все 195 биграмм)
+</a>
+    </div>
+    <h1 id="page-title"></h1>
+    <div class="h-sub" id="page-subtitle"></div>
+    <div class="h-meta" id="h-meta"></div>
+  </div>
+</header>
+
+<section class="diag">
+  <div class="wrap">
+    <div class="diag-grid" id="diag-grid"></div>
+  </div>
+</section>
+
+
+<section class="explainer">
+  <div class="wrap">
+    <details class="explainer-box">
+      <summary class="explainer-head">
+        <span>📖 Как читать этот дашборд — объяснение терминов и формул</span>
+        <span class="explainer-arrow">▾</span>
+      </summary>
+      <div class="explainer-body">
+        <div class="explainer-grid" id="explainer-grid"></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<nav class="tabs">
+  <div class="wrap">
+    <div class="tabs-inner">
+      <button class="tab-btn" data-tab="summary">Сводка <span class="count" id="tab-count-summary"></span></button>
+      <button class="tab-btn primary active" data-tab="gap">Точки роста <span class="count" id="tab-count-gap"></span></button>
+      <button class="tab-btn" data-tab="heatmap">Карта плотности</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <section class="tab-panel" id="panel-summary">
+      <div class="stat-grid" style="margin-bottom: 20px;" id="stat-grid"></div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Страницы и объёмы</div>
+            <div class="panel-sub">кликните по домену для перехода</div>
+          </div>
+          <div class="legend"><span class="muted">зелёная подсветка — наша страница</span></div>
+        </div>
+        <div class="panel-body flush scroll-x">
+          <table id="t-summary">
+            <thead><tr>
+              <th>Страница</th>
+              <th class="right">Символов</th>
+              <th class="right">Слов</th>
+              <th class="right">Предложений</th>
+              <th class="right">Уникальных биграмм</th>
+              <th class="right">Биграмм с частотой ≥ 2</th>
+              <th class="right">Покрытие</th>
+              <th>Извлечение</th>
+            </tr></thead>
+            <tbody id="tb-summary"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel active" id="panel-gap">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Точки роста: где у нас разрыв со всем ТОП</div>
+            <div class="panel-sub">плоский топ-30 по разрыву — закрывает 41% всей дельты · можно переключить группировку по темам</div>
+          </div>
+          <div class="row">
+            <span class="selected-count" id="selected-count">Выбрано: 0</span>
+            <button class="btn ghost" id="btn-select-top30">Отметить все видимые</button>
+            <button class="btn ghost" id="btn-clear">Снять все</button>
+            <select id="tz-version" title="Версия ТЗ: полное самостоятельное или блок для встраивания в общее ТЗ"
+                    style="background:var(--bg-panel);color:var(--text);border:1px solid var(--border);padding:6px 10px;border-radius:6px;font-family:inherit;font-size:13px;cursor:pointer;">
+              <option value="full">📄 Полное ТЗ</option>
+              <option value="block">📑 Блок-вставка</option>
+            </select>
+            <button class="btn" id="btn-copy" title="Скопировать в буфер обмена как markdown">📋 Копировать</button>
+            <button class="btn ghost" id="btn-dl-md" title="Скачать как Markdown-файл (.md)">💾 .md</button>
+            <button class="btn ghost" id="btn-dl-doc" title="Скачать как Word-документ (.doc)">💾 .doc</button>
+          </div>
+        </div>
+        <div class="panel-head" style="background: var(--bg-panel);">
+          <div class="filters">
+            <input class="filter-input" id="gap-search" placeholder="Поиск по биграмме…">
+            <label class="toggle" id="tg-zero-only"><input type="checkbox"> Только где у нас 0</label>
+            <span class="spacer"></span>
+            <label class="toggle" id="tg-group"><input type="checkbox"> Группировать по темам</label>
+            <label class="toggle" id="tg-all"><input type="checkbox"> Показать все 195</label>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="clusters-container"></div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    
+
+    <section class="tab-panel" id="panel-heatmap">
+      <div class="panel">
+        <div class="panel-head" style="flex-direction:column;align-items:flex-start;gap:10px;">
+          <div>
+            <div class="panel-title">Карта плотности по страницам</div>
+            <div class="panel-sub" style="max-width:900px;line-height:1.6;">
+              Распределение топ-30 точек роста по всем страницам. В клетке — абсолютная частота биграммы на странице.
+              <br><b>У конкурентов</b> (оранжевая шкала): чем темнее, тем сильнее биграмма представлена относительно объёма текста на их странице.
+              <br><b style="color:var(--our);">У нашей</b> (красная шкала): красный = у нас дефицит относительно среднего конкурента; зелёный = у нас не хуже или лучше. Рядом с числом — «×N↓» сколько раз меньше, «×N↑» сколько раз больше.
+              <br><span style="color:var(--text-faint);">Шкалы нормируются на объём текста страницы (на 1000 слов), поэтому цвет сравним даже если у страниц разная длина.</span>
+            </div>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><div class="legend-sw heat heat-1" style="padding:0"></div>конкурент: низкая</div>
+            <div class="legend-item"><div class="legend-sw heat heat-3" style="padding:0"></div>средняя</div>
+            <div class="legend-item"><div class="legend-sw heat heat-5" style="padding:0"></div>высокая</div>
+            <div class="legend-item"><div class="legend-sw heat heat-our-0" style="padding:0"></div>наша: не хуже</div>
+            <div class="legend-item"><div class="legend-sw heat heat-our-3" style="padding:0"></div>дефицит</div>
+            <div class="legend-item"><div class="legend-sw heat heat-our-5" style="padding:0"></div>сильный</div>
+          </div>
+        </div>
+        <div class="panel-body flush scroll-x">
+          <table id="t-heat"><thead id="th-heat"></thead><tbody id="tb-heat"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+
+
+<div class="toast" id="toast">✓ Скопировано в буфер обмена</div>
+<script>
+const DASHBOARD_DATA = {"meta": {"topic": "betboom_promokod_v5", "subtitle": "Сравнение словаря с 4 страницами-конкурентами на ту же тему", "our_url_display": "betboom_v5", "our_full_url": null, "competitors_note": "4 конкурентов", "min_freq": 2, "top_n": 300, "date": "2026-08-17"}, "diag": {"coverage_pct": 0, "coverage_color": "red", "coverage_sub": "0 из 7 биграмм общего словаря — на уровне медианы или выше", "density_pct": 121, "density_color": "green", "density_sub": "1 483 слов · медиана конкурентов 1 224", "gap_count": 67, "gap_color": "red", "gap_sub": "биграмм с разрывом · топ-30 закрывает 73% дельты", "verdict": "Топ-3 пропуска: «акция BetBoom», «фрибет рубль», «промокод BetBoom»", "verdict_detail": "Топ-30 биграмм по разрыву покрывают <b>73%</b> всей дельты (294 из 401). Объём текста — <b>121%</b> от медианы. Полные контексты и все биграммы — в xlsx-экспорте.", "top_n_pct": 73, "n_uniq_universe": 552}, "explainer": [{"title": "Биграмма", "paragraphs": ["Пара соседних слов после нормализации (лемматизации, удаления стоп-слов). Не пересекает границы предложений. Например: «букмекерская контора», «программа лояльности», «срок отыгрыша»."]}, {"title": "Universe (поле анализа)", "paragraphs": ["Все биграммы со всех страниц, у которых частота <b>≥ 2 хотя бы у одной страницы</b>. Одиночные исключаются — они часто опечатки или артефакты парсинга. На текущем кейсе — <b>552</b> биграмм."]}, {"title": "Общий словарь темы", "paragraphs": ["Биграммы, которые встречаются <b>у всех 4 конкурентов с частотой ≥ 2 у каждого</b>. Это то, что вся ниша считает обязательным."]}, {"title": "Покрытие словаря", "paragraphs": ["Доля биграмм общего словаря, которых у нас <b>не меньше медианы конкурентов</b>. 0 из 7 биграмм общего словаря — на уровне медианы или выше"]}, {"title": "Разрыв", "paragraphs": ["Во сколько раз меньше упоминаний биграммы у нас по сравнению со средним конкурентом, нормированно на 1000 слов текста.", "!ratio = avg_comp_norm / our_norm", "где our_norm = of × 1000 / (наши слова), avg_comp_norm — среднее по нормированным частотам конкурентов. Нормировка позволяет честно сравнивать страницы разной длины."]}, {"title": "Пример расчёта", "paragraphs": ["!У нас: 11 на 3337 слов = 3.3/1000<br>У конкурентов: 15/1075, 38/2890, 17/3507 = 13.95 + 13.15 + 4.85<br>Среднее на 1000 слов: 10.6<br><b>Разрыв: 10.6 / 3.3 = ×3.2↓</b>"]}, {"title": "Точка роста", "paragraphs": ["Биграмма с разрывом &gt; 1 — значимое отставание. На странице — <b>67</b> точек роста. Топ-30 закрывает <b>73%</b> всей дельты."]}]};
+const PAGES = [{"id": "betboom_v5", "label": "betboom_v5", "type": "our", "source": "betboom_v5", "full_url": null, "chars": 16277, "tokens": 1483, "sentences": 134, "uniq": 1171, "n2plus": 93, "method": "trafilatura", "coverage": 0.96, "encoding": "utf-8", "dump_file": "betboom_v5.txt"}, {"id": "bookmaker-ratings", "label": "bookmaker-ratings", "type": "comp", "source": "bookmaker-ratings.ru/bonusy-bukmeker/betboom/promokod-betboom/", "full_url": "https://bookmaker-ratings.ru/bonusy-bukmeker/betboom/promokod-betboom/", "chars": 20, "tokens": 2, "sentences": 1, "uniq": 1, "n2plus": 0, "method": "main_zone_walk", "coverage": 1.0, "encoding": "utf-8", "dump_file": "bookmaker-ratings.txt"}, {"id": "tiu", "label": "tiu", "type": "comp", "source": "tiu.ru/bookmaker-bonuses/betboom/promokody/", "full_url": "https://tiu.ru/bookmaker-bonuses/betboom/promokody/", "chars": 10172, "tokens": 954, "sentences": 162, "uniq": 621, "n2plus": 79, "method": "main_zone_walk", "coverage": 1.0, "encoding": "utf-8", "dump_file": "tiu.txt"}, {"id": "metaratings", "label": "metaratings", "type": "comp", "source": "metaratings.ru/bonuses/betboom/promokody/", "full_url": "https://metaratings.ru/bonuses/betboom/promokody/", "chars": 19951, "tokens": 1812, "sentences": 238, "uniq": 1062, "n2plus": 322, "method": "main_zone_walk", "coverage": 0.999, "encoding": "utf-8", "dump_file": "metaratings.txt"}, {"id": "vbr", "label": "vbr", "type": "comp", "source": "sport.vbr.ru/bk/betboom/promokod/", "full_url": "https://sport.vbr.ru/bk/betboom/promokod/", "chars": 16565, "tokens": 1495, "sentences": 220, "uniq": 1073, "n2plus": 117, "method": "trafilatura", "coverage": 0.788, "encoding": "utf-8", "dump_file": "vbr.txt"}];
+
+const POS_WEIGHTS = {};  // не используются — позиции не задаём
+
+const CLUSTERS = [{"id": "c00", "title": "акция", "size": 3}, {"id": "c01", "title": "рубль", "size": 3}, {"id": "c02", "title": "BetBoom", "size": 3}, {"id": "c03", "title": "получить", "size": 3}, {"id": "c04", "title": "фрибет", "size": 4}, {"id": "c05", "title": "первый", "size": 3}, {"id": "c06", "title": "новый", "size": 2}, {"id": "c07", "title": "бездепозитный", "size": 2}, {"id": "c08", "title": "приветственный", "size": 2}, {"id": "c09", "title": "регистрация", "size": 2}, {"id": "c10", "title": "ставка", "size": 2}, {"id": "c11", "title": "бонус", "size": 2}, {"id": "c12", "title": "раздел", "size": 2}, {"id": "other", "title": "одиночки и общие", "size": 41}];
+
+const BIGRAMS = [{"bg": "акция BetBoom", "of": 1, "cf": 42, "cov": 3, "gapScore": 38.34782608695652, "avg_comp_abs": 10.5, "our_norm": 0.67, "avg_comp_norm": 10.69, "ratio": 15.9, "direction": "down", "target_abs": 16, "delta_abs": 15, "bookmaker-ratings": 0, "tiu": 39, "metaratings": 1, "vbr": 2, "cluster": "c00", "natural_form": "акция бетбум", "pmiCount": 0, "pmiStars": 0}, {"bg": "фрибет рубль", "of": 0, "cf": 27, "cov": 3, "gapScore": 27.0, "avg_comp_abs": 6.8, "our_norm": 0.0, "avg_comp_norm": 4.9, "ratio": null, "direction": "absent", "target_abs": 7, "delta_abs": 7, "bookmaker-ratings": 0, "tiu": 9, "metaratings": 16, "vbr": 2, "cluster": "c01", "natural_form": "фрибет рублей", "pmiCount": 0, "pmiStars": 0}, {"bg": "промокод BetBoom", "of": 12, "cf": 50, "cov": 3, "gapScore": 25.510204081632654, "avg_comp_abs": 12.5, "our_norm": 8.09, "avg_comp_norm": 8.36, "ratio": 1.0, "direction": "down", "target_abs": 12, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 8, "metaratings": 26, "vbr": 16, "cluster": "c02", "natural_form": "промокод betboom", "pmiCount": 0, "pmiStars": 0}, {"bg": "получить фрибет", "of": 0, "cf": 18, "cov": 3, "gapScore": 18.0, "avg_comp_abs": 4.5, "our_norm": 0.0, "avg_comp_norm": 3.24, "ratio": null, "direction": "absent", "target_abs": 5, "delta_abs": 5, "bookmaker-ratings": 0, "tiu": 4, "metaratings": 5, "vbr": 9, "cluster": "c03", "natural_form": "получить фрибет", "pmiCount": 0, "pmiStars": 0}, {"bg": "первый депозит", "of": 1, "cf": 21, "cov": 3, "gapScore": 17.64, "avg_comp_abs": 5.2, "our_norm": 0.67, "avg_comp_norm": 3.2, "ratio": 4.8, "direction": "down", "target_abs": 5, "delta_abs": 4, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 17, "vbr": 2, "cluster": "other", "natural_form": "первый депозит", "pmiCount": 0, "pmiStars": 0}, {"bg": "новый игрок", "of": 2, "cf": 20, "cov": 3, "gapScore": 14.285714285714286, "avg_comp_abs": 5.0, "our_norm": 1.35, "avg_comp_norm": 3.78, "ratio": 2.8, "direction": "down", "target_abs": 6, "delta_abs": 4, "bookmaker-ratings": 0, "tiu": 8, "metaratings": 11, "vbr": 1, "cluster": "c06", "natural_form": "новым игрокам", "pmiCount": 1, "pmiStars": 0}, {"bg": "первый ставка", "of": 0, "cf": 13, "cov": 2, "gapScore": 13.0, "avg_comp_abs": 3.2, "our_norm": 0.0, "avg_comp_norm": 2.09, "ratio": null, "direction": "absent", "target_abs": 3, "delta_abs": 3, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 3, "vbr": 10, "cluster": "c05", "natural_form": "первой ставки", "pmiCount": 0, "pmiStars": 0}, {"bg": "программа лояльность", "of": 0, "cf": 11, "cov": 3, "gapScore": 11.0, "avg_comp_abs": 2.8, "our_norm": 0.0, "avg_comp_norm": 2.07, "ratio": null, "direction": "absent", "target_abs": 3, "delta_abs": 3, "bookmaker-ratings": 0, "tiu": 4, "metaratings": 5, "vbr": 2, "cluster": "other", "natural_form": "программа лояльности", "pmiCount": 2, "pmiStars": 1}, {"bg": "фрибет BetBoom", "of": 1, "cf": 14, "cov": 3, "gapScore": 10.88888888888889, "avg_comp_abs": 3.5, "our_norm": 0.67, "avg_comp_norm": 2.36, "ratio": 3.5, "direction": "down", "target_abs": 3, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 6, "vbr": 6, "cluster": "c04", "natural_form": "фрибет betboom", "pmiCount": 0, "pmiStars": 0}, {"bg": "BetBoom фрибет", "of": 0, "cf": 9, "cov": 2, "gapScore": 9.0, "avg_comp_abs": 2.2, "our_norm": 0.0, "avg_comp_norm": 1.27, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 8, "vbr": 1, "cluster": "c04", "natural_form": "betboom фрибет", "pmiCount": 0, "pmiStars": 0}, {"bg": "актуальный промокод", "of": 0, "cf": 8, "cov": 3, "gapScore": 8.0, "avg_comp_abs": 2.0, "our_norm": 0.0, "avg_comp_norm": 1.63, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 4, "metaratings": 3, "vbr": 1, "cluster": "other", "natural_form": "актуальный промокод", "pmiCount": 0, "pmiStars": 0}, {"bg": "рубль первый", "of": 0, "cf": 8, "cov": 2, "gapScore": 8.0, "avg_comp_abs": 2.0, "our_norm": 0.0, "avg_comp_norm": 1.35, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 6, "vbr": 0, "cluster": "c05", "natural_form": "рублей первый", "pmiCount": 0, "pmiStars": 0}, {"bg": "бездепозитный фрибет", "of": 0, "cf": 7, "cov": 3, "gapScore": 7.0, "avg_comp_abs": 1.8, "our_norm": 0.0, "avg_comp_norm": 1.21, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 2, "vbr": 4, "cluster": "c07", "natural_form": "бездепозитный фрибет", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонус рубль", "of": 0, "cf": 6, "cov": 2, "gapScore": 6.0, "avg_comp_abs": 1.5, "our_norm": 0.0, "avg_comp_norm": 1.2, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 3, "metaratings": 3, "vbr": 0, "cluster": "c01", "natural_form": "бонус рублей", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонус бонус", "of": 0, "cf": 6, "cov": 3, "gapScore": 6.0, "avg_comp_abs": 1.5, "our_norm": 0.0, "avg_comp_norm": 0.98, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 4, "vbr": 1, "cluster": "c11", "natural_form": "бонус бонус", "pmiCount": 0, "pmiStars": 0}, {"bg": "приветственный фрибет", "of": 0, "cf": 6, "cov": 3, "gapScore": 6.0, "avg_comp_abs": 1.5, "our_norm": 0.0, "avg_comp_norm": 1.13, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 2, "vbr": 2, "cluster": "c08", "natural_form": "приветственный фрибет", "pmiCount": 0, "pmiStars": 0}, {"bg": "делать ставка", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 1.12, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 3, "metaratings": 0, "vbr": 2, "cluster": "other", "natural_form": "делайте ставки", "pmiCount": 1, "pmiStars": 0}, {"bg": "лига ставка", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 0.94, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 3, "vbr": 0, "cluster": "other", "natural_form": "лига ставок", "pmiCount": 0, "pmiStars": 0}, {"bg": "получить бонус", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 0.81, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 4, "vbr": 0, "cluster": "c03", "natural_form": "получить бонус", "pmiCount": 0, "pmiStars": 0}, {"bg": "BetBoom июль", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 1.03, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 0, "vbr": 3, "cluster": "other", "natural_form": "бетбум июль", "pmiCount": 0, "pmiStars": 0}, {"bg": "ввести промокод", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 0.72, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 4, "vbr": 1, "cluster": "other", "natural_form": "ввести промокод", "pmiCount": 0, "pmiStars": 0}, {"bg": "рубль новый", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 1.06, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 3, "metaratings": 2, "vbr": 0, "cluster": "c06", "natural_form": "рублей новым", "pmiCount": 0, "pmiStars": 0}, {"bg": "действовать промокод", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 0.75, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 3, "vbr": 2, "cluster": "other", "natural_form": "действующий промокод", "pmiCount": 0, "pmiStars": 0}, {"bg": "победный прогноз", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 1.19, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 4, "metaratings": 1, "vbr": 0, "cluster": "other", "natural_form": "победный прогноз", "pmiCount": 1, "pmiStars": 0}, {"bg": "рубль ставка", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 0.94, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 3, "vbr": 0, "cluster": "c01", "natural_form": "рублей ставки", "pmiCount": 0, "pmiStars": 0}, {"bg": "BetBoom победный", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 1.19, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "bookmaker-ratings": 0, "tiu": 4, "metaratings": 1, "vbr": 0, "cluster": "other", "natural_form": "бетбум победный", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонус букмекер", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.2, "our_norm": 0.0, "avg_comp_norm": 0.81, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 4, "vbr": 0, "cluster": "other", "natural_form": "бонусам букмекеров", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонус BetBoom", "of": 1, "cf": 7, "cov": 3, "gapScore": 4.454545454545454, "avg_comp_abs": 1.8, "our_norm": 0.67, "avg_comp_norm": 1.18, "ratio": 1.7, "direction": "down", "target_abs": 2, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 3, "vbr": 3, "cluster": "c02", "natural_form": "бонусы betboom", "pmiCount": 0, "pmiStars": 0}, {"bg": "промокод регистрация", "of": 1, "cf": 7, "cov": 2, "gapScore": 4.454545454545454, "avg_comp_abs": 1.8, "our_norm": 0.67, "avg_comp_norm": 1.46, "ratio": 2.2, "direction": "down", "target_abs": 2, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 4, "metaratings": 3, "vbr": 0, "cluster": "c09", "natural_form": "промокод регистрации", "pmiCount": 0, "pmiStars": 0}, {"bg": "ставка киберспорт", "of": 0, "cf": 4, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.92, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 3, "metaratings": 1, "vbr": 0, "cluster": "other", "natural_form": "ставки киберспорт", "pmiCount": 0, "pmiStars": 0}, {"bg": "раздел спорт", "of": 0, "cf": 4, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.95, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 3, "metaratings": 0, "vbr": 1, "cluster": "c12", "natural_form": "разделе спорт", "pmiCount": 1, "pmiStars": 0}, {"bg": "сделать первый", "of": 0, "cf": 4, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.64, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 1, "vbr": 3, "cluster": "other", "natural_form": "сделал первую", "pmiCount": 0, "pmiStars": 0}, {"bg": "депозит отыгрыш", "of": 0, "cf": 4, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.8, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 2, "vbr": 0, "cluster": "other", "natural_form": "депозита отыгрыша", "pmiCount": 0, "pmiStars": 0}, {"bg": "специальный поле", "of": 0, "cf": 4, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.92, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 3, "metaratings": 1, "vbr": 0, "cluster": "other", "natural_form": "специальное поле", "pmiCount": 1, "pmiStars": 0}, {"bg": "день момент", "of": 0, "cf": 4, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.64, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 1, "vbr": 3, "cluster": "other", "natural_form": "дней момента", "pmiCount": 0, "pmiStars": 0}, {"bg": "ролан гарроса", "of": 0, "cf": 4, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.8, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 2, "vbr": 0, "cluster": "other", "natural_form": "ролан гаррос", "pmiCount": 0, "pmiStars": 0}, {"bg": "действовать клиент", "of": 0, "cf": 4, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.76, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 0, "vbr": 3, "cluster": "other", "natural_form": "действующим клиентам", "pmiCount": 1, "pmiStars": 0}, {"bg": "пополнить счёт", "of": 1, "cf": 6, "cov": 2, "gapScore": 3.5999999999999996, "avg_comp_abs": 1.5, "our_norm": 0.67, "avg_comp_norm": 0.92, "ratio": 1.4, "direction": "down", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 3, "vbr": 3, "cluster": "other", "natural_form": "пополнить счёт", "pmiCount": 2, "pmiStars": 1}, {"bg": "фрибет ставка", "of": 1, "cf": 6, "cov": 2, "gapScore": 3.5999999999999996, "avg_comp_abs": 1.5, "our_norm": 0.67, "avg_comp_norm": 1.45, "ratio": 2.1, "direction": "down", "target_abs": 2, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 5, "metaratings": 1, "vbr": 0, "cluster": "c10", "natural_form": "фрибетов ставки", "pmiCount": 0, "pmiStars": 0}, {"bg": "бета бум", "of": 8, "cf": 12, "cov": 3, "gapScore": 3.2727272727272725, "avg_comp_abs": 3.0, "our_norm": 5.39, "avg_comp_norm": 1.9, "ratio": 2.8, "direction": "up", "target_abs": 3, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 7, "vbr": 4, "cluster": "other", "natural_form": "бет бум", "pmiCount": 1, "pmiStars": 0}, {"bg": "регистрация получить", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.54, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 2, "vbr": 0, "cluster": "c03", "natural_form": "регистрацию получить", "pmiCount": 0, "pmiStars": 0}, {"bg": "найти промокод", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.54, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 2, "vbr": 0, "cluster": "other", "natural_form": "найти промокод", "pmiCount": 0, "pmiStars": 0}, {"bg": "бездепозитный бонус", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.66, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 1, "vbr": 0, "cluster": "c07", "natural_form": "бездепозитные бонусы", "pmiCount": 0, "pmiStars": 0}, {"bg": "эксклюзивный промокод", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.54, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 2, "vbr": 0, "cluster": "other", "natural_form": "эксклюзивный промокод", "pmiCount": 0, "pmiStars": 0}, {"bg": "сразу регистрация", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.47, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 1, "vbr": 2, "cluster": "other", "natural_form": "сразу регистрации", "pmiCount": 0, "pmiStars": 0}, {"bg": "социальный сеть", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.54, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 2, "vbr": 0, "cluster": "other", "natural_form": "социальных сетях", "pmiCount": 0, "pmiStars": 0}, {"bg": "розыгрыш приз", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.54, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 2, "vbr": 0, "cluster": "other", "natural_form": "розыгрыше призов", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонус регистрация", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.66, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 1, "vbr": 0, "cluster": "c09", "natural_form": "бонус регистрацию", "pmiCount": 0, "pmiStars": 0}, {"bg": "ставка кэфома", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.6, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 0, "vbr": 2, "cluster": "other", "natural_form": "ставки кэфом", "pmiCount": 0, "pmiStars": 0}, {"bg": "топ бонус", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.44, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 2, "vbr": 1, "cluster": "other", "natural_form": "топ бонус", "pmiCount": 0, "pmiStars": 0}, {"bg": "код фрибет", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.66, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 1, "vbr": 0, "cluster": "other", "natural_form": "коды фрибетами", "pmiCount": 0, "pmiStars": 0}, {"bg": "установка приложение", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.44, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 2, "vbr": 1, "cluster": "other", "natural_form": "установку приложения", "pmiCount": 0, "pmiStars": 0}, {"bg": "вид спорт", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.47, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 1, "vbr": 2, "cluster": "other", "natural_form": "вид спорта", "pmiCount": 0, "pmiStars": 0}, {"bg": "BetBoom ставка", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 0.8, "our_norm": 0.0, "avg_comp_norm": 0.54, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 2, "vbr": 0, "cluster": "c10", "natural_form": "бетбум ставка", "pmiCount": 0, "pmiStars": 0}, {"bg": "промокод фрибет", "of": 1, "cf": 5, "cov": 2, "gapScore": 2.7777777777777777, "avg_comp_abs": 1.2, "our_norm": 0.67, "avg_comp_norm": 0.94, "ratio": 1.4, "direction": "down", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 3, "vbr": 0, "cluster": "c04", "natural_form": "промокод фрибет", "pmiCount": 0, "pmiStars": 0}, {"bg": "приветственный бонус", "of": 1, "cf": 5, "cov": 2, "gapScore": 2.7777777777777777, "avg_comp_abs": 1.2, "our_norm": 0.67, "avg_comp_norm": 0.94, "ratio": 1.4, "direction": "down", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 3, "vbr": 0, "cluster": "c08", "natural_form": "приветственный бонус", "pmiCount": 0, "pmiStars": 0}, {"bg": "фрибет промокод", "of": 1, "cf": 5, "cov": 2, "gapScore": 2.7777777777777777, "avg_comp_abs": 1.2, "our_norm": 0.67, "avg_comp_norm": 0.81, "ratio": 1.2, "direction": "down", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 4, "vbr": 0, "cluster": "c04", "natural_form": "фрибет промокоду", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонус первый", "of": 1, "cf": 5, "cov": 3, "gapScore": 2.7777777777777777, "avg_comp_abs": 1.2, "our_norm": 0.67, "avg_comp_norm": 0.84, "ratio": 1.3, "direction": "down", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 3, "vbr": 1, "cluster": "c05", "natural_form": "бонус первый", "pmiCount": 0, "pmiStars": 0}, {"bg": "старый игрок", "of": 1, "cf": 4, "cov": 2, "gapScore": 2.0, "avg_comp_abs": 1.0, "our_norm": 0.67, "avg_comp_norm": 0.8, "ratio": 1.2, "direction": "down", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 2, "vbr": 0, "cluster": "other", "natural_form": "старых игроков", "pmiCount": 0, "pmiStars": 0}, {"bg": "бесплатный ставка", "of": 2, "cf": 5, "cov": 3, "gapScore": 1.923076923076923, "avg_comp_abs": 1.2, "our_norm": 1.35, "avg_comp_norm": 0.84, "ratio": 1.6, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 3, "vbr": 1, "cluster": "other", "natural_form": "бесплатная ставка", "pmiCount": 0, "pmiStars": 0}, {"bg": "поле промокод", "of": 3, "cf": 5, "cov": 3, "gapScore": 1.4705882352941173, "avg_comp_abs": 1.2, "our_norm": 2.02, "avg_comp_norm": 0.87, "ratio": 2.3, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 2, "vbr": 2, "cluster": "other", "natural_form": "поле промокод", "pmiCount": 0, "pmiStars": 0}, {"bg": "пройти идентификация", "of": 2, "cf": 4, "cov": 2, "gapScore": 1.3333333333333335, "avg_comp_abs": 1.0, "our_norm": 1.35, "avg_comp_norm": 0.64, "ratio": 2.1, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 1, "vbr": 3, "cluster": "other", "natural_form": "пройденной идентификацией", "pmiCount": 0, "pmiStars": 0}, {"bg": "условие акция", "of": 2, "cf": 4, "cov": 2, "gapScore": 1.3333333333333335, "avg_comp_abs": 1.0, "our_norm": 1.35, "avg_comp_norm": 0.86, "ratio": 1.6, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 0, "vbr": 2, "cluster": "other", "natural_form": "условия акции", "pmiCount": 0, "pmiStars": 0}, {"bg": "несколько минута", "of": 1, "cf": 3, "cov": 2, "gapScore": 1.2857142857142858, "avg_comp_abs": 0.8, "our_norm": 0.67, "avg_comp_norm": 0.47, "ratio": 1.4, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 1, "vbr": 2, "cluster": "other", "natural_form": "нескольких минут", "pmiCount": 0, "pmiStars": 0}, {"bg": "промокод акция", "of": 1, "cf": 3, "cov": 2, "gapScore": 1.2857142857142858, "avg_comp_abs": 0.8, "our_norm": 0.67, "avg_comp_norm": 0.54, "ratio": 1.3, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 2, "vbr": 0, "cluster": "c00", "natural_form": "промокод акция", "pmiCount": 0, "pmiStars": 0}, {"bg": "промокод бета", "of": 6, "cf": 6, "cov": 3, "gapScore": 1.1999999999999997, "avg_comp_abs": 1.5, "our_norm": 4.05, "avg_comp_norm": 0.98, "ratio": 4.1, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 4, "vbr": 1, "cluster": "other", "natural_form": "промокод бет", "pmiCount": 0, "pmiStars": 0}, {"bg": "личный кабинет", "of": 12, "cf": 8, "cov": 2, "gapScore": 1.1428571428571432, "avg_comp_abs": 2.0, "our_norm": 8.09, "avg_comp_norm": 1.19, "ratio": 6.8, "direction": "up", "target_abs": 2, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 5, "vbr": 3, "cluster": "other", "natural_form": "личном кабинете", "pmiCount": 2, "pmiStars": 1}, {"bg": "акция бонус", "of": 2, "cf": 3, "cov": 2, "gapScore": 0.8181818181818181, "avg_comp_abs": 0.8, "our_norm": 1.35, "avg_comp_norm": 0.66, "ratio": 2.0, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 2, "metaratings": 1, "vbr": 0, "cluster": "c00", "natural_form": "акции бонусы", "pmiCount": 0, "pmiStars": 0}, {"bg": "раздел акция", "of": 6, "cf": 4, "cov": 3, "gapScore": 0.5714285714285716, "avg_comp_abs": 1.0, "our_norm": 4.05, "avg_comp_norm": 0.73, "ratio": 5.5, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 1, "vbr": 2, "cluster": "c12", "natural_form": "разделе акций", "pmiCount": 0, "pmiStars": 0}, {"bg": "BetBoom промокод", "of": 7, "cf": 4, "cov": 3, "gapScore": 0.5, "avg_comp_abs": 1.0, "our_norm": 4.72, "avg_comp_norm": 0.73, "ratio": 6.4, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 1, "vbr": 2, "cluster": "c02", "natural_form": "betboom промокод", "pmiCount": 0, "pmiStars": 0}, {"bg": "приложение BetBoom", "of": 4, "cf": 3, "cov": 2, "gapScore": 0.47368421052631593, "avg_comp_abs": 0.8, "our_norm": 2.7, "avg_comp_norm": 0.44, "ratio": 6.1, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 2, "vbr": 1, "cluster": "other", "natural_form": "приложении betboom", "pmiCount": 0, "pmiStars": 0}, {"bg": "промокод бонус", "of": 2, "cf": 2, "cov": 2, "gapScore": 0.3999999999999999, "avg_comp_abs": 0.5, "our_norm": 1.35, "avg_comp_norm": 0.31, "ratio": 4.4, "direction": "up", "target_abs": 0, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 0, "metaratings": 1, "vbr": 1, "cluster": "c11", "natural_form": "промокоды бонусы", "pmiCount": 0, "pmiStars": 0}, {"bg": "дата рождение", "of": 2, "cf": 2, "cov": 2, "gapScore": 0.3999999999999999, "avg_comp_abs": 0.5, "our_norm": 1.35, "avg_comp_norm": 0.43, "ratio": 3.1, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 0, "vbr": 1, "cluster": "other", "natural_form": "дату рождения", "pmiCount": 0, "pmiStars": 0}, {"bg": "форма регистрация", "of": 6, "cf": 2, "cov": 2, "gapScore": 0.15384615384615374, "avg_comp_abs": 0.5, "our_norm": 4.05, "avg_comp_norm": 0.43, "ratio": 9.4, "direction": "up", "target_abs": 1, "delta_abs": 0, "bookmaker-ratings": 0, "tiu": 1, "metaratings": 0, "vbr": 1, "cluster": "other", "natural_form": "форме регистрации", "pmiCount": 0, "pmiStars": 0}];
+
+const TFIDF = {"betboom_v5": [["личный кабинет", 0.1925502116145668], ["сайт приложение", 0.16771539812938413], ["промокод betboom", 0.16197930823311457], ["код таблица", 0.11979671294956012], ["бонус личный", 0.11979671294956012], ["раздел бонус", 0.1159814804475155], ["бета бум", 0.10798620548874305], ["форма регистрация", 0.0962751058072834], ["тип поощрение", 0.09583737035964808], ["betboom промокод", 0.09448792980265017]], "bookmaker-ratings": [["ошибка сервер", 1.0]], "tiu": [["акция betboom", 0.580729143667508], ["фрибет рубль", 0.1593074126713077], ["промокод betboom", 0.1191239269061555], ["новый игрок", 0.1191239269061555], ["прогноз матч", 0.10572205820113738], ["получать приз", 0.10572205820113738], ["фрибет ставка", 0.08850411815072652], ["победный прогноз", 0.08529589087646816], ["betboom победный", 0.08529589087646816], ["матч сборная", 0.07929154365085303]], "metaratings": [["промокод betboom", 0.2676861241353119], ["открыть промокод", 0.23757047581016208], ["фрибет рубль", 0.19581995868018753], ["первый депозит", 0.1750255427038578], ["активировать промокод", 0.12792256389777956], ["betboom фрибет", 0.1179509932420209], ["новый игрок", 0.11325182174955505], ["время регистрация", 0.1096479119123825], ["страховка ставка", 0.1096479119123825], ["букмекерский контора", 0.1096479119123825]], "vbr": [["промокод betboom", 0.2157490325009977], ["первый ставка", 0.19310253627096646], ["получить фрибет", 0.14426329389371312], ["бонусный счёт", 0.13517177538967654], ["суммарный фрибет", 0.11967280820123659], ["приветственный акция", 0.09573824656098927], ["фрибет этап", 0.09573824656098927], ["правило акция", 0.09573824656098927], ["оборот этап", 0.09573824656098927], ["прохождение этап", 0.09573824656098927]]};
+
+const PMI = {"betboom_v5": [["латиница пробел", 8.949340381733474], ["идентификация цупис", 8.119265383175787], ["тип поощрение", 7.726947960397027], ["бета бум", 7.364377881012318], ["последний проверка", 7.311910461118183], ["дата последний", 6.9493403817334745], ["личный кабинет", 6.9493403817334745], ["старый пользователь", 6.779415380291162], ["ниже минимальный", 6.726947960397026], ["таблица выше", 6.475409193401062]], "bookmaker-ratings": [], "tiu": [["программа лояльность", 7.897845456005511], ["раздел спорт", 7.897845456005511], ["специальный поле", 7.897845456005511], ["партнёрский сайт", 6.897845456005511], ["победный прогноз", 6.897845456005511], ["новый игрок", 6.2684888359259014], ["матч сборная", 5.990954860396992], ["прогноз матч", 5.727920454563199], ["получать приз", 5.575917361118148], ["делать ставка", 5.142957953842043]], "metaratings": [["василий морошинский", 9.238404739325079], ["морошинский главный", 9.238404739325079], ["обратить внимание", 9.238404739325079], ["служба техподдержка", 9.238404739325079], ["пополнить счёт", 8.823367240046235], ["чемпионат мир", 8.823367240046235], ["личный кабинет", 8.501439145158873], ["программа лояльность", 8.501439145158873], ["букмекерский контора", 8.238404739325079], ["день рождение", 8.01601231798863]], "vbr": [["чистый прибыль", 8.545929769085468], ["бета бум", 8.545929769085467], ["личный кабинет", 7.960967268364312], ["накопительный итог", 7.808964174919262], ["реальный деньга", 7.545929769085468], ["действовать клиент", 7.323537347749021], ["старый пользователь", 7.054076672755792], ["пополнить счёт", 6.376004767643156], ["игрок вводить", 6.298002255641883], ["бонусный счёт", 6.18335968970076]]};
+
+const CONTEXTS = {"акция BetBoom": {"betboom_v5": ["Первый тревожный сигнал — номинал или бонус, который выходит далеко за пределы того, что вообще предлагают официальные акции BetBoom."], "tiu": ["Акция Бетбум – Гонка 24/7 за фрибетами Июль 2026.", "Акция Бетбум — «Кешбэк до 20%» каждый день.", "Акция БетБум — «Арены» — Фрибеты до 17 500 рублей за выигрышные ставки на выбранные турниры.", "Акция БетБум — «Приведи друга».", "Акция Бетбум «Boom Статус» – бонус 20% за Программа лояльности Июль 2026."], "metaratings": ["Отзывы о промо и акциях BETBOOM Еще 7\npinaedor\n30.03.2026 16:35."], "vbr": ["Если сайт-агрегатор публикует «промокод BetBoom для действующих клиентов», разумно сверить его с разделом «Акции» на betboom.ru — как правило, речь о партнёрских механиках, а не о публичной программе букмекера.", "Такой акции у BetBoom нет."]}, "фрибет рубль": {"tiu": ["Промокоды «Бетбум» открывают доступ к уникальным предложениям — фрибет до 10 000 рублей поэтапно, бонус до 25 000 рублей при пополнении, улучшенные параметры программы лояльности.", "Акция БетБум — «Арены» — Фрибеты до 17 500 рублей за выигрышные ставки на выбранные турниры.", "Акция БетБум — «Чемпион Уимблдона» — Фрибеты до 200 000 рублей за ставки на теннис.", "Акция БетБум — «Золотая лихорадка» — Фрибеты до 5 000 рублей за ставки!", "Акция БетБум — «Улётный фрибет» — Фрибеты до 2 000 000 рублей!"], "metaratings": ["Промокод Бетбум — это кодовое слово META10 на 5 фрибетов до 10 000 рублей, его могут забрать новые игроки за первый депозит и ставки.", "Промокод BETBOOM: фрибет 10000 рублей новым игрокам\n#За депозит.", "Промокод БЕТСИТИ: фрибет на 2000 рублей за ставку\nдо 31 декабря подробнее.", "Промокод Pari: фрибет 1337 рублей за первый депозит.", "Промокод Мелбет: фрибет до 30000 рублей за первый депозит."], "vbr": ["Вывести сам фрибет в рубли нельзя.", "Как получить фрибет 500 000 рублей на BetBoom?"]}, "промокод BetBoom": {"betboom_v5": ["Промокод BetBoom — это буквенно-цифровая комбинация, которую вы вводите в поле регистрации или в разделе бонусов личного кабинета, чтобы открыть доступ к конкретной акции букмекера.", "На разных площадках один и тот же продукт называют по-разному: промокод бетбум, промокоды бетбум, промокод бет бум и промокоды бет бум — во всех случаях речь об одном и том же коде, различается только написание бренда.", "Оформить промокод на бетбум можно сразу после того, как сверитесь с этой таблицей.", "Промокод на фрибет и промокод на бетбум в целом оформляются одинаково: вводите код бет бум на сайте или в приложении, и система сама определяет тип акции.", "Промокод бетбум для акций на фрибет и бетбум для старых пользователей ищите там же: бет бум для новичков выдаётся при регистрации, а бум для старых счетов — уже в личном кабинете."], "tiu": ["Промокод БК БетБум на сегодня.", "Актуальный промокод БетБум на Июль 2026.", "Промокоды «Бетбум» открывают доступ к уникальным предложениям — фрибет до 10 000 рублей поэтапно, бонус до 25 000 рублей при пополнении, улучшенные параметры программы лояльности.", "Регистрация промокода Бетбум сработает лишь один раз — при создании аккаунта .", "Актуальные промокоды BetBoom чаще всего публикуются в официальных и партнерских источниках БК."], "metaratings": ["Промокод Бетбум — это кодовое слово META10 на 5 фрибетов до 10 000 рублей, его могут забрать новые игроки за первый депозит и ставки.", "Актуальные промокоды BETBOOM на фрибет.", "Забрать 5 фрибетов на 10 000 ₽\n🎁 Промокод БетБум 10000 ₽.", "Промокод BETBOOM: фрибет 10000 рублей новым игрокам\n#За депозит.", "Промокод BetBoom: фрибет 25000 рублей за первый депозит."], "vbr": ["Промокоды BetBoom.", "VBRSPORT — единственный официальный приветственный промокод БетБум: запускает пятиэтапную серию фрибетов с потолком 10 000 ₽ и стартовым порогом всего 1 000 ₽ оборота.", "Что такое промокод в BetBoom.", "Промокод в BetBoom — это комбинация символов, которую новый игрок вводит при регистрации, чтобы привязать аккаунт к приветственной акции букмекера.", "Актуальный промокод BetBoom на 27 Июля 2026 — VBRSPORT."]}, "получить фрибет": {"tiu": ["Получить фрибет 10 000 ₽ Перейти на сайт.", "Получить фрибет.", "Акция БетБум — Победный прогноз на матч года — Получите фрибеты до 250 000 ₽ и ценные призы!", "Акции Бонусы Получить фрибет."], "metaratings": ["Фрибет BETBOOM: 1 000 000 ₽ за участие в розыгрыше\nподробнее Получить Фрибет\n#Без отыгрыша.", "BETBOOM: умножение фрибет-баланса в мобильном приложении\nдо 31 декабря подробнее Получить Фрибет\n#Акции.", "Такой промокод действует только один раз, то есть каждый участник может получить только по одному фрибету.", "✔️ Активируй промокод META10 при регистрации и получи фрибет 10000 рублей.", "❓ Как получить фрибет на 10 000 рублей в BETBOOM?"], "vbr": ["Полученный фрибет — это бонусные средства на отдельном бонусном счёте.", "Как получить 3 000 ₽ фрибетами.", "Как получить 7 000 ₽ фрибетами.", "Как получить 10 000 ₽ фрибетами.", "VBRSPORT работает иначе: чтобы получить фрибеты, игрок должен пополнить счёт от 1 000 ₽ и пройти обороты этапов."]}, "первый депозит": {"betboom_v5": ["Для новых пользователей промокод при регистрации открывает приветственный бонус на первый депозит — обычно надбавку к сумме пополнения или фрибет, который зачисляется на бонусный счёт после того, как вы выполните условия акции."], "tiu": ["Акция Пари «Супер кэшбэк» – бонус 5000₽ за первый депозит Июль 2026.", "Акция Бет-М — «Приветственный бонус» — Получите до 30 000 рублей за первые три депозита!"], "metaratings": ["Промокод Бетбум — это кодовое слово META10 на 5 фрибетов до 10 000 рублей, его могут забрать новые игроки за первый депозит и ставки.", "Промокод Pari: бонус 20000 рублей за первый депозит.", "Промокод в Зенит: фрибет 3000 ₽ за первый депозит.", "Промокод Pari: фрибет 1337 рублей за первый депозит.", "Промокод Мелбет: фрибет до 30000 рублей за первый депозит."], "vbr": ["На этапе первого депозита.", "VBRSPORT принимается на этапе регистрации, при первом депозите или в кабинете до первой ставки."]}, "новый игрок": {"betboom_v5": ["Например, код только для новых игроков, а вы уже зарегистрированы.", "Единой суммы нет: размер бонуса и номинал фрибета зависят от конкретного кода, суммы депозита и того, новый вы игрок или действующий."], "tiu": ["Без отыгрыша Новым игрокам.", "Новым игрокам Старым игрокам.", "Бонусы Новым игрокам.", "Акции Новым игрокам.", "Акция Зенит — «Для яркого старта» — Фрибет 3000 рублей для новых игроков!"], "metaratings": ["Промокод Бетбум — это кодовое слово META10 на 5 фрибетов до 10 000 рублей, его могут забрать новые игроки за первый депозит и ставки.", "Промокод BETBOOM: фрибет 10000 рублей новым игрокам\n#За депозит.", "Фрибеты до 10000 ₽ в Winline — 10 бонусов по 1000 ₽ для новых игроков.", "OLIMPBET: гарантированный фрибет до 15000 ₽ для новых игроков.", "Прямо сейчас действуют эксклюзивный промокод на фрибет Бет Бум — 10 000 рублей новым игрокам."], "vbr": ["Промокод в BetBoom — это комбинация символов, которую новый игрок вводит при регистрации, чтобы привязать аккаунт к приветственной акции букмекера."]}, "первый ставка": {"metaratings": ["Промокод в БЕТСИТИ: страховка первой ставки до 3000 рублей за регистрацию.", "…Без паспорта, Безусловные, Лучшие, 50000, Экспрессы, За ставку на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 2 Без отыгрыша 1 Бездепозитные 1 Большие 0 1000 0 Сегодня 0 Без регистрации 0 За регистрацию без депозита 0 Без паспорта 0 Безусловные 0 Лучшие 0 50000 0 Экспрессы 0 За ставку на специальные соб…"], "vbr": ["Всё это укладывается в 7 дней с момента первой ставки.", "Ключевое правило — код вводится ДО первой ставки; поздняя активация не работает, акция закрепляется только за свежим аккаунтом.", "Если пользователь зарегистрировался без промокода, но ещё не сделал первую ставку, код можно активировать через раздел «Промокоды» или «Бонусы» в кабинете.", "Если акция принята, прогресс по этапам появляется в разделе «Мои бонусы» после первой ставки.", "- Сделать первую ставку."]}, "программа лояльность": {"tiu": ["Промокоды «Бетбум» открывают доступ к уникальным предложениям — фрибет до 10 000 рублей поэтапно, бонус до 25 000 рублей при пополнении, улучшенные параметры программы лояльности.", "Акция Бетбум «Boom Статус» – бонус 20% за Программа лояльности Июль 2026.", "Акция БетБум — «ВИП-рейтинг» — Для клиентов программы лояльности — Только в клубах.", "Поднимать уровень в программе лояльности Boom Статус — приходят индивидуальные предложения."], "metaratings": ["BETBOOM запускает программу лояльности в клубах с кэшбэком до 15%\n#Программа лояльности.", "Приветственные, Фрибеты, Cashback, Промокоды, Акции, Повышенные коэффициенты, Программа лояльности, Розыгрыш, Призы, ВИП-бонусы, Лотереи, Страховка ставки,\nПриветственные 0 Фрибеты 8 Cashback 1 Промокоды 3 Акции 4 Повышенные коэффициенты 1 Программа лояльности 1 Розыгрыш 2 Призы 1 ВИП-бонусы 0 Лотереи 0 Страховка ставки 0.", "Лучшая программа лояльности"], "vbr": ["Программа лояльности — начисление баллов за ставки с последующим обменом на фрибеты и другие бонусы.", "Действующим клиентам доступны программа лояльности, событийные фрибеты и кэшбэк — без ввода промокода."]}, "фрибет BetBoom": {"betboom_v5": ["Промокод бетбум для акций на фрибет и бетбум для старых пользователей ищите там же: бет бум для новичков выдаётся при регистрации, а бум для старых счетов — уже в личном кабинете."], "tiu": ["Фрибет Бетбум – до 10000₽ Июль 2026\n4.5.", "Ответов: 2\n💎 Фрибет Бетбум – до 10 000₽\n👉 До 10 000 бонусов от БК БетБум сразу после первой регистрации."], "metaratings": ["Фрибет BETBOOM: 1 000 000 ₽ за участие в розыгрыше\nподробнее Получить Фрибет\n#Без отыгрыша.", "Фрибет BETBOOM: победный прогноз на сборную России в Каире.", "Фрибет в BETBOOM: 6000 рублей в ППС.", "Фрибет в BetBoom: 7000 рублей за регистрацию\nдо 7 июля подробнее.", "Промокод на фрибет BETBOOM\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете."], "vbr": ["Как использовать фрибет BetBoom: правила и лимиты.", "Как вывести выигрыш от фрибета BetBoom.", "Фрибет BetBoom без депозита: что реально даёт VBRSPORT.", "Как получить 10 000 фрибетов на BetBoom?", "Как получить 1000 фрибетов БетБум?"]}, "BetBoom фрибет": {"metaratings": ["Актуальные промокоды BETBOOM на фрибет.", "Промокод BETBOOM: фрибет 10000 рублей новым игрокам\n#За депозит.", "Розыгрыш в BETBOOM: фрибеты и призы на 300 000 000 ₽ за участие в акции «Время ЧМ».", "Промокод BetBoom: фрибет 25000 рублей за первый депозит.", "Промокод в BetBoom: фрибет на 1000 рублей за ставки на киберспорт\nдо 23 сентября подробнее."], "vbr": ["Точки 7 000 ₽ в акции нет — публикации в интернете, обещающие «BetBoom фрибет 7 000 ₽», не соответствуют текущим правилам T0."]}, "актуальный промокод": {"tiu": ["Актуальный промокод БетБум на Июль 2026.", "Введите актуальный промокод без пробелов.", "Где найти актуальные промокоды.", "Актуальные промокоды BetBoom чаще всего публикуются в официальных и партнерских источниках БК."], "metaratings": ["Актуальные промокоды BETBOOM на фрибет.", "Актуальные промокоды Бет Бум готовит для всех своих клиентов.", "Часто задаваемые вопросы\n❓ Где взять актуальный промокод БетБум?"], "vbr": ["Актуальный промокод BetBoom на 27 Июля 2026 — VBRSPORT."]}, "рубль первый": {"tiu": ["Акция Бет-М — «Приветственный бонус» — Получите до 30 000 рублей за первые три депозита!", "Акция Бетсити — «Фрибет 2 000 рублей за первую рассчитанную ставку в клубе»."], "metaratings": ["Промокод Pari: бонус 20000 рублей за первый депозит.", "Промокод Pari: фрибет 1337 рублей за первый депозит.", "Промокод Мелбет: фрибет до 30000 рублей за первый депозит.", "Промокод в Зенит: фрибет 35000 рублей за первый депозит.", "Промокод в Pari: фрибет до 5000 рублей за первый депозит."]}, "бездепозитный фрибет": {"tiu": ["Бездепозитный фрибет Фонбет до 15 000 ₽ за регистрацию Июль 2026."], "metaratings": ["Открыть промокод META20K.\nБездепозитный фрибет Фонбет: до 15000 рублей за регистрацию.", "Бездепозитный фрибет на 1000 рублей в приложении BetBoom."], "vbr": ["Первый — есть ли у BetBoom бездепозитный фрибет как таковой.", "Классический бездепозитный фрибет приходит на счёт сразу после регистрации — независимо от депозита и первых ставок.", "Итог: VBRSPORT — это приветственный фрибет за оборот, а не бездепозитный фрибет.", "Реально бездепозитных фрибетов, которые падают на счёт сразу после регистрации, в публичной приветственной программе BetBoom на 27 Июля 2026 нет."]}, "бонус рубль": {"tiu": ["Промокоды «Бетбум» открывают доступ к уникальным предложениям — фрибет до 10 000 рублей поэтапно, бонус до 25 000 рублей при пополнении, улучшенные параметры программы лояльности.", "Акция БетБум — «Приветственный бонус до 25 000 рублей новым клиентам».", "Акция Лига Ставок — «Хоккейный бонус» — Бонус до 1 500 рублей фрибетами!"], "metaratings": ["Промокод Pari: бонус 20000 рублей за первый депозит.", "Промокод в Мелбет: бонус до 30000 рублей за регистрацию.", "Промокод Марафон: эксклюзивный бонус до 38000 рублей\nдо 30 июня подробнее."]}, "бонус бонус": {"tiu": ["Акция Лига Ставок — «Хоккейный бонус» — Бонус до 1 500 рублей фрибетами!"], "metaratings": ["Эксклюзивы, Чемпионат мира 2026, Для новых игроков, Бонусы апрель, Бонусы на НХЛ, Топ бонус, Бонусы к ЧМ, Бонусы февраль, Рекорд Овечкина, Скоро истекут, Финал Чемпионата мира, Клубный ЧМ, За регистрацию, Бонусы май, Бонусы март, Бонусы на НБА, Бонусы месяца, Киберспорт, Евро 2024, Ролан Гаррос, ЕВРО-2021, ЧМ по футболу 2022, Для старых игроков, Бонусы на РПЛ, Истекшие, Новогодние, Новые, Бонусы к Олимпиаде, 5 лет Metaratings, Бонусы к финалу Евро, Бонусы к Евро, Повышенный,\nЭксклюзивы 2 Чемпио…"], "vbr": ["Топ 4 бонуса\n2 бонуса."]}, "приветственный фрибет": {"tiu": ["Акция Олимпбет — Приветственный фрибет 15 000 рублей новым игрокам (максимум 30 000 р)\n10000₽ промокод на фрибет Мелбет Июль 2026.", "Стандартный бонус новичкам — поэтапный приветственный фрибет до 10 000 рублей."], "metaratings": ["Приветственные, Фрибеты, Cashback, Промокоды, Акции, Повышенные коэффициенты, Программа лояльности, Розыгрыш, Призы, ВИП-бонусы, Лотереи, Страховка ставки,\nПриветственные 0 Фрибеты 8 Cashback 1 Промокоды 3 Акции 4 Повышенные коэффициенты 1 Программа лояльности 1 Розыгрыш 2 Призы 1 ВИП-бонусы 0 Лотереи 0 Страховка ставки 0."], "vbr": ["Бонусный счёт БетБум не конвертируется в реальные деньги — правило стандартное для российских букмекеров и распространяется на все приветственные фрибеты.", "Итог: VBRSPORT — это приветственный фрибет за оборот, а не бездепозитный фрибет."]}, "делать ставка": {"tiu": ["Акция БетБум — «Ставка на экспресс» — Делайте ставки с денежного баланса в разделе «Спорт 24/7» и получайте до 50 000 фрибетами!", "Акция БетБум — «Билет на гонку» — Делайте ставки в разделе «Спорт 24/7» и боритесь за часть от 1 250 000 фрибетов!", "Акция БетБум — «Драйв 24/7» — Делай ставки и получай часть от фонда 1 000 000 фрибетов!"], "vbr": ["Код запускает начисление фрибетов по установленным правилам после того, как пользователь пройдёт идентификацию через ЕЦУПИС и начнёт делать ставки.", "Идентификация обязательна — без прохождения проверки через ЕЦУПИС бонусы не начисляются, а сама возможность делать ставки закрыта."]}, "лига ставка": {"tiu": ["Акция Лига Ставок — «Хоккейный бонус» — Бонус до 1 500 рублей фрибетами!", "Пари Леон Винлайн Фонбет Лига Ставок Марафон Бет Мелбет Балтбет Бетсити Беттери Тенниси Бет-М Олимпбет Зенит Спортбет 24bet."], "metaratings": ["Опубликован 3 дня назад\n«РПЛ Фрибет» с промокодом RPL2026 в Лиге Ставок\nистекает через 12 часов подробнее.", "Pari, Марафон, BETBOOM, Балтбет, Мелбет, Зенит, Олимпбет, Лига Ставок, Фонбет, Винлайн, Бет-М, Леон, Astrabet, Paribet, Melbet.com, GG Bet, БЕТСИТИ, Bettery, Bwin.ru (ЦУПИС), 1хСтавка, 888, Tennisi, Pin-Up.ru, GGbet, Париматч, ВулканБет, Столото, Poolbet, Bet365, Бинго Бум, Ivanbet, Спортбет, Winlinebet, 1xBet, Parima…"]}, "получить бонус": {"tiu": ["Получить бонус."], "metaratings": ["BETBOOM повышает приветственный бонус в клубах до 10000 рублей\nподробнее Получить бонус.", "Как правило, полученный бонус отыгрывают тоже на смартфонах или планшетах.", "Полученный бонус нужно отыгрывать по установленным правилам: сумму бета, минимальный коэффициент, тип ставки, сроки отыгрыша.", "❓ Как получить бонус код на 10 000 фрибетов?"]}, "BetBoom июль": {"tiu": ["Актуальный промокод БетБум на Июль 2026.", "Фрибет Бетбум – до 10000₽ Июль 2026\n4.5."], "vbr": ["Актуальный промокод BetBoom на 27 Июля 2026 — VBRSPORT.", "Реально бездепозитных фрибетов, которые падают на счёт сразу после регистрации, в публичной приветственной программе BetBoom на 27 Июля 2026 нет.", "Активный промокод БетБум на 27 Июля 2026 — VBRSPORT."]}, "ввести промокод": {"metaratings": ["Куда ввести промокод при регистрации BETBOOM?", "Новые игроки могут ввести промокод во время регистрации в анкете.", "Ввести промокод в BETBOOM.", "Промокод на фрибет BETBOOM\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете."], "vbr": ["Приложение и сайт предлагают ввести промокод при первом пополнении счёта — VBRSPORT принимается и там."]}, "рубль новый": {"tiu": ["Акция БетБум — «Приветственный бонус до 25 000 рублей новым клиентам».", "Акция Зенит — «Для яркого старта» — Фрибет 3000 рублей для новых игроков!", "Акция Олимпбет — Приветственный фрибет 15 000 рублей новым игрокам (максимум 30 000 р)\n10000₽ промокод на фрибет Мелбет Июль 2026."], "metaratings": ["Промокод BETBOOM: фрибет 10000 рублей новым игрокам\n#За депозит.", "Прямо сейчас действуют эксклюзивный промокод на фрибет Бет Бум — 10 000 рублей новым игрокам."]}, "действовать промокод": {"metaratings": ["Промокоды Бет Бум на сегодня ИЮЛЬ 2026\n3 действующих промокода , обновлено: 24.07.2026.", "Там действуют другие промокоды.", "❓ Сколько действует промокод 10 000 от Бет Бум?"], "vbr": ["Действующий промокод VBRSPORT: фрибет до 10 000 ₽.", "Действующий промокод бет бум?"]}, "победный прогноз": {"tiu": ["Акция БетБум — Победный прогноз на матч года — Получите фрибеты до 250 000 ₽ и ценные призы!", "Акция БетБум — «Победный прогноз на ЛЧ» — 750 000 фрибетов.", "Акция БетБум — «Победный прогноз на матчи сборной» — Оставьте прогнозы на матчи сборной и получайте призы!", "Акция БетБум — «Победный прогноз на ЛЧ» — Оставьте прогнозы на матчи ЛЧ и получайте призы!"], "metaratings": ["Фрибет BETBOOM: победный прогноз на сборную России в Каире."]}, "рубль ставка": {"tiu": ["Акция БетБум — «Чемпион Уимблдона» — Фрибеты до 200 000 рублей за ставки на теннис.", "Акция БетБум — «Золотая лихорадка» — Фрибеты до 5 000 рублей за ставки!"], "metaratings": ["Промокод БЕТСИТИ: фрибет на 2000 рублей за ставку\nдо 31 декабря подробнее.", "Промокод в BetBoom: фрибет на 1000 рублей за ставки на киберспорт\nдо 23 сентября подробнее.", "Промокод в BetBoom: фрибет на 1000 рублей за ставку на футбол."]}, "BetBoom победный": {"tiu": ["Акция БетБум — Победный прогноз на матч года — Получите фрибеты до 250 000 ₽ и ценные призы!", "Акция БетБум — «Победный прогноз на ЛЧ» — 750 000 фрибетов.", "Акция БетБум — «Победный прогноз на матчи сборной» — Оставьте прогнозы на матчи сборной и получайте призы!", "Акция БетБум — «Победный прогноз на ЛЧ» — Оставьте прогнозы на матчи ЛЧ и получайте призы!"], "metaratings": ["Фрибет BETBOOM: победный прогноз на сборную России в Каире."]}, "бонус букмекер": {"tiu": ["Бонусы от букмекеров."], "metaratings": ["Бонусы букмекеров.", "Василий Морошинский, главный по бонусам букмекеров.", "Главный по бонусам букмекеров.", "Василий Морошинский Главный по бонусам букмекеров."]}, "бонус BetBoom": {"betboom_v5": ["Ставки, промокоды и бонусы BetBoom доступны только пользователям от 18 лет."], "tiu": ["Ответов: 2\n💎 Фрибет Бетбум – до 10 000₽\n👉 До 10 000 бонусов от БК БетБум сразу после первой регистрации."], "metaratings": ["Забрать 10 000 ₽\n5 фрибетов за ставки\n🎁Фрибеты БетБум 🎁Все бонусы БетБум.", "Все бонусы BETBOOM.", "✔️ Это приветственный бонус от БетБум: 100% на первый депозит для каждого нового клиента."], "vbr": ["Другие бонусы BetBoom.", "Не путать: классические депозитные бонусы BetBoom с многократным вейджером — это отдельный продукт, а не фрибет-серия.", "Подробности — на странице бонусов БетБум."]}, "промокод регистрация": {"betboom_v5": ["Для новых пользователей промокод при регистрации открывает приветственный бонус на первый депозит — обычно надбавку к сумме пополнения или фрибет, который зачисляется на бонусный счёт после того, как вы выполните условия акции."], "tiu": ["Промокод при регистрации.", "Можно ли указать промокод после регистрации?", "Промокод при регистрации — нет, только на этапе создания профиля.", "Как использовать betboom промокод при регистрации?"], "metaratings": ["Куда ввести промокод при регистрации BETBOOM?", "Промокод на фрибет BETBOOM\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете.", "Промокод за регистрацию в BETBOOM."]}, "ставка киберспорт": {"tiu": ["Акция БетБум — Здесь играют — Получайте фрибеты и мерч за ставки на киберспорт!", "Акция БетБум — «Драфт Легенд» — Фрибеты до 100 000 ₽ и ценные призы за ставки на киберспорт и сбор коллекции карт.", "Акция БетБум — «Раскопай фрибет» — Получай фрибеты за ставки на киберспорт!"], "metaratings": ["Промокод в BetBoom: фрибет на 1000 рублей за ставки на киберспорт\nдо 23 сентября подробнее."]}, "раздел спорт": {"tiu": ["Акция БетБум — «ТОП-3» — Только в клубах БК — БК пополнит бонусный баланс за ставки на события в разделе «Спорт 24/7».", "Акция БетБум — «Ставка на экспресс» — Делайте ставки с денежного баланса в разделе «Спорт 24/7» и получайте до 50 000 фрибетами!", "Акция БетБум — «Билет на гонку» — Делайте ставки в разделе «Спорт 24/7» и боритесь за часть от 1 250 000 фрибетов!"], "vbr": ["Исключение — раздел «Спорт 24/7» и нарды: там ограничения по кэфу для оборота нет."]}, "сделать первый": {"metaratings": ["Сделать первый депозит на любую сумму, выше минимальной."], "vbr": ["Если пользователь зарегистрировался без промокода, но ещё не сделал первую ставку, код можно активировать через раздел «Промокоды» или «Бонусы» в кабинете.", "- Сделать первую ставку.", "Правила аннулируют участие, если игрок принял акцию, но не сделал первую ставку за неделю."]}, "депозит отыгрыш": {"tiu": ["Без депозита Без отыгрыша.", "BETNBET — бонус до 25 000 ₽ (депозит от 100 ₽, отыгрыш х20)."], "metaratings": ["За депозит, Без отыгрыша, Бездепозитные, Большие, 1000, Сегодня, Без регистрации, За регистрацию без депозита, Без паспорта, Безусловные, Лучшие, 50000, Экспрессы, За ставку на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 2 Без отыгрыша 1 Бездепозитные 1 Большие 0 1000 0 Сегодня 0 Без регистрации 0 …"]}, "специальный поле": {"tiu": ["Активация занимает несколько секунд — вводите комбинацию букв и цифр в специальное поле на сайте.", "Ввод promocode BetBoom выполняется в специальном поле формы регистрации.", "Его нужно указать в специальном поле формы при создании аккаунта и завершить регистрацию с верификацией."], "metaratings": ["Например, у нас можно нажать на значок ножниц — и все, промокод уже у вас, можно его вставлять в специальное поле."]}, "день момент": {"metaratings": ["Срок — 7 дней с момента регистрации."], "vbr": ["Всё это укладывается в 7 дней с момента первой ставки.", "Игрок может остановиться на любом этапе — уже начисленные фрибеты остаются на бонусном счёте, срок каждого — 7 дней с момента получения.", "Срок жизни каждого фрибета — 7 дней с момента зачисления."]}, "ролан гарроса": {"tiu": ["Акция БетБум — «Оракул: Ролан Гаррос» — Оставляйте прогнозы на теннисные матчи «Ролан Гаррос» и получайте призы!"], "metaratings": ["…новых игроков, Бонусы апрель, Бонусы на НХЛ, Топ бонус, Бонусы к ЧМ, Бонусы февраль, Рекорд Овечкина, Скоро истекут, Финал Чемпионата мира, Клубный ЧМ, За регистрацию, Бонусы май, Бонусы март, Бонусы на НБА, Бонусы месяца, Киберспорт, Евро 2024, Ролан Гаррос, ЕВРО-2021, ЧМ по футболу 2022, Для старых игроков, Бонусы на РПЛ, Истекшие, Новогодние, Новые, Бонусы к Олимпиаде, 5 лет Metaratings, Бонусы к финалу Евро, Бонусы к Евро, Повышенный,\nЭксклюзивы 2 Чемпионат мира 2026 2 Для новых игроков 2 Бонусы апр…"]}, "действовать клиент": {"tiu": ["Email-рассылки — персональные предложения действующим клиентам."], "vbr": ["Действующим клиентам БетБум предлагает другие механики без промокод-поля:.", "Если сайт-агрегатор публикует «промокод BetBoom для действующих клиентов», разумно сверить его с разделом «Акции» на betboom.ru — как правило, речь о партнёрских механиках, а не о публичной программе букмекера.", "Действующим клиентам доступны программа лояльности, событийные фрибеты и кэшбэк — без ввода промокода."]}, "пополнить счёт": {"betboom_v5": ["Если пополните счёт на меньшую сумму, бонус не начислится или пересчитается пропорционально."], "metaratings": ["Пользователю потребуется пополнить счет на определенную сумму и получить процент от нее.", "Удобно, что можно быстро пополнить счет и также быстро закрыть вопрос после игры Плюсы: Для интереса пойдет Минусы: нету.", "Пополнил счет на 1000, сделал несколько ставок."], "vbr": ["- Пополнить счёт на сумму от 1 000 ₽.", "Это самый лёгкий вариант: активировать VBRSPORT, пополнить счёт на 1 000 ₽, сделать оборот 1 000 ₽ ставок с кэфом от 1.30 — фрибет 1 000 ₽ придёт после закрытия первого этапа.", "VBRSPORT работает иначе: чтобы получить фрибеты, игрок должен пополнить счёт от 1 000 ₽ и пройти обороты этапов."]}, "фрибет ставка": {"betboom_v5": ["Например: фрибет на 1000 ₽, ставка на исход с коэффициентом 2.0, ставка заходит."], "tiu": ["Акция БетБум — «Мундиаль фрибетов» — Получайте до 5 000 рублей фрибетами за ставки на ЧМ в клубах.", "Акция БетБум — «Раскопай фрибет» — Получай фрибеты за ставки на киберспорт!", "Акция БетБум — «Шайбы фрибетов» — Ставки на хоккей.", "Акция БетБум — «Европейское турне» — Фрибеты за ставки на теннис!", "Акция Бетбум — «Быстрее всех» — До 200 000 фрибетов за ставки с кэфом 1,3."], "metaratings": ["Забрать 10 000 ₽\n5 фрибетов за ставки\n🎁Фрибеты БетБум 🎁Все бонусы БетБум."]}, "бета бум": {"betboom_v5": ["На разных площадках один и тот же продукт называют по-разному: промокод бетбум, промокоды бетбум, промокод бет бум и промокоды бет бум — во всех случаях речь об одном и том же коде, различается только написание бренда.", "Бетбум промокод и бет бум промокод — те же самые слова в обратном порядке, смысл от этого не меняется.", "Промокод на фрибет и промокод на бетбум в целом оформляются одинаково: вводите код бет бум на сайте или в приложении, и система сама определяет тип акции.", "Промокод бетбум для акций на фрибет и бетбум для старых пользователей ищите там же: бет бум для новичков выдаётся при регистрации, а бум для старых счетов — уже в личном кабинете.", "Если промокод бет бум не проходит с первого раза, чаще всего дело в одной из них, а не в блокировке аккаунта."], "tiu": ["Список промокодов бет бум доступен в нашей подборке с актуальными предложениями."], "metaratings": ["Промокоды Бет Бум на сегодня ИЮЛЬ 2026\n3 действующих промокода , обновлено: 24.07.2026.", "Промокоды Бет Бум позволяют игрокам получить повышенный бонус, принять участие в эксклюзивной акции, увеличить коэффициенты и многое другое.", "Прямо сейчас действуют эксклюзивный промокод на фрибет Бет Бум — 10 000 рублей новым игрокам.", "Актуальные промокоды Бет Бум готовит для всех своих клиентов.", "БК Бет Бум использует промокоды с целью привлечения новых игроков."], "vbr": ["Пользователь не получает всю сумму 10 000 ₽ единым фрибетом: букмекер бет бум разбивает бонус на 5 частей и выдаёт каждую после того, как игрок наберёт заданный оборот ставок.", "Полезно в моменты, когда основных событий с кэфом от 1.30 мало, а нужно добить оборот до следующего порога акции бет бум.", "Разберём топовые суммы отдельно — так проще выбрать порог, до которого имеет смысл ставить в бет бум.", "Действующий промокод бет бум?"]}, "регистрация получить": {"tiu": ["Винлайн Фрибет 3000 ₽ за регистрацию — Как получить и вывести в 2026."], "metaratings": ["Активируй код во время регистрации, чтобы получить эксклюзивный бонус.", "✔️ Активируй промокод META10 при регистрации и получи фрибет 10000 рублей."]}, "найти промокод": {"tiu": ["Где найти промокод бетбум?"], "metaratings": ["Найти промокод БетБум можно в нескольких источниках:\nНа сайте Metaratings.", "Найти промокод БетБум."]}, "бездепозитный бонус": {"tiu": ["Фрибеты Фрибеты без депозита Фрибет без отыгрыша Промокод без отыгрыша Бонус за регистрацию без отыгрыша Фрибет новым игрокам Фрибет 3000 Акции БК при регистрации Бездепозитные бонусы за регистрацию Бездепозитные бонусы."], "metaratings": ["Так, новички получают существенные прибавки к первому депозиту или и вовсе бездепозитные бонусы."]}, "эксклюзивный промокод": {"tiu": ["Эксклюзивные промокоды."], "metaratings": ["Прямо сейчас действуют эксклюзивный промокод на фрибет Бет Бум — 10 000 рублей новым игрокам.", "Ответов: 1\n🔥 Эксклюзивный промокод META10 дает фрибет 10 000 рублей."]}, "сразу регистрация": {"metaratings": ["Самый крупный бездеп Фрибет 15000 ₽ сразу после регистрации."], "vbr": ["Классический бездепозитный фрибет приходит на счёт сразу после регистрации — независимо от депозита и первых ставок.", "Реально бездепозитных фрибетов, которые падают на счёт сразу после регистрации, в публичной приветственной программе BetBoom на 27 Июля 2026 нет."]}, "социальный сеть": {"tiu": ["Социальные сети — официальные страницы в Telegram и ВКонтакте (например, Telegram-канал @betboomru), часто со сроком 24–72 часа."], "metaratings": ["В социальных сетях.", "Первый — на сайте букмекерской конторы, второй — у нас на Metaratings, третий — в пабликах и социальных сетях."]}, "розыгрыш приз": {"tiu": ["Акция БетБум — «Blast Бокс» — Участвуй в розыгрыше призов!"], "metaratings": ["Приветственные, Фрибеты, Cashback, Промокоды, Акции, Повышенные коэффициенты, Программа лояльности, Розыгрыш, Призы, ВИП-бонусы, Лотереи, Страховка ставки,\nПриветственные 0 Фрибеты 8 Cashback 1 Промокоды 3 Акции 4 Повышенные коэффициенты 1 Программа лояльности 1 Розыгрыш 2 Призы 1 ВИП-бонусы 0 Лотереи 0 Страховка ставки 0."]}, "бонус регистрация": {"tiu": ["Фрибеты Фрибеты без депозита Фрибет без отыгрыша Промокод без отыгрыша Бонус за регистрацию без отыгрыша Фрибет новым игрокам Фрибет 3000 Акции БК при регистрации Бездепозитные бонусы за регистрацию Бездепозитные бонусы."], "metaratings": ["Регистрация простая, дали бонус за регистрацию, дальше все по обычной схеме."]}, "ставка кэфома": {"tiu": ["Акция Бетбум — «Быстрее всех» — До 200 000 фрибетов за ставки с кэфом 1,3."], "vbr": ["Ставки с кэфом от 1.30 идут в оборот.", "Это самый лёгкий вариант: активировать VBRSPORT, пополнить счёт на 1 000 ₽, сделать оборот 1 000 ₽ ставок с кэфом от 1.30 — фрибет 1 000 ₽ придёт после закрытия первого этапа."]}, "топ бонус": {"metaratings": ["Эксклюзивы, Чемпионат мира 2026, Для новых игроков, Бонусы апрель, Бонусы на НХЛ, Топ бонус, Бонусы к ЧМ, Бонусы февраль, Рекорд Овечкина, Скоро истекут, Финал Чемпионата мира, Клубный ЧМ, За регистрацию, Бонусы май, Бонусы март, Бонусы на НБА, Бонусы месяца, Киберспорт, Евро 2024, Ролан Гаррос, ЕВРО-2021, ЧМ по футболу 2022, Для старых иг…"], "vbr": ["Топ 4 бонуса\n2 бонуса."]}, "код фрибет": {"tiu": ["SMS-оповещения — индивидуальные коды с фрибетами 500–5 000 ₽.", "Перед крупными турнирами по CS2 и Dota 2 выходят коды на фрибеты 1 000–10 000 ₽."], "metaratings": ["❓ Как получить бонус код на 10 000 фрибетов?"]}, "установка приложение": {"metaratings": ["…Безусловные, Лучшие, 50000, Экспрессы, За ставку на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 2 Без отыгрыша 1 Бездепозитные 1 Большие 0 1000 0 Сегодня 0 Без регистрации 0 За регистрацию без депозита 0 Без паспорта 0 Безусловные 0 Лучшие 0 50000 0 Экспрессы 0 За ставку на специальные события 0 За регистрацию 0 К…"], "vbr": ["Полный путь от установки приложения до получения первого фрибета 1 000 ₽ занимает от 15–20 минут до нескольких часов — определяющий фактор скорость идентификации."]}, "вид спорт": {"metaratings": ["Вид спорта 5."], "vbr": ["Ставки на события с коэффициентом от 1.30 на любой вид спорта.", "Кэшбэк и специальные предложения по видам спорта — раздел «Акции» в кабинете."]}, "BetBoom ставка": {"tiu": ["Акция БетБум — «Ставка на экспресс» — Делайте ставки с денежного баланса в разделе «Спорт 24/7» и получайте до 50 000 фрибетами!"], "metaratings": ["Билеты на матч «Локомотива» за ставку в BETBOOM\n#За ставку на специальные события.", "Кэшбэк в BETBOOM: до 20% за ставки\n#Cashback."]}, "промокод фрибет": {"betboom_v5": ["Промокод на фрибет и промокод на бетбум в целом оформляются одинаково: вводите код бет бум на сайте или в приложении, и система сама определяет тип акции."], "tiu": ["Акция Олимпбет — Приветственный фрибет 15 000 рублей новым игрокам (максимум 30 000 р)\n10000₽ промокод на фрибет Мелбет Июль 2026.", "Промокод на фрибет работает только при первой регистрации ."], "metaratings": ["Прямо сейчас действуют эксклюзивный промокод на фрибет Бет Бум — 10 000 рублей новым игрокам.", "Промокод на фрибет BETBOOM\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете.", "❓ Есть ли промокоды на фрибеты BETBOOM в этом месяце?"]}, "приветственный бонус": {"betboom_v5": ["Для новых пользователей промокод при регистрации открывает приветственный бонус на первый депозит — обычно надбавку к сумме пополнения или фрибет, который зачисляется на бонусный счёт после того, как вы выполните условия акции."], "tiu": ["Акция БетБум — «Приветственный бонус до 25 000 рублей новым клиентам».", "Акция Бет-М — «Приветственный бонус» — Получите до 30 000 рублей за первые три депозита!"], "metaratings": ["BETBOOM повышает приветственный бонус в клубах до 10000 рублей\nподробнее Получить бонус.", "У букмекерской конторы есть постоянное предложение для новых игроков — приветственный бонус на первый депозит.", "✔️ Это приветственный бонус от БетБум: 100% на первый депозит для каждого нового клиента."]}, "фрибет промокод": {"betboom_v5": ["Промокод на фрибет и промокод на бетбум в целом оформляются одинаково: вводите код бет бум на сайте или в приложении, и система сама определяет тип акции."], "tiu": ["Фрибеты с промокодов не требуют отыгрыша."], "metaratings": ["Забрать 5 фрибетов на 10 000 ₽\n🎁 Промокод БетБум 10000 ₽.", "BETBOOM: выиграй 48 наборов Panini за ставки на ЧМ-2026 и фрибет по промокоду\nподробнее Открыть промокод\n10 000 ₽.", "Опубликован 3 дня назад\n«РПЛ Фрибет» с промокодом RPL2026 в Лиге Ставок\nистекает через 12 часов подробнее.", "BetBoom в клубах дарит фрибет по промокоду к ЧМ-2022."]}, "бонус первый": {"betboom_v5": ["Для новых пользователей промокод при регистрации открывает приветственный бонус на первый депозит — обычно надбавку к сумме пополнения или фрибет, который зачисляется на бонусный счёт после того, как вы выполните условия акции."], "tiu": ["Акция Пари «Супер кэшбэк» – бонус 5000₽ за первый депозит Июль 2026."], "metaratings": ["Бывает, что БК предлагает игрокам получить повышенный бонус на первый депозит.", "Такие комбинации приносят повышенный бонус на первый депозит, допускают к эксклюзивным акциям компании.", "У букмекерской конторы есть постоянное предложение для новых игроков — приветственный бонус на первый депозит."], "vbr": ["Если акция принята, прогресс по этапам появляется в разделе «Мои бонусы» после первой ставки."]}, "старый игрок": {"betboom_v5": ["BetBoom промокод для старых пользователей и бетбум для старых игроков — просто разные формулировки одного и того же сценария: для старых пользователей условия не зависят от того, как записан бренд."], "tiu": ["Новым игрокам Старым игрокам.", "Акции Старым игрокам."], "metaratings": ["…бонус, Бонусы к ЧМ, Бонусы февраль, Рекорд Овечкина, Скоро истекут, Финал Чемпионата мира, Клубный ЧМ, За регистрацию, Бонусы май, Бонусы март, Бонусы на НБА, Бонусы месяца, Киберспорт, Евро 2024, Ролан Гаррос, ЕВРО-2021, ЧМ по футболу 2022, Для старых игроков, Бонусы на РПЛ, Истекшие, Новогодние, Новые, Бонусы к Олимпиаде, 5 лет Metaratings, Бонусы к финалу Евро, Бонусы к Евро, Повышенный,\nЭксклюзивы 2 Чемпионат мира 2026 2 Для новых игроков 2 Бонусы апрель 1 Бонусы на НХЛ 1 Топ бонус 1 Бонусы к ЧМ 1 Бон…"]}, "бесплатный ставка": {"betboom_v5": ["За разными кодами скрываются разные типы поощрений: фрибет (бесплатная ставка фиксированного номинала), бонус на депозит в виде добавки к сумме пополнения или повышенный коэффициент на конкретное событие.", "Фрибет — это бесплатная ставка фиксированного номинала, и в выплату по ней не входит сама сумма фрибета: на баланс возвращается только чистая прибыль сверх номинала."], "tiu": ["На фрибет — бесплатные ставки (например, пакет до 10 000 рублей)."], "metaratings": ["Промокод на фрибет BETBOOM\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете.", "За депозит, Без отыгрыша, Бездепозитные, Большие, 1000, Сегодня, Без регистрации, За регистрацию без депозита, Без паспорта, Безусловные, Лучшие, 50000, Экспрессы, За ставку на специальные события, За регистрацию, Конкурсы, Бесплатные ставки, Бонусные очки, 30000, День рождения, 15000, 500, 10000, 5000, 2000, 3000, Конкурс прогнозов, Реферальные, За первую ставку, За установку приложения, Страховка ставки,\nЗа депозит 2 Без отыгрыша 1 Бездепозитные 1 Большие 0 1000 0 Сегодня 0 Без регист…"], "vbr": ["Пользователь не может «прокачивать» этапы бесплатными ставками — букмекер вычитает их из оборота."]}, "поле промокод": {"betboom_v5": ["Поле для промокода находится прямо в форме регистрации BetBoom, и заполнить его нужно строго до завершения создания аккаунта — задним числом код не добавляется.", "- Найдите поле «Промокод» — часто оно скрыто за ссылкой «Есть промокод?» под основными полями формы.", "Поле для промокода BetBoom находится в форме регистрации, если вы создаёте новый аккаунт."], "tiu": ["Найдите поле «Промокод» внизу формы."], "metaratings": ["Для этого нажмите на кнопку «Регистрация» в приложении или десктопной версии и введи бонус-код в поле «У меня есть промокод».", "Ввели лишний пробел в поле для промокода."], "vbr": ["На странице «Регистрация» на сайте betboom.ru или в мобильном приложении есть поле «Промокод».", "В поле «Промокод» — ввести VBRSPORT."]}, "пройти идентификация": {"betboom_v5": ["- Пройдите идентификацию через ЦУПИС и подтвердите телефон или email, если система это запросит.", "Крупный вывод у легального букмекера вы получаете только с пройденной идентификацией — той же, что проходили при регистрации."], "metaratings": ["Теперь останется пройти идентификацию и внести депозит, если этого требуют правила букмекерской конторы."], "vbr": ["Код запускает начисление фрибетов по установленным правилам после того, как пользователь пройдёт идентификацию через ЕЦУПИС и начнёт делать ставки.", "- Пройти идентификацию.", "Правила акции ограничивают участие новыми пользователями — игрокам с уже пройденной идентификацией VBRSPORT в приветственной программе недоступен."]}, "условие акция": {"betboom_v5": ["Для новых пользователей промокод при регистрации открывает приветственный бонус на первый депозит — обычно надбавку к сумме пополнения или фрибет, который зачисляется на бонусный счёт после того, как вы выполните условия акции.", "Букмекеры меняют условия акций и запускают новые предложения регулярно, поэтому страница пересматривается на постоянной основе, а не один раз при публикации."], "tiu": ["Минимальный депозит — от 100 до 5 000 ₽ (смотрите условия акции).", "Проверьте регистр букв (заглавные/строчные), уберите пробелы, убедитесь, что срок не истек, выполните условия акции."], "vbr": ["Ставки, оформленные под условие акции, обычно рассчитываются в стандартные сроки букмекера — до окончания игрового события плюс минуты на проверку.", "Букмекер возвращает ошибку, если условия акции не выполняются."]}, "несколько минута": {"betboom_v5": ["Если ни одного отклика не появилось в течение нескольких минут, вероятнее всего код не прошёл, а не просто задержался в обработке."], "metaratings": ["На сайте есть онлайн-чат со службой техподдержки, оператор ответит в течение нескольких минут."], "vbr": ["Через ЕЦУПИС / Госуслуги — процедура занимает несколько минут.", "Мы прошли активацию VBRSPORT 27 Июля 2026: код приняли на этапе регистрации, первый фрибет 1 000 ₽ пришёл на бонусный счёт в течение нескольких минут после того, как оборот ставок достиг 1 000 ₽."]}, "промокод акция": {"betboom_v5": ["Промокод и акция — не одно и то же."], "tiu": ["Комбинируйте промокоды с другими акциями."], "metaratings": ["Приветственные, Фрибеты, Cashback, Промокоды, Акции, Повышенные коэффициенты, Программа лояльности, Розыгрыш, Призы, ВИП-бонусы, Лотереи, Страховка ставки,\nПриветственные 0 Фрибеты 8 Cashback 1 Промокоды 3 Акции 4 Повышенные коэффициенты 1 Программа лояльности 1 Розыгрыш 2 Призы 1 ВИП-бонусы 0 Лотереи 0 Страховка ставки 0."]}, "промокод бета": {"betboom_v5": ["На разных площадках один и тот же продукт называют по-разному: промокод бетбум, промокоды бетбум, промокод бет бум и промокоды бет бум — во всех случаях речь об одном и том же коде, различается только написание бренда.", "Бетбум промокод и бет бум промокод — те же самые слова в обратном порядке, смысл от этого не меняется.", "Если промокод бет бум не проходит с первого раза, чаще всего дело в одной из них, а не в блокировке аккаунта.", "Промокод бет бум вводится одинаково в обоих местах: латиницей, без пробелов.", "Промокоды бетбум и промокод бет бум чаще всего встречаются именно в разделе акций официального сайта или приложения."], "tiu": ["Список промокодов бет бум доступен в нашей подборке с актуальными предложениями."], "metaratings": ["Промокоды Бет Бум на сегодня ИЮЛЬ 2026\n3 действующих промокода , обновлено: 24.07.2026.", "Промокоды Бет Бум позволяют игрокам получить повышенный бонус, принять участие в эксклюзивной акции, увеличить коэффициенты и многое другое.", "Актуальные промокоды Бет Бум готовит для всех своих клиентов.", "❓ Сколько действует промокод 10 000 от Бет Бум?"], "vbr": ["Действующий промокод бет бум?"]}, "личный кабинет": {"betboom_v5": ["Промокод BetBoom — это буквенно-цифровая комбинация, которую вы вводите в поле регистрации или в разделе бонусов личного кабинета, чтобы открыть доступ к конкретной акции букмекера.", "- Завершите регистрацию и откройте раздел бонусов в личном кабинете — принятый код отразится там активированной акцией.", "Если у вас уже есть аккаунт, промокод для старых пользователей вы вводите не в форме регистрации, а в личном кабинете или приложении — обычно в разделе «Бонусы».", "Если вы давно не пополняли счёт и хотите узнать, есть ли для вас персональное предложение, первым делом стоит проверить настройки уведомлений в личном кабинете — без включённой рассылки предложение просто не дойдёт, даже если оно назначено.", "Промокод бетбум для акций на фрибет и бетбум для старых пользователей ищите там же: бет бум для новичков выдаётся при регистрации, а бум для старых счетов — уже в личном кабинете."], "metaratings": ["Их нужно активировать во время регистрации или в личном кабинете после авторизации.", "Он не сработает, если вы будете вводить его после в личном кабинете.", "Перейдите в личный кабинет Далее прочитайте, какие условия у букмекера: нужно ли вносить депозит или заключать пари на специальные события.", "Промокод на фрибет BETBOOM\n⭐ Фрибет (англ. free bet — бесплатная ставка) можно получить, если ввести промокод при регистрации или уже после авторизации в личном кабинете.", "Это можно сделать во время регистрации или в личном кабинете, если клиент действующий."], "vbr": ["Прогресс отображается в личном кабинете БетБум: видно, сколько до следующего порога и какой фрибет за него положен.", "Активация в личном кабинете.", "Прогресс отслеживается в личном кабинете."]}, "акция бонус": {"betboom_v5": ["Рабочий код можно взять в разделе акций и бонусов — он есть и в приложении BetBoom, и на сайте, просто в приложении обновления обычно доходят до вас чуть быстрее за счёт push-уведомлений.", "Информация на странице основана на официальных материалах BetBoom (BetBoom, БетБум) — разделе акций и бонусов на сайте и в мобильном приложении, а также на условиях конкретных акций, которые открываются после ввода промокода в личном кабинете."], "tiu": ["Акции Бонусы.", "Акции Бонусы Получить фрибет."], "metaratings": ["В разделе «Акции и бонусы» администрация рассказывает о предстоящих промо-предложениях, публикует коды."]}, "раздел акция": {"betboom_v5": ["Для них принцип отличается от простой «активности за период»: букмекер обычно рассылает такие предложения адресно, через push-уведомления в приложении или email, а не публикует их в общем разделе акций.", "Рабочий код можно взять в разделе акций и бонусов — он есть и в приложении BetBoom, и на сайте, просто в приложении обновления обычно доходят до вас чуть быстрее за счёт push-уведомлений.", "BetBoom промокод для таких случаев проще всего найти в разделе акций, а не только промокод на сайте в целом.", "Промокод не выдаёт поддержка по запросу: код можно взять в открытых официальных каналах — разделе акций на сайте, приложении, рассылке — либо получить персонально, если для вашего аккаунта есть адресное предложение.", "Промокоды бетбум и промокод бет бум чаще всего встречаются именно в разделе акций официального сайта или приложения."], "tiu": ["Раздел «Акции» в профиле — эксклюзивные варианты."], "metaratings": ["В разделе «Акции и бонусы» администрация рассказывает о предстоящих промо-предложениях, публикует коды."], "vbr": ["Кэшбэк и специальные предложения по видам спорта — раздел «Акции» в кабинете.", "Если сайт-агрегатор публикует «промокод BetBoom для действующих клиентов», разумно сверить его с разделом «Акции» на betboom.ru — как правило, речь о партнёрских механиках, а не о публичной программе букмекера."]}, "BetBoom промокод": {"betboom_v5": ["На разных площадках один и тот же продукт называют по-разному: промокод бетбум, промокоды бетбум, промокод бет бум и промокоды бет бум — во всех случаях речь об одном и том же коде, различается только написание бренда.", "Бетбум промокод и бет бум промокод — те же самые слова в обратном порядке, смысл от этого не меняется.", "BetBoom промокод для старых пользователей и бетбум для старых игроков — просто разные формулировки одного и того же сценария: для старых пользователей условия не зависят от того, как записан бренд.", "BetBoom промокод для таких случаев проще всего найти в разделе акций, а не только промокод на сайте в целом.", "Промокоды бетбум и промокод бет бум чаще всего встречаются именно в разделе акций официального сайта или приложения."], "tiu": ["Как использовать betboom промокод при регистрации?"], "metaratings": ["BETBOOM Промокоды."], "vbr": ["Есть в BetBoom промокод на 1000 рублей?", "BetBoom промокод для старых пользователей?"]}, "приложение BetBoom": {"betboom_v5": ["Порядок действий:\n- Откройте форму регистрации на сайте или в приложении BetBoom и выберите способ создания аккаунта — по телефону, email или через соцсеть.", "Рабочий код можно взять в разделе акций и бонусов — он есть и в приложении BetBoom, и на сайте, просто в приложении обновления обычно доходят до вас чуть быстрее за счёт push-уведомлений.", "Код активируется только в интерфейсе самого букмекера: проверить его подлинность можно, введя напрямую на сайте или в приложении BetBoom, а не доверяя обещаниям на странице-посреднике.", "Каждый код в таблице на этой странице редакция вводит вручную через официальный сайт или приложение BetBoom и фиксирует, принимает ли его система."], "metaratings": ["Бездепозитный фрибет на 1000 рублей в приложении BetBoom.", "Бывает, что активировать промокод можно только через приложение BETBOOM."], "vbr": ["Приложение БетБум для Android — apk с betboom.ru; для iOS — App Store; на десктопе — сайт напрямую."]}, "промокод бонус": {"betboom_v5": ["Ставки на спорт связаны с финансовым риском, и выигрыш не гарантирован ни при каких условиях: промокод и бонус не меняют вероятностную природу ставки и не защищают от потери внесённых денег.", "Ставки, промокоды и бонусы BetBoom доступны только пользователям от 18 лет."], "metaratings": ["Основное отличие между промокодами — в бонусах, которые они приносят."], "vbr": ["Если пользователь зарегистрировался без промокода, но ещё не сделал первую ставку, код можно активировать через раздел «Промокоды» или «Бонусы» в кабинете."]}, "дата рождение": {"betboom_v5": ["Здесь вы указываете паспортные данные, включая дату рождения, и дальше именно они, а не форма регистрации, определяют, что видит и что может делать ваш аккаунт.", "По тем же паспортным данным отсекается и доступ несовершеннолетним: указать в анкете чужую дату рождения не получится, аккаунт сверяется с паспортом."], "tiu": ["Заполните форму (номер телефона, дата рождения, пароль)."], "vbr": ["Указать телефон, ФИО, дату рождения."]}, "форма регистрация": {"betboom_v5": ["Поле для промокода находится прямо в форме регистрации BetBoom, и заполнить его нужно строго до завершения создания аккаунта — задним числом код не добавляется.", "Порядок действий:\n- Откройте форму регистрации на сайте или в приложении BetBoom и выберите способ создания аккаунта — по телефону, email или через соцсеть.", "Если у вас уже есть аккаунт, промокод для старых пользователей вы вводите не в форме регистрации, а в личном кабинете или приложении — обычно в разделе «Бонусы».", "Здесь вы указываете паспортные данные, включая дату рождения, и дальше именно они, а не форма регистрации, определяют, что видит и что может делать ваш аккаунт.", "Поле для промокода BetBoom находится в форме регистрации, если вы создаёте новый аккаунт."], "tiu": ["Ввод promocode BetBoom выполняется в специальном поле формы регистрации."], "vbr": ["Ввод в форме регистрации."]}};
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+const fmtNum = n => n.toLocaleString('ru-RU').replace(/,/g, ' ');
+const compIds = PAGES.filter(p => p.type === 'comp').map(p => p.id);
+const compPages = PAGES.filter(p => p.type === 'comp');
+
+BIGRAMS.forEach(b => {
+  b.cf = compIds.reduce((s, id) => s + (b[id] || 0), 0);
+  b.weightedCf = b.cf;  // SERP-веса не задаются: оставляем как cf
+  b.cov = compIds.reduce((s, id) => s + ((b[id] || 0) > 0 ? 1 : 0), 0);
+  const avgComp = b.cf / compIds.length;
+  const ofShare = b.of / (b.of + Math.max(avgComp, 0.5));
+  b.gapScore = b.weightedCf * (1 - ofShare);
+  let cnt = 0;
+  compIds.forEach(id => {
+    if ((PMI[id] || []).some(([bg]) => bg === b.bg)) cnt++;
+  });
+  b.pmiCount = cnt;
+  b.pmiStars = cnt >= 4 ? 2 : cnt >= 2 ? 1 : 0;
+});
+
+$$('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.tab-btn').forEach(b => b.classList.remove('active'));
+    $$('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('#panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+function renderSummary() {
+  $('#tb-summary').innerHTML = PAGES.map(p => {
+    const isOur = p.type === 'our';
+    const href = p.full_url || `https://${p.source}`;
+    const mColor = p.method === 'custom_selector' ? 'var(--our)'
+                 : p.method === 'main_zone_walk' ? 'var(--accent)'
+                 : 'var(--text-soft)';
+    const dumpLink = p.dump_file
+      ? ` · <a href="dump/${encodeURIComponent(p.dump_file)}" target="_blank" style="color:var(--accent);">текст</a>`
+      : '';
+    const cov = p.coverage;
+    const covPct = (cov == null) ? '—' : Math.round(cov * 100) + '%';
+    const covColor = (cov == null) ? 'var(--text-mute)'
+                   : cov >= 0.80 ? 'var(--our)'
+                   : cov >= 0.60 ? 'var(--warn)' : 'var(--danger)';
+    return `
+    <tr${isOur ? ' style="background:rgba(63,185,80,0.10);"' : ''}>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          ${isOur ? '<span class="tag our"><span class="tag-dot"></span>наша</span>' : ''}
+          <a href="${href}" target="_blank" title="${href}" style="color:var(--accent);text-decoration:none;font-family:var(--mono);font-size:12px;word-break:break-all;">${p.source}</a>
+        </div>
+      </td>
+      <td class="right num">${fmtNum(p.chars)}</td>
+      <td class="right num">${fmtNum(p.tokens)}</td>
+      <td class="right num">${fmtNum(p.sentences)}</td>
+      <td class="right num">${fmtNum(p.uniq)}</td>
+      <td class="right num muted">${fmtNum(p.n2plus || 0)}</td>
+      <td class="right num" style="color:${covColor};" title="извлечено слов / видимо в &lt;main&gt;">${covPct}</td>
+      <td class="mono" style="font-size:11px;"><span style="color:${mColor};" title="кодировка: ${p.encoding || '?'}">${p.method || '—'}</span>${dumpLink}</td>
+    </tr>
+  `;
+  }).join('');
+}
+
+let gapSort = { key: 'gapScore', dir: 'desc' };
+const selectedBigrams = new Set();
+
+function gapVisible() {
+  const search = $('#gap-search').value.trim().toLowerCase();
+  const zeroOnly    = $('#tg-zero-only input').checked;
+  return BIGRAMS.filter(b => {
+    if (search && !b.bg.toLowerCase().includes(search)) return false;
+    if (zeroOnly    && b.of > 0)             return false;
+    return true;
+  });
+}
+
+function sortBigrams(arr) {
+  const k = gapSort.key;
+  const dir = gapSort.dir === 'asc' ? 1 : -1;
+  return arr.slice().sort((a, b) => {
+    if (k === 'bg') return a.bg.localeCompare(b.bg, 'ru') * dir;
+    return ((a[k] ?? 0) - (b[k] ?? 0)) * dir;
+  });
+}
+
+function renderGap() {
+  const visible = gapVisible();
+  const ncomp = compIds.length;
+  const maxGapScore = Math.max(...BIGRAMS.map(b => b.gapScore), 1);
+  const maxCf = Math.max(...BIGRAMS.map(b => b.cf), 1);
+
+  const isGrouped = document.querySelector('#tg-group input').checked;
+  const showAll = document.querySelector('#tg-all input').checked;
+  const container = document.getElementById('clusters-container');
+
+  if (!isGrouped) {
+    // PLAIN MODE: top-30 по gapScore (или все, если showAll)
+    const sorted = sortBigrams(visible);
+    const limit = showAll ? sorted.length : 30;
+    const shown = sorted.slice(0, limit);
+    if (shown.length === 0) {
+      container.innerHTML = '<div class="muted" style="padding:24px;text-align:center;">Ничего не найдено по фильтрам</div>';
+      return;
+    }
+    const limitNote = showAll
+      ? `Показаны все <b>${sorted.length}</b> биграмм`
+      : `Показаны топ-<b>30</b> из <b>${sorted.length}</b> по разрыву`;
+    container.innerHTML = `
+      <div class="cluster">
+        <div class="cluster-head" style="cursor: default;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="cluster-title">Точки роста</span>
+          </div>
+          <div class="cluster-meta">${limitNote}</div>
+        </div>
+        <div class="cluster-body">
+          <table>
+            <thead><tr>
+              <th class="check-cell"></th>
+              <th class="sortable ${gapSort.key==='bg' ? 'sort-'+gapSort.dir : ''}" data-sort="bg">Биграмма</th>
+              <th class="right sortable ${gapSort.key==='gapScore' ? 'sort-'+gapSort.dir : ''}" data-sort="gapScore" title="Во сколько раз меньше у нас по сравнению со средним конкурентом, нормированно на 1000 слов">Разрыв</th>
+              <th class="right sortable ${gapSort.key==='cf' ? 'sort-'+gapSort.dir : ''}" data-sort="cf" title="Среднее число упоминаний у одного конкурента">У них (сред.)</th>
+              <th class="right sortable ${gapSort.key==='of' ? 'sort-'+gapSort.dir : ''}" data-sort="of">У нас</th>
+              <th class="center sortable ${gapSort.key==='cov' ? 'sort-'+gapSort.dir : ''}" data-sort="cov">Охват</th>
+              <th>Распределение</th>
+              <th class="center">Примеры</th>
+            </tr></thead>
+            <tbody>${shown.map(b => renderGapRow(b, maxGapScore, maxCf, ncomp)).join('')}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    bindGapHandlers();
+    return;
+  }
+
+  // GROUPED MODE
+  const byCluster = {};
+  visible.forEach(b => {
+    const c = b.cluster || "other";
+    (byCluster[c] = byCluster[c] || []).push(b);
+  });
+  const clusterOrder = CLUSTERS
+    .map(c => ({
+      ...c,
+      bigrams: byCluster[c.id] || [],
+      sumGap: (byCluster[c.id] || []).reduce((s, b) => s + b.gapScore, 0),
+    }))
+    .filter(c => c.bigrams.length > 0)
+    .sort((a, b) => b.sumGap - a.sumGap);
+  if (clusterOrder.length === 0) {
+    container.innerHTML = '<div class="muted" style="padding:24px;text-align:center;">Ничего не найдено по фильтрам</div>';
+    return;
+  }
+  container.innerHTML = clusterOrder.map((c, ci) => {
+    const sortedBigrams = sortBigrams(c.bigrams);
+    const collapsed = ci > 4;
+    return `
+      <div class="cluster${collapsed ? ' collapsed' : ''}" data-cluster="${c.id}">
+        <div class="cluster-head">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="cluster-arrow">▼</span>
+            <span class="cluster-title">${c.title}</span>
+          </div>
+          <div class="cluster-meta">
+            <span>биграмм: <b>${c.bigrams.length}</b></span>
+            <span>∑ разрыв: <b>${c.sumGap.toFixed(0)}</b></span>
+          </div>
+        </div>
+        <div class="cluster-body">
+          <table>
+            <thead><tr>
+              <th class="check-cell"></th>
+              <th class="sortable ${gapSort.key==='bg' ? 'sort-'+gapSort.dir : ''}" data-sort="bg">Биграмма</th>
+              <th class="right sortable ${gapSort.key==='gapScore' ? 'sort-'+gapSort.dir : ''}" data-sort="gapScore" title="Во сколько раз меньше у нас по сравнению со средним конкурентом, нормированно на 1000 слов">Разрыв</th>
+              <th class="right sortable ${gapSort.key==='cf' ? 'sort-'+gapSort.dir : ''}" data-sort="cf" title="Среднее число упоминаний у одного конкурента">У них (сред.)</th>
+              <th class="right sortable ${gapSort.key==='of' ? 'sort-'+gapSort.dir : ''}" data-sort="of">У нас</th>
+              <th class="center sortable ${gapSort.key==='cov' ? 'sort-'+gapSort.dir : ''}" data-sort="cov">Охват</th>
+              <th>Распределение</th>
+              <th class="center">Примеры</th>
+            </tr></thead>
+            <tbody>${sortedBigrams.map(b => renderGapRow(b, maxGapScore, maxCf, ncomp)).join('')}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }).join('');
+  bindGapHandlers();
+}
+
+function renderGapRow(b, maxGapScore, maxCf, ncomp) {
+  const dots = Array.from({length: ncomp}, (_, i) =>
+    `<span class="cov-dot${i < b.cov ? ' on' : ''}"></span>`).join('');
+  // Разрыв: ×N↓ если у нас меньше, ×N↑ если больше, (нет у нас) если of=0
+  let gapCell, gapColor;
+  if (b.direction === 'absent') {
+    gapCell = '(нет у нас)';
+    gapColor = 'var(--danger)';
+  } else if (b.direction === 'down') {
+    gapCell = `×${b.ratio.toFixed(1)}↓`;
+    gapColor = 'var(--gap)';
+  } else if (b.direction === 'up') {
+    gapCell = `×${b.ratio.toFixed(1)}↑`;
+    gapColor = 'var(--our)';
+  } else {
+    gapCell = '≈';
+    gapColor = 'var(--text-mute)';
+  }
+  const gapTip = b.direction === 'absent'
+    ? `у нас 0; средний конкурент ${b.avg_comp_norm.toFixed(1)}/1000 слов`
+    : `у нас ${b.of} (${b.our_norm.toFixed(1)}/1000); средний конкурент ${b.avg_comp_norm.toFixed(1)}/1000`;
+  // Распределение по конкурентам (нормировано /1k) + детект перекоса
+  const compNorms = compPages.map(p => (b[p.id] || 0) / Math.max(p.tokens, 1) * 1000);
+  const present = compNorms.filter(v => v > 0).slice().sort((x, y) => x - y);
+  const med = present.length
+    ? (present.length % 2 ? present[(present.length - 1) / 2]
+       : (present[present.length / 2 - 1] + present[present.length / 2]) / 2)
+    : 0;
+  const medDir = b.our_norm <= 0 ? 'absent'
+               : b.our_norm < med ? 'down'
+               : b.our_norm > med ? 'up' : 'equal';
+  // перекос: заголовок (по среднему) и медиана расходятся в направлении
+  const skewed = b.direction !== 'absent' && present.length >= 2 && b.direction !== medDir;
+  const vmax = Math.max(...compNorms, b.our_norm, 0.0001);
+  const distDots = compPages.map(p => {
+    const v = (b[p.id] || 0) / Math.max(p.tokens, 1) * 1000;
+    if (v <= 0) return '';
+    return `<span class="dist-dot" style="left:${(v / vmax * 100).toFixed(1)}%" title="${p.label}: ${v.toFixed(1)}/1k"></span>`;
+  }).join('');
+  const distMe = `<span class="dist-me" style="left:${(b.our_norm / vmax * 100).toFixed(1)}%" title="мы: ${b.our_norm.toFixed(1)}/1k"></span>`;
+  const checked = selectedBigrams.has(b.bg);
+  const hasCtx = !!(CONTEXTS[b.bg] && Object.keys(CONTEXTS[b.bg]).length);
+  return `
+    <tr class="gap-row${checked ? ' checked' : ''}" data-bg="${b.bg}">
+      <td class="check-cell center"><input type="checkbox" class="gap-check" data-bg="${b.bg}" ${checked ? 'checked' : ''}></td>
+      <td><span class="bg-label">${b.bg}</span></td>
+      <td class="right">
+        <span class="gap-score-cell" style="color:${gapColor};${b.direction==='absent'?'font-style:italic;':''}" title="${gapTip}">${gapCell}</span>${skewed ? `<span class="skew-badge" title="перекос: среднее конкурентов задрано одним выбросом, по медиане у нас не отставание — смотри распределение">⚖</span>` : ''}
+      </td>
+      <td class="right mono num muted" title="среднее у одного конкурента (всего ${b.cf} у ${ncomp} конкурентов)">${b.avg_comp_abs}</td>
+      <td class="right mono num" style="color:${b.of === 0 ? 'var(--danger)' : b.of < 3 ? 'var(--warn)' : 'var(--our)'}">${b.of}</td>
+      <td class="center">
+        <span class="cov-cell">
+          <span class="cov-dots">${dots}</span>
+          <span class="mono faint">${b.cov}/${ncomp}</span>
+        </span>
+      </td>
+      <td>
+        <div class="dist"><div class="dist-track"></div>${distDots}${distMe}</div>
+      </td>
+      <td class="center">${hasCtx ? `<button class="ctx-btn" data-bg="${b.bg}" title="Показать примеры предложений">▾</button>` : '<span class="faint">—</span>'}</td>
+    </tr>
+  `;
+}
+
+function bindGapHandlers() {
+  // CONTEXT button toggle
+  document.querySelectorAll('.ctx-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const bg = btn.dataset.bg;
+      const tr = btn.closest('tr');
+      const next = tr.nextElementSibling;
+      // если уже развёрнут — свернуть
+      if (next && next.classList.contains('ctx-row') && next.dataset.bg === bg) {
+        next.remove();
+        btn.classList.remove('open');
+        btn.textContent = '▾';
+        return;
+      }
+      // удалить другие развёрнутые в этой таблице
+      tr.parentNode.querySelectorAll('tr.ctx-row').forEach(r => r.remove());
+      tr.parentNode.querySelectorAll('.ctx-btn.open').forEach(b => { b.classList.remove('open'); b.textContent = '▾'; });
+      // вставить новую строку с контекстами
+      const ctxs = CONTEXTS[bg] || {};
+      const html = renderContextsBlock(bg, ctxs);
+      const colspan = tr.querySelectorAll('td').length;
+      const ctxRow = document.createElement('tr');
+      ctxRow.className = 'ctx-row';
+      ctxRow.dataset.bg = bg;
+      ctxRow.innerHTML = `<td colspan="${colspan}">${html}</td>`;
+      tr.after(ctxRow);
+      btn.classList.add('open');
+      btn.textContent = '▴';
+    });
+  });
+
+  $$('.cluster-head').forEach(head => {
+    head.addEventListener('click', () => {
+      head.closest('.cluster').classList.toggle('collapsed');
+    });
+  });
+  $$('#clusters-container thead th.sortable').forEach(th => {
+    th.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const key = th.dataset.sort;
+      if (gapSort.key === key) gapSort.dir = gapSort.dir === 'asc' ? 'desc' : 'asc';
+      else { gapSort.key = key; gapSort.dir = key === 'bg' ? 'asc' : 'desc'; }
+      renderGap();
+    });
+  });
+  $$('.gap-check').forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (cb.checked) selectedBigrams.add(cb.dataset.bg);
+      else selectedBigrams.delete(cb.dataset.bg);
+      cb.closest('tr').classList.toggle('checked', cb.checked);
+      updateSelectedCount();
+    });
+  });
+}
+
+
+function renderContextsBlock(bgText, ctxs) {
+  const [w1, w2] = bgText.split(' ');
+  const stem1 = w1.length > 4 ? w1.substring(0, w1.length - 2) : w1;
+  const stem2 = w2.length > 4 ? w2.substring(0, w2.length - 2) : w2;
+  const re = new RegExp(`(\\p{L}*${stem1}\\p{L}*\\s+\\p{L}*${stem2}\\p{L}*)`, 'iu');
+  function hl(text) {
+    return text.replace(re, '<mark>$1</mark>');
+  }
+  // Сначала наша страница, потом конкуренты
+  const ourPage = PAGES.find(p => p.type === 'our');
+  const order = [ourPage.id, ...PAGES.filter(p => p.type === 'comp').map(p => p.id)];
+  const blocks = order.map(pid => {
+    const page = PAGES.find(p => p.id === pid);
+    const examples = ctxs[pid] || [];
+    const isOur = page.type === 'our';
+    const head = `<div class="ctx-page-head ${isOur ? 'our' : ''}">${isOur ? '🟢 ' : ''}${page.label} · ${page.source}</div>`;
+    if (examples.length === 0) {
+      return `<div class="ctx-page">${head}<div class="ctx-empty">не встречается</div></div>`;
+    }
+    const items = examples.map(ex => `<div class="ctx-example">${hl(ex)}</div>`).join('');
+    return `<div class="ctx-page">${head}${items}</div>`;
+  });
+  return `<div class="ctx-wrap">${blocks.join('')}</div>`;
+}
+
+function updateSelectedCount() {
+  const n = selectedBigrams.size;
+  $('#selected-count').textContent = `Выбрано: ${n}`;
+  $('#btn-copy').disabled = n === 0;
+  $('#btn-dl-md').disabled = n === 0;
+  $('#btn-dl-doc').disabled = n === 0;
+}
+
+$('#gap-search').addEventListener('input', renderGap);
+['#tg-zero-only', '#tg-group', '#tg-all'].forEach(sel => {
+  const lbl = $(sel);
+  const cb = lbl.querySelector('input');
+  cb.addEventListener('change', () => {
+    lbl.classList.toggle('on', cb.checked);
+    renderGap();
+  });
+});
+
+$('#btn-select-top30').addEventListener('click', () => {
+  const isGrouped = document.querySelector('#tg-group input').checked;
+  const showAll = document.querySelector('#tg-all input').checked;
+  const sorted = sortBigrams(gapVisible());
+  const target = (isGrouped || showAll) ? sorted : sorted.slice(0, 30);
+  target.forEach(b => selectedBigrams.add(b.bg));
+  renderGap();
+  updateSelectedCount();
+});
+
+$('#btn-clear').addEventListener('click', () => {
+  selectedBigrams.clear();
+  renderGap();
+  updateSelectedCount();
+});
+
+// ============================================================
+// ТЗ копирайтеру: копирование и скачивание (.md / .doc)
+// ============================================================
+
+function collectTZData() {
+  const ourUrl = META.our_url_display || '—';
+  const ourHref = META.our_full_url || (META.our_url_display ? 'https://' + META.our_url_display : '');
+  const competitors = PAGES.filter(p => p.type === 'comp').map((p, i) => ({
+    num: i + 1,
+    source: p.source,
+    href: p.full_url || `https://${p.source}`,
+  }));
+  const selectedBgs = BIGRAMS
+    .filter(b => selectedBigrams.has(b.bg))
+    .sort((a, b) => b.gapScore - a.gapScore);
+  const gapStr = (b) => {
+    if (b.direction === 'absent') return '(нет у нас)';
+    if (b.direction === 'down') return `×${b.ratio.toFixed(1)}↓`;
+    if (b.direction === 'up')   return `×${b.ratio.toFixed(1)}↑`;
+    return '≈';
+  };
+  return {
+    ourUrl, ourHref, competitors, selectedBgs,
+    ncomp: compIds.length,
+    date: META.date || '',
+    topic: META.topic || '',
+    gapStr,
+  };
+}
+
+function tzToMarkdown(d) {
+  let md = `# ТЗ копирайтеру: расширение тематического покрытия\n\n`;
+  md += `**Страница:** [${d.ourUrl}](${d.ourHref})\n`;
+  md += `**Дата анализа:** ${d.date}\n\n`;
+  md += `## Что показал анализ\n\n`;
+  md += `Сравнили словарь нашей страницы с ${d.competitors.length} страницами конкурентов на ту же тему. `;
+  md += `Анализировали биграммы (пары соседних слов) с нормировкой на длину текста. `;
+  md += `Выявили ${d.selectedBgs.length} фраз, по которым мы отстаём — у нас они встречаются `;
+  md += `в разы реже на 1000 слов, чем в среднем у конкурентов.\n\n`;
+  md += `**Конкуренты-эталоны:**\n\n`;
+  d.competitors.forEach(c => {
+    md += `${c.num}. [${c.source}](${c.href})\n`;
+  });
+  md += `\n## Список биграмм с разрывом\n\n`;
+  md += `«Разрыв» — во сколько раз реже эта биграмма встречается у нас, нормировано на 1000 слов текста.\n\n`;
+  md += `| Биграмма | Разрыв | У них (сред.) | У нас | Охват |\n| --- | ---: | ---: | ---: | :---: |\n`;
+  d.selectedBgs.forEach(b => {
+    md += `| ${b.bg} | ${d.gapStr(b)} | ${b.avg_comp_abs} | ${b.of} | ${b.cov}/${d.ncomp} |\n`;
+  });
+  md += `\n## Что нужно сделать\n\n`;
+  md += `1. **Ознакомиться с подачей контента у конкурентов** — пройти по ссылкам выше, посмотреть как они раскрывают тему: структура блоков, заголовки H2/H3, формат подачи, объём текста.\n\n`;
+  md += `2. **Изучить контексты использования биграмм** — к этому ТЗ прилагается xlsx-файл с результатами анализа. На листе «**Контексты**» приведены конкретные предложения из текстов конкурентов для каждой биграммы. Это даёт представление об уместных конструкциях и формулировках.\n\n`;
+  md += `3. **Проанализировать наш текст** — открыть [${d.ourUrl}](${d.ourHref}) и оценить, в какие существующие блоки можно естественно добавить недостающие фразы.\n\n`;
+  md += `4. **Добавить недостающие биграммы равномерно** — распределить по тексту, не вкручивать все в один абзац. Цель: повысить плотность темы до уровня конкурентов (см. колонки «У них» и «У нас» в таблице).\n\n`;
+  md += `5. **Если биграмма не вписывается в текущий текст без его уродования** — это сигнал, что у нас не хватает целого тематического блока. Тогда дописать новый раздел: посмотреть, как этот блок организован у конкурентов, и адаптировать под наш стиль.\n`;
+  return md;
+}
+
+function tzToHtml(d) {
+  const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
+  const gapCell = (b) => {
+    const s = d.gapStr(b);
+    if (b.direction === 'absent') return `<td style="color:#c0392b;font-style:italic;text-align:right;">${s}</td>`;
+    if (b.direction === 'down')   return `<td style="color:#c0392b;font-weight:bold;text-align:right;font-family:Consolas,'Courier New',monospace;">${s}</td>`;
+    if (b.direction === 'up')     return `<td style="color:#27ae60;font-weight:bold;text-align:right;font-family:Consolas,'Courier New',monospace;">${s}</td>`;
+    return `<td style="text-align:right;">${s}</td>`;
+  };
+
+  let html = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>ТЗ копирайтеру — ${esc(d.topic)}</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #000; margin: 24pt; }
+  h1 { font-size: 18pt; font-weight: bold; margin-top: 0; margin-bottom: 12pt; }
+  h2 { font-size: 14pt; font-weight: bold; margin-top: 18pt; margin-bottom: 8pt; color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 4pt; }
+  h3 { font-size: 12pt; font-weight: bold; margin-top: 14pt; margin-bottom: 6pt; }
+  p { margin: 6pt 0; }
+  a { color: #2980b9; text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; margin: 12pt 0; font-size: 10pt; }
+  th, td { border: 1px solid #95a5a6; padding: 6pt 8pt; vertical-align: top; }
+  th { background-color: #ecf0f1; font-weight: bold; text-align: left; }
+  td.center { text-align: center; }
+  ol { padding-left: 24pt; }
+  ol li { margin: 8pt 0; }
+  strong { font-weight: bold; }
+  .meta { color: #555; font-size: 10pt; margin: 4pt 0; }
+</style>
+</head>
+<body>
+<h1>ТЗ копирайтеру: расширение тематического покрытия</h1>
+<p class="meta"><strong>Страница:</strong> ${link(d.ourHref, d.ourUrl)}</p>
+<p class="meta"><strong>Дата анализа:</strong> ${esc(d.date)}</p>
+
+<h2>Что показал анализ</h2>
+<p>Сравнили словарь нашей страницы с ${d.competitors.length} страницами конкурентов на ту же тему. Анализировали биграммы (пары соседних слов) с нормировкой на длину текста. Выявили <strong>${d.selectedBgs.length} фраз</strong>, по которым мы отстаём — у нас они встречаются в разы реже на 1000 слов, чем в среднем у конкурентов.</p>
+<p><strong>Конкуренты-эталоны:</strong></p>
+<ol>`;
+  d.competitors.forEach(c => {
+    html += `<li>${link(c.href, c.source)}</li>`;
+  });
+  html += `</ol>
+
+<h2>Список биграмм с разрывом</h2>
+<p>«Разрыв» — во сколько раз реже эта биграмма встречается у нас, нормировано на 1000 слов текста.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Биграмма</th>
+      <th style="text-align:right;">Разрыв</th>
+      <th style="text-align:right;">У них (сред.)</th>
+      <th style="text-align:right;">У нас</th>
+      <th style="text-align:center;">Охват</th>
+    </tr>
+  </thead>
+  <tbody>`;
+  d.selectedBgs.forEach(b => {
+    html += `<tr>
+      <td>${esc(b.bg)}</td>
+      ${gapCell(b)}
+      <td style="text-align:right;font-family:Consolas,'Courier New',monospace;">${b.avg_comp_abs}</td>
+      <td style="text-align:right;font-family:Consolas,'Courier New',monospace;">${b.of}</td>
+      <td class="center">${b.cov}/${d.ncomp}</td>
+    </tr>`;
+  });
+  html += `</tbody>
+</table>
+
+<h2>Что нужно сделать</h2>
+<ol>
+  <li><strong>Ознакомиться с подачей контента у конкурентов</strong> — пройти по ссылкам выше, посмотреть как они раскрывают тему: структура блоков, заголовки H2/H3, формат подачи, объём текста.</li>
+  <li><strong>Изучить контексты использования биграмм</strong> — к этому ТЗ прилагается xlsx-файл с результатами анализа. На листе <strong>«Контексты»</strong> приведены конкретные предложения из текстов конкурентов для каждой биграммы. Это даёт представление об уместных конструкциях и формулировках.</li>
+  <li><strong>Проанализировать наш текст</strong> — открыть ${link(d.ourHref, d.ourUrl)} и оценить, в какие существующие блоки можно естественно добавить недостающие фразы.</li>
+  <li><strong>Добавить недостающие биграммы равномерно</strong> — распределить по тексту, не вкручивать все в один абзац. Цель: повысить плотность темы до уровня конкурентов (см. колонки «У них» и «У нас» в таблице).</li>
+  <li><strong>Если биграмма не вписывается в текущий текст без его уродования</strong> — это сигнал, что у нас не хватает целого тематического блока. Тогда дописать новый раздел: посмотреть, как этот блок организован у конкурентов, и адаптировать под наш стиль.</li>
+</ol>
+</body>
+</html>`;
+  return html;
+}
+
+function tzFileNameBase() {
+  const slug = (META.topic || 'analysis').replace(/[^a-zA-Zа-яА-Я0-9_\-]/g, '_');
+  return `TZ_${slug}_${META.date || ''}`;
+}
+
+// ============================================================
+// v2 ТЗ: блок для встраивания в общее ТЗ по доработке контента
+// Особенности:
+//  - без сравнения с конкурентами (не фреймит)
+//  - словоформы вместо лемм
+//  - целевой диапазон "сейчас → нужно" без указания "у них"
+//  - примеры "сейчас" / "вариант" с подсветкой биграммы
+// ============================================================
+
+function highlightBigram(text, bgTuple, wrap) {
+  // bgTuple = ["w1", "w2"] (леммы)
+  // wrap = { open, close } — обёртка вокруг найденного фрагмента
+  const stem = (w) => w.length > 4 ? w.slice(0, Math.max(4, w.length - 2)) : w;
+  const s1 = stem(bgTuple[0]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const s2 = stem(bgTuple[1]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`(\\b\\w*${s1}\\w*\\s+\\w*${s2}\\w*\\b)`, 'iu');
+  return text.replace(re, `${wrap.open}$1${wrap.close}`);
+}
+
+function getBigramTuple(b) {
+  // bg хранится как строка "w1 w2", разбиваем
+  return b.bg.split(' ');
+}
+
+function getExamples(b) {
+  // Возвращает { ourExample: string|null, variantExample: string|null }
+  const ctxs = CONTEXTS[b.bg] || {};
+  const ourPage = PAGES.find(p => p.type === 'our');
+  const compPages = PAGES.filter(p => p.type === 'comp');
+  const ourExample = ourPage && ctxs[ourPage.id] && ctxs[ourPage.id].length ? ctxs[ourPage.id][0] : null;
+  // Для "варианта" — первый найденный пример у любого конкурента (без атрибуции)
+  let variantExample = null;
+  for (const p of compPages) {
+    if (ctxs[p.id] && ctxs[p.id].length) {
+      variantExample = ctxs[p.id][0];
+      break;
+    }
+  }
+  return { ourExample, variantExample };
+}
+
+function tzToMarkdownV2(d) {
+  let md = `## Биграммы для усиления тематического покрытия\n\n`;
+  md += `При работе над разделами учтите, что на странице недостаточно представлены ключевые фразы по теме. `;
+  md += `Добавить их естественно в текст в подходящих **словоформах** (примеры формулировок ниже). `;
+  md += `Цифры — текущее количество упоминаний на странице и целевое значение для страницы такого размера в этой нише.\n\n`;
+  md += `**Важно:** цифры — ориентир, не план «добить любой ценой». Если фраза не помещается в текст без потери качества — это сигнал переработать раздел или дописать новый H2, а не вкручивать слова насильно.\n\n`;
+
+  md += `### Какие фразы добавить\n\n`;
+  md += `| Фраза | Сейчас | Нужно (~) | Добавить |\n| --- | ---: | ---: | ---: |\n`;
+  d.selectedBgs.forEach(b => {
+    const form = b.natural_form || b.bg;
+    const delta = b.delta_abs > 0 ? `+${b.delta_abs}` : '—';
+    md += `| ${form} | ${b.of} | ~${b.target_abs} | ${delta} |\n`;
+  });
+  md += `\n### Примеры формулировок\n\n`;
+
+  d.selectedBgs.forEach(b => {
+    const tuple = getBigramTuple(b);
+    const ex = getExamples(b);
+    const form = b.natural_form || b.bg;
+    md += `**${form}**\n`;
+    if (ex.ourExample) {
+      const hl = highlightBigram(ex.ourExample, tuple, { open: '**', close: '**' });
+      md += `- сейчас на странице: *${hl}*\n`;
+    } else {
+      md += `- сейчас на странице: *(не встречается)*\n`;
+    }
+    if (ex.variantExample) {
+      const hl = highlightBigram(ex.variantExample, tuple, { open: '**', close: '**' });
+      md += `- вариант: *${hl}*\n`;
+    }
+    md += `\n`;
+  });
+  return md;
+}
+
+function tzToHtmlV2(d) {
+  const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const HL_OPEN = '<<<HL>>>';
+  const HL_CLOSE = '<<</HL>>>';
+  const wrapHl = (s) => esc(s)
+    .replace(/&lt;&lt;&lt;HL&gt;&gt;&gt;/g, '<strong style="background-color:#fff4a3;padding:0 2px;">')
+    .replace(/&lt;&lt;&lt;\/HL&gt;&gt;&gt;/g, '</strong>');
+
+  let html = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Биграммы для усиления тематического покрытия — ${esc(d.topic)}</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #000; margin: 24pt; }
+  h2 { font-size: 14pt; font-weight: bold; margin-top: 0; margin-bottom: 12pt; color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 4pt; }
+  h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; margin-bottom: 8pt; color: #34495e; }
+  p { margin: 6pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12pt 0; font-size: 10pt; }
+  th, td { border: 1px solid #95a5a6; padding: 6pt 8pt; vertical-align: top; }
+  th { background-color: #ecf0f1; font-weight: bold; text-align: left; }
+  td.r { text-align: right; font-family: Consolas, 'Courier New', monospace; }
+  ul { padding-left: 20pt; margin: 4pt 0 10pt; }
+  ul li { margin: 4pt 0; }
+  strong { font-weight: bold; }
+  .form { font-weight: bold; color: #2c3e50; }
+  .note { background-color: #fef9e7; border-left: 4px solid #f4d03f; padding: 8pt 12pt; margin: 8pt 0; font-size: 10pt; }
+  .muted { color: #888; font-style: italic; }
+</style>
+</head>
+<body>
+
+<h2>Биграммы для усиления тематического покрытия</h2>
+
+<p>При работе над разделами учтите, что на странице недостаточно представлены ключевые фразы по теме. Добавить их естественно в текст в подходящих <strong>словоформах</strong> (примеры формулировок ниже). Цифры — текущее количество упоминаний на странице и целевое значение для страницы такого размера в этой нише.</p>
+
+<div class="note"><strong>Важно:</strong> цифры — ориентир, не план «добить любой ценой». Если фраза не помещается в текст без потери качества — это сигнал переработать раздел или дописать новый H2, а не вкручивать слова насильно.</div>
+
+<h3>Какие фразы добавить</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Фраза</th>
+      <th style="text-align:right;">Сейчас</th>
+      <th style="text-align:right;">Нужно (~)</th>
+      <th style="text-align:right;">Добавить</th>
+    </tr>
+  </thead>
+  <tbody>`;
+  d.selectedBgs.forEach(b => {
+    const form = b.natural_form || b.bg;
+    const delta = b.delta_abs > 0 ? `+${b.delta_abs}` : '—';
+    html += `<tr><td>${esc(form)}</td><td class="r">${b.of}</td><td class="r">~${b.target_abs}</td><td class="r">${delta}</td></tr>`;
+  });
+  html += `</tbody></table>
+
+<h3>Примеры формулировок</h3>
+`;
+  d.selectedBgs.forEach(b => {
+    const tuple = getBigramTuple(b);
+    const ex = getExamples(b);
+    const form = b.natural_form || b.bg;
+    html += `<p class="form">${esc(form)}</p>\n<ul>`;
+    if (ex.ourExample) {
+      const hl = highlightBigram(ex.ourExample, tuple, { open: HL_OPEN, close: HL_CLOSE });
+      html += `<li><em>сейчас на странице:</em> «${wrapHl(hl)}»</li>`;
+    } else {
+      html += `<li><em>сейчас на странице:</em> <span class="muted">не встречается</span></li>`;
+    }
+    if (ex.variantExample) {
+      const hl = highlightBigram(ex.variantExample, tuple, { open: HL_OPEN, close: HL_CLOSE });
+      html += `<li><em>вариант:</em> «${wrapHl(hl)}»</li>`;
+    }
+    html += `</ul>`;
+  });
+  html += `
+
+</body>
+</html>`;
+  return html;
+}
+
+// Унифицированный диспатчер: возвращает (md, html) по выбранной версии
+function generateTZ(format) {
+  const data = collectTZData();
+  const version = document.getElementById('tz-version').value;
+  if (version === 'block') {
+    if (format === 'md') return tzToMarkdownV2(data);
+    if (format === 'html') return tzToHtmlV2(data);
+  } else {
+    if (format === 'md') return tzToMarkdown(data);
+    if (format === 'html') return tzToHtml(data);
+  }
+}
+
+function downloadFile(content, filename, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 100);
+}
+
+$('#btn-copy').addEventListener('click', async () => {
+  if (selectedBigrams.size === 0) return;
+  const md = generateTZ('md');
+  try {
+    await navigator.clipboard.writeText(md);
+    const ver = document.getElementById('tz-version').value === 'block' ? 'блок' : 'полное';
+    showToast(`✓ Скопировано ${selectedBigrams.size} биграмм (${ver})`);
+  } catch (e) {
+    showToast('Не удалось скопировать — попробуйте вручную', true);
+    console.log(md);
+  }
+});
+
+$('#btn-dl-md').addEventListener('click', () => {
+  if (selectedBigrams.size === 0) return;
+  const md = generateTZ('md');
+  const suffix = document.getElementById('tz-version').value === 'block' ? '_block' : '';
+  downloadFile(md, `${tzFileNameBase()}${suffix}.md`, 'text/markdown;charset=utf-8');
+  showToast(`✓ Скачано: ${tzFileNameBase()}${suffix}.md`);
+});
+
+$('#btn-dl-doc').addEventListener('click', () => {
+  if (selectedBigrams.size === 0) return;
+  const html = generateTZ('html');
+  const suffix = document.getElementById('tz-version').value === 'block' ? '_block' : '';
+  downloadFile(html, `${tzFileNameBase()}${suffix}.doc`, 'application/msword');
+  showToast(`✓ Скачано: ${tzFileNameBase()}${suffix}.doc`);
+});
+
+function showToast(msg, isErr=false) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.style.borderColor = isErr ? 'var(--danger)' : 'var(--our)';
+  t.style.color = isErr ? 'var(--danger)' : 'var(--our)';
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function renderCards(containerSel, dataSet) {
+  $(containerSel).innerHTML = PAGES.map(p => {
+    const items = dataSet[p.id] || [];
+    return `
+      <div class="mini-card">
+        <div class="mini-head">
+          <span class="mini-title">${p.label}</span>
+          ${p.type === 'our'
+            ? '<span class="tag our"><span class="tag-dot"></span>наша</span>'
+            : `<span class="tag comp"><span class="tag-dot"></span>конкурент</span>`}
+        </div>
+        <div class="mini-list">
+          ${items.map(([bg, score]) => `
+            <div class="mini-item">
+              <span class="bg">${bg}</span>
+              <span class="score">${score.toFixed(2)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderHeatmap() {
+  // топ-30 по gapScore — это и есть карта провалов
+  const top = BIGRAMS.slice().sort((a, b) => b.gapScore - a.gapScore).slice(0, 30);
+
+  const norm = (cnt, p) => 1000 * cnt / Math.max(p.tokens, 1);
+  // Макс нормы для шкалы конкурентов
+  let maxNorm = 0;
+  top.forEach(b => compPages.forEach(p => {
+    const v = norm(b[p.id] || 0, p);
+    if (v > maxNorm) maxNorm = v;
+  }));
+  // Макс дефицит для нашей шкалы (avg_comp_per_1000 - our_per_1000)
+  const ourPage = PAGES.find(p => p.type === 'our');
+  let maxDeficit = 0;
+  top.forEach(b => {
+    const avgCompNorm = compPages.reduce((s, p) => s + norm(b[p.id]||0, p), 0) / compPages.length;
+    const ourNorm = norm(b.of || 0, ourPage);
+    const deficit = Math.max(0, avgCompNorm - ourNorm);
+    if (deficit > maxDeficit) maxDeficit = deficit;
+  });
+
+  const bucket = (v, max) => {
+    if (v === 0 || max === 0) return 0;
+    const r = v / max;
+    if (r < 0.15) return 1;
+    if (r < 0.30) return 2;
+    if (r < 0.50) return 3;
+    if (r < 0.75) return 4;
+    return 5;
+  };
+
+  document.getElementById('th-heat').innerHTML = '<tr>' +
+    '<th>Биграмма</th>' +
+    '<th class="right">Разрыв</th>' +
+    PAGES.map(p => `<th class="center" title="${p.source}" style="${
+      p.type === 'our' ? 'color:var(--our);font-weight:600;' : ''
+    }">${p.label.replace(/_/g, ' ')}${
+      p.type === 'our' ? ' <span style="font-size:9px;font-weight:400;opacity:0.7;">(наша)</span>' : ''
+    }</th>`).join('') +
+  '</tr>';
+
+  document.getElementById('tb-heat').innerHTML = top.map(b => {
+    const ourNorm = norm(b.of || 0, ourPage);
+    const avgCompNorm = compPages.reduce((s, p) => s + norm(b[p.id]||0, p), 0) / compPages.length;
+    const deficit = Math.max(0, avgCompNorm - ourNorm);
+    // ourBucket: 0 = нет дефицита (наша норма ≥ среднего конкурента), 1-5 — растёт по дефициту
+    const ourBucket = ourNorm >= avgCompNorm ? 0 : bucket(deficit, maxDeficit);
+    // Дельта: во сколько раз наша норма меньше/больше среднего конкурента
+    let deltaLabel = '';
+    if (avgCompNorm > 0 && ourNorm < avgCompNorm) {
+      const ratio = avgCompNorm / Math.max(ourNorm, 0.0001);
+      if (ratio >= 100) {
+        deltaLabel = `<span class="heat-delta">×0</span>`;
+      } else if (ratio >= 1.5) {
+        deltaLabel = `<span class="heat-delta">×${ratio.toFixed(1)}↓</span>`;
+      }
+    } else if (ourNorm > avgCompNorm && ourNorm > 0) {
+      const ratio = ourNorm / Math.max(avgCompNorm, 0.0001);
+      if (ratio >= 1.5) {
+        deltaLabel = `<span class="heat-delta" style="color:var(--our);">×${ratio.toFixed(1)}↑</span>`;
+      }
+    }
+    return `
+      <tr>
+        <td class="td-mono">${b.bg}</td>
+        <td class="right mono num" style="color:${b.direction==='absent'?'var(--danger)':'var(--gap)'};${b.direction==='absent'?'font-style:italic;':''}">${
+          b.direction === 'absent' ? '(нет)' :
+          b.direction === 'down' ? `×${b.ratio.toFixed(1)}↓` :
+          b.direction === 'up' ? `×${b.ratio.toFixed(1)}↑` : '≈'
+        }</td>
+        ${PAGES.map(p => {
+          if (p.type === 'our') {
+            const cls = `heat heat-our-${ourBucket}`;
+            const tip = `у нас ${b.of||0} (${ourNorm.toFixed(1)}/1000 слов); средний конкурент ${avgCompNorm.toFixed(1)}/1000`;
+            return `<td style="padding:2px 4px"><span class="${cls}" title="${tip}">${(b.of||0)}${deltaLabel}</span></td>`;
+          } else {
+            const cnt = b[p.id] || 0;
+            const v = norm(cnt, p);
+            const bk = bucket(v, maxNorm);
+            return `<td style="padding:2px 4px"><span class="heat heat-${bk}" title="${v.toFixed(1)}/1000 слов">${cnt}</span></td>`;
+          }
+        }).join('')}
+      </tr>
+    `;
+  }).join('');
+}
+
+
+
+// ============================================================
+// DATA-DRIVEN HEADER & DIAG (новое в bigram_analysis.py)
+// ============================================================
+const META = DASHBOARD_DATA.meta || {};
+const DIAG = DASHBOARD_DATA.diag || {};
+const EXPLAINER = DASHBOARD_DATA.explainer || [];
+
+function renderHeader() {
+  // Clickable URL нашей страницы в заголовке
+  const ourUrl = META.our_url_display || '';
+  const ourHref = META.our_full_url || (ourUrl ? 'https://' + ourUrl : '');
+  const linkHtml = ourHref
+    ? `<a href="${ourHref}" target="_blank" style="color:var(--em);text-decoration:none;border-bottom:1px dashed var(--em-soft,rgba(210,168,255,0.4));" title="${ourHref}">${ourUrl}</a>`
+    : `<span class="em">${ourUrl || '(не определён)'}</span>`;
+  document.getElementById('page-title').innerHTML =
+    `Тематическое покрытие ${linkHtml}`;
+  document.getElementById('page-subtitle').textContent = META.subtitle || '';
+
+  // Динамический title вкладки браузера
+  document.title = `Bigram · ${META.topic || ourUrl || 'analysis'}`;
+
+  // H-meta: только параметры расчёта (не дублируем заголовок)
+  const meta = document.getElementById('h-meta');
+  meta.innerHTML = `
+    <span>тема: <b>${META.topic || '—'}</b></span>
+    <span>min_freq: <b>${META.min_freq || 2}</b></span>
+    <span>top_n: <b>${META.top_n || 300}</b></span>
+    <span>сгенерировано: <b>${META.date || ''}</b></span>
+  `;
+}
+
+function renderDiag() {
+  const cells = [
+    { label: 'Покрытие словаря', val: DIAG.coverage_pct + '%', color: DIAG.coverage_color, sub: DIAG.coverage_sub },
+    { label: 'Объём vs медиана', val: DIAG.density_pct + '%',  color: DIAG.density_color,  sub: DIAG.density_sub  },
+    { label: 'Точек роста',      val: DIAG.gap_count,          color: DIAG.gap_color,      sub: DIAG.gap_sub      },
+  ];
+  const grid = document.getElementById('diag-grid');
+  grid.innerHTML = cells.map(c => `
+    <div class="diag-cell ${c.color}">
+      <div class="diag-label">${c.label}</div>
+      <div class="diag-val ${c.color} num">${c.val}</div>
+      <div class="diag-sub">${c.sub}</div>
+    </div>
+  `).join('') + `
+    <div class="diag-summary">
+      <div class="diag-verdict">${DIAG.verdict || ''}</div>
+      <div class="diag-detail">${DIAG.verdict_detail || ''}</div>
+    </div>
+  `;
+}
+
+function renderStatGrid() {
+  const stats = [
+    { label: 'Страниц',           val: PAGES.length,                      cls: 'accent',    sub: `1 наша + ${PAGES.length - 1} конкурентов` },
+    { label: 'Слов всего',        val: PAGES.reduce((s,p)=>s+p.tokens,0), cls: '',          sub: 'после лемматизации' },
+    { label: 'Уникальных биграмм', val: DIAG.n_uniq_universe || 0,         cls: '',          sub: 'все биграммы с частотой ≥ 2 хоть у кого-то' },
+    { label: 'Точек роста',       val: DIAG.gap_count,                    cls: 'gap-color', sub: 'с разрывом > 1' },
+  ];
+  document.getElementById('stat-grid').innerHTML = stats.map(s => `
+    <div class="stat-cell">
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-val ${s.cls} num">${s.val.toLocaleString('ru-RU').replace(/,/g,' ')}</div>
+      <div class="stat-sub">${s.sub}</div>
+    </div>
+  `).join('');
+}
+
+function renderTabCounts() {
+  document.getElementById('tab-count-summary').textContent = PAGES.length;
+  document.getElementById('tab-count-gap').textContent = BIGRAMS.length;
+}
+
+function renderExplainer() {
+  document.getElementById('explainer-grid').innerHTML = EXPLAINER.map(e => `
+    <div>
+      <h4>${e.title}</h4>
+      ${e.paragraphs.map(p => p.startsWith('!') ? `<p class="explainer-formula">${p.slice(1)}</p>` : `<p>${p}</p>`).join('')}
+    </div>
+  `).join('');
+}
+
+
+// Run all renders
+renderHeader();
+renderDiag();
+renderStatGrid();
+renderTabCounts();
+renderExplainer();
+renderSummary();
+renderGap();
+renderHeatmap();
+updateSelectedCount();
+</script>
+</body>
+</html>

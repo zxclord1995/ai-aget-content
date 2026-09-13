@@ -1,0 +1,395 @@
+{
+  "_comment": "Каталог интентов ниши betting. Ведётся вручную (schemas/intent_library.schema.py, IntentDefinition). Дополнено 2026-09-13 по итогам разбора 55 реальных страниц конкурентов (бонусы/фрибеты/промокоды + страницы-подборки/рейтинги) — см. scripts/_h2_by_page_report.txt. query_patterns построены на реальных заголовках, не выдуманы. trigger_rules у новых записей — стартовый порог (csr_coverage_count>=2, тот же принцип 'минимум у двух конкурентов', что для diagnostic), калибровка позже на реальных прогонах.",
+  "intents": [
+    {
+      "intent_id": "diagnostic",
+      "description": "почему не работает / не начислили / отказали — диагностика проблемы с бонусом, промокодом, сервисом БК",
+      "query_patterns": [
+        {"must_contain": ["почему", "не работ"], "match_type": "and"},
+        {"must_contain": ["не сработал"], "match_type": "and"},
+        {"must_contain": ["не активир"], "match_type": "and"},
+        {"must_contain": ["не получ"], "match_type": "and"},
+        {"must_contain": ["не зачисл"], "match_type": "and"},
+        {"must_contain": ["не пришел"], "match_type": "and"},
+        {"must_contain": ["не пришёл"], "match_type": "and"},
+        {"must_contain": ["не дал"], "match_type": "and"},
+        {"must_contain": ["не начисл"], "match_type": "and"},
+        {"must_contain": ["отказ"], "match_type": "and"},
+        {"must_contain": ["аннулир"], "match_type": "and"},
+        {"must_contain": ["возможные причины"], "match_type": "and"},
+        {"must_contain": ["причины и решения"], "match_type": "and"},
+        {"must_contain": ["проблемы"], "match_type": "and"},
+        {"must_contain": ["блокир"], "match_type": "and"},
+        {"must_contain": ["задерживает выплат"], "match_type": "and"}
+      ],
+      "answer_type": "cause_explanation",
+      "default_formula": "F5",
+      "default_structure": "paragraph_causal",
+      "required_terms": ["причина"],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "gsc_impr_pct", "operator": ">=", "value": 0.3},
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2},
+          {"field": "paa_triggers", "operator": ">=", "value": 50}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_MID",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "definitional",
+      "description": "что такое / определение сущности",
+      "query_patterns": [
+        {"must_contain": ["что такое"], "match_type": "and"},
+        {"must_contain": ["что это"], "match_type": "and"},
+        {"must_contain": ["определение"], "match_type": "and"}
+      ],
+      "answer_type": "definition",
+      "default_formula": "F3",
+      "default_structure": "paragraph_definition",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "gsc_impr_pct", "operator": ">=", "value": 1.0},
+          {"field": "csr_coverage", "operator": ">=", "value": "1/2"}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_H2",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "activation_howto",
+      "description": "как получить/использовать/ввести бонус, фрибет или промокод — пошаговая активация",
+      "query_patterns": [
+        {"must_contain": ["как получ"], "match_type": "and"},
+        {"must_contain": ["как использ"], "match_type": "and"},
+        {"must_contain": ["как ввести", "промокод"], "match_type": "and"},
+        {"must_contain": ["куда вводить", "промокод"], "match_type": "and"},
+        {"must_contain": ["как активир"], "match_type": "and"},
+        {"must_contain": ["инструкция", "как"], "match_type": "and"},
+        {"must_contain": ["как поставить"], "match_type": "and"},
+        {"must_contain": ["как зарегистрироваться", "получ"], "match_type": "and"}
+      ],
+      "answer_type": "process_step_modal",
+      "default_formula": "F1",
+      "default_structure": "numbered_steps",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2},
+          {"field": "gsc_impr_pct", "operator": ">=", "value": 0.5}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_H2",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "wagering_withdrawal_howto",
+      "description": "как отыграть бонус/фрибет и как вывести выигрыш с него",
+      "query_patterns": [
+        {"must_contain": ["как отыгр"], "match_type": "and"},
+        {"must_contain": ["как вывести"], "match_type": "and"},
+        {"must_contain": ["вывод выигрыш"], "match_type": "and"},
+        {"must_contain": ["отыгрыш", "фрибет"], "match_type": "and"},
+        {"must_contain": ["отыгрыш", "бонус"], "match_type": "and"}
+      ],
+      "answer_type": "process_step_modal",
+      "default_formula": "F3",
+      "default_structure": "numbered_steps",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_MID",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "bonus_terms_conditions",
+      "description": "условия, правила и ограничения использования/получения бонуса или промокода",
+      "query_patterns": [
+        {"must_contain": ["услови", "использ"], "match_type": "and"},
+        {"must_contain": ["услови", "получ"], "match_type": "and"},
+        {"must_contain": ["правила", "получ"], "match_type": "and"},
+        {"must_contain": ["ограничен", "промокод"], "match_type": "and"},
+        {"must_contain": ["универсальные правила"], "match_type": "and"}
+      ],
+      "answer_type": "attribute_property",
+      "default_formula": "F3",
+      "default_structure": "paragraph_list",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_MID",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "selection_guide",
+      "description": "как читателю выбрать бонус/фрибет/букмекера — критерии выбора",
+      "query_patterns": [
+        {"must_contain": ["как выбрать"], "match_type": "and"}
+      ],
+      "answer_type": "comparison",
+      "default_formula": "F8",
+      "default_structure": "criteria_list",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_MID",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "comparison",
+      "description": "сравнение продукта (промокод/бонус/букмекер) с другими вариантами",
+      "query_patterns": [
+        {"must_contain": ["сравнение"], "match_type": "and"},
+        {"must_contain": [" vs "], "match_type": "and"},
+        {"must_contain": ["отличается от"], "match_type": "and"}
+      ],
+      "answer_type": "comparison",
+      "default_formula": "F7",
+      "default_structure": "table",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_MID",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "types_classification",
+      "description": "какие виды/типы бонусов, фрибетов или букмекеров существуют",
+      "query_patterns": [
+        {"must_contain": ["виды"], "match_type": "and"},
+        {"must_contain": ["типы"], "match_type": "and"},
+        {"must_contain": ["какие существуют"], "match_type": "and"}
+      ],
+      "answer_type": "list_set_membership",
+      "default_formula": "F8",
+      "default_structure": "bullet_list",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_MID",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "pros_and_cons",
+      "description": "плюсы и минусы / преимущества и недостатки продукта или БК",
+      "query_patterns": [
+        {"must_contain": ["плюсы и минусы"], "match_type": "and"},
+        {"must_contain": ["преимущества и недостатки"], "match_type": "and"}
+      ],
+      "answer_type": "attribute_property",
+      "default_formula": "F8",
+      "default_structure": "two_column_list",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_MID",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "where_to_find_catalog",
+      "description": "где/в каких БК дают X, локативный каталог — самая сильная формула по 9.1 (F6)",
+      "query_patterns": [
+        {"must_contain": ["где дают"], "match_type": "and"},
+        {"must_contain": ["где найти"], "match_type": "and"},
+        {"must_contain": ["где взять"], "match_type": "and"},
+        {"must_contain": ["где скачать"], "match_type": "and"},
+        {"must_contain": ["в каких бк"], "match_type": "and"},
+        {"must_contain": ["в каких букмекер"], "match_type": "and"},
+        {"must_contain": ["у какого букмекера"], "match_type": "and"},
+        {"must_contain": ["у каких букмекеров"], "match_type": "and"}
+      ],
+      "answer_type": "list_set_membership",
+      "default_formula": "F6",
+      "default_structure": "catalog_list",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2},
+          {"field": "gsc_impr_pct", "operator": ">=", "value": 0.5}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_H2",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "conditional_yes_no",
+      "description": "можно ли... — бинарный условный вопрос (да/нет + оговорки)",
+      "query_patterns": [
+        {"must_contain": ["можно ли"], "match_type": "and"}
+      ],
+      "answer_type": "conditional_boolean",
+      "default_formula": "F5",
+      "default_structure": "paragraph_conditional",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "OPTIONAL",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "quantitative_limits",
+      "description": "сколько раз можно / срок действия / максимальная сумма — числовые лимиты",
+      "query_patterns": [
+        {"must_contain": ["сколько раз"], "match_type": "and"},
+        {"must_contain": ["срок действия"], "match_type": "and"},
+        {"must_contain": ["максимальный"], "match_type": "and"}
+      ],
+      "answer_type": "numerical_fact",
+      "default_formula": "F3",
+      "default_structure": "paragraph_fact",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "OPTIONAL",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "dispute_resolution",
+      "description": "куда обращаться в случае спора/конфликта/невыплаты",
+      "query_patterns": [
+        {"must_contain": ["куда обращаться"], "match_type": "and"},
+        {"must_contain": ["в случае спора"], "match_type": "and"}
+      ],
+      "answer_type": "cause_explanation",
+      "default_formula": "F5",
+      "default_structure": "paragraph_causal",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_MID",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "rating_methodology",
+      "description": "как редакция формирует/проверяет рейтинг — методология, не гайд для читателя по выбору",
+      "query_patterns": [
+        {"must_contain": ["как формируется рейтинг"], "match_type": "and"},
+        {"must_contain": ["как мы оцениваем"], "match_type": "and"},
+        {"must_contain": ["как мы выбираем"], "match_type": "and"},
+        {"must_contain": ["как мы проверя"], "match_type": "and"},
+        {"must_contain": ["критери", "рейтинг"], "match_type": "and"},
+        {"must_contain": ["методолог"], "match_type": "and"}
+      ],
+      "answer_type": "description",
+      "default_formula": "F3",
+      "default_structure": "paragraph_description",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "OPTIONAL",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "license_verification",
+      "description": "проверка легальности и лицензии букмекера, роль ЦУПИС",
+      "query_patterns": [
+        {"must_contain": ["разрешены ли"], "match_type": "and"},
+        {"must_contain": ["что значит", "легальные"], "match_type": "and"},
+        {"must_contain": ["чем отличаются легальные"], "match_type": "and"},
+        {"must_contain": ["проверьте лицензию"], "match_type": "and"},
+        {"must_contain": ["что такое", "цупис"], "match_type": "and"},
+        {"must_contain": ["зачем", "цупис"], "match_type": "and"}
+      ],
+      "answer_type": "description",
+      "default_formula": "F3",
+      "default_structure": "paragraph_definition",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_MID",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "legal_regulation",
+      "description": "закон/налоговое регулирование беттинга в РФ — не про конкретную лицензию",
+      "query_patterns": [
+        {"must_contain": ["налоговая реформа"], "match_type": "and"},
+        {"must_contain": ["244-фз"], "match_type": "and"},
+        {"must_contain": ["целевые отчисления"], "match_type": "and"},
+        {"must_contain": ["регулирование"], "match_type": "and"}
+      ],
+      "answer_type": "description",
+      "default_formula": "F3",
+      "default_structure": "paragraph_description",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "OPTIONAL",
+        "decision_if_not": "SKIP"
+      }
+    },
+    {
+      "intent_id": "app_download_howto",
+      "description": "как скачать/установить/обновить мобильное приложение БК",
+      "query_patterns": [
+        {"must_contain": ["как скачать", "приложен"], "match_type": "and"},
+        {"must_contain": ["как установить", "приложен"], "match_type": "and"},
+        {"must_contain": ["как обновить", "приложен"], "match_type": "and"}
+      ],
+      "answer_type": "process_step_modal",
+      "default_formula": "F1",
+      "default_structure": "numbered_steps",
+      "required_terms": [],
+      "trigger_rules": {
+        "conditions": [
+          {"field": "csr_coverage_count", "operator": ">=", "value": 2}
+        ],
+        "logic": "OR",
+        "decision_if_triggered": "MANDATORY_MID",
+        "decision_if_not": "SKIP"
+      }
+    }
+  ]
+}

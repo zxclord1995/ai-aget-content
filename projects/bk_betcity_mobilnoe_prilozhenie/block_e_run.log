@@ -1,0 +1,41 @@
+=== Block E (BetCity): aggregator + gate E->publish ===
+
+=== Gate E->publish: failed — Блокирующие пункты финального чек-листа не пройдены: ['5.1g-vertex-audit'] ===
+
+publication_status: draft
+
+--- 4-в-1 Yandex check ---
+citation_groups.all_closed: True
+bert_fields.all_4_fields_ok: True
+
+--- Final checklist (BLOCKING только) ---
+
+--- Final checklist (WARNING, только failed) ---
+
+Vertex audit: total_core_impr=1500, missing_impr_pct=53.33, blocks_publication=True
+  [OK_ALT] 'скачать бетсити с официального сайта' impr_sum=200 found_in=body
+  [MISSING] 'бетсити скачать приложение на телефон' impr_sum=100 found_in=None
+  [MISSING] 'бетсити скачать приложение' impr_sum=100 found_in=None
+  [MISSING] 'бетсити официальный сайт скачать' impr_sum=100 found_in=None
+  [MISSING] 'скачать бетсити на андроид бесплатно' impr_sum=100 found_in=None
+  [OK_PRIMARY_EXACT] 'скачать приложение бетсити' impr_sum=100 found_in=primary (title/H1/lead)
+  [OK_ALT] 'скачать бетсити на андроид' impr_sum=100 found_in=body
+  [MISSING] 'бетсити скачать на андроид' impr_sum=100 found_in=None
+  [OK_ALT] 'скачать бетсити' impr_sum=100 found_in=body
+  [OK_ALT] 'бетсити скачать' impr_sum=100 found_in=body
+  [MISSING] 'скачать бк бетсити' impr_sum=100 found_in=None
+  [MISSING] 'скачать бетсити бесплатно' impr_sum=100 found_in=None
+  [MISSING] 'betcity приложение' impr_sum=100 found_in=None
+  [OK_ALT] 'бетсити на андроид' impr_sum=100 found_in=body
+
+Score L5: layer=<ScoreLayer.L5_PIPELINE: 'L5'> applicable=True score_pct=97.85 top_issues=[]
+
+Сохранено: /Users/vasilijpotanihin/AI agent content/projects/bk_betcity_mobilnoe_prilozhenie/checkpoints/block_e.json (гейт: failed)
+
+=== Публикация (dry-run, InMemory) ===
+outcome: not_ready
+publication_status (final): draft
+CMS calls: []
+Pending human review: []
+
+Финальные артефакты сохранены в: /Users/vasilijpotanihin/AI agent content/projects/bk_betcity_mobilnoe_prilozhenie/final

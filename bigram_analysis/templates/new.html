@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Новый анализ · bigram_analysis{% endblock %}
+{% block content %}
+<h1>Новый анализ</h1>
+
+<form id="analyze-form" class="card">
+  <label class="field">
+    <span>Тема <em>*</em></span>
+    <input name="topic" required placeholder="например: freebets" autocomplete="off">
+  </label>
+
+  <div class="drops">
+    <div class="drop" data-input="our">
+      <div class="drop-hint">Наша страница</div>
+      <div class="drop-sub">1 файл · .html .htm .mhtml .mht</div>
+      <input type="file" name="our" accept=".html,.htm,.mhtml,.mht" hidden>
+      <ul class="files"></ul>
+    </div>
+    <div class="drop" data-input="competitor" data-multi="1">
+      <div class="drop-hint">Конкуренты</div>
+      <div class="drop-sub">несколько файлов</div>
+      <input type="file" name="competitor" accept=".html,.htm,.mhtml,.mht" multiple hidden>
+      <ul class="files"></ul>
+    </div>
+  </div>
+
+  <details class="adv">
+    <summary>Расширенные настройки</summary>
+    <div class="adv-body">
+      <label class="field-inline"><span>min_freq</span><input type="number" name="min_freq" value="2" min="1"></label>
+      <label class="field-inline"><span>top_n</span><input type="number" name="top_n" value="300" min="10"></label>
+    </div>
+  </details>
+
+  <button type="submit" class="btn primary" id="run-btn">Запустить</button>
+  <div class="form-err" id="form-err"></div>
+</form>
+
+<section class="card progress-box" id="progress-box" hidden>
+  <div class="prog-head"><span id="prog-stage">…</span><span id="prog-pct" class="mono">0%</span></div>
+  <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+  <div class="prog-detail mono" id="prog-detail"></div>
+</section>
+
+<section class="card result-box" id="result-box" hidden>
+  <div class="result-head">✓ Анализ готов: <b id="res-topic"></b></div>
+  <div class="result-stats mono" id="res-stats"></div>
+  <table class="res-pages" id="res-pages"></table>
+  <div class="result-actions">
+    <a class="btn primary" id="res-dash" target="_blank">Открыть дашборд</a>
+    <a class="btn" id="res-xlsx">Скачать xlsx</a>
+    <a class="btn ghost" id="res-dump" hidden>Скачать dump.zip</a>
+    <a class="btn ghost" href="{{ url_for('index') }}">В историю</a>
+  </div>
+</section>
+{% endblock %}

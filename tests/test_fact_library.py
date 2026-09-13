@@ -1,0 +1,286 @@
+"""
+Юнит-тесты кода фактовой библиотеки (LLM-экстрактор не вызывается — Stub).
+Покрыто: normalize (единицы/числа/предикаты), verify (порог консенсуса, конфликт,
+official), merge (идемпотентность, locked, corrections: override / DELETED /
+ручной факт).
+"""
+
+from __future__ import annotations
+
+import sys
+from datetime import date
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+from fact_library import merge, normalize as N, verify as V
+from schemas import fact_library as FL
+from schemas.common import VerifiedSource
+
+_TAX = {
+    "categories": {
+        "APP_TECH": {"description": "", "predicates": {"android_apk_size": "Размер APK"}},
+        "FEATURES": {"description": "", "predicates": {"cashout": "Кэшаут"}},
+        "OTHER": {"description": "", "predicates": {}},
+    }
+}
+
+
+# --------------------------------------------------------------------- normalize
+
+
+def test_canon_number_and_unit():
+    assert N.canon_number("10 000") == "10000"
+    assert N.canon_number("7,0") == "7.0"
+    assert N.canon_number("3.8") == "3.8"
+    assert N.canon_number("около") == "около"
+    assert N.canon_unit("Мб") == "МБ"
+    assert N.canon_unit("рублей") == "₽"
+    assert N.canon_unit(None) is None
+
+
+def test_resolve_predicate_known_vs_new():
+    assert N.resolve_predicate(category="APP_TECH", raw_key="android_apk_size", taxonomy=_TAX) == (
+        "APP_TECH", "android_apk_size", False,
+    )
+    cat, slug, is_new = N.resolve_predicate(category="APP_TECH", raw_key="APK Weight", taxonomy=_TAX)
+    assert is_new and slug == "apk_weight" and cat == "APP_TECH"
+
+
+def test_resolve_predicate_cross_category_canonical():
+    # LLM положил cashout в APP_TECH, но канон — FEATURES/cashout
+    cat, slug, is_new = N.resolve_predicate(category="APP_TECH", raw_key="cashout", taxonomy=_TAX)
+    assert (cat, slug, is_new) == ("FEATURES", "cashout", False)
+
+
+def test_fact_id_and_entity_slug():
+    assert N.fact_id(entity="BetCity", category="APP_TECH", predicate="android_apk_size") == "betcity/APP_TECH/android_apk_size"
+    assert N.fact_id(entity=None, category="LIMITS", predicate="min_bet") == "_generic/LIMITS/min_bet"
+
+
+def _raw(**kw):
+    base = dict(
+        category="APP_TECH", predicate_key="android_apk_size", predicate_label="Размер APK",
+        is_new_predicate=False, value="38", unit="МБ", value_text=None,
+        statement_ru="Размер APK BetCity для Android — 38 МБ", quote="весит 38 МБ", about_entity=True,
+    )
+    base.update(kw)
+    return FL.RawFact(**base)
+
+
+def _src(domain, *, official=False, doc_hash=None):
+    return FL.SourceDoc(
+        doc_hash=doc_hash or f"h_{domain}", domain=domain, source_file=f"{domain}.html",
+        quote="весит 38 МБ", is_official=official,
+    )
+
+
+def _extracted(raw, src):
+    return N.normalize_fact(raw=raw, vertical="betting", entity="BetCity", taxonomy=_TAX, source_doc=src)
+
+
+# ------------------------------------------------------------------------ verify
+
+
+def test_verify_below_threshold_kept_as_serp1_2():
+    # Раньше <3 доменов = drop. Теперь верификация "правда ли это" происходит ПОСЛЕ
+    # генерации (Block D/E) — здесь ничего не отбрасывается, только честный уровень.
+    ex = [_extracted(_raw(), _src("a.ru")), _extracted(_raw(), _src("b.ru"))]  # 2 домена < 3
+    facts, dropped, _ = V.verify_facts(ex, vertical="betting", entity="BetCity", threshold=3)
+    assert dropped == [] and len(facts) == 1
+    assert facts[0].verification == VerifiedSource.SERP_1_2
+    assert facts[0].consensus_count == 2 and facts[0].status == FL.FactStatus.ACTIVE
+
+
+def test_verify_single_source_kept_as_serp1_2():
+    ex = [_extracted(_raw(), _src("a.ru"))]  # 1 домен
+    facts, dropped, _ = V.verify_facts(ex, vertical="betting", entity="BetCity", threshold=3)
+    assert dropped == [] and len(facts) == 1
+    assert facts[0].verification == VerifiedSource.SERP_1_2
+
+
+def test_verify_serp3plus_active():
+    ex = [_extracted(_raw(), _src(d)) for d in ("a.ru", "b.ru", "c.ru")]
+    facts, dropped, _ = V.verify_facts(ex, vertical="betting", entity="BetCity", threshold=3)
+    assert dropped == [] and len(facts) == 1
+    f = facts[0]
+    assert f.verification == VerifiedSource.SERP_3_PLUS
+    assert f.consensus_count == 3 and f.status == FL.FactStatus.ACTIVE
+    assert f.id == "betcity/APP_TECH/android_apk_size"
+
+
+def test_verify_official_single_source_is_osl():
+    ex = [_extracted(_raw(), _src("betcity.ru", official=True))]
+    facts, dropped, _ = V.verify_facts(ex, vertical="betting", entity="BetCity", threshold=3)
+    assert len(facts) == 1 and facts[0].verification == VerifiedSource.OSL
+
+
+def test_verify_conflict_when_two_values_pass():
+    ex = [_extracted(_raw(value="38"), _src(d)) for d in ("a.ru", "b.ru", "c.ru")]
+    ex += [_extracted(_raw(value="40", statement_ru="Размер APK BetCity — 40 МБ"), _src(d)) for d in ("d.ru", "e.ru", "f.ru")]
+    facts, _, _ = V.verify_facts(ex, vertical="betting", entity="BetCity", threshold=3)
+    assert len(facts) == 1
+    f = facts[0]
+    assert f.status == FL.FactStatus.CONFLICTED
+    assert len(f.conflicts) == 1 and f.conflicts[0].value in ("38", "40")
+
+
+def test_verify_minor_disagreement_not_conflict():
+    ex = [_extracted(_raw(value="38"), _src(d)) for d in ("a.ru", "b.ru", "c.ru")]
+    ex += [_extracted(_raw(value="39"), _src("d.ru"))]  # 1 домен — не проходит порог
+    facts, _, _ = V.verify_facts(ex, vertical="betting", entity="BetCity", threshold=3)
+    assert facts[0].status == FL.FactStatus.ACTIVE
+    assert facts[0].value == "38" and len(facts[0].conflicts) == 1
+
+
+def test_verify_tie_at_weak_level_is_conflicted():
+    # 1 домен против 1 домена, разные значения — правда неочевидна, это конфликт,
+    # а не "первый попавшийся факт побеждает".
+    ex = [_extracted(_raw(value="38"), _src("a.ru"))]
+    ex += [_extracted(_raw(value="40", statement_ru="Размер APK BetCity — 40 МБ"), _src("b.ru"))]
+    facts, _, _ = V.verify_facts(ex, vertical="betting", entity="BetCity", threshold=3)
+    assert facts[0].status == FL.FactStatus.CONFLICTED
+
+
+def test_verify_official_outnumbered_is_still_conflicted():
+    # official (1 источник) против 5 независимых агрегаторов с ДРУГИМ значением —
+    # намеренно не резолвится автоматически в пользу official: расхождение реальное,
+    # уходит в CONFLICTED на ручное разрешение (corrections.yaml), не тихо в пользу
+    # официального источника большинством аргументов.
+    ex = [_extracted(_raw(value="38"), _src("betcity.ru", official=True))]
+    ex += [
+        _extracted(_raw(value="40", statement_ru="Размер APK BetCity — 40 МБ"), _src(d))
+        for d in ("a.ru", "b.ru", "c.ru", "d.ru", "e.ru")
+    ]
+    facts, _, _ = V.verify_facts(ex, vertical="betting", entity="BetCity", threshold=3)
+    assert facts[0].status == FL.FactStatus.CONFLICTED
+    assert facts[0].verification == VerifiedSource.OSL  # официальный источник остаётся primary по rank()
+
+
+def test_verify_new_predicate_reported():
+    ex = [_extracted(_raw(predicate_key="apk_weight", is_new_predicate=True), _src(d)) for d in ("a.ru", "b.ru", "c.ru")]
+    _, _, new_predicates = V.verify_facts(ex, vertical="betting", entity="BetCity", threshold=3)
+    assert ("APP_TECH", "apk_weight", "Размер APK") in new_predicates
+
+
+# ------------------------------------------------------------------------- merge
+
+
+def _fact(fid="betcity/APP_TECH/android_apk_size", value="38", **kw):
+    base = dict(
+        id=fid, vertical="betting", entity="BetCity", category="APP_TECH",
+        predicate="android_apk_size", predicate_label="Размер APK", value=value, unit="МБ",
+        statement_ru=f"Размер APK — {value} МБ", verification=VerifiedSource.SERP_3_PLUS,
+        consensus_count=3, source_docs=[_src("a.ru")],
+    )
+    base.update(kw)
+    return FL.Fact(**base)
+
+
+def test_merge_new_and_idempotent():
+    existing: list[FL.Fact] = []
+    incoming = [_fact()]
+    merged, _ = merge.merge_facts(existing, incoming)
+    assert len(merged) == 1
+    merged2, _ = merge.merge_facts(merged, incoming)
+    assert len(merged2) == 1  # без дублей
+
+
+def test_merge_updates_unlocked_value():
+    cur = [_fact(value="38")]
+    new = [_fact(value="40", source_docs=[_src("b.ru"), _src("c.ru"), _src("d.ru")])]
+    merged, _ = merge.merge_facts(cur, new)
+    assert merged[0].value == "40"
+    assert {(d.domain) for d in merged[0].source_docs} >= {"a.ru", "b.ru", "c.ru", "d.ru"}
+
+
+def test_merge_respects_locked():
+    cur = [_fact(value="40", locked=True, verification=VerifiedSource.OSL)]
+    new = [_fact(value="38", source_docs=[_src("b.ru")])]
+    merged, warns = merge.merge_facts(cur, new)
+    assert merged[0].value == "40" and merged[0].verification == VerifiedSource.OSL
+    assert any(d.domain == "b.ru" for d in merged[0].source_docs)  # источник дописан
+
+
+def test_corrections_override_and_delete_and_manual():
+    facts = [_fact(value="38")]
+    corrections = {
+        "betcity/APP_TECH/android_apk_size": {"value": "40", "verification": "OSL", "locked": True, "note": "с офсайта"},
+        "betcity/FEATURES/cashout": {"status": "DELETED"},  # id не существует, только status -> пропуск с warning
+        "betcity/LIMITS/min_bet": {"value": "10", "statement_ru": "Минимальная ставка в приложении BetCity — 10 ₽"},
+    }
+    out, warns = merge.apply_corrections(facts, corrections, vertical="betting")
+    by_id = {f.id: f for f in out}
+    assert by_id["betcity/APP_TECH/android_apk_size"].value == "40"
+    assert by_id["betcity/APP_TECH/android_apk_size"].verification == VerifiedSource.OSL
+    assert by_id["betcity/APP_TECH/android_apk_size"].locked is True
+    assert "betcity/LIMITS/min_bet" in by_id  # ручной факт создан
+    assert by_id["betcity/LIMITS/min_bet"].locked is True
+    assert any("cashout" in w for w in warns)
+
+
+def test_for_generator_includes_serp1_2_excludes_conflicted():
+    # SERP_1_2 теперь ИДЁТ в генератор (единственный источник с реальной цитатой —
+    # это не менее надёжно, чем "ничего", а реальная проверка того, что написано,
+    # происходит после генерации, см. verify.py). Единственный фильтр — CONFLICTED
+    # (правда неочевидна) и не-ACTIVE статусы.
+    facts = [
+        _fact(fid="x/APP_TECH/a", verification=VerifiedSource.SERP_3_PLUS),
+        _fact(fid="x/APP_TECH/b", verification=VerifiedSource.SERP_1_2),
+        _fact(fid="x/APP_TECH/c", verification=VerifiedSource.OSL, status=FL.FactStatus.CONFLICTED),
+        _fact(fid="x/APP_TECH/d", verification=VerifiedSource.SERP_1_2, status=FL.FactStatus.DELETED),
+    ]
+    ok = merge.for_generator(facts)
+    assert [f.id for f in ok] == ["x/APP_TECH/a", "x/APP_TECH/b"]
+
+
+# --------------------------------------------------------------- generator_feed
+
+from fact_library import generator_feed as GF  # noqa: E402
+
+
+def test_generator_feed_atomic_not_sentence(monkeypatch):
+    lib = [
+        _fact(fid="betcity/APP_TECH/android_apk_size", value="44.7",
+              predicate_label="Размер APK Android",
+              statement_ru="Размер приложения BetCity для Android составляет 44,7 МБ."),
+        _fact(fid="betcity/RATING/store_rating", value="3.8", unit="звёзд",
+              predicate_label="Оценка в сторе",
+              statement_ru="Оценка приложения BetCity в RuStore — 3,8 звезды.",
+              verification=VerifiedSource.OSL),
+        _fact(fid="betcity/LICENSE/is_legal_rf", value="да", predicate_label="Легальность в РФ",
+              statement_ru="...", status=FL.FactStatus.CONFLICTED),  # отфильтруется
+    ]
+    monkeypatch.setattr(GF.store, "load_facts", lambda v, e: lib if e else [])
+
+    atoms = GF.atomic_facts("betting", "BetCity")
+    assert atoms == ["Оценка в сторе: 3.8 звёзд", "Размер APK Android: 44.7 МБ"]  # OSL первым
+    # ключевое: statement_ru НЕ протекает в генератор
+    assert not any("составляет" in a or "приложение BetCity" in a.lower() for a in atoms)
+    assert all(len(a) < 45 for a in atoms)
+
+
+def test_generator_feed_pfs_rows_shape(monkeypatch):
+    lib = [_fact(fid="betcity/LIMITS/min_bet", value="10", unit="₽", predicate_label="Мин. ставка",
+                 verification=VerifiedSource.SERP_3_PLUS, consensus_count=3)]
+    monkeypatch.setattr(GF.store, "load_facts", lambda v, e: lib if e else [])
+    rows = GF.pfs_rows("betting", "BetCity")
+    assert rows[0]["parameter"] == "Мин. ставка" and rows[0]["value"] == "10 ₽"
+    assert rows[0]["confidence"] == 0.9 and rows[0]["source_consensus_count"] == 3
+
+
+def test_generator_feed_merge_into_a5_pfs(monkeypatch):
+    from schemas import block_a as A
+
+    lib = [_fact(fid="betcity/LIMITS/min_bet", value="10", unit="₽", predicate_label="Мин. ставка")]
+    monkeypatch.setattr(GF.store, "load_facts", lambda v, e: lib if e else [])
+
+    block_a = A.BlockAArtifact.model_construct(
+        a5_pfs=A.FlexibleSection(available=True, source="pfs_builder",
+                                 data={"rows": [{"parameter": "Промокод", "value": "RB2500"}]}),
+    )
+    added = GF.merge_into_a5_pfs(block_a, "betting", "BetCity")
+    params = {r["parameter"] for r in block_a.a5_pfs.data["rows"]}
+    assert added == 1 and params == {"Промокод", "Мин. ставка"}

@@ -1,0 +1,2047 @@
+{
+  "meta": {
+    "page_slug": "/bukmekerskye-kontory/sets/legalnye-v-rossii/",
+    "block": "C",
+    "revision": 1,
+    "generated_at": "2026-09-11T20:37:45.179433Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "hub"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "title": "Легальные букмекерские конторы в России: полный список БК с лицензией",
+  "meta_description": "Список легальных букмекерских контор в России на сентябрь 2026 года: какие БК работают с лицензией ФНС и через ЦУПИС, чем отличаются линии, лимиты и бонусы за",
+  "h1": "Все легальные БК России с лицензией ФНС: где принимают ставки через ЦУПИС",
+  "lead": {
+    "text": "Полный список легальных букмекерских контор в России на сентябрь 2026 года — это [TODO: нужен реальный источник] компаний с лицензией ФНС, которые принимают ставки только через ЦУПИС и платят налог на игорный бизнес. Различаются они линией, лимитами и бонусами за регистрацию, а конторы без лицензии правовой защиты вам не дают.",
+    "contains_main_gsc_axis_anchor": false,
+    "numbers_count": 1,
+    "brands_count": 0
+  },
+  "passages": [
+    {
+      "h2_ref": "Какие букмекерские конторы считаются легальными в России",
+      "formula_used": "F3",
+      "passage_format": "short_definition",
+      "text": "Легальная букмекерская контора в России — это компания с лицензией Федеральной налоговой службы на приём ставок, включённая в реестр ЕРАИ и проводящая деньги игроков только через Единый ЦУПИС, а её сайт работает на домене в зоне .ru и не находится в блокировке Роскомнадзора. Сама лицензия разрешает букмекерскую деятельность как таковую, тогда как приём интерактивных ставок онлайн держится на отдельных условиях — подключении к центру учёта переводов интерактивных ставок и членстве в саморегулируемой организации букмекеров, поэтому аккуратный сайт с русскоязычной линией сам по себе ничего о легальности не говорит. Вы можете встретить несколько разных брендов, которые работают под одной лицензией: это дочерние проекты одного оператора, а не самостоятельные конторы, и ваш счёт в таком случае ведёт то юридическое лицо, что указано в реквизитах сайта; если у оператора отзывают лицензию, обязательства по остаткам на счетах остаются за этим юрлицом и расчёты идут через ЦУПИС.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Легальная букмекерская контора в России — это компания с лицензией Федеральной налоговой службы на приём ставок, включённая в реестр ЕРАИ и проводящая деньги игроков только через Единый ЦУПИС, а её сайт работает на домене в зоне",
+          "word_count": 35,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "ru и не находится в блокировке Роскомнадзора"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Какие букмекерские конторы считаются легальными в России",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "в россии",
+            "impr_sum": 30924,
+            "min_required": 5,
+            "found_count": 11
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 28782,
+            "min_required": 5,
+            "found_count": 5
+          },
+          {
+            "phrase": "на спорт",
+            "impr_sum": 9953,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы в",
+            "impr_sum": 8627,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "ставки на",
+            "impr_sum": 8578,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "легальные букмекерские",
+            "impr_sum": 7002,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6548,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы россии",
+            "impr_sum": 5848,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в",
+            "impr_sum": 5135,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекерских контор",
+            "impr_sum": 4964,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "бк в",
+            "impr_sum": 4906,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекеры",
+            "impr_sum": 4525,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "с лицензией",
+            "impr_sum": 4257,
+            "min_required": 3,
+            "found_count": 8
+          },
+          {
+            "phrase": "легальные бк",
+            "impr_sum": 4182,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "официальные букмекерские",
+            "impr_sum": 3820,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 8539,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерские конторы в",
+            "impr_sum": 8035,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "конторы в россии",
+            "impr_sum": 7870,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "легальные букмекерские конторы",
+            "impr_sum": 6469,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерские конторы россии",
+            "impr_sum": 5167,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк в россии",
+            "impr_sum": 4192,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в россии",
+            "impr_sum": 4158,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекерские конторы",
+            "impr_sum": 3052,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные ставки на",
+            "impr_sum": 2777,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальная букмекерская контора",
+            "impr_sum": 2513,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "на спорт в",
+            "impr_sum": 2297,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора в",
+            "impr_sum": 2172,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора в россии",
+            "impr_sum": 2159,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "россии с лицензией",
+            "impr_sum": 2143,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контор в россии",
+            "impr_sum": 2109,
+            "min_required": 3,
+            "found_count": 3
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Список легальных букмекерских контор России: лицензия, ЦУПИС, официальный сайт",
+      "formula_used": "F7",
+      "passage_format": "options_list",
+      "text": "Полный список легальных букмекерских контор в России — это [TODO: нужен реальный источник] брендов с действующей лицензией ФНС; все они принимают ставки через ЦУПИС на домене в зоне .ru. Ниже каталог по единой схеме, без рекламных оценок и баллов.\n\nКаждую строку списка вы можете сверить по четырём полям:\n\n- **Номер лицензии и юрлицо** — первоисточник здесь один, реестр ФНС; в каталоге они стоят рядом с брендом, поэтому видно, что несколько сайтов могут работать под одним оператором.\n- **Подключение к ЦУПИС** — без него приём ставок и выплата выигрыша на карту невозможны.\n- **Официальный домен** — одна строка на бренд, чтобы вы не искали адрес в поиске.\n- **Приветственное предложение и промокод** — там, где оператор публикует его сам.\n\nСписок пересматриваем при каждом изменении в реестре, периодичность сверки — [TODO: нужен реальный источник].",
+      "audit": {
+        "atomic_answer": {
+          "text": "Полный список легальных букмекерских контор в России — это [TODO: нужен реальный источник] брендов с действующей лицензией ФНС; все они принимают ставки через ЦУПИС на домене в зоне",
+          "word_count": 27,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": false,
+          "hook_text": "ru"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "списки и рейтинги",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "в россии",
+            "impr_sum": 30924,
+            "min_required": 5,
+            "found_count": 11
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 28782,
+            "min_required": 5,
+            "found_count": 5
+          },
+          {
+            "phrase": "на спорт",
+            "impr_sum": 9953,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы в",
+            "impr_sum": 8627,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "ставки на",
+            "impr_sum": 8578,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "легальные букмекерские",
+            "impr_sum": 7002,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6548,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы россии",
+            "impr_sum": 5848,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в",
+            "impr_sum": 5135,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекерских контор",
+            "impr_sum": 4964,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "бк в",
+            "impr_sum": 4906,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекеры",
+            "impr_sum": 4525,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "с лицензией",
+            "impr_sum": 4257,
+            "min_required": 3,
+            "found_count": 8
+          },
+          {
+            "phrase": "легальные бк",
+            "impr_sum": 4182,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "официальные букмекерские",
+            "impr_sum": 3820,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 8539,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерские конторы в",
+            "impr_sum": 8035,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "конторы в россии",
+            "impr_sum": 7870,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "легальные букмекерские конторы",
+            "impr_sum": 6469,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерские конторы россии",
+            "impr_sum": 5167,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк в россии",
+            "impr_sum": 4192,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в россии",
+            "impr_sum": 4158,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекерские конторы",
+            "impr_sum": 3052,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные ставки на",
+            "impr_sum": 2777,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальная букмекерская контора",
+            "impr_sum": 2513,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "на спорт в",
+            "impr_sum": 2297,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора в",
+            "impr_sum": 2172,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора в россии",
+            "impr_sum": 2159,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "россии с лицензией",
+            "impr_sum": 2143,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контор в россии",
+            "impr_sum": 2109,
+            "min_required": 3,
+            "found_count": 3
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как проверить лицензию букмекера и убедиться, что сайт официальный",
+      "formula_used": "F5",
+      "passage_format": "options_list",
+      "text": "Легальные букмекерские конторы в России работают с лицензией ФНС, и проверить её вы можете сами за несколько минут: найдите компанию в реестре лицензий, сверьте домен и убедитесь, что деньги проходят через Единый ЦУПИС.\n\nПорядок проверки — от самого надёжного источника к вспомогательным:\n\n- **Реестр лицензий ФНС** [TODO: нужен реальный источник — точный адрес страницы реестра]. В поиске вводите не рекламное название бренда, а юридическое лицо оператора: ООО и фирменное наименование из подвала сайта. В карточке смотрите статус лицензии и перечень разрешённых доменов.\n- **Подвал сайта оператора.** Там указаны номер лицензии, ИНН и юрлицо. Совпали с реестром — сайт официальный; расходятся хотя бы в одном реквизите, вы на клоне.\n- **Единый ЦУПИС.** Официальный приём ставок идёт только через него: при пополнении вас перебрасывает на страницу ЦУПИС, а не на сторонний платёжный шлюз.\n- **Членство в ЕРАИ и СРО** — дополнительный признак, он подтверждает данные реестра, но не заменяет их.\n- **Мобильное приложение.** Скачивайте по ссылке с проверенного домена; в карточке магазина разработчиком должно значиться то же юрлицо.\n\nАдрес в строке браузера читайте посимвольно: подмена буквы, лишний дефис или зона вместо .ru — типичный признак фишингового клона.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Легальные букмекерские конторы в России работают с лицензией ФНС, и проверить её вы можете сами за несколько минут: найдите компанию в реестре лицензий, сверьте домен и убедитесь, что деньги проходят через Единый ЦУПИС",
+          "word_count": 33,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Порядок проверки — от самого надёжного источника к вспомогательным:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "лицензирование и легитимность",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "в россии",
+            "impr_sum": 30924,
+            "min_required": 5,
+            "found_count": 11
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 28782,
+            "min_required": 5,
+            "found_count": 5
+          },
+          {
+            "phrase": "на спорт",
+            "impr_sum": 9953,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы в",
+            "impr_sum": 8627,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "ставки на",
+            "impr_sum": 8578,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "легальные букмекерские",
+            "impr_sum": 7002,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6548,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы россии",
+            "impr_sum": 5848,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в",
+            "impr_sum": 5135,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекерских контор",
+            "impr_sum": 4964,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "бк в",
+            "impr_sum": 4906,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекеры",
+            "impr_sum": 4525,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "с лицензией",
+            "impr_sum": 4257,
+            "min_required": 3,
+            "found_count": 8
+          },
+          {
+            "phrase": "легальные бк",
+            "impr_sum": 4182,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "официальные букмекерские",
+            "impr_sum": 3820,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 8539,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерские конторы в",
+            "impr_sum": 8035,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "конторы в россии",
+            "impr_sum": 7870,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "легальные букмекерские конторы",
+            "impr_sum": 6469,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерские конторы россии",
+            "impr_sum": 5167,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк в россии",
+            "impr_sum": 4192,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в россии",
+            "impr_sum": 4158,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекерские конторы",
+            "impr_sum": 3052,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные ставки на",
+            "impr_sum": 2777,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальная букмекерская контора",
+            "impr_sum": 2513,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "на спорт в",
+            "impr_sum": 2297,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора в",
+            "impr_sum": 2172,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора в россии",
+            "impr_sum": 2159,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "россии с лицензией",
+            "impr_sum": 2143,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контор в россии",
+            "impr_sum": 2109,
+            "min_required": 3,
+            "found_count": 3
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как зарегистрироваться в легальной БК и пройти идентификацию в ЦУПИС",
+      "formula_used": "F3",
+      "passage_format": "procedure",
+      "text": "После регистрации и идентификации в ЦУПИС вы получаете именной счёт, с которого легальная БК принимает ставки и выводит выигрыш.\n\n1. **Откройте анкету на сайте БК** и введите паспортные данные ровно так, как в документе: расхождение в одной букве или цифре — частая причина отказа в открытии счёта.\n2. **Подтвердите личность** — через Госуслуги, приложение ЦУПИС или офис оператора.\n3. **Дождитесь проверки данных** [TODO: нужен реальный источник]; при отказе исправьте анкету и отправьте её повторно.\n4. **Привяжите карту на своё имя** и сделайте первое пополнение.\n\nИдентификация в ЦУПИС единая, поэтому в следующей легальной БК вы входите уже готовой учётной записью.",
+      "audit": {
+        "atomic_answer": {
+          "text": "После регистрации и идентификации в ЦУПИС вы получаете именной счёт, с которого легальная БК принимает ставки и выводит выигрыш",
+          "word_count": 19,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "1"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Как зарегистрироваться в легальной БК и пройти идентификацию в ЦУПИС",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "в россии",
+            "impr_sum": 30924,
+            "min_required": 5,
+            "found_count": 11
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 28782,
+            "min_required": 5,
+            "found_count": 5
+          },
+          {
+            "phrase": "на спорт",
+            "impr_sum": 9953,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы в",
+            "impr_sum": 8627,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "ставки на",
+            "impr_sum": 8578,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "легальные букмекерские",
+            "impr_sum": 7002,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6548,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы россии",
+            "impr_sum": 5848,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в",
+            "impr_sum": 5135,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекерских контор",
+            "impr_sum": 4964,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "бк в",
+            "impr_sum": 4906,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекеры",
+            "impr_sum": 4525,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "с лицензией",
+            "impr_sum": 4257,
+            "min_required": 3,
+            "found_count": 8
+          },
+          {
+            "phrase": "легальные бк",
+            "impr_sum": 4182,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "официальные букмекерские",
+            "impr_sum": 3820,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 8539,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерские конторы в",
+            "impr_sum": 8035,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "конторы в россии",
+            "impr_sum": 7870,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "легальные букмекерские конторы",
+            "impr_sum": 6469,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерские конторы россии",
+            "impr_sum": 5167,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк в россии",
+            "impr_sum": 4192,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в россии",
+            "impr_sum": 4158,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекерские конторы",
+            "impr_sum": 3052,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные ставки на",
+            "impr_sum": 2777,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальная букмекерская контора",
+            "impr_sum": 2513,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "на спорт в",
+            "impr_sum": 2297,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора в",
+            "impr_sum": 2172,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора в россии",
+            "impr_sum": 2159,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "россии с лицензией",
+            "impr_sum": 2143,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контор в россии",
+            "impr_sum": 2109,
+            "min_required": 3,
+            "found_count": 3
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 0.6,
+          "phrase_bonus": 0.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Чем легальные БК отличаются от офшорных букмекеров",
+      "formula_used": "F8",
+      "passage_format": "comparison_table",
+      "text": "Легальная БК и офшорный сайт различаются по четырём вещам: через кого проходят ваши деньги, кто удерживает налог, открывается ли сайт без обходных путей и есть ли куда пожаловаться на невыплату. Легальные и официальные конторы, БК с лицензией и БК с ЦУПИС — это одно и то же множество, сейчас в него входит [TODO: нужен реальный источник] операторов. У офшора выше заявленные коэффициенты, но при блокировке счёта вы остаётесь без инструмента возврата средств.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Легальная БК и офшорный сайт различаются по четырём вещам: через кого проходят ваши деньги, кто удерживает налог, открывается ли сайт без обходных путей и есть ли куда пожаловаться на невыплату",
+          "word_count": 30,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Легальные и официальные конторы, БК с лицензией и БК с ЦУПИС — это одно и то же множество, сейчас в него входит [TODO: нужен реальный источник] операторов"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Чем легальные БК отличаются от офшорных букмекеров",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "в россии",
+            "impr_sum": 30924,
+            "min_required": 5,
+            "found_count": 11
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 28782,
+            "min_required": 5,
+            "found_count": 5
+          },
+          {
+            "phrase": "на спорт",
+            "impr_sum": 9953,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы в",
+            "impr_sum": 8627,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "ставки на",
+            "impr_sum": 8578,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "легальные букмекерские",
+            "impr_sum": 7002,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6548,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы россии",
+            "impr_sum": 5848,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в",
+            "impr_sum": 5135,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекерских контор",
+            "impr_sum": 4964,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "бк в",
+            "impr_sum": 4906,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекеры",
+            "impr_sum": 4525,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "с лицензией",
+            "impr_sum": 4257,
+            "min_required": 3,
+            "found_count": 8
+          },
+          {
+            "phrase": "легальные бк",
+            "impr_sum": 4182,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "официальные букмекерские",
+            "impr_sum": 3820,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 8539,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерские конторы в",
+            "impr_sum": 8035,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "конторы в россии",
+            "impr_sum": 7870,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "легальные букмекерские конторы",
+            "impr_sum": 6469,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерские конторы россии",
+            "impr_sum": 5167,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк в россии",
+            "impr_sum": 4192,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в россии",
+            "impr_sum": 4158,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекерские конторы",
+            "impr_sum": 3052,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные ставки на",
+            "impr_sum": 2777,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальная букмекерская контора",
+            "impr_sum": 2513,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "на спорт в",
+            "impr_sum": 2297,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора в",
+            "impr_sum": 2172,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора в россии",
+            "impr_sum": 2159,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "россии с лицензией",
+            "impr_sum": 2143,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контор в россии",
+            "impr_sum": 2109,
+            "min_required": 3,
+            "found_count": 3
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 0.6,
+          "phrase_bonus": 0.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Ограничения легальных букмекеров: налог с выигрыша, лимиты и запреты для игрока",
+      "formula_used": "F5",
+      "passage_format": "options_list",
+      "text": "Легальный режим ставок в России обходится игроку в налог с выигрыша, обязательную идентификацию и набор лимитов, которых нет у офшорных площадок. Что именно вас ограничивает:\n\n- **Налог с выигрыша.** Крупные выплаты облагаются НДФЛ, и при выплате свыше [TODO: нужен реальный источник] ₽ налог удерживает сама контора; более мелкие выигрыши вы декларируете сами.\n- **Платёжные каналы.** Деньги проходят только через ЦУПИС и только на карту или счёт, оформленные на вас — вывод на карту другого человека невозможен.\n- **Возрастной ценз.** Ставку без подтверждённой личности и до 18 лет не примут ни онлайн, ни в пункте приёма.\n- **Лимиты и самоограничение.** Букмекер вправе урезать лимит ставки по конкретному счёту, а вы можете сами закрыть себе доступ к игре на срок [TODO: нужен реальный источник].",
+      "audit": {
+        "atomic_answer": {
+          "text": "Легальный режим ставок в России обходится игроку в налог с выигрыша, обязательную идентификацию и набор лимитов, которых нет у офшорных площадок",
+          "word_count": 21,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "Что именно вас ограничивает:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Ограничения легальных букмекеров: налог с выигрыша, лимиты и запреты для игрока",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "в россии",
+            "impr_sum": 30924,
+            "min_required": 5,
+            "found_count": 11
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 28782,
+            "min_required": 5,
+            "found_count": 5
+          },
+          {
+            "phrase": "на спорт",
+            "impr_sum": 9953,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы в",
+            "impr_sum": 8627,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "ставки на",
+            "impr_sum": 8578,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "легальные букмекерские",
+            "impr_sum": 7002,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6548,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы россии",
+            "impr_sum": 5848,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в",
+            "impr_sum": 5135,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекерских контор",
+            "impr_sum": 4964,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "бк в",
+            "impr_sum": 4906,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекеры",
+            "impr_sum": 4525,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "с лицензией",
+            "impr_sum": 4257,
+            "min_required": 3,
+            "found_count": 8
+          },
+          {
+            "phrase": "легальные бк",
+            "impr_sum": 4182,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "официальные букмекерские",
+            "impr_sum": 3820,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 8539,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерские конторы в",
+            "impr_sum": 8035,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "конторы в россии",
+            "impr_sum": 7870,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "легальные букмекерские конторы",
+            "impr_sum": 6469,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерские конторы россии",
+            "impr_sum": 5167,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк в россии",
+            "impr_sum": 4192,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в россии",
+            "impr_sum": 4158,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекерские конторы",
+            "impr_sum": 3052,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные ставки на",
+            "impr_sum": 2777,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальная букмекерская контора",
+            "impr_sum": 2513,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "на спорт в",
+            "impr_sum": 2297,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора в",
+            "impr_sum": 2172,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора в россии",
+            "impr_sum": 2159,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "россии с лицензией",
+            "impr_sum": 2143,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контор в россии",
+            "impr_sum": 2109,
+            "min_required": 3,
+            "found_count": 3
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 0.8,
+          "phrase_bonus": 0.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Что делать, если сайт легальной БК не открывается или платёж не проходит",
+      "formula_used": "F5",
+      "passage_format": "scenario",
+      "text": "Если легальная БК не выплачивает выигрыш или её сайт не открывается, начните с письменного обращения в поддержку и сохраните номер тикета: без этого шага ни ЦУПИС, ни СРО букмекеров не рассмотрят вашу жалобу по существу.\n\n- **Выплата задержана без объяснения** — запросите у поддержки причину проверки, затем передайте переписку в СРО, к которой относится оператор; срок рассмотрения жалобы — [TODO: нужен реальный источник].\n- **Платёж отклонён на стороне ЦУПИС** — проверьте, совпадают ли паспортные данные в анкете и в платёжном сервисе, и пишите в поддержку ЦУПИС, а не букмекера.\n- **Идентификация не проходит** — до её завершения ставки на реальные деньги недоступны, поэтому сверьте ФИО и реквизиты карты с документом.\n- **Сайт недоступен, а приложение работает** — это техническая неполадка или работы на стороне оператора, а не блокировка.\n- **Домен отличается от официального** — не вводите там данные: это не ваш букмекер, а копия его страницы.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Если легальная БК не выплачивает выигрыш или её сайт не открывается, начните с письменного обращения в поддержку и сохраните номер тикета: без этого шага ни ЦУПИС, ни СРО букмекеров не рассмотрят вашу жалобу по существу",
+          "word_count": 35,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "- **Выплата задержана без объяснения** — запросите у поддержки причину проверки, затем передайте переписку в СРО, к которой относится оператор; срок рассмотрения жалобы — [TODO: нужен реальный источник]"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Что делать, если сайт легальной БК не открывается или платёж не проходит",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "в россии",
+            "impr_sum": 30924,
+            "min_required": 5,
+            "found_count": 11
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 28782,
+            "min_required": 5,
+            "found_count": 5
+          },
+          {
+            "phrase": "на спорт",
+            "impr_sum": 9953,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы в",
+            "impr_sum": 8627,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "ставки на",
+            "impr_sum": 8578,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "легальные букмекерские",
+            "impr_sum": 7002,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6548,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы россии",
+            "impr_sum": 5848,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в",
+            "impr_sum": 5135,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекерских контор",
+            "impr_sum": 4964,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "бк в",
+            "impr_sum": 4906,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекеры",
+            "impr_sum": 4525,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "с лицензией",
+            "impr_sum": 4257,
+            "min_required": 3,
+            "found_count": 8
+          },
+          {
+            "phrase": "легальные бк",
+            "impr_sum": 4182,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "официальные букмекерские",
+            "impr_sum": 3820,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 8539,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерские конторы в",
+            "impr_sum": 8035,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "конторы в россии",
+            "impr_sum": 7870,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "легальные букмекерские конторы",
+            "impr_sum": 6469,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерские конторы россии",
+            "impr_sum": 5167,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк в россии",
+            "impr_sum": 4192,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в россии",
+            "impr_sum": 4158,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекерские конторы",
+            "impr_sum": 3052,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные ставки на",
+            "impr_sum": 2777,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальная букмекерская контора",
+            "impr_sum": 2513,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "на спорт в",
+            "impr_sum": 2297,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора в",
+            "impr_sum": 2172,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора в россии",
+            "impr_sum": 2159,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "россии с лицензией",
+            "impr_sum": 2143,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контор в россии",
+            "impr_sum": 2109,
+            "min_required": 3,
+            "found_count": 3
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 0.6,
+          "phrase_bonus": 0.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "С чего начать ставки на спорт в России после выбора легальной БК",
+      "formula_used": "F3",
+      "passage_format": "procedure",
+      "text": "Счёт открыт и верифицирован — дальше вы получаете рабочий план первой недели ставок: банк, простые типы пари, условия отыгрыша бонуса и учёт результатов.\n\n1. **Отложите отдельный банк** — сумму, которую вы готовы потерять, и ставьте с одной ставки не больше её небольшой доли.\n2. **Начните с одиночных ставок** на исход, тотал или фору — купон из одного события проще посчитать, чем экспресс.\n3. **Прочитайте условия приветственного бонуса до первой ставки** — коэффициент и срок отыгрыша [TODO: нужен реальный источник] определяют, сгорит фрибет или нет.\n4. **Ведите таблицу ставок**: событие, коэффициент, сумма, итог.\n5. **Проверьте правила расчёта спорных пари** — перенос матча и отмена события считаются по регламенту БК, а не по вашему ожиданию.\n\nСтавки доступны с 18 лет.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Счёт открыт и верифицирован — дальше вы получаете рабочий план первой недели ставок: банк, простые типы пари, условия отыгрыша бонуса и учёт результатов",
+          "word_count": 22,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "1"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "С чего начать ставки на спорт в России после выбора легальной БК",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "в россии",
+            "impr_sum": 30924,
+            "min_required": 5,
+            "found_count": 11
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 28782,
+            "min_required": 5,
+            "found_count": 5
+          },
+          {
+            "phrase": "на спорт",
+            "impr_sum": 9953,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы в",
+            "impr_sum": 8627,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "ставки на",
+            "impr_sum": 8578,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "легальные букмекерские",
+            "impr_sum": 7002,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6548,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы россии",
+            "impr_sum": 5848,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в",
+            "impr_sum": 5135,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекерских контор",
+            "impr_sum": 4964,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "бк в",
+            "impr_sum": 4906,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекеры",
+            "impr_sum": 4525,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "с лицензией",
+            "impr_sum": 4257,
+            "min_required": 3,
+            "found_count": 8
+          },
+          {
+            "phrase": "легальные бк",
+            "impr_sum": 4182,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "официальные букмекерские",
+            "impr_sum": 3820,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 8539,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерские конторы в",
+            "impr_sum": 8035,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "конторы в россии",
+            "impr_sum": 7870,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "легальные букмекерские конторы",
+            "impr_sum": 6469,
+            "min_required": 3,
+            "found_count": 5
+          },
+          {
+            "phrase": "букмекерские конторы россии",
+            "impr_sum": 5167,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк в россии",
+            "impr_sum": 4192,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "букмекеры в россии",
+            "impr_sum": 4158,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные букмекерские конторы",
+            "impr_sum": 3052,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальные ставки на",
+            "impr_sum": 2777,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "официальная букмекерская контора",
+            "impr_sum": 2513,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "на спорт в",
+            "impr_sum": 2297,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора в",
+            "impr_sum": 2172,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора в россии",
+            "impr_sum": 2159,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "россии с лицензией",
+            "impr_sum": 2143,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "контор в россии",
+            "impr_sum": 2109,
+            "min_required": 3,
+            "found_count": 3
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 0.2,
+          "phrase_bonus": 0.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        }
+      },
+      "canonical_predicate": null
+    }
+  ],
+  "faq": {
+    "questions": [
+      {
+        "question": "Сколько легальных букмекерских контор работает в России?",
+        "answer": "Легальные букмекерские конторы в России — это компании с действующей лицензией на приём ставок; сейчас их [TODO: нужен реальный источник], и точное число меняется от месяца к месяцу. Цифра плавает по двум причинам: лицензию могут отозвать или приостановить, а бренды объединяются под одним юридическим лицом и перестают считаться отдельными участниками рынка. Поэтому вы можете встретить в разных обзорах несовпадающие количества официальных букмекеров — надёжнее ориентироваться на актуальный реестр, а не на число из статьи.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Какой букмекер лучше и надёжнее в России?",
+        "answer": "Единственного лучшего букмекера в России нет: легальные букмекерские конторы работают по одинаковым правилам и рассчитываются через ЦУПИС, поэтому надёжность выплат у них сопоставима. Различия начинаются дальше — в марже, глубине линии, лимитах на ставку и скорости вывода денег. Ориентируйтесь на свой сценарий игры: частым лайв-ставкам важна маржа и скорость приёма пари, редким крупным пари — лимиты, а интересу к нишевым турнирам — ширина линии.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Где можно делать ставки на спорт в России легально — онлайн или в пункте приёма ставок?",
+        "answer": "Легально делать ставки на спорт в России вы можете двумя способами: онлайн — на сайте или в приложении букмекера с лицензией, и офлайн — в пункте приёма ставок той же конторы. Разница не в законности, а в том, как вас идентифицируют и какие суммы вы сможете провести через кассу или счёт.\n\nОнлайн-канал требует полной идентификации и работает круглосуточно. В пункте приёма ставок вас проверяют по паспорту на месте, а лимиты зависят от кассы и режима работы точки [TODO: нужен реальный источник].",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Какие букмекерские конторы легальны и разрешены в России?",
+        "answer": "Легальные букмекерские конторы в России — это компании с действующей лицензией ФНС, которые принимают ставки только через ЦУПИС и работают на официальном домене в зоне .ru; сейчас таких букмекеров [TODO: нужен реальный источник]. Все прочие сайты, включая зеркала и офшорные конторы без российской лицензии, правовой защиты вашим деньгам не дают. Конкретные бренды, их статус лицензии и адреса официальных сайтов вы найдёте в таблице выше.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      }
+    ]
+  },
+  "tables": [
+    {
+      "table_type": "market",
+      "heading": "Список легальных букмекерских контор России: лицензия, ЦУПИС, официальный сайт",
+      "row_count": 3,
+      "col_count": 5,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Бренд",
+              "is_header": true
+            },
+            {
+              "text": "Лицензия ФНС / юрлицо",
+              "is_header": true
+            },
+            {
+              "text": "ЦУПИС",
+              "is_header": true
+            },
+            {
+              "text": "Официальный домен",
+              "is_header": true
+            },
+            {
+              "text": "Промокод",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "BETBOOM",
+              "is_header": false
+            },
+            {
+              "text": "[TODO: нужен реальный источник]",
+              "is_header": false
+            },
+            {
+              "text": "Да",
+              "is_header": false
+            },
+            {
+              "text": "[TODO: нужен реальный источник]",
+              "is_header": false
+            },
+            {
+              "text": "BETBOOM",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Bettery",
+              "is_header": false
+            },
+            {
+              "text": "[TODO: нужен реальный источник]",
+              "is_header": false
+            },
+            {
+              "text": "Да",
+              "is_header": false
+            },
+            {
+              "text": "[TODO: нужен реальный источник]",
+              "is_header": false
+            },
+            {
+              "text": "BETTERY",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Чем легальные БК отличаются от офшорных букмекеров",
+      "row_count": 6,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Ось сравнения",
+              "is_header": true
+            },
+            {
+              "text": "Легальная БК (лицензия + ЦУПИС)",
+              "is_header": true
+            },
+            {
+              "text": "Офшорный букмекер",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Движение денег",
+              "is_header": false
+            },
+            {
+              "text": "Депозит и выплата через ЦУПИС, счёт привязан к вашей верифицированной личности",
+              "is_header": false
+            },
+            {
+              "text": "Платёж идёт напрямую оператору вне российского контроля",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Налог",
+              "is_header": false
+            },
+            {
+              "text": "Оператор работает в российском налоговом режиме, часть отчислений идёт на спорт",
+              "is_header": false
+            },
+            {
+              "text": "Налог не удерживается — это подаётся как выгода игрока",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Доступ к сайту",
+              "is_header": false
+            },
+            {
+              "text": "Домен открывается напрямую, без зеркал и VPN",
+              "is_header": false
+            },
+            {
+              "text": "Сайт блокируется, доступ только через зеркала и смену адресов",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Жалоба на невыплату",
+              "is_header": false
+            },
+            {
+              "text": "Претензия оператору, далее СРО и суд в российской юрисдикции",
+              "is_header": false
+            },
+            {
+              "text": "Обращаться некуда: правовой защиты у вас нет",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Реальная цена",
+              "is_header": false
+            },
+            {
+              "text": "Маржа выше, лимиты и ограничения счёта возможны",
+              "is_header": false
+            },
+            {
+              "text": "Коэффициенты выше по декларации, но риск потери баланса не компенсируется",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "antifake_markers": [],
+  "baseline_sections": [
+    {
+      "section_type": "Методология проверки",
+      "text": "Методология проверки легальных букмекерских контор России строится на первичных источниках: мы сверяем данные по каждой конторе с официальным реестром и с публичными реквизитами оператора, а не с обзорами других сайтов. Спорный пункт остаётся в материале только после подтверждения из двух независимых источников.\n\nОбновляем срез регулярно, потому что состав рынка меняется: лицензии отзывают, бренды объединяют. Дата последней сверки — [TODO: нужен реальный источник]. Если по конкретной цифре подтверждения нет, вы увидите в тексте пометку вместо неё — так честнее, чем округлённая оценка.",
+      "word_count": 79
+    },
+    {
+      "section_type": "Ответственная игра / Дисклеймер",
+      "text": "Ответственная игра — это встроенные в легальную букмекерскую контору ограничения, которые вы вправе поставить себе сами: лимит на пополнение счёта, лимит на время игры и полное самоисключение по заявлению, если ставки перестали быть развлечением и превратились в попытку отыграться.\n\nТревожные признаки видны по поведению, а не по балансу счёта. Вы занимаете деньги на ставку, поднимаете сумму после каждого проигрыша, скрываете игру от близких — это повод сделать паузу и включить ограничение. Бесплатную анонимную помощь при игровой зависимости оказывают профильные психологи и телефонные линии поддержки [TODO: нужен реальный источник]. Ставьте только те деньги, потерю которых вы спокойно переживёте.",
+      "word_count": 95
+    },
+    {
+      "section_type": "Источники",
+      "text": "Данные этого материала вы можете перепроверить сами — по первичным источникам, а не по агрегаторам:\n\n- **Реестр лицензий ФНС России** — действующий статус лицензии букмекера и юрлицо, на которое она выдана.\n- **Сайт единого ЦУПИС** — подключён ли букмекер к легальному приёму платежей.\n- **Сайт саморегулируемой организации букмекеров** — членство конторы и её актуальные реквизиты [TODO: нужен реальный источник].\n- **Официальный домен самой БК** — правила приёма ставок и условия акций в редакции на текущую дату.",
+      "word_count": 67
+    }
+  ],
+  "toc": [],
+  "strategic_places": [
+    {
+      "place": "title",
+      "query_words_present_once": true
+    },
+    {
+      "place": "H1",
+      "query_words_present_once": false
+    },
+    {
+      "place": "lead",
+      "query_words_present_once": false
+    },
+    {
+      "place": "first_h2_of_section",
+      "query_words_present_once": false
+    },
+    {
+      "place": "one_faq_answer",
+      "query_words_present_once": false
+    },
+    {
+      "place": "meta_description",
+      "query_words_present_once": false
+    }
+  ],
+  "technical_markers": {
+    "is_clean": true,
+    "matched_patterns": []
+  },
+  "page_level_antipattern": {
+    "competitor_promo_codes_mentioned": 0,
+    "competitor_brands_in_comparison_context": 0,
+    "competitor_brands_outside_comparison": 0
+  }
+}

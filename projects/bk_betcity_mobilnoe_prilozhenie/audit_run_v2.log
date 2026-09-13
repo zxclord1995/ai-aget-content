@@ -1,0 +1,41 @@
+=== Citation groups (A.3) ===
+  [OK] 'скачать бетсити' impr=600 need>=2 found=3
+  [OK] 'на андроид' impr=500 need>=2 found=2
+  [OK] 'бетсити скачать' impr=300 need>=1 found=1
+  [OK] 'бетсити на' impr=300 need>=1 found=7
+  [OK] 'скачать приложение' impr=200 need>=1 found=20
+  [OK] 'скачать betcity' impr=200 need>=1 found=1
+  [OK] 'бетсити с' impr=200 need>=1 found=6
+  [OK] 'с официального' impr=200 need>=1 found=18
+  [OK] 'официального сайта' impr=200 need>=1 found=21
+  [OK] 'бетсити на андроид' impr=300 need>=1 found=2
+  [OK] 'скачать бетсити на' impr=200 need>=1 found=1
+  [OK] 'скачать бетсити с' impr=200 need>=1 found=1
+  [OK] 'бетсити с официального' impr=200 need>=1 found=3
+  [OK] 'с официального сайта' impr=200 need>=1 found=18
+
+Unsatisfied (min_required>0): []
+
+=== Vertices (A.7) ===
+  [OK_ALT] 'скачать бетсити с официального сайта' impr_sum=200
+  [MISSING] 'бетсити скачать приложение на телефон' impr_sum=100
+  [MISSING] 'бетсити скачать приложение' impr_sum=100
+  [MISSING] 'бетсити официальный сайт скачать' impr_sum=100
+  [MISSING] 'скачать бетсити на андроид бесплатно' impr_sum=100
+  [OK_PRIMARY] 'скачать приложение бетсити' impr_sum=100
+  [OK_ALT] 'скачать бетсити на андроид' impr_sum=100
+  [MISSING] 'бетсити скачать на андроид' impr_sum=100
+  [OK_ALT] 'скачать бетсити' impr_sum=100
+  [OK_ALT] 'бетсити скачать' impr_sum=100
+  [MISSING] 'скачать бк бетсити' impr_sum=100
+  [MISSING] 'скачать бетсити бесплатно' impr_sum=100
+  [MISSING] 'betcity приложение' impr_sum=100
+  [OK_ALT] 'бетсити на андроид' impr_sum=100
+
+Missing impr%: 53.33 (blocks publication if >=5%)
+
+=== Snippet Sentence Score (норма >=0.9) ===
+Passed: 15/15
+
+[TODO: нужен реальный источник] упоминаний: 52
+Объём текста (без title/H1/meta): 30863 символов

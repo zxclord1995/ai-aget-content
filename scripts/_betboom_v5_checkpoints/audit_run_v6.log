@@ -1,0 +1,37 @@
+H1 из текста: 'Промокод БетБум: рабочие коды, фрибет и правила использования'
+Content-H2 в Block B: 9, найдено секций в тексте: 13
+Разметка текста на секции — OK, все H2/FAQ/baseline найдены.
+
+=== Генерирую lead/title/meta реальным lead_writer (в тексте субагента их не было) ===
+Lead: Промокод БетБум для старых пользователей в августе 2026 — это 2 подтверждённых кода из официального источника: SHADOWKEK и BLAST1000. Исключение — агрегаторы tiu.ru, sport.vbr.ru, bookmaker-ratings.ru и metaratings.ru: там те же коды дублируются, но условия активации вы сверяете в приложении БетБум.
+Title: Промокод БетБум: 2 кода для старых пользователей в августе 2026
+Meta: Промокод БетБум для старых пользователей в августе 2026: 2 кода из официального источника — SHADOWKEK и BLAST1000. Где их дублируют агрегаторы и как вы
+
+=== Аудит пассажа: 'Что такое промокод BetBoom и что он даёт игроку' ===
+=== Аудит пассажа: 'Актуальные промокоды BetBoom на сегодня: коды, бонусы и сроки действия' ===
+=== Аудит пассажа: 'Промокод BetBoom при регистрации: как ввести и активировать пошагово' ===
+  [audit:Промокод BetBoom при регистрации: как ввести и активировать пошагово] попытка 1/2 упала: `claude -p` завершился с кодом 1. stderr: 'Ignoring 1 permissions.allow entry from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/Users/vasilijpotanihin/AI agent content"].hasTrustDialogAccepted: true in /Users/vasilijpotanihin/.claude.json.\n'
+  [audit:Промокод BetBoom при регистрации: как ввести и активировать пошагово] попытка 2/2 упала: `claude -p` завершился с кодом 1. stderr: 'Ignoring 1 permissions.allow entry from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/Users/vasilijpotanihin/AI agent content"].hasTrustDialogAccepted: true in /Users/vasilijpotanihin/.claude.json.\n'
+Traceback (most recent call last):
+  File "/Users/vasilijpotanihin/AI agent content/scripts/audit_fresh_text_v5.py", line 356, in <module>
+    main()
+  File "/Users/vasilijpotanihin/AI agent content/scripts/audit_fresh_text_v5.py", line 222, in main
+    semantic_by_heading[row.heading] = _audit_passage_text(row.heading, text)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/scripts/audit_fresh_text_v5.py", line 172, in _audit_passage_text
+    result = _retry(
+             ^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/scripts/audit_fresh_text_v5.py", line 66, in _retry
+    raise last_exc
+  File "/Users/vasilijpotanihin/AI agent content/scripts/audit_fresh_text_v5.py", line 61, in _retry
+    return fn()
+           ^^^^
+  File "/Users/vasilijpotanihin/AI agent content/scripts/audit_fresh_text_v5.py", line 173, in <lambda>
+    lambda: passage_auditor.audit_passage(passage_text=text, rules=rules_audit),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_c/passage_auditor_agent.py", line 128, in audit_passage
+    result = headless_claude_mod.call_structured(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/headless_claude.py", line 151, in call_structured
+    raise last_exc
+agents.headless_claude.HeadlessClaudeError: `claude -p` завершился с кодом 1. stderr: 'Ignoring 1 permissions.allow entry from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/Users/vasilijpotanihin/AI agent content"].hasTrustDialogAccepted: true in /Users/vasilijpotanihin/.claude.json.\n'

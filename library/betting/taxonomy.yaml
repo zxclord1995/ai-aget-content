@@ -1,0 +1,131 @@
+# Таксономия фактов ниши betting.
+#
+# Ведётся ВРУЧНУЮ. Экстрактор получает этот файл в промпте и старается положить
+# каждый факт в существующую категорию + предикат. Неизвестные предикаты он
+# помечает is_new_predicate=true; merge складывает их в
+# library/betting/taxonomy_unmapped.yaml — оттуда ты решаешь: добавить сюда или
+# это мусор (тогда просто удалить строку из unmapped).
+#
+# Формат:
+#   categories:
+#     <CATEGORY>:
+#       description: <когда сюда класть факт>
+#       predicates:
+#         <predicate_key>: <человекочитаемое имя / что это за значение>
+#
+# predicate_key — snake_case, латиница, стабильный: он входит в Fact.id
+# ({entity}/{category}/{predicate}), менять его = потерять историю факта.
+
+categories:
+  APP_TECH:
+    description: Технические параметры самого приложения и требования к устройству.
+    predicates:
+      android_apk_size: Размер установочного файла для Android (МБ)
+      ios_app_size: Размер приложения для iOS (МБ)
+      min_android_version: Минимальная версия Android
+      min_ios_version: Минимальная версия iOS
+      app_version_current: Текущая версия приложения
+      supported_os: Поддерживаемые платформы (Android, iOS, Windows)
+      ram_requirement: Требование к оперативной памяти
+      languages: Языки интерфейса приложения
+
+  INSTALL:
+    description: Как получить и установить приложение, обход ограничений сторов.
+    predicates:
+      android_source: Откуда ставится Android-версия (офсайт APK, RuStore, Google Play)
+      ios_source: Откуда ставится iOS-версия (App Store, TestFlight, конфиг-профиль)
+      apk_install_steps: Число/суть шагов установки APK
+      unknown_sources_toggle: Нужно ли включать «установку из неизвестных источников»
+      google_play_available: Есть ли приложение в Google Play
+      rustore_available: Есть ли приложение в RuStore
+      appstore_region: В каком регионе App Store доступно приложение
+
+  APP_BONUS:
+    description: Бонусы/фрибеты, привязанные именно к установке приложения.
+    predicates:
+      install_bonus_amount: Размер бонуса за установку приложения
+      install_freebet_amount: Размер фрибета за установку при/регистрацию в приложении
+      bonus_wager_requirement: Условие отыгрыша бонуса (вейджер, коэффициент, срок)
+      promo_code_app: Промокод для активации бонуса в приложении
+      bonuses_count: Число бонусов/акций в приложении
+
+  LICENSE:
+    description: Легальность, лицензия, ЕЦУПИС/ФНС, юрлицо.
+    predicates:
+      license_authority: Кто выдал лицензию (ФНС, ЕРАИ)
+      license_number: Номер лицензии/записи в реестре
+      license_issue_date: Дата выдачи лицензии
+      legal_entity: Юридическое лицо оператора
+      cupis_type: ЕЦУПИС / первый или второй ЦУПИС
+      is_legal_rf: Легальность работы в РФ
+
+  FEATURES:
+    description: Функциональные возможности приложения.
+    predicates:
+      live_betting: Ставки в лайве
+      cashout: Продажа/выкуп ставки (cash out)
+      live_stream: Видеотрансляции матчей
+      express_boost: Бонус к экспрессу / мультиставка
+      statistics: Встроенная статистика и центр ставок
+      notifications: Пуш-уведомления о событиях
+      biometric_login: Вход по отпечатку/Face ID
+      dark_theme: Тёмная тема интерфейса
+      one_click_bet: Быстрая ставка в один клик
+      app_load_speed: Скорость загрузки приложения
+      fast_games: Быстрые игры / виртуальный спорт в приложении
+      vip_bets: VIP-пари (ставки на повышенную сумму)
+
+  IDENTITY:
+    description: Идентификация игрока для полного доступа к счёту.
+    predicates:
+      identification_methods: Способы идентификации (Госуслуги, ЦУПИС, офис, БК)
+      identification_in_app: Можно ли пройти идентификацию прямо в приложении
+
+  LIMITS:
+    description: Денежные лимиты и сроки.
+    predicates:
+      min_deposit: Минимальный депозит
+      min_bet: Минимальная ставка
+      min_withdrawal: Минимальная сумма вывода
+      withdrawal_time: Срок вывода средств
+      max_payout: Максимальный выигрыш/выплата
+
+  PAYMENTS:
+    description: Платёжные методы пополнения и вывода.
+    predicates:
+      deposit_methods: Способы пополнения
+      withdrawal_methods: Способы вывода
+      sbp_support: Поддержка СБП
+
+  SUPPORT:
+    description: Каналы и параметры службы поддержки.
+    predicates:
+      support_channels: Каналы поддержки (чат, телефон, email, соцсети)
+      support_phone: Телефон горячей линии
+      support_response_time: Заявленное время ответа поддержки
+
+  RATING:
+    description: Оценки и объём аудитории приложения.
+    predicates:
+      store_rating: Оценка приложения в сторе (звёзды)
+      downloads_count: Число загрузок/установок
+      reviews_count: Число отзывов
+
+  COMPANY:
+    description: Сведения о самой компании/бренде.
+    predicates:
+      founded_year: Год основания / запуска бренда
+      brand_owner: Владелец бренда
+      rebrand_history: История переименований бренда
+      official_website: Официальный сайт бренда
+
+  MARKETS:
+    description: Линия, роспись, охват видов спорта.
+    predicates:
+      betting_line_size: Размер линии (число турниров/событий)
+      bet_variants_per_match: Число вариантов ставок на один матч
+      sports_count: Число видов спорта в линии
+
+  OTHER:
+    description: Временный контейнер для фактов без категории. Разноси по прогонам.
+    predicates: {}
