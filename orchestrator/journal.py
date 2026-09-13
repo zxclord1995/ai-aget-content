@@ -18,6 +18,7 @@ journal для significant update, о котором говорит правил
 
 from __future__ import annotations
 
+import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -72,6 +73,50 @@ class InMemoryTransitionJournal:
 
     def history(self, page_slug: str) -> list[TransitionRecord]:
         return [r for r in self._records if r.page_slug == page_slug]
+
+
+class FileTransitionJournal:
+    """
+    Диск-бэкенд: одна JSON-строка на TransitionRecord, append-only, в один файл
+    (обычно <project_dir>/checkpoints/state_machine/transitions.jsonl). Даёт
+    реальный аудит-трейл между процессами (ретраи/human-review, растянутые на
+    несколько запусков run_pipeline.py) без Postgres — см. докстрин модуля про то,
+    что PostgresTransitionJournal не прогнан вживую в этой среде.
+    """
+
+    def __init__(self, path: Path) -> None:
+        self._path = Path(path)
+        self._next_id = self._infer_next_id()
+
+    def _infer_next_id(self) -> int:
+        if not self._path.exists():
+            return 1
+        max_id = 0
+        for line in self._path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            max_id = max(max_id, json.loads(line).get("id", 0))
+        return max_id + 1
+
+    def record(self, entry: TransitionRecord) -> TransitionRecord:
+        stored = entry.model_copy(update={"id": self._next_id})
+        self._next_id += 1
+        self._path.parent.mkdir(parents=True, exist_ok=True)
+        with self._path.open("a", encoding="utf-8") as f:
+            f.write(stored.model_dump_json() + "\n")
+        return stored
+
+    def history(self, page_slug: str) -> list[TransitionRecord]:
+        if not self._path.exists():
+            return []
+        records = []
+        for line in self._path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            record = TransitionRecord.model_validate_json(line)
+            if record.page_slug == page_slug:
+                records.append(record)
+        return records
 
 
 class PostgresTransitionJournal:

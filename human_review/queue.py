@@ -23,6 +23,7 @@ human_review/ui/ (веб-интерфейс или Slack-интеграция р
 
 from __future__ import annotations
 
+import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -81,6 +82,56 @@ class InMemoryHumanReviewQueue:
             "reviewer": reviewer, "resolved_at": datetime.now(timezone.utc),
         })
         self._items[item_id] = updated
+        return updated
+
+
+class FileHumanReviewQueue:
+    """
+    Диск-бэкенд (JSON-файл, обычно <project_dir>/checkpoints/human_review_queue.json)
+    — нужен, чтобы решение ревьюера переживало перезапуск процесса (ревьюер может
+    решить факт часы спустя после того, как run_pipeline.py уже завершился с
+    ready_blocked). Postgres-вариант ниже не прогнан вживую — см. докстрин модуля.
+
+    ВАЖНО (как и у InMemory/Postgres-версий выше): resolve() сам не пишет обратно
+    в block_e.json — вызывающий код (scripts/run_pipeline.py) обязан заново
+    собрать ConsensusCheckRow.verified=True и перезапустить gate_e_to_publish.
+    """
+
+    def __init__(self, path: Path) -> None:
+        self._path = Path(path)
+
+    def _read_all(self) -> dict[int, ReviewItem]:
+        if not self._path.exists():
+            return {}
+        raw = json.loads(self._path.read_text(encoding="utf-8"))
+        return {int(k): ReviewItem.model_validate(v) for k, v in raw.items()}
+
+    def _write_all(self, items: dict[int, ReviewItem]) -> None:
+        self._path.parent.mkdir(parents=True, exist_ok=True)
+        raw = {str(k): json.loads(v.model_dump_json()) for k, v in items.items()}
+        self._path.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def enqueue(self, item: ReviewItem) -> ReviewItem:
+        items = self._read_all()
+        next_id = (max(items.keys()) + 1) if items else 1
+        stored = item.model_copy(update={"id": next_id})
+        items[next_id] = stored
+        self._write_all(items)
+        return stored
+
+    def pending(self) -> list[ReviewItem]:
+        return [i for i in self._read_all().values() if i.status == ReviewStatus.PENDING_VERIFICATION]
+
+    def resolve(self, item_id: int, *, reviewer: str, approved: bool) -> ReviewItem:
+        items = self._read_all()
+        if item_id not in items:
+            raise KeyError(f"Нет элемента очереди с id={item_id}")
+        updated = items[item_id].model_copy(update={
+            "status": ReviewStatus.VERIFIED if approved else ReviewStatus.REJECTED,
+            "reviewer": reviewer, "resolved_at": datetime.now(timezone.utc),
+        })
+        items[item_id] = updated
+        self._write_all(items)
         return updated
 
 

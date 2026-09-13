@@ -16,6 +16,7 @@ Block*Artifact при чтении).
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from typing import Protocol
@@ -47,6 +48,55 @@ class InMemoryArtifactStore:
 
     def latest_revision(self, page_slug: str, block: PipelineBlock) -> int | None:
         revisions = [r for (p, b, r) in self._data if p == page_slug and b == block]
+        return max(revisions) if revisions else None
+
+    def load_latest(self, page_slug: str, block: PipelineBlock) -> dict | None:
+        rev = self.latest_revision(page_slug, block)
+        if rev is None:
+            return None
+        return self.load(page_slug, block, rev)
+
+
+class FileArtifactStore:
+    """
+    Диск-бэкенд: root/<block>/rev_<N>.json. Практический выбор для реальных прогонов
+    orchestrator/production_agents.py — Postgres ниже документирован, но не прогнан
+    ни разу вживую (нет доступного сервера в этой среде), а резюмируемость запуска
+    (чекпойнты между процессами) нужна уже сейчас. root обычно —
+    <project_dir>/checkpoints/state_machine/, отдельно от плоской раскладки
+    block_a.json и т.п., которую уже использует часть ad-hoc скриптов в том же
+    checkpoints/ — чтобы два механизма никогда не путали друг друга.
+    """
+
+    def __init__(self, root: Path) -> None:
+        self._root = Path(root)
+
+    def _path(self, page_slug: str, block: PipelineBlock, revision: int) -> Path:
+        safe_slug = page_slug.strip("/").replace("/", "__") or "root"
+        return self._root / safe_slug / block.value / f"rev_{revision}.json"
+
+    def save(self, page_slug: str, block: PipelineBlock, revision: int, data: dict) -> None:
+        path = self._path(page_slug, block, revision)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def load(self, page_slug: str, block: PipelineBlock, revision: int) -> dict | None:
+        path = self._path(page_slug, block, revision)
+        if not path.exists():
+            return None
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def latest_revision(self, page_slug: str, block: PipelineBlock) -> int | None:
+        safe_slug = page_slug.strip("/").replace("/", "__") or "root"
+        block_dir = self._root / safe_slug / block.value
+        if not block_dir.exists():
+            return None
+        revisions = []
+        for p in block_dir.glob("rev_*.json"):
+            try:
+                revisions.append(int(p.stem.removeprefix("rev_")))
+            except ValueError:
+                continue
         return max(revisions) if revisions else None
 
     def load_latest(self, page_slug: str, block: PipelineBlock) -> dict | None:

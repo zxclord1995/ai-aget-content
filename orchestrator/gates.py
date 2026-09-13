@@ -368,3 +368,54 @@ GATES_BY_FROM_BLOCK: dict[PipelineBlock, GateFn] = {
     PipelineBlock.D: gate_d_to_e,
     PipelineBlock.E: gate_e_to_publish,
 }
+
+
+# ---------------------------------------------------------------------------
+# [TODO]-маркер сканер (не гейт: ничего не блокирует сам по себе, только находит).
+#
+# Условность "не придумывай факт — вставь [TODO: нужен реальный источник]" (см.
+# NOTE_HONESTY в scripts/run_end_to_end_legalbet_bookmakers_hub.py и аналогичных
+# скриптах) до сих пор проверялась только человеком через grep после генерации —
+# ни один гейт не читал текст на предмет этого маркера. scan_for_todo_markers()
+# даёт scripts/run_pipeline.py то же самое программно, до публикации, а не после.
+# Чистая функция без побочных эффектов — решение, что делать с находками
+# (спросить оператора, отказаться публиковать), принимает вызывающий код.
+# ---------------------------------------------------------------------------
+
+
+class TodoMarkerHit(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    location: str = Field(..., description="Где найден маркер, напр. 'lead', 'passage:Заголовок H2', 'faq:Вопрос'")
+    context: str = Field(..., description="Фрагмент текста вокруг маркера, для показа оператору")
+
+
+_TODO_MARKER = "[TODO"
+_CONTEXT_RADIUS = 80
+
+
+def _find_todo_hits(location: str, text: str) -> list["TodoMarkerHit"]:
+    hits: list[TodoMarkerHit] = []
+    start = 0
+    while True:
+        idx = text.find(_TODO_MARKER, start)
+        if idx == -1:
+            break
+        lo = max(0, idx - _CONTEXT_RADIUS)
+        hi = min(len(text), idx + _CONTEXT_RADIUS)
+        hits.append(TodoMarkerHit(location=location, context=text[lo:hi]))
+        start = idx + len(_TODO_MARKER)
+    return hits
+
+
+def scan_for_todo_markers(block_c: "C.BlockCArtifact") -> list["TodoMarkerHit"]:
+    """Ищет буквальный маркер '[TODO' во всех свободнотекстовых полях block_c.json."""
+    hits: list[TodoMarkerHit] = []
+    hits += _find_todo_hits("lead", block_c.lead.text)
+    for p in block_c.passages:
+        hits += _find_todo_hits(f"passage:{p.h2_ref}", p.text)
+    for q in block_c.faq.questions:
+        hits += _find_todo_hits(f"faq:{q.question}", q.answer)
+    for section in block_c.baseline_sections:
+        hits += _find_todo_hits(f"baseline:{section.section_type}", section.text)
+    return hits
