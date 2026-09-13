@@ -6,6 +6,7 @@ __pycache__/
 # Editors / OS
 .DS_Store
 .ipynb_checkpoints/
+~$*.docx
 
 # Secrets — never commit real values, see .env.example
 .env
