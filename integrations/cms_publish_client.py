@@ -36,6 +36,15 @@ class CmsPageContent(BaseModel):
     author_name: str | None = None
     schema_org_date_published: date | None = None
     schema_org_date_modified: date | None = None
+    schema_org_json_ld: dict | None = Field(
+        None,
+        description=(
+            "1.7 (SPEC-перестройка legalbet-text, Layer 8) — полный @graph-объект из "
+            "integrations/schema_org_export.build_json_ld() (Article/FAQPage/ItemList), "
+            "не только даты. Публикатор сериализует его в "
+            "<script type=\"application/ld+json\"> при рендере страницы."
+        ),
+    )
 
 
 class CmsPublishResult(BaseModel):

@@ -42,7 +42,7 @@ if str(_ROOT) not in sys.path:
 from schemas import block_a as A
 from schemas import block_c as C
 from schemas import block_e as E
-from schemas.common import GateStatus, PipelineBlock
+from schemas.common import GateStatus, PageType, PipelineBlock
 
 from agents import preflight as preflight_mod
 from orchestrator import gates as gates_mod
@@ -212,6 +212,8 @@ def _drain_human_review(
     reviewer: str,
     prompt: "OperatorPrompt",
     project_dir: Path,
+    page_type: "PageType" = PageType.NICHE,
+    site_domain: str | None = None,
 ) -> int:
     pending = queue.pending()
     if not pending:
@@ -246,6 +248,7 @@ def _drain_human_review(
     return _publish(
         block_c=block_c, block_e=updated_block_e, page_slug=page_slug, revision=revision,
         gate_result=new_gate_result, review_queue=queue, project_dir=project_dir,
+        page_type=page_type, site_domain=site_domain,
     )
 
 
@@ -272,17 +275,30 @@ def _publish(
     gate_result: "gates_mod.GateResult",
     review_queue: FileHumanReviewQueue,
     project_dir: Path,
+    page_type: "PageType" = PageType.NICHE,
+    site_domain: str | None = None,
 ) -> int:
     cms_client = InMemoryCmsPublishClient()
     pub_journal = InMemoryPublicationJournal()
     _, outcome = run_publication(
         page_slug=page_slug, revision=revision, block_c=block_c, block_e=block_e,
         gate_result=gate_result, cms_client=cms_client, publication_journal=pub_journal,
-        human_review_queue=review_queue,
+        human_review_queue=review_queue, page_type=page_type, site_domain=site_domain,
     )
     if outcome == PublicationOutcome.PUBLISHED:
         docx_path = project_dir / "final" / _docx_filename(block_c.h1)
         save_block_c_docx(block_c, docx_path)
+        # 1.7: schema_org_json_ld посчитан внутри run_publication(), но
+        # InMemoryCmsPublishClient — стаб (см. CLAUDE.md, "публикация в CMS не
+        # подключена") — без файла рядом с docx содержимое @graph было бы
+        # невидимо оператору до реального подключения CMS.
+        published = cms_client.pages.get(page_slug)
+        if published is not None and published.schema_org_json_ld is not None:
+            jsonld_path = docx_path.with_suffix(".jsonld.json")
+            jsonld_path.write_text(
+                json.dumps(published.schema_org_json_ld, ensure_ascii=False, indent=2), encoding="utf-8",
+            )
+            print(f"Schema.org JSON-LD: {jsonld_path}")
         print(f"Опубликовано (in-memory CMS stub — реальная CMS ещё не подключена, см. CLAUDE.md).")
         print(f"Экспорт для копирайтера/ревью: {docx_path}")
         return 0
@@ -384,11 +400,13 @@ def main() -> int:
         return _drain_human_review(
             queue=review_queue, block_c=block_c, block_e=block_e, page_slug=args.page_slug,
             revision=e_rev, reviewer=args.reviewer, prompt=prompt, project_dir=project_dir,
+            page_type=niche_config.niche.page_type, site_domain=args.own_domain,
         )
 
     return _publish(
         block_c=block_c, block_e=block_e, page_slug=args.page_slug, revision=e_rev,
         gate_result=gate_result, review_queue=review_queue, project_dir=project_dir,
+        page_type=niche_config.niche.page_type, site_domain=args.own_domain,
     )
 
 

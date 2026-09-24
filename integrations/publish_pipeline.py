@@ -24,6 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import schema_org_export as schema_org_export_mod
 import significant_update as significant_update_mod
 from cms_publish_client import CmsPageContent, CmsPublishClient
 from publication_journal import PublicationJournal, PublicationRecord
@@ -32,7 +33,7 @@ from human_review.queue import HumanReviewQueue, ReviewItem
 
 from schemas import block_c as C
 from schemas import block_e as E
-from schemas.common import GateStatus
+from schemas.common import GateStatus, PageType
 
 from orchestrator.gates import GateResult
 
@@ -174,6 +175,8 @@ def run_publication(
     publication_journal: "PublicationJournal",
     human_review_queue: "HumanReviewQueue",
     previous_block_c: "C.BlockCArtifact | None" = None,
+    page_type: "PageType" = PageType.NICHE,
+    site_domain: str | None = None,
 ) -> tuple["E.BlockEArtifact", PublicationOutcome]:
     if gate_result.status == GateStatus.PASSED:
         significance = (
@@ -182,11 +185,23 @@ def run_publication(
             else significant_update_mod.SignificanceResult(is_significant=True, reasons=["Первая публикация"])
         )
 
+        # 1.7 (SPEC-перестройка legalbet-text, Layer 8): JSON-LD раньше существовал
+        # только как модуль с собственным тестом, никогда не вызывался из реального
+        # пути публикации — CmsPageContent.schema_org_date_published/_modified уже
+        # были, а сам @graph никто не собирал. page_type по умолчанию NICHE (не
+        # ломает старые вызовы/тесты без явного page_type — ItemList просто не
+        # добавляется, Article+FAQPage строятся всегда независимо от page_type).
+        json_ld = schema_org_export_mod.build_json_ld(
+            block_c=block_c, freshness=block_e.freshness, page_type=page_type,
+            page_slug=page_slug, site_domain=site_domain,
+        )
+
         content = CmsPageContent(
             page_slug=page_slug, title=block_c.title, meta_description=block_c.meta_description,
             h1=block_c.h1, html_body=_assemble_html_body(block_c),
             schema_org_date_published=block_e.freshness.content_date.value,
             schema_org_date_modified=block_e.freshness.content_date.value,
+            schema_org_json_ld=json_ld,
         )
         publish_result = cms_client.publish(content)
 

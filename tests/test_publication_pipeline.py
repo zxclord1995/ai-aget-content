@@ -30,7 +30,7 @@ from human_review.queue import InMemoryHumanReviewQueue, ReviewStatus  # noqa: E
 from schemas import block_c as C  # noqa: E402
 from schemas import block_e as E  # noqa: E402
 from orchestrator.gates import GateResult  # noqa: E402
-from schemas.common import GateStatus  # noqa: E402
+from schemas.common import GateStatus, PageType  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -366,6 +366,32 @@ def test_run_publication_publishes_on_passed_gate():
     assert len(publication_journal.history("/bk/betboom/promokod/")) == 1
     assert publication_journal.history("/bk/betboom/promokod/")[0].is_significant_update is True  # первая публикация
     assert review_queue.pending() == []
+
+
+def test_run_publication_builds_schema_org_json_ld_on_publish():
+    """
+    1.7 (SPEC-перестройка legalbet-text, Layer 8): schema_org_export.build_json_ld
+    существовал только как отдельно тестируемый модуль, ни разу не вызывался из
+    реального пути публикации — CmsPageContent долетал без @graph вообще.
+    """
+    block_c = _make_block_c(title="Промокод бетбум 2026", passages_text={"H2-1": "Текст пассажа."})
+    block_e = _make_block_e()
+    gate_result = GateResult(gate_name="E->publish", status=GateStatus.PASSED, reason="ok")
+    cms_client = InMemoryCmsPublishClient()
+
+    run_publication(
+        page_slug="/bk/betboom/promokod/", revision=1, block_c=block_c, block_e=block_e, gate_result=gate_result,
+        cms_client=cms_client, publication_journal=InMemoryPublicationJournal(),
+        human_review_queue=InMemoryHumanReviewQueue(),
+        page_type=PageType.HUB, site_domain="legalbet.ru",
+    )
+
+    json_ld = cms_client.pages["/bk/betboom/promokod/"].schema_org_json_ld
+    assert json_ld is not None
+    assert json_ld["@context"] == "https://schema.org"
+    types = {node["@type"] for node in json_ld["@graph"]}
+    assert "Article" in types
+    assert "FAQPage" in types
 
 
 def test_run_publication_queues_review_on_human_review_gate():
