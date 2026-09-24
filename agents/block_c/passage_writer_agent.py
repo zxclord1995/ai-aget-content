@@ -157,6 +157,7 @@ def build_passage_user_content(
     len_band: "tuple[int, int] | None" = None,
     do_not_say: list[str] | None = None,
     citation_phrases: list[str] | None = None,
+    triplet_hints: list[str] | None = None,
 ) -> str:
     fmt = (passage_format or "narrative").lower()
     fmt_line = _FORMAT_INSTRUCTION.get(fmt, _FORMAT_INSTRUCTION["narrative"])
@@ -201,6 +202,24 @@ def build_passage_user_content(
         attrs_block = (
             "Проверенные атрибуты (класс — значение — источник). Числа бери ТОЛЬКО "
             "отсюда и из фактов ниже:\n" + "\n".join(f"- {a}" for a in attribute_lines) + "\n\n"
+        )
+
+    # triplet_hints (2026-09-24, по прямому запросу оператора — легалбетовский протокол
+    # планирует триплеты ДО текста, в нашем пайплайне Block D раньше только извлекал их
+    # ПОСЛЕ письма из готовой прозы, писатель про них не знал вообще). Кандидаты берутся
+    # кодом из уже собранной в Block A предикатной карты (a9_predicate_map) —
+    # agents/block_c/pipeline.py::_planned_triplet_hints_from_block_a. Это подсказки, не
+    # обязательный список: писатель сам решает, какие из связей реально относятся к его
+    # H2, вплетать насильно все подряд не нужно (и вредно — см. предупреждение ниже).
+    triplet_hints_block = ""
+    if triplet_hints:
+        triplet_hints_block = (
+            "Частые связи и объекты у конкурентов по вершинам темы страницы (материал "
+            "для структуры SVO-предложений — сущность подлежащим, конкретный предикат "
+            "рядом, не готовые факты: конкретное число/значение бери ТОЛЬКО из "
+            "Проверенных фактов и атрибутов выше; не все вершины относятся к ЭТОМУ "
+            "заголовку — используй только то, что реально в тему):\n"
+            + "\n".join(f"- {t}" for t in triplet_hints) + "\n\n"
         )
 
     reader_block = ""
@@ -266,6 +285,7 @@ def build_passage_user_content(
         f"{questions_block}"
         f"{competitors_block}"
         f"{attrs_block}"
+        f"{triplet_hints_block}"
         f"{_sibling_block(sibling_briefs)}"
         f"{dns_block}"
         f"{reader_block}"
@@ -457,6 +477,7 @@ class PassageWriterClient(Protocol):
         len_band: "tuple[int, int] | None" = None,
         do_not_say: list[str] | None = None,
         citation_phrases: list[str] | None = None,
+        triplet_hints: list[str] | None = None,
     ) -> PassageDraft: ...
 
     def revise_passage(
@@ -524,6 +545,7 @@ class AnthropicPassageWriterClient:
         len_band: "tuple[int, int] | None" = None,
         do_not_say: list[str] | None = None,
         citation_phrases: list[str] | None = None,
+        triplet_hints: list[str] | None = None,
     ) -> PassageDraft:
         user_content = build_passage_user_content(
             heading=heading, formula=formula, gsc_axis_name=gsc_axis_name,
@@ -534,6 +556,7 @@ class AnthropicPassageWriterClient:
             attribute_lines=attribute_lines, must_answer_questions=must_answer_questions,
             reader_position=reader_position, already_covered_headings=already_covered_headings,
             len_band=len_band, do_not_say=do_not_say, citation_phrases=citation_phrases,
+            triplet_hints=triplet_hints,
         )
         response = self._client.messages.parse(
             model=self._model,
@@ -650,6 +673,7 @@ class HeadlessPassageWriterClient:
         len_band: "tuple[int, int] | None" = None,
         do_not_say: list[str] | None = None,
         citation_phrases: list[str] | None = None,
+        triplet_hints: list[str] | None = None,
     ) -> PassageDraft:
         user_content = build_passage_user_content(
             heading=heading, formula=formula, gsc_axis_name=gsc_axis_name,
@@ -660,6 +684,7 @@ class HeadlessPassageWriterClient:
             attribute_lines=attribute_lines, must_answer_questions=must_answer_questions,
             reader_position=reader_position, already_covered_headings=already_covered_headings,
             len_band=len_band, do_not_say=do_not_say, citation_phrases=citation_phrases,
+            triplet_hints=triplet_hints,
         )
         result = headless_claude_mod.call_structured(
             system_prompt=rules, user_content=user_content, output_model=PassageDraft,
@@ -769,6 +794,7 @@ class OpenRouterPassageWriterClient:
         len_band: "tuple[int, int] | None" = None,
         do_not_say: list[str] | None = None,
         citation_phrases: list[str] | None = None,
+        triplet_hints: list[str] | None = None,
     ) -> PassageDraft:
         user_content = build_passage_user_content(
             heading=heading, formula=formula, gsc_axis_name=gsc_axis_name,
@@ -779,6 +805,7 @@ class OpenRouterPassageWriterClient:
             attribute_lines=attribute_lines, must_answer_questions=must_answer_questions,
             reader_position=reader_position, already_covered_headings=already_covered_headings,
             len_band=len_band, do_not_say=do_not_say, citation_phrases=citation_phrases,
+            triplet_hints=triplet_hints,
         )
         result = openrouter_client_mod.call_structured(
             system_prompt=rules, user_content=user_content, output_model=PassageDraft,

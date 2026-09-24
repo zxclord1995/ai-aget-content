@@ -1025,5 +1025,78 @@ def test_retry_scope_reuses_untouched_passages_and_revises_only_scoped_one():
     C.BlockCArtifact.model_validate(revised_artifact.model_dump(mode="json"))
 
 
+def test_planned_triplet_hints_from_block_a_does_not_fake_pair_predicate_and_object():
+    """
+    1.9: _planned_triplet_hints_from_block_a должна отдавать предикаты и объекты
+    РАЗДЕЛЬНО (частотные списки из predicate_extractor.py не выровнены попарно,
+    zip() по индексу выдал бы случайное совпадение за факт) — регрессионный тест
+    на конкретную формулировку, не только на непустой результат.
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a9_predicate_map = A.FlexibleSection(available=True, data={"entries": [
+        {
+            "vertex": "промокод бетбум",
+            "top_predicates": [{"predicate": "начисляет", "count": 9}, {"predicate": "активирует", "count": 4}],
+            "top_objects": ["фрибет", "бонус"],
+        },
+        {"vertex": "вершина без данных", "top_predicates": [], "top_objects": []},
+    ]})
+
+    hints = block_c_pipeline._planned_triplet_hints_from_block_a(block_a)
+
+    assert len(hints) == 1  # пустая вершина отфильтрована
+    assert hints[0].startswith("промокод бетбум — ")
+    assert "начисляет" in hints[0] and "активирует" in hints[0]
+    assert "фрибет" in hints[0] and "бонус" in hints[0]
+    # никакого "начисляет — фрибет"-стиля зип-пары — предикаты и объекты в разных сегментах строки
+    assert "начисляет — фрибет" not in hints[0]
+
+
+def test_planned_triplet_hints_from_block_a_empty_when_section_unavailable():
+    block_a = _make_synthetic_block_a()  # a9_predicate_map не задана -> available=False по умолчанию
+    assert block_c_pipeline._planned_triplet_hints_from_block_a(block_a) == []
+
+
+def test_passage_writer_receives_triplet_hints_from_predicate_map():
+    """
+    1.9: писатель получает триплет-кандидаты ДО генерации, не только Block D
+    извлекает их ПОСЛЕ — a9_predicate_map доезжает до write_passage(triplet_hints=...).
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a9_predicate_map = A.FlexibleSection(available=True, data={"entries": [
+        {
+            "vertex": "промокод бетбум",
+            "top_predicates": [{"predicate": "начисляет", "count": 9}],
+            "top_objects": ["фрибет"],
+        },
+    ]})
+    block_b = _make_synthetic_block_b()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )
+
+    kw = passage_client.kwargs_by_heading["Что такое промокод бетбум"]
+    assert kw["triplet_hints"] and "промокод бетбум" in kw["triplet_hints"][0]
+    assert "начисляет" in kw["triplet_hints"][0]
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))

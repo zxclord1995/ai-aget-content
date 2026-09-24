@@ -245,6 +245,57 @@ def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 20) -> lis
     ]
 
 
+def _planned_triplet_hints_from_block_a(block_a: "A.BlockAArtifact", limit: int = 20) -> list[str]:
+    """
+    Триплет-кандидаты для писателя пассажа, ДО того, как он написал хоть слово —
+    не путать с agents/block_d/triplet_generator_agent.py, который извлекает
+    триплеты ПОСЛЕ (из уже готового текста, provenance_text_span — буквальная
+    цитата пассажа). До 2026-09-24 Block C вообще не видел a9_predicate_map —
+    писатель формулировал текст вслепую, а Block D потом набирал триплеты из
+    того, что случайно получилось. Легалбетовский протокол делает наоборот: поле
+    {triplets} в ТЗ заполняется ДО текста (Шаг 6) и передаётся писателю как
+    материал (Шаг 7).
+
+    Правило прикладного применения: это подсказки, не обязательный список для
+    исполнения — a9_predicate_map общий на всю страницу (топ-7 вершин), не
+    разбит по H2 (та же страничная, не построчная, гранулярность, что уже у
+    vertex_hints/key_facts в этом файле), поэтому писатель сам фильтрует, что
+    относится к его заголовку. Block D после этого продолжает работать как
+    раньше, тем же дешёвым извлекающим вызовом — этот список только повышает
+    шанс, что там реально будет что извлекать (меньше unverified_triplets на
+    гейте D->E, см. orchestrator/gates.py::gate_d_to_e).
+
+    Важно: top_predicates/top_objects — НЕЗАВИСИМО ранжированные частотные списки
+    из текста конкурентов (predicate_extractor.py), не готовые проверенные пары.
+    Зипать их поэлементно значило бы выдавать за факт случайное совпадение
+    индексов — вместо этого предикаты и объекты перечисляются раздельно, как
+    материал для построения SVO-конструкции (сущность подлежащим — правило 2.2,
+    02-mozg Блок A), а не как «сущность — связь — объект»-триплет, которому
+    писатель может поверить как факту. Конкретное число/значение по-прежнему
+    берётся ТОЛЬКО из key_facts/attribute_lines — эта функция даёт только
+    структуру предложения, не содержание.
+    """
+    if not block_a.a9_predicate_map.available or not isinstance(block_a.a9_predicate_map.data, dict):
+        return []
+    entries = block_a.a9_predicate_map.data.get("entries") or []
+    hints: list[str] = []
+    for entry in entries:
+        if not isinstance(entry, dict) or not entry.get("vertex"):
+            continue
+        vertex = entry["vertex"]
+        predicates = [p.get("predicate") for p in (entry.get("top_predicates") or []) if isinstance(p, dict) and p.get("predicate")]
+        objects = [o for o in (entry.get("top_objects") or []) if isinstance(o, str)]
+        if not predicates and not objects:
+            continue
+        parts = []
+        if predicates:
+            parts.append(f"частые связи у конкурентов: {', '.join(predicates[:3])}")
+        if objects:
+            parts.append(f"частые объекты: {', '.join(objects[:3])}")
+        hints.append(f"{vertex} — " + "; ".join(parts))
+    return hints[:limit]
+
+
 def _attribute_rows_from_block_a(block_a: "A.BlockAArtifact") -> list[dict]:
     """A.12 Attribute Map (правило 3.12), если собрана — структурированные атрибуты
     для писателя пассажа вместо плоских key_facts (тот же аксессор, что в
@@ -430,6 +481,7 @@ def build_block_c_artifact(
         if f not in key_facts:
             key_facts.append(f)
     vertex_hints = _vertex_hints_from_block_a(block_a)
+    triplet_hints = _planned_triplet_hints_from_block_a(block_a)
     attribute_rows = _attribute_rows_from_block_a(block_a)  # A.12 (3.12), пусто если не собрана
     competitor_bodies_for_facts = _competitor_body_texts_from_block_a(block_a)
 
@@ -712,6 +764,7 @@ def build_block_c_artifact(
                 len_band=ctx.len_band,
                 do_not_say=ctx.do_not_say,
                 citation_phrases=citation_phrases_by_heading.get(row.heading),
+                triplet_hints=triplet_hints,
             )
             audit_targets.append((f"content::{row.heading}", draft.text))
             passage_drafts.append((row, draft.text))
