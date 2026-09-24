@@ -651,6 +651,13 @@ class BlockEArtifact(BaseModel):
     # не попадал типизированно и не блокировал публикацию. Пусто = страница
     # непротиворечива. Заполняется в aggregator.py, блокирует в gate_e_to_publish.
     internal_consistency: list[str] = Field(default_factory=list)
+    # "site-wide fact confidence" (SPEC-перестройка legalbet-text, fact_library/
+    # consistency.py) — та же идея, что internal_consistency, но сверка идёт не
+    # внутри одной страницы, а с каноном fact_library/<vertical>/. WARNING в
+    # gate_e_to_publish, не блокер: буквальный поиск predicate_label по подстроке
+    # не проверен на реальных прогонах этого пайплайна (та же осторожность,
+    # что уже применена к Ф28/AS8/анти-AI словарям).
+    library_consistency: list[str] = Field(default_factory=list)
     final_checklist: list[ChecklistItem] = Field(default_factory=list)
 
     human_gate: HumanGate = Field(default_factory=HumanGate)

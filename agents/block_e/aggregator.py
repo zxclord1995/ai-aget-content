@@ -41,6 +41,7 @@ import vertex_audit as vertex_audit_mod
 from agents.block_c import counters as block_c_counters_mod
 from agents.block_c import redundancy as passage_redundancy_mod
 from agents.block_d import hallucination_audit as hallucination_audit_mod
+from fact_library import consistency as fl_consistency_mod
 
 from schemas import block_a as A
 from schemas import block_b as B
@@ -628,6 +629,10 @@ def build_block_e_artifact(
                 )
             )
 
+    library_mismatches = fl_consistency_mod.check_page_against_library(
+        vertical=block_a.niche_config.niche.vertical, entity=main_entity, page_text=full_text,
+    )
+
     return E.BlockEArtifact(
         meta=E.ArtifactMeta(
             page_slug=page_slug, block=PipelineBlock.E, revision=revision,
@@ -645,5 +650,9 @@ def build_block_e_artifact(
         structural_baseline_checklist=structural_baseline_checklist,
         attribute_coverage=attribute_coverage,
         internal_consistency=hallucination_audit_mod.find_inconsistent_counts(full_text),
+        library_consistency=[
+            f"{m.fact_id} ({m.predicate_label}): канон {m.canonical_value!r}, в тексте {m.found_values} — {m.context!r}"
+            for m in library_mismatches
+        ],
         final_checklist=final_checklist,
     )

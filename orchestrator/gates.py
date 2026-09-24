@@ -496,6 +496,13 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
             warnings=warnings,
         )
 
+    # site-wide fact confidence (SPEC-перестройка legalbet-text, 1.8): та же
+    # идея, что Ф27 выше, но сверка с каноном fact_library/<vertical>/, не
+    # внутристранично. WARNING, не блокер — буквальный поиск predicate_label
+    # ещё не проверен на реальных прогонах (та же осторожность, что у Ф28/AS8).
+    if block_e.library_consistency:
+        warnings.append(f"site-wide fact confidence: расхождение с fact_library: {block_e.library_consistency}")
+
     # Правило 9.6b + ТЗ раздел 7: факт высокого риска без верификации -> НЕ retry,
     # а точечный Human Gate. Страница получает статус ready_blocked, не откатывается
     # на предыдущий блок автоматически.
