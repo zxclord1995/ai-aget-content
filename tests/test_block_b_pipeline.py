@@ -676,6 +676,75 @@ def test_gap_differentiators_are_filtered_capped_and_marked():
     assert not any("Дифференциатор 4" in c for c in differentiators)
 
 
+def test_subintent_coverage_computed_from_semantic_gap_inventory():
+    """Ф3 SIC (2.2, план внедрения legalbet-skill): subintent_inventory из того
+    же вызова semantic_gap_client.analyze() сверяется кодом с финальным
+    Skeleton+FAQ, не остаётся отброшенным вместе с остальным result."""
+    block_a = _minimal_block_a(page_type=A.PageType.NICHE, product_pivot=A.ProductPivot.NONE)
+    block_a = block_a.model_copy(update={
+        "a6_csm": A.FlexibleSection(
+            available=True, source="test", schema_hint="BlockA6Csm",
+            data={"competitors": [{
+                "competitor_name": "Конкурент 1", "main_url": "https://c1.example/",
+                "semantic_count": 1, "structural_count": 0,
+                "headings": [{"heading_text": "Промокоды", "level": 1, "heading_class": "SEMANTIC", "mapped_axis": None}],
+                "body_text": "Текст страницы конкурента про промокоды.",
+            }]},
+        ),
+    })
+
+    skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[
+        SBA.SkeletonContentRow(heading="Как активировать промокод", fanout_axis_type="procedural", formula="F1"),
+    ]))
+    gap_result = SGA.SemanticGapAnalysisResult(
+        rationale="test",
+        structure=[SGA.StructureItem(level=2, title="x", is_gap=False)],
+        subintent_inventory=[
+            SGA.SubintentRow(
+                subintent_id="как-активировать", phrasing="Как активировать промокод",
+                is_core=True, target_magnitude="action",
+            ),
+            SGA.SubintentRow(
+                subintent_id="нужен-ли-депозит", phrasing="Нужен ли депозит для промокода",
+                is_core=True, target_magnitude="fact",
+            ),
+            SGA.SubintentRow(
+                subintent_id="секретный-код", phrasing="Есть ли секретный промокод",
+                is_core=False, target_magnitude="intent",
+            ),
+        ],
+    )
+    gap_stub = SGA.StubSemanticGapClient(result=gap_result)
+    outline_stub = OBA.StubOutlineBuilderClient()
+
+    artifact = block_b_pipeline.build_block_b_artifact(
+        page_slug="/x/", block_a=block_a, skeleton_builder=skeleton_stub,
+        outline_builder=outline_stub, semantic_gap_client=gap_stub,
+    )
+
+    sic = artifact.subintent_coverage
+    assert sic is not None
+    assert sic.core_total == 2
+    assert sic.core_closed == 1  # "как активировать" закрыт Skeleton'ом, депозит — нет
+    assert sic.uncovered_core_phrasings == ["Нужен ли депозит для промокода"]
+    assert sic.peripheral_total == 1
+    assert sic.peripheral_closed == 0
+    assert not sic.is_ok  # ядро 50% < 100%
+
+
+def test_subintent_coverage_none_when_no_semantic_gap_client():
+    block_a = _minimal_block_a(page_type=A.PageType.NICHE, product_pivot=A.ProductPivot.NONE)
+    skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[
+        SBA.SkeletonContentRow(heading="x", fanout_axis_type="definitional", formula="F1"),
+    ]))
+    outline_stub = OBA.StubOutlineBuilderClient()
+
+    artifact = block_b_pipeline.build_block_b_artifact(
+        page_slug="/x/", block_a=block_a, skeleton_builder=skeleton_stub, outline_builder=outline_stub,
+    )
+    assert artifact.subintent_coverage is None
+
+
 def test_gap_differentiators_skipped_when_no_semantic_gap_client():
     """semantic_gap_client=None (дефолт) — старое поведение, шаг просто не выполняется."""
     block_a = _minimal_block_a(page_type=A.PageType.NICHE, product_pivot=A.ProductPivot.NONE)

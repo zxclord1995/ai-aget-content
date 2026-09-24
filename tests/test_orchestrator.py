@@ -89,6 +89,22 @@ def test_gate_a_to_b_passes_when_gsc_unavailable():
     assert result.warnings
 
 
+def test_gate_b_to_c_warns_not_blocks_on_low_sic_coverage():
+    """Ф3 SIC (2.2, план внедрения legalbet-skill): непроверенный на когорте
+    heuristic-гейт — warning, не блокер (см. Ф28/AS8 в Фазе 1)."""
+    block_a = S.stub_agent_a("/x/", make_niche_config())
+    block_b = S.stub_agent_b("/x/", block_a)
+    block_b = block_b.model_copy(update={
+        "subintent_coverage": B.SubintentCoverage(
+            core_total=2, core_closed=1, peripheral_total=1, peripheral_closed=0,
+            uncovered_core_phrasings=["нужен ли депозит"],
+        ),
+    })
+    result = G.gate_b_to_c(block_b)
+    assert result.status == GateStatus.PASSED
+    assert any("SIC" in w for w in result.warnings)
+
+
 def test_gate_d_to_e_fails_on_implicit_entity():
     artifact = D.BlockDArtifact(
         meta=D.ArtifactMeta(page_slug="/x/", block=PipelineBlock.D),

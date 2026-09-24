@@ -63,6 +63,26 @@ class StructureItem(BaseModel):
     )
 
 
+class SubintentRow(BaseModel):
+    """
+    П3 SPEC-перестройка legalbet-text (2.2 плана внедрения legalbet-skill):
+    карта подинтентов как первичный артефакт — ДО структуры, не после. Этот
+    агент уже реверс-инжинирит интент/сущности/таксономию перед тем, как
+    предложить structure выше — subintent_inventory формулирует то же самое
+    суждение как отдельный список, годный для кодовой сверки покрытия (SIC),
+    а не только как обоснование конкретных H1-H6 заголовков.
+    """
+
+    model_config = {"extra": "forbid"}
+
+    subintent_id: str = Field(..., description="Короткий стабильный id, напр. 'nужен-ли-код'")
+    phrasing: str = Field(..., description="Формулировка на языке пользователя")
+    is_core: bool = Field(..., description="Ядро кластера (обязательно закрыть) vs периферия")
+    target_magnitude: str = Field(
+        ..., description="Один из: fact | freshness | action | intent | tech_link (П2 SPEC, та же таксономия)"
+    )
+
+
 class SemanticGapAnalysisResult(BaseModel):
     model_config = {"extra": "forbid"}
 
@@ -70,6 +90,9 @@ class SemanticGapAnalysisResult(BaseModel):
         ..., description="Шаги 1 и 2.1/2.3/2.4/2.5 одним текстом с сохранением разделов (без 2.2)"
     )
     structure: list[StructureItem] = Field(..., min_length=1)
+    subintent_inventory: list[SubintentRow] = Field(
+        default_factory=list, description="П3 SPEC — пусто, если агент не смог выделить подинтенты отдельно от structure"
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -128,7 +151,14 @@ def _build_user_content(
         f"Наши GSC-оси (частотные модификаторы хвоста, с долей показов):\n{axes_block}\n\n"
         f"PAA-вопросы по теме:\n{paa_block}\n\n"
         f"Данные по реальным страницам конкурентов из топа (заголовки + фрагмент тела):\n\n"
-        f"{competitors_block}"
+        f"{competitors_block}\n\n"
+        "Отдельно от structure выше — заполни subintent_inventory (П3): инвентарь "
+        "подинтентов кластера, каждый с коротким id, формулировкой на языке "
+        "пользователя, признаком ядро/периферия (is_core) и целевой магнитудой "
+        "(fact/freshness/action/intent/tech_link). Ядро — то, без чего страница "
+        "не отвечает на основной запрос; периферия — уместно, но не обязательно. "
+        "Не дублируй structure формально пункт-в-пункт — subintent_inventory про "
+        "вопросы пользователя, structure про заголовки страницы."
     )
 
 

@@ -190,6 +190,19 @@ ENFORCE_V4_STRUCTURAL_BALANCE = False
 def gate_b_to_c(block_b: "B.BlockBArtifact") -> GateResult:
     warnings = _page_type_warnings_b(block_b)
 
+    # Ф3 SIC (SPEC-перестройка legalbet-text, 2.2): None = semantic_gap_client
+    # не передан этому прогону — не считаем пороги, не 0/0 как "провалено".
+    # WARNING сразу, не жёсткий блокер — та же калибровочная осторожность,
+    # что у Ф28/AS8/анти-AI словарей (см. Фаза 1): heuristic-покрытие по
+    # пересечению нормализованных слов не проверено на реальных прогонах.
+    sic = block_b.subintent_coverage
+    if sic is not None and not sic.is_ok:
+        warnings.append(
+            f"Ф3 SIC: покрытие подинтентов ниже порога — ядро {sic.sic_core:.0%} "
+            f"(цель 100%), периферия {sic.sic_peripheral:.0%} (цель >=60%). "
+            f"Незакрытое ядро: {sic.uncovered_core_phrasings}"
+        )
+
     dupes = block_b.exact_duplicate_headings
     if dupes:
         return GateResult(

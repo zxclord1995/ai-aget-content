@@ -155,7 +155,11 @@ def _gap_differentiator_candidates(
     skeleton_headings: list[str],
     semantic_gap_client: "semantic_gap_agent_mod.SemanticGapClient",
     limit: int = 3,
-) -> list[str]:
+) -> "tuple[list[str], list]":
+    """Возвращает (differentiator_candidates, subintent_inventory) — второе
+    добавлено 2026-09-24 (Ф3 SIC, 2.2 плана внедрения legalbet-skill): тот же
+    вызов semantic_gap_client.analyze() уже даёт subintent_inventory, раньше
+    отбрасывался вместе с остальным result после выборки differentiator'ов."""
     """
     Правило 2.5-differentiator (2026-09-22, по прямому запросу оператора,
     сессия разбора legalbet_vse_promokodi): semantic_gap_agent видит реально
@@ -176,10 +180,10 @@ def _gap_differentiator_candidates(
     потому что за этими осями нет подтверждённого поискового спроса).
     """
     if not block_a.a6_csm.available:
-        return []
+        return [], []
     competitors = _competitor_bodies_from_block_a(block_a)
     if not any(c["body_text"] for c in competitors):
-        return []
+        return [], []
 
     result = semantic_gap_client.analyze(
         target_query=block_a.niche_config.target.target_query,
@@ -218,7 +222,53 @@ def _gap_differentiator_candidates(
             f"300-500 символов, не разворачивать в общую механику]: {item.title} "
             f"— {item.gap_reasoning}"
         )
-    return picked
+    return picked, result.subintent_inventory
+
+
+def _compute_subintent_coverage(
+    subintents: list, skeleton_headings: list[str], faq_questions: list[str],
+) -> "B.SubintentCoverage":
+    """
+    Ф3 SIC (SPEC-перестройка legalbet-text) — код, не LLM: подинтент считается
+    закрытым, если его phrasing пересекается (тот же порог _GAP_TITLE_OVERLAP_
+    THRESHOLD, что уже использует _gap_differentiator_candidates выше) с любым
+    заголовком Skeleton'а ИЛИ любым FAQ-вопросом. Одна и та же проверка
+    "уместилось ли это на странице", применённая к другому списку целей.
+    """
+    haystacks = [_normalized_words(h) for h in skeleton_headings] + [_normalized_words(q) for q in faq_questions]
+
+    def _closed(phrasing: str) -> bool:
+        words = _normalized_words(phrasing)
+        if not words:
+            return False
+        for h_words in haystacks:
+            if not h_words:
+                continue
+            overlap = len(words & h_words) / min(len(words), len(h_words))
+            if overlap >= _GAP_TITLE_OVERLAP_THRESHOLD:
+                return True
+        return False
+
+    core_total = core_closed = peripheral_total = peripheral_closed = 0
+    uncovered_core: list[str] = []
+    for s in subintents:
+        closed = _closed(s.phrasing)
+        if s.is_core:
+            core_total += 1
+            if closed:
+                core_closed += 1
+            else:
+                uncovered_core.append(s.phrasing)
+        else:
+            peripheral_total += 1
+            if closed:
+                peripheral_closed += 1
+
+    return B.SubintentCoverage(
+        core_total=core_total, core_closed=core_closed,
+        peripheral_total=peripheral_total, peripheral_closed=peripheral_closed,
+        uncovered_core_phrasings=uncovered_core,
+    )
 
 
 def _intent_candidates_from_block_a(block_a: "A.BlockAArtifact") -> list[dict]:
@@ -444,12 +494,14 @@ def build_block_b_artifact(
     # вызывается ЗДЕСЬ, а не в Block A, потому что ему есть с чем сверять "уже раскрыто у
     # нас": реально построенный build_result.rows, не только конкуренты. Опционально (None
     # по умолчанию) — пайплайн работает и без него, просто без этого источника FAQ. ---
+    subintent_inventory: list = []
     if semantic_gap_client is not None:
-        faq_candidates = faq_candidates + _gap_differentiator_candidates(
+        differentiator_candidates, subintent_inventory = _gap_differentiator_candidates(
             block_a,
             skeleton_headings=[r.heading for r in build_result.rows],
             semantic_gap_client=semantic_gap_client,
         )
+        faq_candidates = faq_candidates + differentiator_candidates
 
     outline_result = outline_builder.build_outline(
         skeleton_headings=[
@@ -486,6 +538,15 @@ def build_block_b_artifact(
         for e in outline_result.faq_outline
     ]
 
+    subintent_coverage = (
+        _compute_subintent_coverage(
+            subintent_inventory,
+            skeleton_headings=[r.heading for r in full_skeleton],
+            faq_questions=[r.question for r in faq_outline_rows],
+        )
+        if subintent_inventory else None
+    )
+
     return B.BlockBArtifact(
         faq_outline=faq_outline_rows,
         meta=B.ArtifactMeta(
@@ -495,6 +556,7 @@ def build_block_b_artifact(
         skeleton=full_skeleton,
         baseline_sections=baseline_sections,
         validation=validation,
+        subintent_coverage=subintent_coverage,
     )
 
 

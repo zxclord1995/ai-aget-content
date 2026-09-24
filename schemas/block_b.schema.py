@@ -190,6 +190,38 @@ class SkeletonMatrixValidation(BaseModel):
     v4_structural_balance: V4StructuralBalance
 
 
+class SubintentCoverage(BaseModel):
+    """
+    Ф3 SIC (SPEC-перестройка legalbet-text, 2.2 плана внедрения legalbet-skill):
+    покрытие инвентаря подинтентов (semantic_gap_agent.SubintentRow) уже
+    построенным Skeleton'ом/FAQ-outline. None на BlockBArtifact.subintent_
+    coverage = semantic_gap_client не был передан этому прогону (не ошибка —
+    тот же паттерн "нет источника", что FlexibleSection.available=False в
+    Block A) — считать пороги в этом случае бессмысленно, не 0/0.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    core_total: Annotated[int, Field(ge=0)] = 0
+    core_closed: Annotated[int, Field(ge=0)] = 0
+    peripheral_total: Annotated[int, Field(ge=0)] = 0
+    peripheral_closed: Annotated[int, Field(ge=0)] = 0
+    uncovered_core_phrasings: list[str] = Field(default_factory=list)
+
+    @property
+    def sic_core(self) -> float:
+        return round(self.core_closed / self.core_total, 4) if self.core_total else 1.0
+
+    @property
+    def sic_peripheral(self) -> float:
+        return round(self.peripheral_closed / self.peripheral_total, 4) if self.peripheral_total else 1.0
+
+    @property
+    def is_ok(self) -> bool:
+        # Пороги Ф3 (SPEC §11): ядро 1.00, периферия >=0.60 — оба [ГИП].
+        return self.sic_core >= 1.0 and self.sic_peripheral >= 0.6
+
+
 # ---------------------------------------------------------------------------
 # Structural Baseline Layer — 4 обязательных baseline-H2 (правило 5.1d)
 # ---------------------------------------------------------------------------
@@ -346,6 +378,9 @@ class BlockBArtifact(BaseModel):
     skeleton: list[SkeletonRow] = Field(..., min_length=1)
     validation: SkeletonMatrixValidation
     faq_outline: list[FaqOutlineRow] = Field(default_factory=list)
+    subintent_coverage: SubintentCoverage | None = Field(
+        None, description="Ф3 SIC — None, если semantic_gap_client не передан этому прогону"
+    )
 
     baseline_sections: list[BaselineSectionEntry] = Field(default_factory=list)
     product_ymyl_5_1f: dict[str, ComparisonTableSpec | ProsConsTableSpec | SupportContactsSpec] = Field(
