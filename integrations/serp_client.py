@@ -70,6 +70,7 @@ import re
 import sys
 import dataclasses
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 from xml.etree import ElementTree
@@ -77,7 +78,7 @@ from xml.etree import ElementTree
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from agents.block_a.collector_serp import SerpSnippetRow
+from agents.block_a.collector_serp import SerpSnippetRow, classify_source_class
 
 _ENDPOINT = "http://xmlriver.com/search_google/xml"
 _HLWORD_RE = re.compile(r"<hlword>(.*?)</hlword>", re.DOTALL)
@@ -221,6 +222,27 @@ def fetch_google_serp(
             featured_snippet_url, featured_snippet_type, featured_snippet_text = zp_url, zp_type, zp_snippet
             if zp_url:
                 rows = [(dataclasses.replace(r, is_featured=True) if r.url == zp_url else r) for r in rows]
+
+    # Харвест-паспорт (П1, 1.5 плана внедрения legalbet-skill) — до этой правки
+    # source_class/harvested_at оставались на дефолтах ("unknown"/None) на живом
+    # пути несмотря на докстринг SerpSnippetRow, утверждающий обратное (см. его
+    # docstring: "Заполняется по-настоящему только в live_serp_collector.py").
+    # Считаем ПОСЛЕ zeroposition-патча is_featured, не при первом конструировании
+    # rows выше — иначе строка, которая позже помечается featured, классифицировалась
+    # бы по устаревшему is_featured=False и получила бы "body"/"meta" вместо "lead".
+    # harvested_at — реальная дата этого HTTP-запроса (не выдумка, в отличие от
+    # офлайн-парсера bbbold.xlsx, где дата съёма неизвестна и намеренно None).
+    today = date.today()
+    rows = [
+        dataclasses.replace(
+            r,
+            source_class=classify_source_class(
+                title_bold=r.title_bold, text_bold=r.text_bold, is_featured=r.is_featured,
+            ),
+            harvested_at=today,
+        )
+        for r in rows
+    ]
 
     return GoogleSerpResult(
         rows=rows,

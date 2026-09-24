@@ -106,6 +106,30 @@ def test_build_bold_families_does_not_form_family_around_pure_boilerplate():
     assert "com" not in families[0].parent_phrase.split()
 
 
+def test_build_bold_families_defaults_dominant_source_class_to_unknown_without_it():
+    """Старые 2-элементные (domain, text) вызовы не ломаются — source_class отсутствует."""
+    bold_texts = [
+        ("a.ru", "промокод бетбум даёт фрибет 10000 рублей за регистрацию быстро"),
+        ("b.ru", "промокод бетбум даёт фрибет 10000 рублей быстро сегодня"),
+        ("c.ru", "промокод бетбум даёт фрибет 10000 рублей новым игрокам сразу"),
+    ]
+    families = BFB.build_bold_families(bold_texts, gsc_rows=[], min_domain_freq=2, min_family_size=3, min_max_domains=3)
+    assert families
+    assert families[0].dominant_source_class == "unknown"
+
+
+def test_build_bold_families_computes_dominant_source_class_from_majority():
+    """3-элементные (domain, text, source_class) — семья наследует самый частый класс."""
+    bold_texts = [
+        ("a.ru", "промокод бетбум даёт фрибет 10000 рублей за регистрацию быстро", "body"),
+        ("b.ru", "промокод бетбум даёт фрибет 10000 рублей быстро сегодня", "body"),
+        ("c.ru", "промокод бетбум даёт фрибет 10000 рублей новым игрокам сразу", "lead"),
+    ]
+    families = BFB.build_bold_families(bold_texts, gsc_rows=[], min_domain_freq=2, min_family_size=3, min_max_domains=3)
+    assert families
+    assert families[0].dominant_source_class == "body"
+
+
 if __name__ == "__main__":
     import pytest
 

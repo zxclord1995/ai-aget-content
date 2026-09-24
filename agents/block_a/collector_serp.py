@@ -45,7 +45,8 @@ class SerpSnippetRow:
     # выгрузка могла быть сделана недели назад, честнее не проставлять дату вовсе,
     # чем выдать дату парсинга файла за дату наблюдения в выдаче (см. docstring
     # parse_serp_bold_export — тот же принцип не выдумывать, что и у text_full).
-    # Заполняется по-настоящему только в live_serp_collector.py — там сбор live.
+    # Заполняется по-настоящему только на живом пути — integrations/serp_client.py
+    # (fetch_google_serp), вызываемом из live_serp_collector.py.
     harvested_at: date | None = None
 
 

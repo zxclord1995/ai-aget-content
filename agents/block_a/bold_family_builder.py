@@ -9,7 +9,7 @@ BM25-NF — bold-семьи из подсветок SERP (правило 9.10). 
 from __future__ import annotations
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
 _WORD_RE = re.compile(r"[a-zа-яё0-9]+", re.IGNORECASE)
@@ -69,10 +69,15 @@ class BoldFamily:
     fs_adjusted: float
     overlap_rank: int
     contains_vertices: list[str] = field(default_factory=list)
+    # Харвест-паспорт (П1, 1.5 плана внедрения legalbet-skill): самый частый
+    # source_class (agents/block_a/collector_serp.py::classify_source_class)
+    # среди n-грамм-членов семьи — "unknown", если ни один входной элемент его
+    # не нёс (старые 2-элементные вызовы без source_class, см. ниже).
+    dominant_source_class: str = "unknown"
 
 
 def build_bold_families(
-    bold_texts_by_domain: list[tuple[str, str]],
+    bold_texts_by_domain: list[tuple[str, str]] | list[tuple[str, str, str]],
     gsc_rows: list,
     *,
     min_ngram_len: int = 4,
@@ -91,15 +96,25 @@ def build_bold_families(
       6. Фильтр качества: >=3 членов семьи, >=1 член с >=3 доменов.
       7. FS по формуле contrib(child) = impr(child) * (1+depth)^(-alpha).
       8-9. Overlap groups (по общим членам) -> FS_adjusted = FS * 0.5^overlap_rank.
+
+    bold_texts_by_domain — элементы `(domain, text)` ИЛИ `(domain, text,
+    source_class)` (харвест-паспорт, П1/1.5); третий элемент опционален для
+    обратной совместимости со старыми вызовами/тестами — отсутствующий
+    source_class учитывается как "unknown" в dominant_source_class семьи, не
+    ломает счёт остального алгоритма (family/FS-математика ту же).
     """
     # Шаг 1: n-граммы по доменам
     ngram_domains: dict[str, set[str]] = defaultdict(set)
     ngram_uses: dict[str, int] = defaultdict(int)
-    for domain, text in bold_texts_by_domain:
+    ngram_source_classes: dict[str, Counter] = defaultdict(Counter)
+    for entry in bold_texts_by_domain:
+        domain, text, *rest = entry
+        source_class = rest[0] if rest else "unknown"
         words = _tokenize(text)
         for ngram in _extract_ngrams(words, min_ngram_len, max_ngram_len):
             ngram_domains[ngram].add(domain)
             ngram_uses[ngram] += 1
+            ngram_source_classes[ngram][source_class] += 1
 
     # Шаг 2: фильтр domain frequency
     candidates = {ng for ng, doms in ngram_domains.items() if len(doms) >= min_domain_freq}
@@ -203,6 +218,12 @@ def build_bold_families(
         fs_adjusted = fs * (0.5**rank)
         max_domains = max(len(ngram_domains[m]) for m in members)
         total_uses = sum(ngram_uses[m] for m in members)
+        family_source_counter: Counter = Counter()
+        for m in members:
+            family_source_counter.update(ngram_source_classes[m])
+        dominant_source_class = (
+            family_source_counter.most_common(1)[0][0] if family_source_counter else "unknown"
+        )
         results.append(
             BoldFamily(
                 parent_phrase=root,
@@ -212,6 +233,7 @@ def build_bold_families(
                 fs=round(fs, 2),
                 fs_adjusted=round(fs_adjusted, 2),
                 overlap_rank=rank,
+                dominant_source_class=dominant_source_class,
             )
         )
 

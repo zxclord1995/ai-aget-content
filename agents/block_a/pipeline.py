@@ -284,7 +284,7 @@ def build_block_a_artifact(
 
         # A.10 — bold-семьи (9.10, чистый код), требует и SERP, и GSC
         if gsc_rows:
-            bold_pairs = [(r.domain, r.text_bold) for r in serp_rows if r.text_bold]
+            bold_pairs = [(r.domain, r.text_bold, r.source_class) for r in serp_rows if r.text_bold]
             from bold_family_builder import build_bold_families
 
             families_list = build_bold_families(bold_pairs, gsc_rows)
@@ -303,6 +303,7 @@ def build_block_a_artifact(
                     "fs_adjusted": f.fs_adjusted,
                     "overlap_rank": f.overlap_rank,
                     "primary_h2": "",
+                    "dominant_source_class": f.dominant_source_class,
                 }
                 if use_overlay:
                     row.update({
