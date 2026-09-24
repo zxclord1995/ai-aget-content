@@ -68,6 +68,32 @@ def load_rules_slice() -> str:
     return _RULES_PATH.read_text(encoding="utf-8")
 
 
+def _magnitude_block(bold_terms: "list[str] | None") -> str:
+    """
+    П2 SPEC-перестройка legalbet-text — расширение classify_axes() одним и тем
+    же вызовом (2.1 плана внедрения legalbet-skill), не отдельным LLM-шагом:
+    модель уже читает и оси, и bold-фрагменты в одном контексте страницы.
+    Идентичный текст переиспользуется во всех 3 реальных клиентах ниже (тот же
+    принцип дублирования user_content, что уже в этом файле — см. докстринг
+    HeadlessClassifierClient).
+    """
+    if not bold_terms:
+        return ""
+    return (
+        "\n\nОтдельно классифицируй bold-фрагменты SERP ниже (харвест подсветок, "
+        "П2) по одной из 5 магнитуд — factы/freshness/action/intent/tech_link:\n"
+        "  fact — жёсткие утверждения, параметры, суммы, сроки, правила;\n"
+        "  freshness — сигнал актуальности ('на сегодня', 'действующий');\n"
+        "  action — инструкции, шаги (зарегистрироваться, ввести код);\n"
+        "  intent — разведение пользовательских сценариев (новые vs старые);\n"
+        "  tech_link — механика продукта (как считается, почему не работает).\n"
+        "Для каждого фрагмента верни term (буквально как во входе), magnitude и "
+        "короткую target_section_hint (в каком блоке странице уместно). Если "
+        "фрагмент — мусор/навигация, не пиши для него запись вообще, не выдумывай "
+        "магнитуду через силу.\n\nBold-фрагменты:\n" + "\n".join(f"- {t}" for t in bold_terms)
+    )
+
+
 # ---------------------------------------------------------------------------
 # Структурированные форматы ответа (Pydantic output_format для .parse())
 # ---------------------------------------------------------------------------
@@ -93,12 +119,35 @@ class AxisGroupingResult(BaseModel):
     )
 
 
+class HighlightMagnitude(BaseModel):
+    """
+    П2 SPEC-перестройка legalbet-text: классификация bold-фрагмента по одной из
+    5 магнитуд — определяет, в каком блоке страницы термин должен стоять
+    (agents/block_c/pipeline.py::_planned_triplet_hints_from_block_a решает то
+    же для предикатной карты, эта магнитуда — для харвеста подсветок отдельно).
+    """
+
+    model_config = {"extra": "forbid"}
+
+    term: str = Field(..., description="Bold-фрагмент из входного списка, буквально")
+    magnitude: str = Field(
+        ..., description="Один из: fact | freshness | action | intent | tech_link (П2 SPEC)"
+    )
+    target_section_hint: str = Field(
+        ..., description="Короткая подсказка, в каком блоке страницы это уместно (не заголовок дословно)"
+    )
+
+
 class AxisGroupingBatch(BaseModel):
     model_config = {"extra": "forbid"}
 
     axes: list[AxisGroupingResult]
     unassigned_queries: list[str] = Field(
         default_factory=list, description="Запросы, оставшиеся в CORE без явной оси"
+    )
+    highlight_magnitudes: list[HighlightMagnitude] = Field(
+        default_factory=list,
+        description="Магнитуды bold-фрагментов из bold_terms — пусто, если bold_terms не передан",
     )
 
 
@@ -160,7 +209,10 @@ class ConsensusTopicBatch(BaseModel):
 
 
 class ClassifierClient(Protocol):
-    def classify_axes(self, *, target_query: str, tail_queries: list[str], rules: str) -> AxisGroupingBatch: ...
+    def classify_axes(
+        self, *, target_query: str, tail_queries: list[str], rules: str,
+        bold_terms: list[str] | None = None,
+    ) -> AxisGroupingBatch: ...
 
     def classify_headings(
         self, *, headings: list[str], axes: list[str], rules: str
@@ -217,7 +269,10 @@ class AnthropicClassifierClient:
             )
         return response.parsed_output
 
-    def classify_axes(self, *, target_query: str, tail_queries: list[str], rules: str) -> AxisGroupingBatch:
+    def classify_axes(
+        self, *, target_query: str, tail_queries: list[str], rules: str,
+        bold_terms: list[str] | None = None,
+    ) -> AxisGroupingBatch:
         user_content = (
             f"Главный запрос страницы: {target_query!r}.\n"
             "Сгруппируй хвосты по правилу 1.4c/1.4d в семантические оси. "
@@ -240,6 +295,7 @@ class AnthropicClassifierClient:
             "1-2 словами, которые реалистично стоят рядом в одном предложении.\n\n"
             "Хвосты:\n"
             + "\n".join(f"- {q}" for q in tail_queries)
+            + _magnitude_block(bold_terms)
         )
         result = self._parse(system=rules, user_content=user_content, output_format=AxisGroupingBatch)
         assert isinstance(result, AxisGroupingBatch)
@@ -293,7 +349,10 @@ class HeadlessClassifierClient:
         self._model = model
         self._effort = effort
 
-    def classify_axes(self, *, target_query: str, tail_queries: list[str], rules: str) -> AxisGroupingBatch:
+    def classify_axes(
+        self, *, target_query: str, tail_queries: list[str], rules: str,
+        bold_terms: list[str] | None = None,
+    ) -> AxisGroupingBatch:
         user_content = (
             f"Главный запрос страницы: {target_query!r}.\n"
             "Сгруппируй хвосты по правилу 1.4c/1.4d в семантические оси. "
@@ -316,6 +375,7 @@ class HeadlessClassifierClient:
             "1-2 словами, которые реалистично стоят рядом в одном предложении.\n\n"
             "Хвосты:\n"
             + "\n".join(f"- {q}" for q in tail_queries)
+            + _magnitude_block(bold_terms)
         )
         result = headless_claude_mod.call_structured(
             system_prompt=rules, user_content=user_content, output_model=AxisGroupingBatch,
@@ -475,7 +535,10 @@ class OpenRouterClassifierClient:
                 time.sleep(self._BACKOFF_BASE_S * (2 ** attempt))
         raise RuntimeError(f"OpenRouter не ответил после {self._MAX_ATTEMPTS} попыток: {last_exc}") from last_exc
 
-    def classify_axes(self, *, target_query: str, tail_queries: list[str], rules: str) -> AxisGroupingBatch:
+    def classify_axes(
+        self, *, target_query: str, tail_queries: list[str], rules: str,
+        bold_terms: list[str] | None = None,
+    ) -> AxisGroupingBatch:
         user_content = (
             f"Главный запрос страницы: {target_query!r}.\n"
             "Сгруппируй хвосты по правилу 1.4c/1.4d в семантические оси. "
@@ -498,6 +561,7 @@ class OpenRouterClassifierClient:
             "1-2 словами, которые реалистично стоят рядом в одном предложении.\n\n"
             "Хвосты:\n"
             + "\n".join(f"- {q}" for q in tail_queries)
+            + _magnitude_block(bold_terms)
         )
         result = self._parse(system=rules, user_content=user_content, output_format=AxisGroupingBatch)
         assert isinstance(result, AxisGroupingBatch)
@@ -592,7 +656,10 @@ class StubClassifierClient:
         self.consensus_topics_result = consensus_topics_result or ConsensusTopicBatch(proposals=[])
         self.calls: list[str] = []
 
-    def classify_axes(self, *, target_query: str, tail_queries: list[str], rules: str) -> AxisGroupingBatch:
+    def classify_axes(
+        self, *, target_query: str, tail_queries: list[str], rules: str,
+        bold_terms: list[str] | None = None,
+    ) -> AxisGroupingBatch:
         self.calls.append("classify_axes")
         return self.axes_result
 

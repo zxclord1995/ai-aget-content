@@ -156,6 +156,21 @@ def build_block_a_artifact(
     a9_section = A.FlexibleSection(available=False)
     a12_section = A.FlexibleSection(available=False)
 
+    # Поднято сюда, ДО блока A.1 ниже (2026-09-24, 2.1 адаптации legalbet-skill):
+    # classify_axes() теперь получает bold_terms — харвест-подсветки, добытые
+    # ДО генерации, а не только собранные в a9/a10 секциях ниже по функции. Сам
+    # serp_rows и его дальнейшая обработка (a6/a9/a10/a11/a16) остаются на
+    # прежнем месте ниже — здесь только достаточно рано инициализировать
+    # переменную и разобрать офлайн-файл, если он есть.
+    serp_rows: list = list(extra_serp_rows or [])
+    if serp_export_path is not None:
+        serp_rows = serp_rows + collector_serp_mod.parse_serp_bold_export(serp_export_path)
+    # Сырые bold-фрагменты (не короткие термины — bold_text_corpus отдаёт то, что
+    # реально подсвечено в сниппете, вплоть до фразы), обрезаны до 80 символов
+    # и ограничены 30 штуками ради размера промпта — сэмпл, не полный харвест.
+    bold_terms_for_classifier = sorted({t[:80] for t in collector_serp_mod.bold_text_corpus(serp_rows) if t})[:30]
+    highlight_magnitudes_data: list[dict] = []
+
     if gsc_export_path is not None:
         gsc_rows = collector_gsc_mod.parse_gsc_export(gsc_export_path)
         total_impr = collector_gsc_mod.total_impressions(gsc_rows)
@@ -164,8 +179,13 @@ def build_block_a_artifact(
         # A.1 — оси (1.4c/1.4d), LLM-классификация хвостов по правилам
         tail_queries = [r.query for r in gsc_rows if r != core_vertex][:max_tail_queries_for_classifier]
         axes_batch = classifier.classify_axes(
-            target_query=niche_config.target.target_query, tail_queries=tail_queries, rules=rules
+            target_query=niche_config.target.target_query, tail_queries=tail_queries, rules=rules,
+            bold_terms=bold_terms_for_classifier,
         )
+        highlight_magnitudes_data = [
+            {"term": m.term, "magnitude": m.magnitude, "target_section_hint": m.target_section_hint}
+            for m in axes_batch.highlight_magnitudes
+        ]
         impr_by_query = {r.query: r.impressions for r in gsc_rows}
         axes_data = []
         for axis in axes_batch.axes:
@@ -234,16 +254,13 @@ def build_block_a_artifact(
 
     # extra_serp_rows — живой сбор XMLRIVER по топ-20 запросам (см.
     # agents/block_a/live_serp_collector.py), смешивается с офлайн-файлом
-    # ниже наравне: downstream-код (a6/a9/a10/a11/a16) не знает и не должен
-    # знать, откуда взялась конкретная SerpSnippetRow.
-    serp_rows: list = list(extra_serp_rows or [])
+    # наравне: downstream-код (a6/a9/a10/a11/a16) не знает и не должен
+    # знать, откуда взялась конкретная SerpSnippetRow. serp_rows уже посчитан
+    # выше (до блока A.1) — нужен там для bold_terms_for_classifier.
     a6_section = A.FlexibleSection(available=False)
     a10_section = A.FlexibleSection(available=False)
     a11_section = A.FlexibleSection(available=False)
     a16_section = A.FlexibleSection(available=False)
-
-    if serp_export_path is not None:
-        serp_rows = serp_rows + collector_serp_mod.parse_serp_bold_export(serp_export_path)
 
     # Секции ниже строятся из serp_rows целиком (файл + живой сбор смешаны выше) —
     # раньше условием было "serp_export_path задан", из-за чего extra_serp_rows без
@@ -305,7 +322,15 @@ def build_block_a_artifact(
                 available=True,
                 source="bbbold_serp_tool+gsc_ui_export",
                 schema_hint="BlockA10BoldFamilies",
-                data={"families": [_family_row(f) for f in families_list]},
+                # highlight_magnitudes (П2 SPEC-перестройка legalbet-text, 2.1) —
+                # магнитуды bold-фрагментов из того же вызова classify_axes, что и
+                # оси A.1; здесь, а не отдельным полем схемы, потому что и то и
+                # другое — про харвест подсветок (A.10), FlexibleSection.data и так
+                # произвольный dict, схему трогать не нужно.
+                data={
+                    "families": [_family_row(f) for f in families_list],
+                    "highlight_magnitudes": highlight_magnitudes_data,
+                },
             )
 
             # A.9 — predicate-карта (9.9, чистый код) для топ-7 вершин

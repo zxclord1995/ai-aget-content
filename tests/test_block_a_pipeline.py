@@ -248,6 +248,37 @@ def test_full_block_a_pipeline_on_real_files_passes_gate():
     assert reloaded.meta.page_slug == "/bk/betboom/promokod/"
 
 
+def test_highlight_magnitudes_from_classify_axes_land_in_a10_bold_families():
+    """2.1 (план внедрения legalbet-skill): classify_axes теперь получает
+    bold_terms и возвращает highlight_magnitudes одним и тем же вызовом —
+    они должны доехать до a10_bold_families.data, не потеряться по дороге."""
+    stub = CA.StubClassifierClient(
+        axes_result=CA.AxisGroupingBatch(
+            axes=[CA.AxisGroupingResult(axis_name="промокод", axis_keywords=["промокод"], matched_queries=[])],
+            highlight_magnitudes=[
+                CA.HighlightMagnitude(term="10000 рублей", magnitude="fact", target_section_hint="условия бонуса"),
+                CA.HighlightMagnitude(term="на сегодня", magnitude="freshness", target_section_hint="лид"),
+            ],
+        ),
+    )
+
+    artifact, _ = P.run_block_a(
+        page_slug="/bk/betboom/promokod/",
+        niche_config=make_niche_config(),
+        gsc_export_path=GSC_EXPORT,
+        serp_export_path=SERP_EXPORT,
+        competitor_page_paths=[COMPETITOR_PAGE],
+        classifier=stub,
+    )
+
+    assert artifact.a10_bold_families.available
+    magnitudes = artifact.a10_bold_families.data["highlight_magnitudes"]
+    assert magnitudes == [
+        {"term": "10000 рублей", "magnitude": "fact", "target_section_hint": "условия бонуса"},
+        {"term": "на сегодня", "magnitude": "freshness", "target_section_hint": "лид"},
+    ]
+
+
 def test_a11_gap_map_builds_from_competitor_pages_alone_without_serp():
     """Регрессия: раньше a11_gap_map строился ТОЛЬКО из SERP bold-фрагментов —
     проект без serp_export_path (напр. xmlriver недоступен) никогда не получал
