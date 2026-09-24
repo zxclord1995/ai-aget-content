@@ -34,6 +34,7 @@ from agents.block_c.editor_agent import StubEditorClient, EditorReport, Redundan
 
 from schemas import block_a as A  # noqa: E402
 from schemas import block_b as B  # noqa: E402
+from orchestrator import gates as gates_mod  # noqa: E402
 from orchestrator.gates import GateStatus  # noqa: E402
 
 GSC_EXPORT = _ROOT / "https___legalbet.ru_-Performance-on-Search-2026-07-27.xlsx"
@@ -221,6 +222,83 @@ def test_gate_c_to_d_passes_when_passage_text_matches_axis_and_thematic_words():
     assert reloaded.meta.page_slug == "/bk/betboom/promokod/"
 
 
+def test_naturalness_ok_true_explanatory_2_15_mention_does_not_block_gate_c_to_d():
+    """
+    Регрессия на реальный баг (legalbet_vse_promokodi, 2026-09-21): auditor иногда пишет
+    в naturalness_issues ПОЯСНЕНИЕ вида "императив допустим по 2.15, нарушения нет" —
+    naturalness_ok при этом True. Раньше это поле персистилось в артефакт безусловно, и
+    gate_c_to_d.правило 2.15 (ищет подстроку "2.15") ложно блокировало раздел, где по
+    факту всё в порядке — привело к ложной эскалации на реальном прогоне.
+    """
+    block_a = _make_synthetic_block_a()
+    block_b = _make_synthetic_block_b()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум в 2026 году даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум на август 2026 года — фрибет до 10000 рублей "
+        "за регистрацию в БК, проверено редакцией сайта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации. "
+        "Это выгоднее предложения Fonbet, где сумма фиксированная 500 рублей.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(
+            hook_present=True, hook_quality_ok=True, naturalness_ok=True,
+            naturalness_issues=["Нумерованный список — пошаговая инструкция, императив допустим по 2.15, нарушения нет"],
+        )
+    )
+
+    artifact, gate_result = block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )
+    assert artifact.passages[0].audit.naturalness_issues == []
+    assert gate_result.status == GateStatus.PASSED, gate_result.reason
+
+
+def test_gate_c_to_d_fails_and_scopes_retry_on_real_2_15_violation():
+    """Тот же сценарий, но naturalness_ok=False — теперь это реальное нарушение и гейт
+    обязан заблокировать переход с точечным retry_scope (NATURALNESS_RETRY_TAG)."""
+    block_a = _make_synthetic_block_a()
+    block_b = _make_synthetic_block_b()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум в 2026 году даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум на август 2026 года — фрибет до 10000 рублей "
+        "за регистрацию в БК, проверено редакцией сайта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации. "
+        "Считайте это лучшим предложением месяца.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(
+            hook_present=True, hook_quality_ok=True, naturalness_ok=False,
+            naturalness_issues=["Императив 'считайте' вне двух допустимых случаев (2.15)"],
+        )
+    )
+
+    artifact, gate_result = block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )
+    assert artifact.passages[0].audit.naturalness_issues != []
+    assert gate_result.status == GateStatus.FAILED
+    assert gate_result.retry_step == 9
+    from schemas.common import NATURALNESS_RETRY_TAG
+    assert gate_result.retry_scope is not None
+    assert any(NATURALNESS_RETRY_TAG in entry for entry in gate_result.retry_scope)
+
+
 def test_passage_writer_receives_enriched_context_and_format_is_persisted():
     """Пункты 1-7: passage_context доезжает до писателя, формат пишется в C.Passage."""
     block_a = _make_synthetic_block_a()
@@ -294,6 +372,124 @@ def test_passage_writer_receives_enriched_context_and_format_is_persisted():
 
     from schemas import block_c as C
     C.BlockCArtifact.model_validate(artifact.model_dump(mode="json"))
+
+
+def test_citation_phrases_are_distributed_round_robin_to_passage_writer():
+    """
+    2026-09-17: INJECT_CITATION_TARGETS_INTO_PASSAGE_WRITER — гейт E->publish (4.1f)
+    проверял citation groups ПОСТФАКТУМ, писатель о списке не знал (реальный кейс:
+    25 из 30 фраз не набирали нужных вхождений даже при чистом списке). Теперь
+    список раздаётся по content-H2 round-robin ДО генерации — здесь проверяем
+    саму раздачу и что она реально доезжает до passage_writer.
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a3_citation_groups = A.FlexibleSection(available=True, data={
+        "top_bigrams": [{"phrase": "промокод бетбум"}, {"phrase": "фрибет бетбум"}],
+        "top_trigrams": [{"phrase": "как получить промокод"}],
+    })
+    block_b = _make_synthetic_block_b()
+    block_b.skeleton.append(B.SkeletonRow(
+        number=2, heading="Как получить промокод бетбум", role=B.SkeletonSectionRole.CONTENT,
+        gsc_axis_ref="промокод бетбум", formula=B.PassageFormula.F3, impr_pct=20.0,
+    ))
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам.", includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )
+
+    # round-robin по 2 content-H2 в порядке скелета: 0-я и 2-я фраза -> 1-й H2, 1-я -> 2-й H2
+    kw_def = passage_client.kwargs_by_heading["Что такое промокод бетбум"]
+    kw_proc = passage_client.kwargs_by_heading["Как получить промокод бетбум"]
+    assert kw_def["citation_phrases"] == ["промокод бетбум", "как получить промокод"]
+    assert kw_proc["citation_phrases"] == ["фрибет бетбум"]
+
+
+def test_citation_phrases_injection_disabled_by_flag(monkeypatch):
+    """Откатной флаг: INJECT_CITATION_TARGETS_INTO_PASSAGE_WRITER=False -> writer их вообще не видит."""
+    monkeypatch.setattr(block_c_pipeline, "INJECT_CITATION_TARGETS_INTO_PASSAGE_WRITER", False)
+
+    block_a = _make_synthetic_block_a()  # a3_citation_groups уже непустой по умолчанию
+    block_b = _make_synthetic_block_b()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам.", includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )
+
+    assert passage_client.kwargs_by_heading["Что такое промокод бетбум"]["citation_phrases"] is None
+
+
+def test_faq_outline_shorter_than_3_is_topped_up_not_crashed():
+    """
+    2026-09-17: реальный прогон уронил process необработанным ValidationError —
+    outline_builder легитимно схлопнул ~20 near-duplicate FAQ-кандидатов в 2
+    вопроса (курированный план имеет право быть короче исходных кандидатов, см.
+    докстринг FaqOutlineRow), но FaqBlock требует min_length=3 — конструктор
+    падал ДО гейта, ни одной попытки retry. Теперь недостача добирается тем же
+    fallback-источником, что используется при полном отсутствии faq_outline.
+    """
+    block_a = _make_synthetic_block_a()
+    block_b = _make_synthetic_block_b()
+    block_b.faq_outline = [
+        B.FaqOutlineRow(question="Где делать ставки на спорт?", content_brief="Общий ответ про выбор БК."),
+        B.FaqOutlineRow(question="Как выбрать букмекера?", content_brief="Критерии выбора."),
+    ]
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам.", includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    artifact, _ = block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )
+
+    assert len(artifact.faq.questions) >= 3
+    questions = {q.question for q in artifact.faq.questions}
+    assert "Где делать ставки на спорт?" in questions
+    assert "Как выбрать букмекера?" in questions
 
 
 def test_coverage_analyst_brief_reaches_writer_and_sets_format():
@@ -487,12 +683,18 @@ def test_faq_uses_question_map_when_paa_map_unavailable():
     assert "Что такое промокод бетбум?" not in faq_questions  # generic-заглушка не должна перекрыть реальные вопросы
 
 
-def test_gate_c_to_d_rejects_passage_text_that_does_not_match_target_query():
+def test_gate_c_to_d_rejects_passage_text_that_does_not_match_target_query(monkeypatch):
     """
     Тот же Skeleton, но passage_writer вернул текст на латинице ('BetBoom'), не
     совпадающий с кириллическим target_query ('промокод бетбум') — Snippet Score
     не может набрать coverage, и гейт обязан это поймать, а не пропустить вхолостую.
+
+    ENFORCE_SNIPPET_SENTENCE_SCORE=False по умолчанию с 2026-09-16 (оператор
+    отключил блокировку по этой метрике — см. gates.py) — тест здесь временно
+    включает её обратно, чтобы проверить, что сам детектор всё ещё считает
+    правильно, а не что гейт по умолчанию блокирует.
     """
+    monkeypatch.setattr(gates_mod, "ENFORCE_SNIPPET_SENTENCE_SCORE", True)
     block_a = _make_synthetic_block_a()
     block_b = _make_synthetic_block_b()
 
@@ -558,6 +760,53 @@ def test_editor_findings_are_appended_to_gate_warnings():
     assert "editor/redundancy:" in joined and "сумма фрибета 10000 рублей" in joined
     assert "editor/glitch: Оборванное предложение в первом пассаже" in joined
 
+    # Качели ENFORCE_EDITOR_MAJOR_BLOCKS: warning (2026-09-17) -> blocking
+    # (после реального прогона) -> смягчено (2026-09-20, откат на Шаг 8 сжигал
+    # лимиты) -> снова blocking (2026-09-21, оператор убрал все смягчения разом,
+    # раз строгим уже стало правило 2.15 — см. orchestrator/gates.py). Текущее
+    # состояние: severity="major" блокирует C->D, retry_step=8 (откат на Block C,
+    # Шаг 8 — тот же lead/title/H1 формула, где обычно и лежит корень структурных
+    # проблем). Индивидуальные структурные находки редактора по-прежнему видны в
+    # gate_result.warnings (см. проверки выше) независимо от статуса гейта.
+    assert gate_result.status == GateStatus.FAILED
+    assert gate_result.retry_step == 8
+    assert "editor[major]" in "\n".join(gate_result.warnings)
+
+
+def test_editor_minor_severity_does_not_block_gate():
+    """severity='minor'/'ok' — информационно (warnings), гейт не блокирует, в отличие от 'major'."""
+    block_a = _make_synthetic_block_a()
+    block_b = _make_synthetic_block_b()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум в 2026 году даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум на август 2026 года — фрибет до 10000 рублей "
+        "за регистрацию в БК, проверено редакцией сайта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+    editor_client = StubEditorClient(report=EditorReport(
+        severity="minor", structural_issues=["Незначительная шероховатость перехода"],
+        overall_assessment="В целом нормально.",
+    ))
+
+    artifact, gate_result = block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+        editor=editor_client,
+    )
+    assert gate_result.status == GateStatus.PASSED, gate_result.reason
+    assert artifact.editor_review is not None
+    assert artifact.editor_review.severity == "minor"
+
 
 def test_editor_is_optional_and_skipped_when_not_passed():
     block_a = _make_synthetic_block_a()
@@ -577,11 +826,13 @@ def test_editor_is_optional_and_skipped_when_not_passed():
     auditor_client = StubPassageAuditorClient(
         default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
     )
-    _, gate_result = block_c_pipeline.run_block_c(
+    artifact, gate_result = block_c_pipeline.run_block_c(
         page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
         lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
     )
     assert not any(w.startswith("editor") for w in gate_result.warnings)
+    assert artifact.editor_review is None
+    assert gate_result.status == GateStatus.PASSED
 
 
 # ---------------------------------------------------------------------------
@@ -699,6 +950,79 @@ def test_full_pipeline_real_data_block_a_to_block_c_gate_passes():
     from schemas import block_c as C
     reloaded = C.BlockCArtifact.model_validate(dumped)
     assert reloaded.meta.page_slug == "/bk/betboom/promokod/"
+
+
+def test_retry_scope_reuses_untouched_passages_and_revises_only_scoped_one():
+    """
+    2026-09-21: gate_e_to_publish (4.1f) откатывает на Block C с retry_scope
+    вида "heading :: phrase" (CITATION_RETRY_SCOPE_SEP) вместо полной пересборки —
+    пассаж вне scope переиспользуется из previous_artifact без единого LLM-вызова,
+    пассаж в scope идёт на revise_passage (правка), не write_passage (с нуля).
+    """
+    from schemas.common import CITATION_RETRY_SCOPE_SEP
+
+    block_a = _make_synthetic_block_a()
+    block_b = _make_synthetic_block_b()
+    block_b.skeleton.append(B.SkeletonRow(
+        number=2, heading="Как получить промокод бетбум", role=B.SkeletonSectionRole.CONTENT,
+        gsc_axis_ref="промокод бетбум", formula=B.PassageFormula.F3, impr_pct=20.0,
+    ))
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    heading_unchanged = "Что такое промокод бетбум"
+    heading_scoped = "Как получить промокод бетбум"
+
+    first_pass_client = StubPassageWriterClient(
+        default_draft=PassageDraft(text="Промокод бетбум betboom BetBoom — ответ на вопрос FAQ.", includes_hook=False),
+        draft_by_heading={
+            heading_unchanged: PassageDraft(text="Промокод бетбум — код для активации бонуса.", includes_hook=True),
+            heading_scoped: PassageDraft(text="Введите код в поле промокода при регистрации.", includes_hook=True),
+        },
+    )
+    previous_artifact, _ = block_c_pipeline.build_block_c_artifact(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=first_pass_client, passage_auditor=auditor_client,
+    )
+
+    retry_scope = [f"{heading_scoped}{CITATION_RETRY_SCOPE_SEP}букмекерская контора"]
+    second_pass_client = StubPassageWriterClient(
+        default_draft=PassageDraft(text="Промокод бетбум betboom BetBoom — ответ на вопрос FAQ.", includes_hook=False),
+        draft_by_heading={
+            heading_scoped: PassageDraft(
+                text="Введите код в поле промокода при регистрации в букмекерская контора.", includes_hook=True,
+            ),
+        },
+    )
+    revised_artifact, _ = block_c_pipeline.build_block_c_artifact(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=second_pass_client, passage_auditor=auditor_client,
+        previous_artifact=previous_artifact, retry_scope=retry_scope,
+    )
+
+    # Content-пассаж вне scope: ни write_passage, ни revise_passage не звались —
+    # текст переехал из previous_artifact буквально как есть (FAQ пока вне этой
+    # оптимизации — write_passage на вопросы FAQ продолжает звать себя как раньше).
+    assert heading_unchanged not in second_pass_client.calls
+    assert heading_scoped not in second_pass_client.calls
+    assert second_pass_client.revise_calls == [heading_scoped]
+
+    texts_by_heading = {p.h2_ref: p.text for p in revised_artifact.passages}
+    assert texts_by_heading[heading_unchanged] == "Промокод бетбум — код для активации бонуса."
+    assert texts_by_heading[heading_scoped] == "Введите код в поле промокода при регистрации в букмекерская контора."
+
+    from schemas import block_c as C
+    C.BlockCArtifact.model_validate(revised_artifact.model_dump(mode="json"))
 
 
 if __name__ == "__main__":

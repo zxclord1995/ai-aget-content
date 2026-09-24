@@ -236,6 +236,25 @@ class AnchorTriplet(BaseModel):
 # ---------------------------------------------------------------------------
 
 
+class TextClaimCheck(BaseModel):
+    """
+    Числовая/именованная заявка, найденная НЕПОСРЕДСТВЕННО в сыром тексте
+    пассажа (не в извлечённых triplet_generator'ом S-P-O) — правило 3.11
+    ("Hallucination Audit против PFS") исторически проверяло только те 2-4
+    факта на H2, которые модель САМА решила оформить как триплет; заявка, не
+    попавшая ни в один триплет (или переживающая расхождение с ДРУГИМ разделом
+    той же страницы), никогда не проверялась. См. find_text_claims/
+    compute_verified_source_for_text в hallucination_audit.py — тот же
+    буквальный substring-механизм, что и у triplet-проверки, не отдельная логика.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    heading_path: NonEmptyStr
+    claim_text: NonEmptyStr = Field(..., description="Буквальный фрагмент текста пассажа с числом/именем")
+    verified_source: VerifiedSource = VerifiedSource.UNVERIFIED
+
+
 class BlockDArtifact(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -244,6 +263,7 @@ class BlockDArtifact(BaseModel):
     page_roles: PageRoles
     path_chains: list[PathChain] = Field(default_factory=list)
     anchor_triplets: list[AnchorTriplet] = Field(default_factory=list)
+    text_claims: list[TextClaimCheck] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _meta_block_is_d(self) -> "BlockDArtifact":
@@ -267,6 +287,10 @@ class BlockDArtifact(BaseModel):
     @property
     def unverified_triplets(self) -> list[TripletRow]:
         return [t for t in self.triplets if t.verified_source == VerifiedSource.UNVERIFIED]
+
+    @property
+    def unverified_text_claims(self) -> list["TextClaimCheck"]:
+        return [c for c in self.text_claims if c.verified_source == VerifiedSource.UNVERIFIED]
 
     @property
     def high_ps_triplets_missing_channels(self) -> list[TripletRow]:

@@ -72,6 +72,24 @@ def unmapped_path(vertical: str) -> Path:
     return vertical_dir(vertical) / "taxonomy_unmapped.yaml"
 
 
+def list_entities(vertical: str) -> list[str | None]:
+    """
+    Все сущности ниши, у которых реально есть library/<vertical>/<slug>/facts.jsonl
+    (включая _generic -> None). Для build_sqlite_index(vertical, ...) — раньше
+    каждый per-brand скрипт вызывал его с [ENTITY] (только своя сущность), что
+    ПЕРЕЗАПИСЫВАЛО index.db целиком и стирало из индекса все остальные бренды;
+    list_entities() даёт полный список, чтобы индекс пересобирался на всех сразу.
+    """
+    vdir = vertical_dir(vertical)
+    if not vdir.exists():
+        return []
+    out: list[str | None] = []
+    for child in sorted(vdir.iterdir()):
+        if child.is_dir() and (child / "facts.jsonl").exists():
+            out.append(None if child.name == "_generic" else child.name)
+    return out
+
+
 # --------------------------------------------------------------------------- IO
 
 

@@ -46,13 +46,16 @@ from __future__ import annotations
 
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 import competitor_coverage_agent as competitor_coverage_agent_mod
 import counters as counters_mod
+from block_d import hallucination_audit as hallucination_audit_mod
 import editor_agent as editor_agent_mod
 import lead_writer_agent as lead_writer_agent_mod
 import passage_auditor_agent as passage_auditor_agent_mod
@@ -63,7 +66,9 @@ import redundancy as redundancy_mod
 from schemas import block_a as A
 from schemas import block_b as B
 from schemas import block_c as C
-from schemas.common import PipelineBlock
+from schemas.common import (
+    CITATION_RETRY_SCOPE_SEP, NATURALNESS_RETRY_TAG, UNVERIFIED_FACT_RETRY_TAG, PipelineBlock,
+)
 
 from orchestrator import gates as gates_mod
 
@@ -83,6 +88,45 @@ _STRUCTURAL_ROLES = frozenset({
     B.SkeletonSectionRole.SUPPORT_CONTACTS, B.SkeletonSectionRole.DECISION_WHEN_NOT,
     B.SkeletonSectionRole.DECISION_SCENARIOS,
 })
+
+# Прокидывать ли a3_citation_groups в промпт passage_writer как ориентир (см.
+# _distribute_citation_phrases ниже) — включено 2026-09-17 по прямому запросу
+# оператора, ПОСЛЕ реального кейса: гейт E->publish (правило 4.1f) проверяет
+# буквальные вхождения citation groups по ВСЕЙ странице ПОСТФАКТУМ, писатель о
+# списке не знал и не старался его закрыть — 25 из 30 фраз даже полностью
+# чистого, естественного списка (после фикса citation_group_builder.py) не
+# набирали нужного числа вхождений, гейт откатывал Block C целиком на каждый
+# ретрай (см. orchestrator/gates.py retry_step=8 у большинства E->publish
+# проверок — они не сводимы к конкретному пассажу, поэтому единственный способ
+# снизить частоту таких ретраев — не чинить их постфактум, а снизить вероятность
+# провала заранее). Иначе устроено так же, как ENFORCE_SNIPPET_SENTENCE_SCORE
+# в orchestrator/gates.py — один флаг, чтобы откатить одной строкой, если
+# качество текста пострадает (риск: писатель может начать вписывать фразы менее
+# естественно ради их наличия — инструкция в build_passage_user_content явно
+# просит НЕ жертвовать связностью, антипаттерн-гейт 2.9 такое всё равно ловит).
+INJECT_CITATION_TARGETS_INTO_PASSAGE_WRITER = True
+
+
+def _distribute_citation_phrases(
+    citation_rows: list[dict], headings: list[str], *, per_heading: int = 3,
+) -> dict[str, list[str]]:
+    """
+    Round-robin, не "все 30 фраз в каждый промпт": топ-15 биграмм + топ-15
+    триграмм (уже отсортированы по impr в citation_group_builder.py) раздаются
+    по content-H2 по кругу, самые частотные — первым H2 по порядку скелета
+    (обычно они и самые заметные тематически). per_heading=3 — не жёсткая
+    гарантия покрытия (модель пишет "где уместно", не обязана использовать
+    все), а разумный верхний предел токенов промпта на раздел.
+    """
+    phrases = [r["phrase"] for r in citation_rows if isinstance(r.get("phrase"), str) and r["phrase"].strip()]
+    if not phrases or not headings:
+        return {}
+    result: dict[str, list[str]] = {h: [] for h in headings}
+    for i, phrase in enumerate(phrases):
+        heading = headings[i % len(headings)]
+        if len(result[heading]) < per_heading:
+            result[heading].append(phrase)
+    return result
 
 # Формат вывода для структурных H2 предопределён ролью (2.4/5.1f/5.1h), эвристику
 # по заголовку тут не применяем — сравнение всегда таблицей, сценарии всегда парами.
@@ -177,6 +221,17 @@ def _brands_from_block_a(block_a: "A.BlockAArtifact") -> tuple[list[str], list[s
             if isinstance(c, dict) and c.get("competitor_name"):
                 competitor_brands.append(c["competitor_name"])
     return [main_brand, *competitor_brands], competitor_brands
+
+
+def _competitor_body_texts_from_block_a(block_a: "A.BlockAArtifact") -> list[str]:
+    """body_text всех сохранённых/собранных страниц конкурентов (A.6 CSM) — сырьё для
+    consensus-фильтра филлер-фактов в _facts_for/_pick_unassigned ниже (2026-09-21)."""
+    if not block_a.a6_csm.available or not isinstance(block_a.a6_csm.data, dict):
+        return []
+    return [
+        c["body_text"] for c in (block_a.a6_csm.data.get("competitors") or [])
+        if isinstance(c, dict) and c.get("body_text")
+    ]
 
 
 def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 20) -> list[str]:
@@ -305,10 +360,57 @@ def build_block_c_artifact(
     extra_key_facts: list[str] | None = None,
     editor: "editor_agent_mod.EditorClient | None" = None,
     coverage_analyst: "competitor_coverage_agent_mod.CompetitorCoverageClient | None" = None,
+    previous_artifact: "C.BlockCArtifact | None" = None,
+    retry_scope: list[str] | None = None,
 ) -> tuple["C.BlockCArtifact", list[str]]:
     # extra_key_facts — атомарные факты из fact_library (generator_feed.atomic_facts),
     # форма "ярлык: значение", НЕ готовые предложения. Добавляются в общий пул key_facts
     # наравне с a5_pfs. Пусто по умолчанию — обратная совместимость.
+    #
+    # previous_artifact/retry_scope (2026-09-21, по прямому запросу оператора —
+    # "полная пересборка Block C ради 1-2 незакрытых цитатных фраз — слишком
+    # дорого, нужна точечная правка, второй промпт не должен выглядеть как
+    # первый"): передаются ТОЛЬКО при настоящем ретрае E->C (см.
+    # orchestrator/state_machine.py._run_block, orchestrator/gates.py.gate_e_to_publish).
+    # retry_scope — список "heading :: phrase" (CITATION_RETRY_SCOPE_SEP,
+    # schemas/common.py), не просто список заголовков, как у Block D: Block C
+    # должен знать НЕ ТОЛЬКО какой пассаж трогать, но и ЧТО именно в нём
+    # исправить, иначе повторный вызов писателя был бы слепым ре-роллом.
+    # Content-пассажи ВНЕ retry_scope переиспользуются из previous_artifact без
+    # LLM-вызова (write_passage не зовётся вообще); пассажи В retry_scope идут
+    # на passage_writer.revise_passage() — ПРАВКУ уже готового текста под
+    # названную причину, не write_passage() с нуля (см. докстринг
+    # build_passage_revision_user_content). Если previous_artifact передан, а
+    # retry_scope пуст/None, или клиент не умеет revise_passage (см. hasattr
+    # ниже) — падаем обратно на полную пересборку, как раньше (обратная
+    # совместимость со старыми клиентами/тестами).
+    # style_issues_by_heading — тот же "heading :: payload" формат, но payload
+    # начинается с NATURALNESS_RETRY_TAG ("[2.15] ..."): gate_c_to_d кодирует так
+    # нарушения правила 2.15 (императивы), отличая их от missing_phrases_by_heading
+    # (см. schemas.common.NATURALNESS_RETRY_TAG). Одна запись — одно замечание
+    # audit'а, тег снят перед тем как отдать текст в build_passage_style_revision_user_content.
+    missing_phrases_by_heading: dict[str, list[str]] = {}
+    style_issues_by_heading: dict[str, list[str]] = {}
+    fact_issues_by_heading: dict[str, list[str]] = {}
+    for entry in retry_scope or []:
+        heading, sep, phrase = entry.partition(CITATION_RETRY_SCOPE_SEP)
+        if not sep:
+            continue
+        if phrase.startswith(NATURALNESS_RETRY_TAG):
+            style_issues_by_heading.setdefault(heading, []).append(phrase[len(NATURALNESS_RETRY_TAG):])
+        elif phrase.startswith(UNVERIFIED_FACT_RETRY_TAG):
+            fact_issues_by_heading.setdefault(heading, []).append(phrase[len(UNVERIFIED_FACT_RETRY_TAG):])
+        else:
+            missing_phrases_by_heading.setdefault(heading, []).append(phrase)
+    prev_passage_by_heading: dict[str, "C.Passage"] = (
+        {p.h2_ref: p for p in previous_artifact.passages} if previous_artifact is not None else {}
+    )
+    prev_tables_by_heading: dict[str, list["C.TableBlock"]] = {}
+    if previous_artifact is not None:
+        for t in previous_artifact.tables:
+            if t.heading:
+                prev_tables_by_heading.setdefault(t.heading, []).append(t)
+
     rules_lead = lead_writer_agent_mod.load_rules_slice()
     rules_passage = passage_writer_agent_mod.load_rules_slice()
     rules_audit = passage_auditor_agent_mod.load_rules_slice()
@@ -329,6 +431,7 @@ def build_block_c_artifact(
             key_facts.append(f)
     vertex_hints = _vertex_hints_from_block_a(block_a)
     attribute_rows = _attribute_rows_from_block_a(block_a)  # A.12 (3.12), пусто если не собрана
+    competitor_bodies_for_facts = _competitor_body_texts_from_block_a(block_a)
 
     semantic_warnings: list[str] = []
 
@@ -378,6 +481,16 @@ def build_block_c_artifact(
     content_rows = [r for r in block_b.skeleton if r.role == B.SkeletonSectionRole.CONTENT]
     ranked_by_impr = sorted(content_rows, key=lambda r: r.impr_pct or 0, reverse=True)
     top3_headings = {r.heading for r in ranked_by_impr[:3]}
+
+    # citation_rows считается здесь (не только ниже у audit-секции, где он был
+    # раньше) — нужен ДО генерации пассажей для _distribute_citation_phrases, см.
+    # докстринг INJECT_CITATION_TARGETS_INTO_PASSAGE_WRITER выше.
+    citation_rows = _citation_rows_from_block_a(block_a)
+    citation_phrases_by_heading = (
+        _distribute_citation_phrases(citation_rows, [r.heading for r in content_rows])
+        if INJECT_CITATION_TARGETS_INTO_PASSAGE_WRITER
+        else {}
+    )
 
     # Разбор покрытия темы конкурентами (competitor_coverage_agent, ОДИН LLM-вызов
     # на страницу) — если клиент передан и есть корпус конкурентов. Результат по
@@ -440,10 +553,49 @@ def build_block_c_artifact(
         _assigned_facts.update(e.must_use_facts or [])
     _unassigned_facts = [f for f in key_facts if f not in _assigned_facts]
 
+    # Реальный прогон показал, что даже эта раздача не спасает от повтора одного
+    # тезиса по всей странице (redundancy.py и editor независимо поймали "17 БК +
+    # гарантия 500 млн ₽" в 6 разделах): [:3]/весь список брались с ФИКСИРОВАННОГО
+    # начала _unassigned_facts на КАЖДЫЙ вызов — любой факт около начала списка
+    # (обычно самый заметный/рыночный) утекал почти в каждый пассаж без own-фактов
+    # или с недобором. _fact_usage — счётчик "сколько раз факт уже отдан филлером";
+    # _pick_unassigned каждый раз берёт наименее использованные (стабильная
+    # сортировка сохраняет исходный порядок при равном счётчике) и увеличивает их
+    # счётчик — так разные H2 получают разные факты-заполнители вместо одних и тех
+    # же самых заметных.
+    #
+    # 2026-09-21, по прямому запросу оператора (реальный прогон legalbet_vse_promokodi
+    # показал ту же "17 БК + гарантия 500 млн" утечку СНОВА через это же место,
+    # несмотря на _fact_usage): "категорически нельзя скармливать всю библиотеку
+    # фактов" — filler больше не подбирается вслепую из общего пула (был даже
+    # "return ... or key_facts" — весь пул целиком как крайний фолбэк). Теперь
+    # filler-кандидат допускается, только если независимо подтверждён консенсусом
+    # конкурентов: то же самое значение буквально встречается в body_text >=2 ИЗ
+    # сохранённых/собранных страниц конкурентов (count_competitor_mentions — тот же
+    # примитив, что Block D hallucination_audit использует для Verified_Source
+    # SERP-1-2/SERP-3+, отдельно не переизобретаем). Если ни один кандидат не
+    # наберёт консенсус — пассаж пишется без филлер-фактов вообще, это ожидаемо
+    # и штатно (own-факты от outline_builder никак не затронуты этим фильтром).
+    _fact_usage: Counter[str] = Counter()
+
+    def _confirmed_by_competitors(fact: str) -> bool:
+        value = fact.split(": ", 1)[-1]
+        return hallucination_audit_mod.count_competitor_mentions(value, competitor_bodies_for_facts) >= 2
+
+    def _pick_unassigned(n: int, exclude: "set[str] | None" = None) -> list[str]:
+        exclude = exclude or set()
+        candidates = sorted(
+            (f for f in _unassigned_facts if f not in exclude and _confirmed_by_competitors(f)),
+            key=lambda f: _fact_usage[f],
+        )
+        picked = candidates[:n]
+        _fact_usage.update(picked)
+        return picked
+
     def _facts_for(own: list[str] | None) -> list[str]:
         if own:
-            return list(own) + [f for f in _unassigned_facts if f not in own][:3]
-        return _unassigned_facts or key_facts
+            return list(own) + _pick_unassigned(3, exclude=set(own))
+        return _pick_unassigned(3)
 
     # Формат вывода (пункт 2) выбирается до генерации и запоминается — им же
     # помечается C.Passage.passage_format для аудита «формат соблюдён» в Block E.
@@ -479,33 +631,94 @@ def build_block_c_artifact(
             coverage_format=_cov_item.get("format") if _cov_item else None,
         )
         passage_format_by_heading[row.heading] = ctx.passage_format.value
-        draft = passage_writer.write_passage(
-            heading=row.heading,
-            formula=row.formula.value if row.formula else None,
-            gsc_axis_name=row.gsc_axis_ref,
-            gsc_axis_keywords=axis_keywords,
-            vertex_hints=vertex_hints,
-            key_facts=_facts_for(row.must_use_facts),
-            is_top3_by_impr=row.heading in top3_headings,
-            rules=rules_passage,
-            content_brief=row.content_brief,
-            sibling_briefs=_siblings_excluding(row.heading),
-            passage_format=ctx.passage_format.value,
-            competitor_excerpts=ctx.competitor_excerpts,
-            coverage_brief_text=ctx.coverage_brief_text or None,
-            attribute_lines=ctx.attribute_lines,
-            must_answer_questions=ctx.must_answer_questions,
-            reader_position=ctx.reader_position,
-            already_covered_headings=ctx.already_covered_headings,
-            len_band=ctx.len_band,
-            do_not_say=ctx.do_not_say,
-        )
-        audit_targets.append((f"content::{row.heading}", draft.text))
-        passage_drafts.append((row, draft.text))
-        _prior_headings.append(row.heading)
-        generated_tables.extend(
-            passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
-        )
+
+        prev_passage = prev_passage_by_heading.get(row.heading)
+        missing_phrases = missing_phrases_by_heading.get(row.heading)
+        style_issues = style_issues_by_heading.get(row.heading)
+        fact_issues = fact_issues_by_heading.get(row.heading)
+
+        if (
+            prev_passage is not None and retry_scope is not None
+            and row.heading not in missing_phrases_by_heading
+            and row.heading not in style_issues_by_heading
+            and row.heading not in fact_issues_by_heading
+        ):
+            # Вне scope этого ретрая — переиспользуем текст как есть, ни одного
+            # LLM-вызова не тратим (см. докстринг previous_artifact/retry_scope выше).
+            draft_text = prev_passage.text
+            passage_drafts.append((row, draft_text))
+            audit_targets.append((f"content::{row.heading}", draft_text))
+            _prior_headings.append(row.heading)
+            generated_tables.extend(prev_tables_by_heading.get(row.heading, []))
+        elif missing_phrases and prev_passage is not None and hasattr(passage_writer, "revise_passage"):
+            # В scope — ПРАВКА уже готового текста под конкретную, названную
+            # причину (не write_passage с нуля, см. build_passage_revision_user_content).
+            draft = passage_writer.revise_passage(
+                heading=row.heading, previous_text=prev_passage.text,
+                missing_citation_phrases=missing_phrases, rules=rules_passage,
+            )
+            audit_targets.append((f"content::{row.heading}", draft.text))
+            passage_drafts.append((row, draft.text))
+            _prior_headings.append(row.heading)
+            generated_tables.extend(
+                passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+            )
+        elif style_issues and prev_passage is not None and hasattr(passage_writer, "revise_passage_style"):
+            # В scope ретрая gate_c_to_d по правилу 2.15 (см. schemas.common.NATURALNESS_RETRY_TAG) —
+            # та же точечная правка, что у цитатных фраз выше, другим методом/промптом.
+            draft = passage_writer.revise_passage_style(
+                heading=row.heading, previous_text=prev_passage.text,
+                issues=style_issues, rules=rules_passage,
+            )
+            audit_targets.append((f"content::{row.heading}", draft.text))
+            passage_drafts.append((row, draft.text))
+            _prior_headings.append(row.heading)
+            generated_tables.extend(
+                passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+            )
+        elif fact_issues and prev_passage is not None and hasattr(passage_writer, "revise_passage_fact"):
+            # В scope ретрая gate_d_to_e по UNVERIFIED text_claims (правило 3.11, см.
+            # schemas.common.UNVERIFIED_FACT_RETRY_TAG) — Block D откатывает СЮДА, не
+            # на себя, потому что заявка не может исправиться перегенерацией Block D.
+            draft = passage_writer.revise_passage_fact(
+                heading=row.heading, previous_text=prev_passage.text,
+                claims=fact_issues, rules=rules_passage,
+            )
+            audit_targets.append((f"content::{row.heading}", draft.text))
+            passage_drafts.append((row, draft.text))
+            _prior_headings.append(row.heading)
+            generated_tables.extend(
+                passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+            )
+        else:
+            draft = passage_writer.write_passage(
+                heading=row.heading,
+                formula=row.formula.value if row.formula else None,
+                gsc_axis_name=row.gsc_axis_ref,
+                gsc_axis_keywords=axis_keywords,
+                vertex_hints=vertex_hints,
+                key_facts=_facts_for(row.must_use_facts),
+                is_top3_by_impr=row.heading in top3_headings,
+                rules=rules_passage,
+                content_brief=row.content_brief,
+                sibling_briefs=_siblings_excluding(row.heading),
+                passage_format=ctx.passage_format.value,
+                competitor_excerpts=ctx.competitor_excerpts,
+                coverage_brief_text=ctx.coverage_brief_text or None,
+                attribute_lines=ctx.attribute_lines,
+                must_answer_questions=ctx.must_answer_questions,
+                reader_position=ctx.reader_position,
+                already_covered_headings=ctx.already_covered_headings,
+                len_band=ctx.len_band,
+                do_not_say=ctx.do_not_say,
+                citation_phrases=citation_phrases_by_heading.get(row.heading),
+            )
+            audit_targets.append((f"content::{row.heading}", draft.text))
+            passage_drafts.append((row, draft.text))
+            _prior_headings.append(row.heading)
+            generated_tables.extend(
+                passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+            )
 
     # --- FAQ (2.5): курированный аутлайн из Block B (outline_builder_agent.py —
     # видит все вопросы разом и схлопывает near-duplicate по смыслу), либо, если
@@ -542,6 +755,27 @@ def build_block_c_artifact(
         faq_answers: list[tuple[str, str]] = []
         for entry in block_b.faq_outline[:8]:
             faq_answers.append((entry.question, _write_faq(entry.question, entry.must_use_facts, entry.content_brief)))
+
+        # FaqBlock требует min_length=3 (схема) — outline_builder имеет право
+        # курировать план короче исходных кандидатов (докстринг block_b_rules.md:
+        # "курированный FAQ-план — обычно КОРОЧЕ faq_candidate_questions"), и
+        # реальный прогон 2026-09-17 показал, что схлопывание может уйти ниже 3
+        # (легитимный дедуп 20 near-duplicate кандидатов, не ошибка модели) —
+        # раньше это падало необработанным ValidationError прямо на конструкторе
+        # FaqBlock, роняя весь процесс без единого шанса на retry (создание
+        # артефакта, не гейт). Добираем тем же fallback-источником, что и полное
+        # отсутствие плана ниже — не выдумываем вопросы заново.
+        if len(faq_answers) < 3:
+            existing = {q for q, _ in faq_answers}
+            for question in _faq_questions_from_block_a(block_a) + [
+                t.format(q=main_entity) for t in _FALLBACK_FAQ_TEMPLATES
+            ]:
+                if len(faq_answers) >= 3:
+                    break
+                if question in existing:
+                    continue
+                existing.add(question)
+                faq_answers.append((question, _write_faq(question, None, None)))
     else:
         faq_questions = _faq_questions_from_block_a(block_a)
         fallback_idx = 0
@@ -640,7 +874,7 @@ def build_block_c_artifact(
         + [b.text for b in baseline_sections]
     )
 
-    citation_rows = _citation_rows_from_block_a(block_a)
+    # citation_rows уже посчитан выше (нужен был до цикла генерации пассажей).
     citation_checks = [
         C.CitationGroupOccurrence(
             phrase=row["phrase"],
@@ -685,6 +919,16 @@ def build_block_c_artifact(
         audit = C.PassageAuditCriteria(
             atomic_answer=atomic, hook=hook, bm25tp_anchor=bm25, citation_groups=citation_checks,
             thematic_environment=thematic_env, snippet_sentence_score=snippet_score, antipattern=antipattern,
+            # naturalness_ok=True гейтуется отдельно (не просто "issues пуст") — реальный
+            # прогон (legalbet_vse_promokodi, 2026-09-21) показал, что passage_auditor
+            # иногда пишет в naturalness_issues ПОЯСНЕНИЕ "императив допустим по 2.15,
+            # нарушения нет", а не сам факт нарушения — gate_c_to_d ищет буквальную
+            # подстроку "2.15" в этом поле (см. orchestrator/gates.py), и без этого фильтра
+            # такое пояснение ложно триггерило retry/эскалацию на разделе, где на самом
+            # деле всё в порядке. naturalness_ok — единственное поле, которое уже надёжно
+            # различает "есть нарушение" от "нет" (см. _record_audit выше, `if not
+            # result.naturalness_ok`), поэтому issues персистятся только вместе с ним.
+            naturalness_issues=semantic.naturalness_issues if not semantic.naturalness_ok else [],
         )
         chosen_fmt = passage_format_by_heading.get(row.heading)
         passages.append(
@@ -781,6 +1025,13 @@ def build_block_c_artifact(
             semantic_warnings.append(f"editor/redundancy: «{rt.thesis}» -> {rt.sections}")
         for glitch in report.glitches:
             semantic_warnings.append(f"editor/glitch: {glitch}")
+        # Персистится в артефакте (не только warning-строкой) — см. докстринг
+        # EditorReviewSummary: gate_c_to_d теперь реально читает severity.
+        artifact = artifact.model_copy(update={
+            "editor_review": C.EditorReviewSummary(
+                severity=report.severity, overall_assessment=report.overall_assessment,
+            )
+        })
 
     return artifact, semantic_warnings
 

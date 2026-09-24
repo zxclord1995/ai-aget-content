@@ -104,6 +104,54 @@ def test_compute_verified_source_osl_when_pfs_matches():
     assert vs.value == "OSL"
 
 
+def test_compute_verified_source_osl_when_triplet_extracts_fragment_of_longer_pfs_sentence():
+    """
+    2026-09-17, реальный прогон: PFS-строка иногда сама — составное предложение
+    ("Фрибет действителен 7 суток, коэффициент ставки до 3.00"), а triplet_generator
+    по правилу 3.11 обязан вычленить только заявленное число/условие (object="до
+    3.00"), не пересказывать всё предложение. matches_pfs проверял только "value
+    ⊂ триплет" — длинная PFS-строка никогда не поместится в короткий object,
+    буквально взятый из неё фрагмент уходил в UNVERIFIED. Теперь проверяется и
+    обратное направление ("триплет ⊂ value", от 4 символов).
+    """
+    pfs_rows = [{"parameter": "Условия бонуса", "value": "Фрибет действителен 7 суток, коэффициент ставки до 3.00"}]
+    vs = HA.compute_verified_source(
+        subject="лимит коэффициента бонусного пари", object_="до 3.00",
+        triplet_type=D.TripletType.PROPERTY, pfs_rows=pfs_rows,
+    )
+    assert vs.value == "OSL"
+
+
+def test_compute_verified_source_osl_via_provenance_span_when_object_case_differs_from_pfs():
+    """
+    2026-09-21, реальный прогон betboom_promokod_v7: triplet_generator строит
+    Subject/Object как грамматически цельный S-P-O ("Кэшаут" + "имеет" + ВИНИТЕЛЬНЫЙ
+    падеж "комиссию БК 10-40%"), даже когда исходный пассаж уже дословно совпадает
+    с PFS в ИМЕНИТЕЛЬНОМ падеже ("комиссия БК 10-40%"). matches_pfs(subject, object_)
+    не находит совпадения из-за падежного окончания — но provenance_text_span
+    (дословный кусок исходного текста, не переформулированный под S-P-O) совпадает
+    буквально, и должен спасти верный факт от UNVERIFIED.
+    """
+    pfs_rows = [{"parameter": "Что такое кэшаут (выкуп ставки)",
+                 "value": "продажа пари до окончания события; комиссия БК 10-40%"}]
+    vs = HA.compute_verified_source(
+        subject="Кэшаут", object_="комиссию БК 10-40%", triplet_type=D.TripletType.PROPERTY, pfs_rows=pfs_rows,
+        provenance_text_span="Кэшаут — это продажа пари до окончания события; комиссия БК 10-40%.",
+    )
+    assert vs.value == "OSL"
+
+
+def test_compute_verified_source_unverified_when_provenance_span_also_does_not_match():
+    """Provenance_text_span — дополнительный проход, не дыра: если и он не совпадает
+    с PFS буквально, факт остаётся UNVERIFIED, как раньше."""
+    pfs_rows = [{"parameter": "Что такое кэшаут (выкуп ставки)", "value": "комиссия БК 10-40%"}]
+    vs = HA.compute_verified_source(
+        subject="Кэшаут", object_="комиссию 50%", triplet_type=D.TripletType.PROPERTY, pfs_rows=pfs_rows,
+        provenance_text_span="За кэшаут удерживается совершенно другая комиссия.",
+    )
+    assert vs.value == "UNVERIFIED"
+
+
 def test_compute_verified_source_unverified_when_no_pfs_match():
     """
     Реальный сценарий галлюцинации из мастер-промпта (3.11): программа лояльности
@@ -157,6 +205,116 @@ def test_compute_verified_source_unverified_when_absent_from_pfs_and_competitors
     vs = HA.compute_verified_source(
         subject="Промокод", object_="фрибет 999999 рублей", triplet_type=D.TripletType.PROPERTY,
         pfs_rows=[], competitor_body_texts=["Ничего похожего тут нет."],
+    )
+    assert vs.value == "UNVERIFIED"
+
+
+# ---------------------------------------------------------------------------
+# find_text_claims / compute_verified_source_for_text / find_inconsistent_counts
+# (2026-09-21, "есть странные расхождения в тексте, не только триплеты") —
+# правило 3.11 применённое к сырому тексту пассажа целиком, не только к 2-4
+# фактам, которые triplet_generator сам решил оформить как триплет.
+# ---------------------------------------------------------------------------
+
+
+def test_find_text_claims_extracts_money_amounts():
+    text = "Фрибет до 10 000 ₽ и бонус 500 000 000 ₽ гарантии."
+    claims = HA.find_text_claims(text)
+    assert "10 000 ₽" in claims
+    assert "500 000 000 ₽" in claims
+
+
+def test_find_text_claims_extracts_risk_noun_counts():
+    text = "На странице собраны промокоды 17 букмекеров России."
+    claims = HA.find_text_claims(text)
+    assert any("17" in c and "букмекеров" in c for c in claims)
+
+
+def test_find_text_claims_ignores_bare_years():
+    """Реальный прогон legalbet_vse_promokodi (2026-09-21): 'На июль 2026 года промокод
+    бетбум существует...' ложно матчился как 'число + риск-слово' до фикса — год не
+    должен считаться количеством сущностей."""
+    text = "На июль 2026 года промокод бетбум существует в нескольких вариантах."
+    claims = HA.find_text_claims(text)
+    assert not any("2026" in c for c in claims)
+
+
+def test_find_text_claims_ignores_counts_without_risk_noun():
+    text = "Из 5 шагов регистрации только 2 требуют подтверждения."
+    assert HA.find_text_claims(text) == []
+
+
+def test_compute_verified_source_for_text_osl_when_pfs_matches():
+    vs = HA.compute_verified_source_for_text(
+        "500 000 000 ₽", pfs_rows=[{"parameter": "Банковская гарантия", "value": "500 000 000 ₽"}],
+    )
+    assert vs.value == "OSL"
+
+
+def test_compute_verified_source_for_text_unverified_when_nowhere():
+    vs = HA.compute_verified_source_for_text(
+        "17 букмекеров", pfs_rows=[], competitor_body_texts=["Ничего похожего тут нет."],
+    )
+    assert vs.value == "UNVERIFIED"
+
+
+def test_find_inconsistent_counts_flags_conflicting_numbers_for_same_noun():
+    text = (
+        "На странице собраны промокоды 17 букмекеров России. "
+        "Ниже перечислены промокоды 11 букмекеров с лицензией."
+    )
+    warnings = HA.find_inconsistent_counts(text)
+    assert len(warnings) == 1
+    assert "17" in warnings[0] and "11" in warnings[0]
+
+
+def test_find_inconsistent_counts_silent_when_same_number_repeated():
+    text = "Собраны промокоды 17 букмекеров. Ниже перечислены эти же 17 букмекеров."
+    assert HA.find_inconsistent_counts(text) == []
+
+
+# ---------------------------------------------------------------------------
+# normalize_claim_text / matches_pfs — множители и единицы словом (2026-09-20).
+# Реальный формат из контента ("17 БК + гарантия 500 млн ₽", см. комментарий
+# в agents/block_c/pipeline.py) иначе ложно уходил в UNVERIFIED только из-за
+# формата записи числа, не из-за галлюцинации.
+# ---------------------------------------------------------------------------
+
+
+def test_normalize_claim_text_expands_million_multiplier():
+    assert HA.normalize_claim_text("500 млн ₽") == "500000000 ₽"
+    assert HA.normalize_claim_text("500 миллионов рублей") == "500000000 ₽"
+
+
+def test_normalize_claim_text_expands_billion_and_thousand_multipliers():
+    assert HA.normalize_claim_text("2.5 миллиарда рублей") == "2500000000 ₽"
+    assert HA.normalize_claim_text("15 тыс. рублей") == "15000 ₽"
+
+
+def test_normalize_claim_text_canonicalizes_units_without_multiplier():
+    assert HA.normalize_claim_text("10000 рублей") == "10000 ₽"
+    assert HA.normalize_claim_text("5 процентов") == "5 %"
+
+
+def test_compute_verified_source_osl_when_pfs_uses_bare_number_and_claim_uses_word_multiplier():
+    """PFS хранит "500000000 ₽" (слитно, без множителя), а сгенерированный
+    триплет — естественную русскую запись "500 млн рублей": до фикса это были
+    разные строки для substring-сверки -> ложный UNVERIFIED."""
+    pfs_rows = [{"parameter": "Гарантия выплат", "value": "500000000 ₽"}]
+    vs = HA.compute_verified_source(
+        subject="БК", object_="гарантия выплат 500 млн рублей",
+        triplet_type=D.TripletType.PROPERTY, pfs_rows=pfs_rows,
+    )
+    assert vs.value == "OSL"
+
+
+def test_compute_verified_source_still_unverified_when_multiplier_value_actually_differs():
+    """Нормализация не должна размывать реальную галлюцинацию — другое число
+    остаётся другим числом и после разворачивания множителя."""
+    pfs_rows = [{"parameter": "Гарантия выплат", "value": "500000000 ₽"}]
+    vs = HA.compute_verified_source(
+        subject="БК", object_="гарантия выплат 900 млн рублей",
+        triplet_type=D.TripletType.PROPERTY, pfs_rows=pfs_rows,
     )
     assert vs.value == "UNVERIFIED"
 
@@ -504,6 +662,87 @@ def test_full_pipeline_real_data_block_a_to_block_d_gate_passes():
     dumped = block_d.model_dump(mode="json")
     reloaded = D.BlockDArtifact.model_validate(dumped)
     assert reloaded.meta.page_slug == "/bk/betboom/promokod/"
+
+
+def _passage_audit() -> "C.PassageAuditCriteria":
+    return C.PassageAuditCriteria(
+        atomic_answer=C.AtomicAnswerCheck(text="x", word_count=10, has_number_or_fact=True, has_brand=True),
+        hook=C.HookCheck(is_required=False, present=False), bm25tp_anchor=C.Bm25TpAnchorCheck(gsc_axis_ref="x"),
+        snippet_sentence_score=C.SnippetSentenceScoreCheck(query_coverage=1.0, phrase_bonus=1.0),
+        antipattern=C.AntipatternCheck(),
+    )
+
+
+def test_build_block_d_artifact_partial_retry_reuses_unaffected_passages():
+    """
+    2026-09-17: previous_artifact/retry_scope (по прямому запросу оператора —
+    "Block D жрёт лимиты, ретрай — это ПОЛНАЯ пересборка блока, косяк, надо
+    править"). Гейт D->E теперь называет конкретные heading_path в
+    GateResult.retry_scope (см. orchestrator/gates.py) — build_block_d_artifact
+    должен звать triplet_generator ТОЛЬКО за них, переиспользуя триплеты
+    остальных пассажей из previous_artifact как есть, без нового LLM-вызова.
+    """
+    block_a = _make_block_a(pfs_rows=[{"parameter": "Фрибет", "value": "10000 рублей"}])
+    block_c = C.BlockCArtifact(
+        meta=C.ArtifactMeta(page_slug="/x/", block=C.PipelineBlock.C),
+        title="t", meta_description="m", h1="h1",
+        lead=C.LeadPassage(
+            text="Промокод бетбум даёт фрибет 10000 рублей.",
+            contains_main_gsc_axis_anchor=True, numbers_count=1, brands_count=1,
+        ),
+        passages=[
+            C.Passage(h2_ref="H2 A", text="Раздел A про промокод бетбум.", audit=_passage_audit()),
+            C.Passage(h2_ref="H2 B", text="Раздел B про фрибет 10000 рублей.", audit=_passage_audit()),
+        ],
+        faq=C.FaqBlock(questions=[
+            C.FaqQuestion(question="Вопрос 1?", answer="Ответ 1."),
+            C.FaqQuestion(question="Вопрос 2?", answer="Ответ 2."),
+            C.FaqQuestion(question="Вопрос 3?", answer="Ответ 3."),
+        ]),
+        technical_markers=C.TechnicalMarkersCheck(is_clean=True), page_level_antipattern=C.AntipatternCheck(),
+    )
+
+    def _batch(label: str) -> "TripletDraftBatch":
+        return TripletDraftBatch(triplets=[
+            TripletDraft(
+                subject=f"{label}-subject", canonical_entity=label, predicate="имеет", object=f"{label}-object",
+                triplet_type="PROPERTY", ps=5, entity_confidence=5, mention_confidence=5,
+                sentiment_polarity="neutral", ud_pattern="nsubj + obj",
+                best_realization_form=f"{label}-subject имеет {label}-object", provenance_text_span="",
+            ),
+            TripletDraft(
+                subject=f"{label}-subject", canonical_entity=label, predicate="является", object=f"{label}-object-2",
+                triplet_type="PROPERTY", ps=4, entity_confidence=4, mention_confidence=4,
+                sentiment_polarity="neutral", ud_pattern="nsubj + cop + root",
+                best_realization_form=f"{label}-subject является {label}-object-2", provenance_text_span="",
+            ),
+        ])
+
+    gen_client = StubTripletGeneratorClient(batch_by_heading={"H2 A": _batch("a"), "H2 B": _batch("b")})
+
+    first_artifact, _ = block_d_pipeline.build_block_d_artifact(
+        page_slug="/x/", block_a=block_a, block_c=block_c, triplet_generator=gen_client, revision=1,
+    )
+    assert sorted(gen_client.calls) == ["H2 A", "H2 B"]
+    gen_client.calls.clear()
+
+    second_artifact, _ = block_d_pipeline.build_block_d_artifact(
+        page_slug="/x/", block_a=block_a, block_c=block_c, triplet_generator=gen_client, revision=2,
+        previous_artifact=first_artifact, retry_scope=["H2 A"],
+    )
+
+    assert gen_client.calls == ["H2 A"], "H2 B не должен уходить на новый LLM-вызов при точечном ретрае"
+
+    b_triplets = [t for t in second_artifact.triplets if t.heading_path == "H2 B"]
+    assert len(b_triplets) == 2
+    assert {t.subject for t in b_triplets} == {"b-subject"}  # переиспользованы из previous_artifact как есть
+
+    a_triplets = [t for t in second_artifact.triplets if t.heading_path == "H2 A"]
+    assert len(a_triplets) == 2
+    assert {t.subject for t in a_triplets} == {"a-subject"}  # реально перегенерированы
+
+    indices = sorted(t.index for t in second_artifact.triplets)
+    assert indices == list(range(1, len(indices) + 1)), "индексы без дублей/пропусков после переиндексации"
 
 
 if __name__ == "__main__":

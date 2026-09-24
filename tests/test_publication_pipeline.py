@@ -111,11 +111,13 @@ def test_build_block_c_docx_contains_title_h1_and_passage_headings():
     })
     doc = build_block_c_docx(block_c)
     all_text = "\n".join(p.text for p in doc.paragraphs)
-    assert "Промокод бетбум 2026" in all_text
+    # title (SEO-тег) в документ не идёт — плоский формат для чтения/вычитки
+    # печатает только h1 (2026-09-22, см. докстринг docx_export.py)
+    assert "Промокод бетбум" in all_text  # h1
     assert "Что такое промокод бетбум" in all_text
     assert "Промокод бетбум активирует фрибет 10000 рублей." in all_text
     assert "Как получить промокод бетбум?" in all_text  # FAQ-вопрос
-    assert len(doc.tables) == 1  # мета-таблица Title/Meta/H1
+    assert len(doc.tables) == 0  # без C.tables и без служебной мета-таблицы
 
 
 def test_build_block_c_docx_renders_table_content_when_rows_present():
@@ -140,9 +142,9 @@ def test_build_block_c_docx_renders_table_content_when_rows_present():
         ]
     })
     doc = build_block_c_docx(block_c)
-    # мета-таблица (Title/Meta/H1) + реальная таблица с содержимым = 2
-    assert len(doc.tables) == 2
-    content_table = doc.tables[1]
+    # без служебной мета-таблицы — только реальная таблица с содержимым
+    assert len(doc.tables) == 1
+    content_table = doc.tables[0]
     assert content_table.cell(0, 0).text == "БК"
     assert content_table.cell(1, 1).text == "10000 ₽"
 
@@ -155,7 +157,7 @@ def test_build_block_c_docx_falls_back_to_placeholder_when_table_has_no_rows():
     doc = build_block_c_docx(block_c)
     all_text = "\n".join(p.text for p in doc.paragraphs)
     assert "[Таблица: decision, 3×3]" in all_text
-    assert len(doc.tables) == 1  # только мета-таблица, содержимого нет — заглушка, не docx-таблица
+    assert len(doc.tables) == 0  # содержимого нет — заглушка-абзац, не docx-таблица
 
 
 def test_save_block_c_docx_writes_real_docx_file(tmp_path):
@@ -166,7 +168,7 @@ def test_save_block_c_docx_writes_real_docx_file(tmp_path):
 
     from docx import Document
     reloaded = Document(str(path))
-    assert any("Промокод бетбум 2026" in p.text for p in reloaded.paragraphs)
+    assert any("Промокод бетбум" in p.text for p in reloaded.paragraphs)  # h1
 
 
 def test_docx_export_converts_leftover_markdown_and_pipe_tables():
@@ -180,9 +182,9 @@ def test_docx_export_converts_leftover_markdown_and_pipe_tables():
     for raw in ("**", "##", "| БК |", "|---|"):
         assert raw not in joined, f"сырой markdown утёк в docx: {raw!r}"
     assert "жирным" in joined and "Подзаголовок" in joined
-    # meta-таблица + pipe-таблица, отрендеренная как настоящая docx-таблица
-    assert len(doc.tables) == 2
-    assert [c.text for c in doc.tables[1].rows[0].cells] == ["БК", "Фрибет"]
+    # без служебной мета-таблицы — только pipe-таблица, отрендеренная как настоящая docx-таблица
+    assert len(doc.tables) == 1
+    assert [c.text for c in doc.tables[0].rows[0].cells] == ["БК", "Фрибет"]
 
 
 def test_docx_export_puts_structural_sections_before_baseline():

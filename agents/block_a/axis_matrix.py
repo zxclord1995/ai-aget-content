@@ -12,6 +12,20 @@ GLOBAL_TOPIC/NICHE_DIFFERENTIATOR ("coverage<=2/4") и OPTIONAL ("coverage=2/4")
 пересечение в самом мастер-промпте, не ошибка реализации. Разрешается порядком
 проверки условий БУКВАЛЬНО в порядке строк таблицы документа (сверху вниз);
 первое совпавшее условие побеждает.
+
+Найденный и исправленный здесь баг (2026-09-16, реальный прогон): high_coverage
+изначально было ">=0.75" (буквально "3/4"), low_coverage — "<=0.5" ("2/4") — это
+оставляло НЕОПИСАННУЮ дыру (0.5, 0.75): ни low, ни mid (ровно 0.5), ни high.
+Реальный кейс — 5 из 7 конкурентов (coverage_ratio≈0.714), ось impr=3.48%: не
+попадала НИ В ОДНО явное условие таблицы, проваливалась в fallback OPTIONAL —
+а OPTIONAL по этой же таблице означает "H3 или FAQ", не полноценный H2 (см.
+AxisClass1_4h.OPTIONAL в schemas/common.py), из-за чего валидатор V1 Block B
+(axis_class OPTIONAL недопустим для H2) и валидатор V2 (ось с impr>=2% обязана
+получить точку входа) требовали друг от друга взаимоисключающего — с этой осью
+Block B гейт математически не мог пройти, сколько бы раз модель ни
+перегенерировала Skeleton. high_coverage теперь ">0.5" (буквально "больше
+половины конкурентов"), делает low/high дополняющими друг друга без разрыва;
+mid_coverage (ровно 0.5) остаётся отдельным для 2-3% overlap выше.
 """
 
 from __future__ import annotations
@@ -30,7 +44,8 @@ def classify_axis_1_4h(
     coverage_ratio = competitor_coverage_n / competitor_count if competitor_count > 0 else 0.0
 
     low_coverage = coverage_ratio <= 0.5  # "<=2/4"
-    high_coverage = coverage_ratio >= 0.75  # ">=3/4"
+    # ">0.5" (не ">=0.75"): закрывает дыру (0.5, 0.75) — см. докстринг модуля.
+    high_coverage = coverage_ratio > 0.5
     mid_coverage = abs(coverage_ratio - 0.5) < 1e-9  # "=2/4" ровно
 
     if impr_pct >= 5 and low_coverage:

@@ -58,12 +58,30 @@ class RetryPlan(BaseModel):
     retry_step: int | None = None
     attempt_number: int = Field(0, description="Номер попытки для target_block после этого решения")
     reason: str
+    retry_scope: list[str] | None = Field(
+        None,
+        description="Пробрасывается из GateResult.retry_scope без изменений — см. её докстринг.",
+    )
 
 
 class RetryPolicy:
-    def __init__(self, max_retries_per_block: int = 3) -> None:
-        if max_retries_per_block < 1:
-            raise ValueError("max_retries_per_block должен быть >= 1")
+    # Снижено с 3 до 2 (2026-09-20, по прямому запросу оператора): на стыках
+    # B->C и C->D 3 попытки на блок при жёстких гейтах на формальные мелочи
+    # (см. orchestrator/gates.py ENFORCE_*) на практике означали "гоняться по
+    # кругу, пока не кончатся токены/время" — реального шанса пройти гейт с
+    # третьей попытки не больше, чем со второй, если причина систематическая
+    # (не разовая случайность LLM), а разовую случайность 2 попыток достаточно
+    # покрывают. Если блок не проходит гейт за 2 попытки — это сигнал эскалации
+    # человеку (ESCALATE), а не "попробовать ещё раз".
+    def __init__(self, max_retries_per_block: int = 2) -> None:
+        # 0 — легитимный режим (2026-09-21, по прямому запросу оператора: "не хочу
+        # ретраи без моего присутствия, буду отсматривать и сам делать правки") —
+        # ПЕРВЫЙ же провал гейта уходит в ESCALATE, ни одного автоматического
+        # RETRY не происходит вообще. attempt=1 > max_retries_per_block=0 сразу
+        # true в decide() ниже — не нужен отдельный код-путь под 0, только снятие
+        # искусственного запрета.
+        if max_retries_per_block < 0:
+            raise ValueError("max_retries_per_block должен быть >= 0")
         self.max_retries_per_block = max_retries_per_block
 
     def decide(
@@ -111,4 +129,5 @@ class RetryPolicy:
             retry_step=gate_result.retry_step,
             attempt_number=attempt,
             reason=gate_result.reason,
+            retry_scope=gate_result.retry_scope,
         )

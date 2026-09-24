@@ -23,6 +23,7 @@ if str(_ROOT) not in sys.path:
 
 from agents.block_a import classifier_agent as CA  # noqa: E402
 from agents.block_a import pipeline as block_a_pipeline  # noqa: E402
+from agents.block_a import semantic_gap_agent as SGA  # noqa: E402
 from agents.block_b import baseline_builder as BB  # noqa: E402
 from agents.block_b import outline_builder_agent as OBA  # noqa: E402
 from agents.block_b import skeleton_builder_agent as SBA  # noqa: E402
@@ -93,6 +94,26 @@ def test_validate_v2_finds_uncovered_axis_with_impr_over_threshold():
     assert "слишком слабая для V2" not in covered
 
 
+def test_validate_v2_exempts_global_topic_axis_even_when_uncovered():
+    """
+    Регрессия (legalbet_vse_promokodi, 2026-09-21): ось класса GLOBAL_TOPIC (impr>=5%,
+    низкое покрытие конкурентами) по правилу 1.4h обязана "раствориться в H1/LEAD",
+    а V1_VALID_H2_CLASSES прямо запрещает ей быть отдельным H2/H3 — если V2 всё
+    равно требовал для неё skeleton-точку входа, любой Skeleton гарантированно падал
+    либо на V1 (сделали H2 — нельзя), либо на V2 (не сделали — не покрыта). GLOBAL_TOPIC
+    должна быть исключена из V2 целиком, не просто "не найдена, но не блокирует".
+    """
+    axes = [
+        {"axis_name": "ставки на спорт", "impr_pct": 8.05, "class_1_4h": "GLOBAL_TOPIC"},
+        {"axis_name": "фрибет", "impr_pct": 22.71, "class_1_4h": "MANDATORY_H2"},
+    ]
+    skeleton = [_row(heading="H2 про фрибет", gsc_axis_ref="фрибет")]
+    results = SV.validate_v2(axes, skeleton)
+    covered_axis_names = {r.axis_name for r in results}
+    assert "ставки на спорт" not in covered_axis_names
+    assert covered_axis_names == {"фрибет"}
+
+
 def test_validate_v4_counts_structural_categories_correctly():
     skeleton = [
         _row(number=1, fanout_axis_type=B.FanOutAxisType.DEFINITIONAL),
@@ -106,6 +127,25 @@ def test_validate_v4_counts_structural_categories_correctly():
     assert balance.catalog_with_f7_table_count == 1
     assert balance.procedural_count == 1
     assert balance.keep_conversion_count == 1  # baseline-строка исключена
+
+
+def test_validate_v4_keep_conversion_ignores_h3_rows():
+    """
+    2026-09-17: реальный прогон (страница "букмекерские конторы") нашёл, что
+    V3 ("каждая KEEP_CONVERSION ось обязана иметь H2 ИЛИ H3") и V4 ("не больше
+    1-2 KEEP_CONVERSION") были математически несовместимы при 3+ таких осях —
+    validate_v4 считал H3-строки наравне с H2, хотя H3 — это и есть
+    предохранительный клапан V3 для избытка. 4 ретрая подряд не могли решить
+    нерешаемое, StateMachine ушёл в ESCALATE. keep_conversion_count теперь
+    считает только H2-строки.
+    """
+    skeleton = [
+        _row(number=1, heading="H2 keep-conversion", axis_class=B.AxisClass1_4h.KEEP_CONVERSION, level=B.HeadingLevel.H2),
+        _row(number=2, heading="H3 keep-conversion (избыток)", axis_class=B.AxisClass1_4h.KEEP_CONVERSION, level=B.HeadingLevel.H3),
+        _row(number=3, heading="Ещё один H3 keep-conversion", axis_class=B.AxisClass1_4h.KEEP_CONVERSION, level=B.HeadingLevel.H3),
+    ]
+    balance = SV.validate_v4(skeleton)
+    assert balance.keep_conversion_count == 1  # только H2-строка
 
 
 # ---------------------------------------------------------------------------
@@ -202,8 +242,14 @@ def test_gate_b_to_c_rejects_global_topic_axis_promoted_to_h2_on_real_data():
 
 
 @pytestmark_real
-def test_gate_b_to_c_rejects_missing_keep_conversion_h2_on_real_data():
-    """V4: без хотя бы одного KEEP_CONVERSION H2 (retention-контент) гейт не проходит."""
+def test_gate_b_to_c_warns_on_missing_keep_conversion_h2_on_real_data():
+    """
+    V4: без хотя бы одного KEEP_CONVERSION H2 (retention-контент) — раньше гейт не
+    проходил (FAILED). Смягчено оператором 2026-09-20 (ENFORCE_V4_STRUCTURAL_BALANCE=False,
+    см. orchestrator/gates.py) — V2-V4 душили гейт B->C формальными количественными
+    нормами на стыке, регулярно уходя в бесконечный ретрай без реального шанса
+    исправиться за 1-2 попытки. Теперь это warning, не блокировка.
+    """
     today_queries = [
         "промокод betboom на сегодня", "промокод бетбум на сегодня", "промокод бет бум на сегодня",
     ]
@@ -231,8 +277,8 @@ def test_gate_b_to_c_rejects_missing_keep_conversion_h2_on_real_data():
         page_slug="/bk/betboom/promokod/", block_a=block_a, skeleton_builder=skeleton_stub,
         outline_builder=OBA.StubOutlineBuilderClient(),
     )
-    assert gate_b.status == GateStatus.FAILED
-    assert "KEEP_CONVERSION" in gate_b.reason
+    assert gate_b.status == GateStatus.PASSED
+    assert "KEEP_CONVERSION" in "\n".join(gate_b.warnings)
 
 
 @pytestmark_real
@@ -331,6 +377,59 @@ def test_build_skeleton_user_content_omits_count_line_when_not_given():
     assert "Преимущества и недостатки" not in content
 
 
+def test_build_skeleton_user_content_excludes_global_topic_from_h2_requirement():
+    """Регрессия (legalbet_vse_promokodi, 2026-09-21): GLOBAL_TOPIC-ось не должна
+    попадать в 'ОБЯЗАННЫЕ получить точку входа (H2 ИЛИ H3)' — иначе промпт прямо
+    противоречит V1 (см. skeleton_validator.validate_v2 докстринг)."""
+    content = SBA.build_skeleton_user_content(
+        axes=[
+            {"axis_name": "ставки на спорт", "impr_pct": 8.05, "class_1_4h": "GLOBAL_TOPIC"},
+            {"axis_name": "фрибет", "impr_pct": 22.71, "class_1_4h": "MANDATORY_H2"},
+        ],
+        vertex_hints=[], accepted_gap_h2=[], target_query="q",
+    )
+    gate_required_idx = content.find("ОБЯЗАННЫЕ получить точку входа")
+    assert gate_required_idx == -1 or "ставки на спорт" not in content[gate_required_idx:gate_required_idx + 500]
+    assert "ставки на спорт" in content  # упомянута — но в блоке "НЕ строй под них отдельный H2/H3"
+    assert "НЕ строй под них отдельный H2/H3" in content
+
+
+def test_build_skeleton_user_content_renders_raw_competitor_headings_and_hard_rule():
+    """
+    2026-09-20: раньше skeleton_builder вообще не видел a6_csm — модель добирала H2
+    из общих знаний о нише вместо реальной структуры топ-5 конкурентов. Проверяем,
+    что сырые заголовки конкурентов реально попадают в user-content дословно (не
+    урезаются и не перефразируются), и что жёсткое правило заземления присутствует.
+    """
+    competitor_headings = [
+        {
+            "competitor_name": "Конкурент А",
+            "main_url": "https://a.example/",
+            "headings": [
+                {"heading_text": "Как получить промокод BetBoom", "level": 2,
+                 "heading_class": "SEMANTIC", "mapped_axis": "как получить"},
+                {"heading_text": "Методология проверки", "level": 2,
+                 "heading_class": "STRUCTURAL", "mapped_axis": None},
+            ],
+        },
+    ]
+    content = SBA.build_skeleton_user_content(
+        axes=[], vertex_hints=[], accepted_gap_h2=[], target_query="промокод бетбум",
+        competitor_headings=competitor_headings,
+    )
+    assert "Конкурент А" in content
+    assert "Как получить промокод BetBoom" in content
+    assert "STRUCTURAL — не содержательная тема, не заимствовать" in content
+    assert "ЗАПРЕЩЕНО добавлять H2 только потому, что тема 'звучит уместно для ниши'" in content
+
+
+def test_build_skeleton_user_content_no_competitor_block_when_not_given():
+    content = SBA.build_skeleton_user_content(
+        axes=[], vertex_hints=[], accepted_gap_h2=[], target_query="q",
+    )
+    assert "СЫРАЯ СТРУКТУРА ТОП-5 КОНКУРЕНТОВ" not in content
+
+
 def _minimal_block_a(*, page_type: "A.PageType", product_pivot: "A.ProductPivot") -> "A.BlockAArtifact":
     return A.BlockAArtifact(
         meta=A.ArtifactMeta(page_slug="/x/", block=A.PipelineBlock.A),
@@ -364,6 +463,69 @@ def test_pipeline_passes_hub_target_count_and_no_reserved_when_pivot_none():
     assert skeleton_stub.last_kwargs["reserved_headings"] == []  # product_pivot=NONE -> код их не добавит
 
 
+def test_pipeline_passes_raw_a6_csm_competitor_headings_filtered_to_h2_h3():
+    """
+    2026-09-20: agents/block_b/pipeline.py раньше не читал block_a.a6_csm вообще —
+    skeleton_builder получал только производные секции (a1/a7/a11/a17), реальная
+    структура топ-5 конкурентов терялась целиком до промпта. Проверяем, что
+    _competitor_headings_from_block_a реально извлекает все SEMANTIC/STRUCTURAL
+    заголовки уровня H2/H3 без урезания (до 5 конкурентов, лимит самой схемы A.6),
+    отбрасывая H1/H4.
+    """
+    block_a = _minimal_block_a(page_type=A.PageType.NICHE, product_pivot=A.ProductPivot.NONE)
+    block_a = block_a.model_copy(update={
+        "a6_csm": A.FlexibleSection(
+            available=True, source="test", schema_hint="BlockA6Csm",
+            data={
+                "competitors": [
+                    {
+                        "competitor_name": "Конкурент 1",
+                        "main_url": "https://c1.example/",
+                        "semantic_count": 2, "structural_count": 1,
+                        "headings": [
+                            {"heading_text": "Заголовок страницы H1", "level": 1,
+                             "heading_class": "SEMANTIC", "mapped_axis": None},
+                            {"heading_text": "Как получить промокод", "level": 2,
+                             "heading_class": "SEMANTIC", "mapped_axis": "как получить"},
+                            {"heading_text": "Подпункт условий", "level": 3,
+                             "heading_class": "SEMANTIC", "mapped_axis": None},
+                            {"heading_text": "Глубокий подпункт", "level": 4,
+                             "heading_class": "SEMANTIC", "mapped_axis": None},
+                            {"heading_text": "FAQ", "level": 2,
+                             "heading_class": "STRUCTURAL", "mapped_axis": None},
+                        ],
+                    },
+                    {
+                        "competitor_name": "Конкурент 2",
+                        "main_url": "https://c2.example/",
+                        "semantic_count": 1, "structural_count": 0,
+                        "headings": [
+                            {"heading_text": "Сравнение бонусов", "level": 2,
+                             "heading_class": "SEMANTIC", "mapped_axis": None},
+                        ],
+                    },
+                ],
+            },
+        )
+    })
+    skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[]))
+
+    block_b_pipeline.build_block_b_artifact(
+        page_slug="/x/", block_a=block_a, skeleton_builder=skeleton_stub,
+        outline_builder=OBA.StubOutlineBuilderClient(),
+    )
+
+    passed = skeleton_stub.last_kwargs["competitor_headings"]
+    assert len(passed) == 2  # оба конкурента без урезания
+    c1_headings = [h["heading_text"] for h in passed[0]["headings"]]
+    assert "Как получить промокод" in c1_headings
+    assert "Подпункт условий" in c1_headings
+    assert "FAQ" in c1_headings  # STRUCTURAL тоже передаётся, но с меткой — не выбрасывается
+    assert "Заголовок страницы H1" not in c1_headings  # H1 не сопоставим со Skeleton
+    assert "Глубокий подпункт" not in c1_headings  # H4 отфильтрован
+    assert passed[1]["competitor_name"] == "Конкурент 2"
+
+
 def test_pipeline_passes_product_pivot_reserved_headings_when_pivot_set():
     block_a = _minimal_block_a(page_type=A.PageType.NICHE, product_pivot=A.ProductPivot.PROMOKOD)
     skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[]))
@@ -375,6 +537,157 @@ def test_pipeline_passes_product_pivot_reserved_headings_when_pivot_set():
 
     assert skeleton_stub.last_kwargs["target_h2_count"] == (5, 8)  # H2_COUNT_NORMS_BY_PAGE_TYPE["niche"]
     assert set(skeleton_stub.last_kwargs["reserved_headings"]) == set(SBA.PRODUCT_PIVOT_RESERVED_HEADINGS)
+
+
+def test_intent_sourced_gsc_axis_ref_not_nulled_as_invented_axis():
+    """
+    2026-09-17, сразу после подключения intent_library/coverage_matrix к
+    production_agents.py: H2-строки из A.17 Page Intent Set пишут в
+    gsc_axis_ref буквально intent_id ("rating_methodology"), не имя реальной
+    GSC-оси (см. skeleton_builder_agent.py — так и задумано, "видно
+    происхождение H2 в дальнейшем аудите"). Более ранняя защита от придуманных
+    осей (_to_skeleton_row, см. её докстринг) не различала эти два случая и
+    тихо обнуляла intent_id как будто это несуществующая ось — вся A.17-цепочка
+    ломалась бы этим на первом же реальном прогоне.
+    """
+    block_a = _minimal_block_a(page_type=A.PageType.HUB, product_pivot=A.ProductPivot.NONE)
+    block_a = block_a.model_copy(update={
+        "a17_intent_coverage": A.FlexibleSection(available=True, data={"matrix": [
+            {"intent_id": "rating_methodology", "decision": "OPTIONAL", "default_formula": "F3", "description": "d"},
+        ]}),
+    })
+    skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[
+        SBA.SkeletonContentRow(
+            heading="Как мы формируем рейтинг", gsc_axis_ref="rating_methodology",
+            fanout_axis_type="quantitative", formula="F3",
+        ),
+    ]))
+
+    artifact = block_b_pipeline.build_block_b_artifact(
+        page_slug="/x/", block_a=block_a, skeleton_builder=skeleton_stub,
+        outline_builder=OBA.StubOutlineBuilderClient(),
+    )
+
+    row = next(r for r in artifact.skeleton if r.heading == "Как мы формируем рейтинг")
+    assert row.gsc_axis_ref == "rating_methodology"  # НЕ обнулено
+
+
+def test_content_h2_reordered_into_canonical_reading_flow():
+    """
+    2026-09-17, прямой отзыв оператора на реальном черновике ("структура текста
+    кал"): порядок content-H2 раньше был буквально порядком ответа LLM, ничем не
+    перепроверялся. Здесь skeleton_builder намеренно возвращает "рваный" порядок
+    (процедурный первым, определение последним) — build_block_b_artifact обязан
+    переставить их в канонический читательский поток (definitional -> trust ->
+    quantitative/comparative -> restrictive/conditional -> procedural -> next_step)
+    и перенумеровать (row.number должен отражать финальный порядок).
+    """
+    block_a = _minimal_block_a(page_type=A.PageType.HUB, product_pivot=A.ProductPivot.NONE)
+    skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[
+        SBA.SkeletonContentRow(heading="Как начать", fanout_axis_type="procedural", formula="F3"),
+        SBA.SkeletonContentRow(heading="Что дальше", fanout_axis_type="next_step", formula="F3"),
+        SBA.SkeletonContentRow(heading="Что такое X", fanout_axis_type="definitional", formula="F2"),
+        SBA.SkeletonContentRow(heading="Рейтинг X", fanout_axis_type="quantitative", formula="F7"),
+        SBA.SkeletonContentRow(heading="Легальность X", fanout_axis_type="trust", formula="F5"),
+    ]))
+
+    artifact = block_b_pipeline.build_block_b_artifact(
+        page_slug="/x/", block_a=block_a, skeleton_builder=skeleton_stub,
+        outline_builder=OBA.StubOutlineBuilderClient(),
+    )
+
+    content_headings = [r.heading for r in artifact.skeleton if r.role == B.SkeletonSectionRole.CONTENT]
+    assert content_headings == ["Что такое X", "Легальность X", "Рейтинг X", "Как начать", "Что дальше"]
+
+    numbers = [r.number for r in artifact.skeleton if r.role == B.SkeletonSectionRole.CONTENT]
+    assert numbers == [1, 2, 3, 4, 5]  # перенумеровано по финальному порядку, не по исходному
+
+
+# ---------------------------------------------------------------------------
+# GAP-дифференциаторы (semantic_gap_agent, вызывается между skeleton_builder и
+# outline_builder) — 2026-09-22, по прямому запросу оператора
+# ---------------------------------------------------------------------------
+
+
+def test_gap_differentiators_are_filtered_capped_and_marked():
+    """
+    semantic_gap_client опционален (None по умолчанию — старое поведение без него,
+    уже покрыто остальными тестами файла, ни один не передаёт этот параметр).
+    Когда передан: is_gap=false и пункты без gap_reasoning отбрасываются, пункт,
+    пересекающийся по словам с уже существующим заголовком Skeleton ("Как
+    активировать промокод" vs "Как активировать промокод в приложении"), тоже
+    отбрасывается — а не только то, что нашёл сам semantic_gap_agent через
+    is_gap (тот сравнивал с конкурентами, не с нашим итоговым Skeleton). Из
+    оставшихся кандидатов берётся автоматически топ-3 (без ручного апрува —
+    прямой выбор оператора), с меткой объёма для outline_builder.
+    """
+    block_a = _minimal_block_a(page_type=A.PageType.NICHE, product_pivot=A.ProductPivot.NONE)
+    block_a = block_a.model_copy(update={
+        "a6_csm": A.FlexibleSection(
+            available=True, source="test", schema_hint="BlockA6Csm",
+            data={"competitors": [{
+                "competitor_name": "Конкурент 1", "main_url": "https://c1.example/",
+                "semantic_count": 1, "structural_count": 0,
+                "headings": [{"heading_text": "Промокоды", "level": 1, "heading_class": "SEMANTIC", "mapped_axis": None}],
+                "body_text": "Текст страницы конкурента про промокоды.",
+            }]},
+        ),
+    })
+
+    skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[
+        SBA.SkeletonContentRow(
+            heading="Как активировать промокод в приложении", fanout_axis_type="procedural", formula="F1",
+        ),
+    ]))
+
+    gap_result = SGA.SemanticGapAnalysisResult(
+        rationale="test",
+        structure=[
+            SGA.StructureItem(level=2, title="Не пробел, есть у нас", is_gap=False, gap_reasoning=None),
+            SGA.StructureItem(
+                level=3, title="Как активировать промокод", is_gap=True,
+                gap_reasoning="почти дословно уже есть в Skeleton — должен быть отфильтрован",
+            ),
+            SGA.StructureItem(level=3, title="Дифференциатор 1", is_gap=True, gap_reasoning="причина 1"),
+            SGA.StructureItem(level=3, title="Дифференциатор 2", is_gap=True, gap_reasoning="причина 2"),
+            SGA.StructureItem(level=3, title="Дифференциатор 3", is_gap=True, gap_reasoning="причина 3"),
+            SGA.StructureItem(level=3, title="Дифференциатор 4 (лишний)", is_gap=True, gap_reasoning="причина 4"),
+        ],
+    )
+    gap_stub = SGA.StubSemanticGapClient(result=gap_result)
+    outline_stub = OBA.StubOutlineBuilderClient()
+
+    block_b_pipeline.build_block_b_artifact(
+        page_slug="/x/", block_a=block_a, skeleton_builder=skeleton_stub,
+        outline_builder=outline_stub, semantic_gap_client=gap_stub,
+    )
+
+    faq_candidates = outline_stub.last_kwargs["faq_candidate_questions"]
+    differentiators = [c for c in faq_candidates if c.startswith("[ДИФФЕРЕНЦИАТОР")]
+
+    assert len(differentiators) == 3  # топ-3, не 4 — лишний обрезан
+    assert not any("Как активировать промокод" in c and "Дифференциатор" not in c for c in differentiators)
+    assert "Не пробел, есть у нас" not in "\n".join(differentiators)  # is_gap=false не попал
+    for c in differentiators:
+        assert "300-500 символов" in c
+    assert any("Дифференциатор 1" in c for c in differentiators)
+    assert any("Дифференциатор 2" in c for c in differentiators)
+    assert any("Дифференциатор 3" in c for c in differentiators)
+    assert not any("Дифференциатор 4" in c for c in differentiators)
+
+
+def test_gap_differentiators_skipped_when_no_semantic_gap_client():
+    """semantic_gap_client=None (дефолт) — старое поведение, шаг просто не выполняется."""
+    block_a = _minimal_block_a(page_type=A.PageType.NICHE, product_pivot=A.ProductPivot.NONE)
+    skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[]))
+    outline_stub = OBA.StubOutlineBuilderClient()
+
+    block_b_pipeline.build_block_b_artifact(
+        page_slug="/x/", block_a=block_a, skeleton_builder=skeleton_stub, outline_builder=outline_stub,
+    )
+
+    faq_candidates = outline_stub.last_kwargs["faq_candidate_questions"]
+    assert not any(c.startswith("[ДИФФЕРЕНЦИАТОР") for c in faq_candidates)
 
 
 if __name__ == "__main__":

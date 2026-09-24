@@ -43,7 +43,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from agents import model_transport, prompt_safety, rate_limiter
+from agents import model_transport, observability, prompt_safety, rate_limiter
 from agents.model_transport import TransportError
 
 # Glob вместо жёстко зашитой версии — VS Code extension обновляется, версия в
@@ -109,6 +109,8 @@ def call_structured(
     account: str = "anthropic",
     inject_policy: bool = True,
     scan_output: bool = True,
+    block: str | None = None,
+    agent: str | None = None,
 ) -> BaseModel:
     """
     Один headless-вызов `claude -p`, structured output через --json-schema.
@@ -133,6 +135,11 @@ def call_structured(
 
     account — ключ кросс-процессного лимитера RPM/параллелизма
     (agents/rate_limiter.py).
+
+    block/agent — метки для observability.py, напр. block="block_c",
+    agent="passage_writer_agent" — попадают в трейс каждой попытки вызова.
+    Опциональны (по умолчанию None -> "unknown" в трейсе) — не ломает старых
+    вызывающих.
     """
     binary = _resolve_claude_binary()
     schema = json.dumps(output_model.model_json_schema(), ensure_ascii=False)
@@ -152,54 +159,72 @@ def call_structured(
         if effort:
             args += ["--effort", effort]
 
-        try:
-            with rate_limiter.throttle(account):
-                proc = subprocess.run(
-                    args, capture_output=True, text=True, timeout=timeout_s,
-                    env={**os.environ},  # наследует auth-сессию Claude Code (подписка), не ANTHROPIC_API_KEY
-                    stdin=subprocess.DEVNULL,  # без этого CLI ждёт 3с stdin ("proceeding without it") —
-                    # в фоновом/непривязанном к TTY процессе (run_in_background) это иногда обрывается
-                    # кодом 1 без stderr; явный DEVNULL убирает ожидание и гонку целиком
-                )
-        except subprocess.TimeoutExpired:
-            raise HeadlessClaudeError(
-                f"`claude -p` ({mdl}) завис дольше {timeout_s}с (попытка {attempt + 1})", model=mdl
-            )
+        with rate_limiter.throttle(account):
+            # Трейс — ВНУТРИ throttle() (см. agents/observability.py docstring
+            # trace_llm_call): латентность должна мерить сам subprocess-вызов,
+            # не время ожидания слота лимитера.
+            with observability.trace_llm_call(
+                block=block or "unknown", agent=agent or "unknown", provider="anthropic",
+                model=mdl, system_prompt=system, user_content=user_content, attempt=attempt,
+            ) as outcome:
+                try:
+                    proc = subprocess.run(
+                        args, capture_output=True, text=True, timeout=timeout_s,
+                        env={**os.environ},  # наследует auth-сессию Claude Code (подписка), не ANTHROPIC_API_KEY
+                        stdin=subprocess.DEVNULL,  # без этого CLI ждёт 3с stdin ("proceeding without it") —
+                        # в фоновом/непривязанном к TTY процессе (run_in_background) это иногда обрывается
+                        # кодом 1 без stderr; явный DEVNULL убирает ожидание и гонку целиком
+                    )
+                except subprocess.TimeoutExpired:
+                    raise HeadlessClaudeError(
+                        f"`claude -p` ({mdl}) завис дольше {timeout_s}с (попытка {attempt + 1})", model=mdl
+                    )
 
-        if proc.returncode != 0:
-            raise HeadlessClaudeError(
-                f"`claude -p` ({mdl}) завершился с кодом {proc.returncode}. stderr: {proc.stderr[:2000]!r}",
-                retryable=not model_transport.is_fatal_message(proc.stderr),
-                model=mdl,
-            )
+                if proc.returncode != 0:
+                    raise HeadlessClaudeError(
+                        f"`claude -p` ({mdl}) завершился с кодом {proc.returncode}. stderr: {proc.stderr[:2000]!r}",
+                        retryable=not model_transport.is_fatal_message(proc.stderr),
+                        model=mdl,
+                    )
 
-        try:
-            payload = json.loads(proc.stdout)
-        except json.JSONDecodeError as exc:
-            raise HeadlessClaudeError(
-                f"CLI ({mdl}) вернул невалидный JSON в stdout: {exc}. Сырой вывод: {proc.stdout[:2000]!r}",
-                model=mdl,
-            )
+                try:
+                    payload = json.loads(proc.stdout)
+                except json.JSONDecodeError as exc:
+                    raise HeadlessClaudeError(
+                        f"CLI ({mdl}) вернул невалидный JSON в stdout: {exc}. Сырой вывод: {proc.stdout[:2000]!r}",
+                        model=mdl,
+                    )
 
-        if payload.get("is_error"):
-            raise HeadlessClaudeError(
-                f"CLI ({mdl}) сообщил об ошибке: {payload.get('result')!r}",
-                retryable=not model_transport.is_fatal_message(str(payload.get("result"))),
-                model=mdl,
-            )
+                if payload.get("is_error"):
+                    raise HeadlessClaudeError(
+                        f"CLI ({mdl}) сообщил об ошибке: {payload.get('result')!r}",
+                        retryable=not model_transport.is_fatal_message(str(payload.get("result"))),
+                        model=mdl,
+                    )
 
-        structured = payload.get("structured_output")
-        if structured is None:
-            raise HeadlessClaudeError(
-                f"CLI ({mdl}) не вернул structured_output (stop_reason={payload.get('stop_reason')!r}). "
-                f"result={payload.get('result')!r}",
-                model=mdl,
-            )
+                structured = payload.get("structured_output")
+                if structured is None:
+                    raise HeadlessClaudeError(
+                        f"CLI ({mdl}) не вернул structured_output (stop_reason={payload.get('stop_reason')!r}). "
+                        f"result={payload.get('result')!r}",
+                        model=mdl,
+                    )
 
-        obj = output_model.model_validate(structured)
-        if scan_output:
-            prompt_safety.scan_output_for_instructions(obj)  # UnsafeOutputError -> наружу, без ретрая
-        return obj
+                obj = output_model.model_validate(structured)
+                if scan_output:
+                    prompt_safety.scan_output_for_instructions(obj)  # UnsafeOutputError -> наружу, без ретрая
+
+                # Схема headless-JSON от `claude -p --output-format json`: usage.
+                # input_tokens/output_tokens — НЕ прогнано против живого payload с
+                # этим полем в этой сессии (см. докстринг модуля про единственный
+                # живой вызов) — .get() с дефолтом на случай, если поле называется
+                # иначе или отсутствует в какой-то версии CLI.
+                usage = payload.get("usage") or {}
+                outcome.ok = True
+                outcome.response_text = json.dumps(structured, ensure_ascii=False)
+                outcome.prompt_tokens = usage.get("input_tokens")
+                outcome.completion_tokens = usage.get("output_tokens")
+                return obj
 
     return model_transport.run_with_fallback(
         models=chain, attempt_fn=_attempt, per_model_retries=retries

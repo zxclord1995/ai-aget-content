@@ -56,7 +56,7 @@ def test_drain_human_review_approves_patches_gate_and_publishes(tmp_path):
     )
 
     assert exit_code == 0
-    assert (tmp_path / "final" / "BlockC.docx").exists()
+    assert (tmp_path / "final" / "promokod_betbum.docx").exists()  # имя из h1, не фикс. "BlockC.docx"
     assert queue.pending() == []
     # resolve() сам не пишет reviewer/status глубже — но факт должен быть VERIFIED на диске
     stored = queue._read_all()
@@ -77,7 +77,7 @@ def test_drain_human_review_rejected_fact_stays_blocked_and_does_not_publish(tmp
     )
 
     assert exit_code == 2
-    assert not (tmp_path / "final" / "BlockC.docx").exists()
+    assert not (tmp_path / "final").exists()  # ничего не опубликовано — папки с экспортом нет вовсе
 
 
 def test_drain_human_review_empty_queue_is_a_no_op():

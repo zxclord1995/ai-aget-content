@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/Users/vasilijpotanihin/AI agent content/scripts/run_pipeline.py", line 379, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/scripts/run_pipeline.py", line 345, in main
+    result = sm.run(args.page_slug, niche_config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/orchestrator/state_machine.py", line 121, in run
+    artifact = self._run_block(
+               ^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/orchestrator/state_machine.py", line 228, in _run_block
+    return runner(page_slug, artifacts[PipelineBlock.B], revision, **extra_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/orchestrator/production_agents.py", line 387, in block_c_runner
+    artifact, semantic_warnings = block_c_pipeline.build_block_c_artifact(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_c/pipeline.py", line 694, in build_block_c_artifact
+    draft = passage_writer.write_passage(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_c/passage_writer_agent.py", line 783, in write_passage
+    result = openrouter_client_mod.call_structured(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/openrouter_client.py", line 200, in call_structured
+    return model_transport.run_with_fallback(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/model_transport.py", line 180, in run_with_fallback
+    return attempt_fn(model, attempt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/openrouter_client.py", line 162, in _attempt
+    raise OpenRouterError(
+agents.openrouter_client.OpenRouterError: OpenRouter (google/gemini-3.8-flash) HTTP 402: '{"error":{"message":"This request requires more credits, or fewer max_tokens. You requested up to 65536 tokens, but can only afford 10523. To increase, visit https://openrouter.ai/settings/credits and add more credits","code":402,"metadata":{"limit_source":"openrouter_credits","remedy_hint":"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.","provider_name":null}},"user_id":"user_3Hpnuy1Tjl1q2TT9dOyANR3LmQP"}'

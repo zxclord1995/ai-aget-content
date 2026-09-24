@@ -44,6 +44,7 @@ from schemas import block_c as C
 from schemas import block_e as E
 from schemas.common import GateStatus, PipelineBlock
 
+from agents import preflight as preflight_mod
 from orchestrator import gates as gates_mod
 from orchestrator.artifact_store import FileArtifactStore
 from orchestrator.journal import FileTransitionJournal
@@ -53,10 +54,15 @@ from orchestrator.operator_io import (
     OperatorInputRequired,
     OperatorPrompt,
 )
-from orchestrator.production_agents import make_runners, real_client_set, stub_client_set, ProjectPaths
+from orchestrator.production_agents import (
+    make_runners, real_client_set, headless_client_set, stub_client_set, ProjectPaths,
+)
+from orchestrator.retry_policy import RetryPolicy
 from orchestrator.state_machine import PipelineRunStatus, StateMachine
 
 from human_review.queue import FileHumanReviewQueue
+
+from fact_library.normalize import slugify as _fl_slugify
 
 from integrations.cms_publish_client import InMemoryCmsPublishClient
 from integrations.docx_export import save_block_c_docx
@@ -74,6 +80,35 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--competitor-page", action="append", type=Path, default=[], dest="competitor_pages")
     p.add_argument("--official-source-domain", default=None)
     p.add_argument("--stub-clients", action="store_true", help="Без сети/ключей — только смоук-тест проводки")
+    p.add_argument(
+        "--max-retries", type=int, default=0,
+        help=(
+            "Сколько автоматических ретраев на блок разрешено ДО эскалации (по умолчанию 0 — "
+            "оператор 2026-09-21 попросил не ретраить без его присутствия: первый же провал "
+            "гейта останавливает прогон, дальше решение принимает человек, не retry_policy). "
+            "Поставить >=1, если нужен старый режим автоматических ретраев."
+        ),
+    )
+    p.add_argument(
+        "--allow-degraded-serp", action="store_true",
+        help=(
+            "Явно разрешить старт Block A без живого XMLRIVER (сервис на обслуживании/недоступен, "
+            "а GSC-экспорт + сохранённые страницы конкурентов уже есть — оператор 2026-09-22: "
+            "'начни генерить уже, сервис не работает, у тебя есть конкуренты, семантика'). "
+            "block_a_runner (orchestrator/production_agents.py) и так переживает частичный сбой "
+            "живого SERP best-effort — этот флаг снимает только СТАРТОВЫЙ preflight-блок, не "
+            "меняет саму деградацию внутри Block A. Без флага preflight по умолчанию требует "
+            "XMLRIVER, если чекпойнт Block A ещё не на диске."
+        ),
+    )
+    p.add_argument(
+        "--transport", choices=["openrouter", "headless"], default="openrouter",
+        help=(
+            "openrouter (по умолчанию) — classifier и passage_writer через OpenRouter (OPENROUTER_API_KEY). "
+            "headless — те же роли через `claude -p` (лимит сессии/подписки Claude Code, не OpenRouter-биллинг) "
+            "на случай, если OPENROUTER_API_KEY не оплачен/недоступен."
+        ),
+    )
     p.add_argument("--non-interactive", action="store_true", help="Никогда не спрашивать оператора — падать/блокироваться вместо этого")
     p.add_argument("--allow-todo-markers", action="store_true", help="Не блокировать публикацию из-за [TODO] (для смоук-тестов)")
     p.add_argument("--reviewer", default="seo.advert21@gmail.com", help="Кто резолвит Human Gate записи")
@@ -214,6 +249,15 @@ def _drain_human_review(
 # ---------------------------------------------------------------------------
 
 
+def _docx_filename(h1: str, *, max_words: int = 6) -> str:
+    """Имя экспортного .docx по теме страницы (2026-09-22, по прямому запросу
+    оператора — "BlockC.docx" не говорит, что за страница), не по фиксированному
+    "BlockC.docx". Транслитерация та же, что fact_library использует для entity
+    slugs — не заводим второй алфавит транслитерации ради одного места."""
+    words = _fl_slugify(h1).split("_")
+    return "_".join(words[:max_words]) + ".docx"
+
+
 def _publish(
     *,
     block_c: "C.BlockCArtifact",
@@ -232,7 +276,7 @@ def _publish(
         human_review_queue=review_queue,
     )
     if outcome == PublicationOutcome.PUBLISHED:
-        docx_path = project_dir / "final" / "BlockC.docx"
+        docx_path = project_dir / "final" / _docx_filename(block_c.h1)
         save_block_c_docx(block_c, docx_path)
         print(f"Опубликовано (in-memory CMS stub — реальная CMS ещё не подключена, см. CLAUDE.md).")
         print(f"Экспорт для копирайтера/ревью: {docx_path}")
@@ -250,6 +294,26 @@ def main() -> int:
 
     project_dir: Path = args.project_dir
     project_dir.mkdir(parents=True, exist_ok=True)
+    sm_dir = project_dir / "checkpoints" / "state_machine"
+    artifact_store = FileArtifactStore(sm_dir)
+
+    if not args.stub_clients:
+        # Проверить окружение ДО первого реального вызова — не после того, как
+        # уже потрачены Блоки A-C (реальный кейс 2026-09-15: непринятый trust-
+        # диалог воркспейса обнаружился только на Блоке D). Стабы своих API не
+        # трогают — им проверка не нужна.
+        #
+        # require_xmlriver=False, если чекпойнт Block A (rev_1) уже на диске —
+        # 2026-09-21, реальный кейс: XMLRIVER временно на обслуживании (code=101),
+        # но резюмируемый прогон повторно Block A не трогает вообще (см. докстринг
+        # production_agents.py про _load_checkpoint) — блокировать ДЛЯ ЭТОГО
+        # прогона старт из-за сервиса, который ему не нужен, нечестно по отношению
+        # к самой идее резюмируемости.
+        block_a_cached = artifact_store.load(args.page_slug, PipelineBlock.A, 1) is not None
+        preflight_mod.preflight_or_exit(
+            require_openrouter=(args.transport == "openrouter"),
+            require_xmlriver=not block_a_cached and not args.allow_degraded_serp,
+        )
 
     try:
         niche_config = load_niche_config(
@@ -266,10 +330,13 @@ def main() -> int:
         competitor_page_paths=list(args.competitor_pages),
         official_source_domain=args.official_source_domain,
     )
-    clients = stub_client_set() if args.stub_clients else real_client_set()
+    if args.stub_clients:
+        clients = stub_client_set()
+    elif args.transport == "headless":
+        clients = headless_client_set()
+    else:
+        clients = real_client_set()
 
-    sm_dir = project_dir / "checkpoints" / "state_machine"
-    artifact_store = FileArtifactStore(sm_dir)
     journal = FileTransitionJournal(sm_dir / "transitions.jsonl")
     human_review_queue_path = project_dir / "checkpoints" / "human_review_queue.json"
     review_queue = FileHumanReviewQueue(human_review_queue_path)
@@ -283,6 +350,7 @@ def main() -> int:
         block_e_runner=runners.block_e_runner,
         artifact_store=artifact_store,
         journal=journal,
+        retry_policy=RetryPolicy(max_retries_per_block=args.max_retries),
     )
 
     result = sm.run(args.page_slug, niche_config)

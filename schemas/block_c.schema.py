@@ -188,6 +188,14 @@ class PassageAuditCriteria(BaseModel):
     thematic_environment: list[ThematicEnvironmentCheck] = Field(default_factory=list)
     snippet_sentence_score: SnippetSentenceScoreCheck
     antipattern: AntipatternCheck
+    naturalness_issues: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Замечания passage_auditor'а по стилю ([R] Naturalness Checks), напр. приказной тон вне "
+            "двух допустимых случаев (2.15) — цитируют номер правила буквально в скобках, gate_c_to_d "
+            "ищет по нему '2.15' для точечного retry_scope, см. orchestrator/gates.py.gate_c_to_d"
+        ),
+    )
 
 
 class Passage(BaseModel):
@@ -382,6 +390,29 @@ class TechnicalMarkersCheck(BaseModel):
     matched_patterns: list[str] = Field(default_factory=list)
 
 
+class EditorReviewSummary(BaseModel):
+    """
+    Итог финального прохода "главреда" (editor_agent.py, 1 LLM-вызов на всю
+    собранную статью) — персистится в артефакте, а не только печатается как
+    warning-строка (см. agents/block_c/pipeline.py). Добавлено 2026-09-17:
+    editor реально возвращал severity="major" со внятным описанием структурной
+    проблемы почти на КАЖДОМ реальном прогоне (H2 в случайном порядке,
+    смысловые дубли между H2, оторванные друг от друга тематически близкие
+    разделы) — но до этой правки это никак не влияло на гейт C->D: severity
+    существовал только внутри EditorReport, уходил в текстовый warning и
+    терялся, гейт проверял только countable-критерии (аудит пассажей,
+    антипаттерны), структуру статьи целиком не проверял никто. Оператор,
+    увидевший реальный черновик, прямо сказал "структура текста кал" — то же
+    самое редактор уже писал текстом в каждом прогоне, просто это никого не
+    останавливало.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    severity: str = Field(..., description="'ok' | 'minor' | 'major' — как есть из EditorReport")
+    overall_assessment: str
+
+
 # ---------------------------------------------------------------------------
 # Итоговый артефакт block_c.json
 # ---------------------------------------------------------------------------
@@ -424,6 +455,9 @@ class BlockCArtifact(BaseModel):
     strategic_places: list[StrategicPlaceCheck] = Field(default_factory=list)
     technical_markers: TechnicalMarkersCheck
     page_level_antipattern: AntipatternCheck
+    editor_review: EditorReviewSummary | None = Field(
+        None, description="None, если editor не передан раннеру (см. EditorReviewSummary)"
+    )
 
     @model_validator(mode="after")
     def _meta_block_is_c(self) -> "BlockCArtifact":

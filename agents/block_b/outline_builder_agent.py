@@ -27,10 +27,22 @@ from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 from agents import headless_claude as headless_claude_mod
+from agents import model_transport
 
 _RULES_PATH = Path(__file__).resolve().parent.parent.parent / "rules" / "block_b_rules.md"
 
-DEFAULT_MODEL = "claude-opus-5"
+# opus-5 -> haiku-4.5 -> sonnet-5 (2026-09-17): изначальная гипотеза тиринга —
+# схлопывание near-duplicate вопросов выглядело как самая дешёвая задача файла,
+# haiku-4.5 казался достаточным. Реальный прогон (полный ре-прогон
+# /bukmekerskye-kontory/) опроверг это: haiku успешно отработал 2 ревизии
+# подряд (раздача ~20 фактов по 13-17 H2 без дублей + дедуп ~20 FAQ-кандидатов
+# в один вызов — на деле не тривиальная задача, объём контекста растёт с
+# каждой ревизией skeleton), а на 3-й завис на 180с x 3 попытки без ответа и
+# уронил весь процесс необработанным исключением (это до гейтов — ретрай-логика
+# не успевает сработать, когда сам вызов модели не возвращается). Риск (упавший
+# многочасовой прогон) не стоит экономии на одном вызове за ревизию блока —
+# вернули sonnet-5, тот же уровень, что у skeleton_builder_agent.py.
+DEFAULT_MODEL = "claude-sonnet-5"
 
 
 def load_rules_slice() -> str:
@@ -108,9 +120,21 @@ def _user_content(
         + "\n\nДля каждого H2 из Skeleton: content_brief (1-3 предложения, чем ИМЕННО этот H2 "
         "отличается от соседних — не пересказ заголовка) и must_use_facts (подмножество списка "
         "фактов выше, без повторов между H2, если факт не нужен в двух местах по смыслу). "
-        "Для FAQ: схлопни near-duplicate вопросы в меньшее число (оставь один вопрос на "
-        "реальную потребность, в самой частотной формулировке), каждому оставшемуся — свой "
-        "content_brief и свои facts, не повторяющие уже сказанное в content-H2 выше."
+        "Для FAQ (правило 2.5 — 'FAQ как недостающие кластеры'): схлопни near-duplicate вопросы "
+        "в меньшее число, но ГЛАВНОЕ — для каждого оставшегося кандидата сверь его тему/ось с "
+        "gsc_axis_ref и заголовками content-H2 выше. Если тот же факт/механика уже раскрыт в "
+        "каком-то H2 — либо выбрось этот FAQ-вопрос совсем, либо перепиши его content_brief на "
+        "КРАЕВОЙ случай/исключение из этой же темы, которого в H2 нет (не тот же факт короче — "
+        "другой вопрос). Плохо: H2 говорит 'фрибет отыгрывается коэффициентом от 1.5 за 30 дней', "
+        "FAQ пересказывает то же самое другими словами — это тот же кластер, не новый. Хорошо: "
+        "FAQ про то, чего H2 не покрывает — 'можно ли отыграть на экспрессе', 'что если коэффициент "
+        "упал после ставки', 'можно ли разделить фрибет на несколько ставок'. Каждому оставшемуся "
+        "вопросу — свой content_brief с фактами, которых нет в must_use_facts соседних H2.\n\n"
+        "Кандидаты с меткой '[ДИФФЕРЕНЦИАТОР — ...]' в начале — это темы от отдельного GAP-анализа "
+        "(semantic_gap_agent): их нет ни у конкурентов, ни в нашем Skeleton, за ними нет "
+        "подтверждённого поискового спроса (не из GSC/PAA). Именно поэтому content_brief для них "
+        "должен явно требовать короткий ответ (300-500 символов) СТРОГО про указанный узкий угол — "
+        "не разворачивать в общую механику темы и не превращать в полноценный H2 по объёму."
     )
 
 
@@ -237,7 +261,7 @@ class OpenRouterOutlineBuilderClient:
                     )
                 response.raise_for_status()
                 content = response.json()["choices"][0]["message"]["content"]
-                return OutlineResult.model_validate(json.loads(content))
+                return OutlineResult.model_validate(json.loads(model_transport.strip_json_fence(content)))
             except (requests.exceptions.ConnectionError, requests.exceptions.Timeout,
                     requests.exceptions.HTTPError, requests.exceptions.ChunkedEncodingError) as exc:
                 last_exc = exc
@@ -253,7 +277,9 @@ class StubOutlineBuilderClient:
     def __init__(self, result: OutlineResult | None = None) -> None:
         self.result = result or OutlineResult(row_briefs=[], faq_outline=[])
         self.calls: int = 0
+        self.last_kwargs: dict = {}  # последний набор аргументов вызова — для проверок в тестах
 
     def build_outline(self, **kwargs) -> OutlineResult:
         self.calls += 1
+        self.last_kwargs = kwargs
         return self.result

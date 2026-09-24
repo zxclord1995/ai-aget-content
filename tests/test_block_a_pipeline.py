@@ -118,6 +118,26 @@ def test_collector_competitors_reads_real_mhtml_headings():
     assert "промокод" in h1.text.lower()
 
 
+def test_collector_competitors_body_text_excludes_nav_boilerplate():
+    """
+    2026-09-20: _extract_body_text раньше сохранял ВСЮ навигацию/футер как есть
+    (голый regex-стрип тегов, agents/block_a/content_extractor.py не существовал) —
+    на этой реальной странице (tiu.ru, листинг с гигантским мега-меню букмекеров)
+    первые 3000 символов body_text, которые detect_gaps (agents/block_a/pipeline.py)
+    получает как snippet, были ЦЕЛИКОМ меню — ни слова о промокоде BetBoom в
+    бюджете, который реально уходит в LLM. content_extractor.smart_extract()
+    (портировано из bigram_analysis/bigram_analysis.py) вырезает nav/header/footer
+    и дедуплицирует шаблонные строки, так что текст начинается с реального
+    контента страницы.
+    """
+    page = CC.load_competitor_page(COMPETITOR_PAGE)
+    lead = page.body_text[:1000].lower()
+    assert "промокод" in lead or "фрибет" in lead
+    # старое мега-меню перечисляло букмекеров сплошным потоком через пробел —
+    # быстрый маркер того, что мы всё ещё внутри nav, а не в контенте страницы
+    assert "Пари БетБум Леон Винлайн Фонбет Марафон" not in page.body_text
+
+
 # ---------------------------------------------------------------------------
 # Полный пайплайн Блока A со stub-классификатором (без сети/ключа)
 # ---------------------------------------------------------------------------
@@ -193,10 +213,16 @@ def test_full_block_a_pipeline_on_real_files_passes_gate():
     assert artifact.a2_catalog.available
     assert artifact.a2_catalog.data["clusters"][0]["frequency_tier"] == "НЕ упоминать"
     assert len(artifact.a2_catalog.data["clusters"][0]["main_words"]) > 0
-    # a5_pfs: без official_source_domain OSL-слой пуст, а SERP-consensus fallback
-    # тоже не набирает 3 независимых источника на один и тот же код (реальность
-    # проекта: каждый агрегатор называет свой код) — секция остаётся недоступной,
-    # это честный результат отсутствия official-домена, не баг.
+    # a5_pfs: без official_source_domain OSL-слой (pfs_builder) пуст, а SERP-consensus
+    # fallback тоже не набирает 3 независимых источника на один и тот же код (реальность
+    # проекта: каждый агрегатор называет свой код) — НО с сессии 2026-09-14 Block A
+    # автоматически домешивает сюда library/betting/ (fact_library авто-обогащение,
+    # см. docstring build_block_a_artifact) — секция теперь available: реальные
+    # library/betting/betboom/facts.jsonl (main_entity="промокод BetBoom" резолвится в
+    # бренд "BetBoom" через _resolve_fact_library_entity) + library/betting/_generic/.
+    assert artifact.a5_pfs.available
+    assert artifact.a5_pfs.source == "fact_library/betting"
+    assert len(artifact.a5_pfs.data["rows"]) > 0
 
     # a3_citation_groups: чистый код (citation_group_builder.py, 2.2c) — топ-15
     # биграмм/триграмм из GSC-хвостов по impr-весу, тот же источник, что a1/a7.
@@ -209,7 +235,7 @@ def test_full_block_a_pipeline_on_real_files_passes_gate():
     # (проверено: все значения 0) — поэтому остаётся available=False на этих данных,
     # не потому что код не написан.
     assert set(artifact.unavailable_sections) == {
-        "a4_paa_map", "a5_pfs", "a12_attribute_map", "a16_featured_snippets", "a17_intent_coverage",
+        "a4_paa_map", "a12_attribute_map", "a16_featured_snippets", "a17_intent_coverage",
     }
 
     # Гейт A->B (orchestrator/gates.py) реально проходит на этих данных

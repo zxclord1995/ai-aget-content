@@ -23,10 +23,18 @@ from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 from agents import headless_claude as headless_claude_mod
+from agents import model_transport
 
 _RULES_PATH = Path(__file__).resolve().parent.parent.parent / "rules" / "block_b_rules.md"
 
-DEFAULT_MODEL = "claude-opus-5"
+# opus-5 -> sonnet-5 (2026-09-17, по запросу оператора — тиринг моделей по
+# затратам сессии): построение skeleton — структурная задача со строгим
+# форматом ответа (SkeletonBuildResult) и явно заданными правилами в system
+# prompt целиком, не открытое творческое письмо — тот же класс задачи, что уже
+# отдан sonnet у triplet_generator_agent.py. Ошибку здесь и так ловит гейт
+# V1-V4 (skeleton_validator.py) и штатно уводит в retry, а не тихо портит
+# страницу — понижение модели не отключает защиту, только меняет её стоимость.
+DEFAULT_MODEL = "claude-sonnet-5"
 
 
 def load_rules_slice() -> str:
@@ -82,6 +90,48 @@ PRODUCT_PIVOT_RESERVED_HEADINGS = (
 )
 
 
+def _format_competitor_block(competitor_headings: list[dict]) -> str:
+    """
+    Сырые H2/H3 топ-5 конкурентов (A.6 CSM) — главный источник заземления структуры
+    (2026-09-20, по прямому запросу оператора: модель уходила в "аишные" заголовки,
+    не привязанные к реальной структуре топ-5 SERP, потому что раньше их вообще не
+    видела — см. docstring _competitor_headings_from_block_a в agents/block_b/pipeline.py).
+    Ничего не урезаем: сколько заголовков реально извлечено из A.6, столько и показываем.
+    """
+    def _fmt_heading(h: dict) -> str:
+        level = h.get("level")
+        tag = f"H{level}" if level else "H?"
+        cls = h.get("heading_class")
+        axis = h.get("mapped_axis")
+        if cls == "SEMANTIC" and axis:
+            suffix = f" [ближайшая наша ось: {axis!r}]"
+        elif cls == "STRUCTURAL":
+            suffix = " [STRUCTURAL — не содержательная тема, не заимствовать]"
+        else:
+            suffix = ""
+        return f"  {tag}: {h['heading_text']}{suffix}"
+
+    blocks = [
+        f"### {c.get('competitor_name', '?')} ({c.get('main_url', '')})\n"
+        + "\n".join(_fmt_heading(h) for h in c.get("headings", []))
+        for c in competitor_headings
+    ]
+    return (
+        "\n\nСЫРАЯ СТРУКТУРА ТОП-5 КОНКУРЕНТОВ ИЗ ВЫДАЧИ (A.6 CSM, полный список H2/H3 "
+        "без урезания) — ЭТО ГЛАВНЫЙ ИСТОЧНИК ПРАВДЫ ДЛЯ СТРУКТУРЫ СТРАНИЦЫ, не общие "
+        "знания о нише:\n\n" + "\n\n".join(blocks)
+        + "\n\nЖЁСТКОЕ ПРАВИЛО: каждый твой content-H2 обязан быть обоснован ХОТЯ БЫ ОДНИМ "
+        "из источников: (а) обязательная/KEEP_CONVERSION/NICHE_DIFFERENTIATOR ось A.1 ниже, "
+        "(б) одобренное GAP-предложение (A.11) ниже, (в) пункт Page Intent Set (A.17), ИЛИ "
+        "(г) тема, которую по смыслу (не обязательно дословно) раскрывает ХОТЯ БЫ ОДИН из "
+        "топ-5 конкурентов выше (заголовок с классом SEMANTIC). ЗАПРЕЩЕНО добавлять H2 "
+        "только потому, что тема 'звучит уместно для ниши' — если её нет ни в одном из "
+        "источников (а)-(г), не включай её вообще, даже для добора числа H2 до нормы "
+        "диапазона (см. ниже про минимум/максимум) — в этом случае верни меньше H2, чем "
+        "нижняя граница нормы, это ожидаемый и правильный исход, не ошибка."
+    )
+
+
 def build_skeleton_user_content(
     *,
     axes: list[dict],
@@ -91,10 +141,48 @@ def build_skeleton_user_content(
     target_h2_count: tuple[int, int] | None = None,
     reserved_headings: list[str] | None = None,
     intent_candidates: list[dict] | None = None,
+    competitor_headings: list[dict] | None = None,
 ) -> str:
     mandatory_axes = [a for a in axes if a.get("class_1_4h") in {"MANDATORY_H2", "MANDATORY_MID"}]
     niche_axes = [a for a in axes if a.get("class_1_4h") == "NICHE_DIFFERENTIATOR"]
     keep_conversion_axes = [a for a in axes if a.get("class_1_4h") == "KEEP_CONVERSION"]
+    global_topic_axes = [a for a in axes if a.get("class_1_4h") == "GLOBAL_TOPIC"]
+    # Гейт V2 (skeleton_validator.py) требует точку входа для ЛЮБОЙ оси с impr>=2%,
+    # независимо от класса 1.4h — а классы MANDATORY_*/KEEP_CONVERSION/NICHE_
+    # DIFFERENTIATOR выше не исчерпывают все оси с таким весом: ось может быть
+    # классифицирована как OPTIONAL (или другим классом вне этого списка) и при
+    # этом иметь impr>=2% — тогда она не появлялась нигде в промпте, и гейт V2
+    # падал не из-за ошибки модели, а из-за того, что ей физически не показали,
+    # что эту ось вообще нужно закрыть (реальный кейс 2026-09-16: ось
+    # "региональность (Россия/РФ)", impr=3.48%, класс OPTIONAL). Отдельный
+    # список ниже — те же 2%, что и у самого гейта, а не догадка.
+    #
+    # GLOBAL_TOPIC ИСКЛЮЧЕНА отсюда намеренно (2026-09-21, реальный прогон
+    # legalbet_vse_promokodi: ось "ставки на спорт", impr=8.05%, GLOBAL_TOPIC —
+    # 2 попытки подряд с идентичным провалом V1). Правило 1.4h для GLOBAL_TOPIC
+    # прямо предписывает "растворить в H1/LEAD", а V1_VALID_H2_CLASSES
+    # (schemas/block_b.schema.py) НЕ включает GLOBAL_TOPIC — раньше промпт всё
+    # равно требовал H2/H3 под неё (через это же gate_required_axes), гейт V1
+    # гарантированно это отклонял: одна и та же ось получала два взаимоисключающих
+    # требования из двух правил разом. Теперь V2 (skeleton_validator.validate_v2)
+    # тоже не требует точку входа для GLOBAL_TOPIC — см. её докстринг.
+    _shown_axis_names = {
+        a["axis_name"] for a in mandatory_axes + keep_conversion_axes + niche_axes + global_topic_axes
+    }
+    gate_required_axes = [
+        a for a in axes
+        if a.get("impr_pct", 0) >= 2 and a["axis_name"] not in _shown_axis_names
+    ]
+
+    global_topic_block = ""
+    if global_topic_axes:
+        global_topic_block = (
+            "\n\nЭти оси — общая тема всей страницы (класс GLOBAL_TOPIC, значимый impr, "
+            "но мало кто из конкурентов делает под них отдельный раздел): НЕ строй под них "
+            "отдельный H2/H3 — само их значение уже будет естественно видно через LEAD и "
+            "остальные content-H2 страницы, не через выделенный раздел:\n"
+            + "\n".join(f"- {a['axis_name']} (impr={a.get('impr_pct')}%)" for a in global_topic_axes)
+        )
 
     reserved = list(_ALWAYS_RESERVED_HEADINGS) + list(reserved_headings or [])
 
@@ -140,22 +228,60 @@ def build_skeleton_user_content(
             f"типа страницы. Обязательные оси и ВСЕ одобренные H2-предложения ниже — это МИНИМУМ, "
             f"не потолок: включи их все ДОПОЛНИТЕЛЬНО друг к другу, ни одно не должно вытеснить "
             f"другое. Если после этого итог меньше {lo} — добери недостающее из "
-            f"NICHE_DIFFERENTIATOR осей или вершин-подсказок, не сокращай обязательный список."
+            f"NICHE_DIFFERENTIATOR осей или вершин-подсказок, не сокращай обязательный список.\n\n"
+            f"ВАЖНО про добор (когда обязательных осей/gap-предложений не хватает на {lo}): "
+            f"добираемый H2 обязан ОДНОВРЕМЕННО быть темой, за которой реально приходят ИМЕННО "
+            f'на страницу с запросом {target_query!r} — не общей темой ниши, которая живёт на '
+            f"СВОЕЙ отдельной странице (конкретный бонус/промокод/приложение конкретного "
+            f"бренда, объяснение налогов, порядок жалобы, кто под ограничением, вид спорта — "
+            f"это темы других страниц, если только сам главный запрос не про них буквально), "
+            f"И иметь соответствие (хотя бы у одного из топ-5) в разделе 'СЫРАЯ СТРУКТУРА "
+            f"ТОП-5 КОНКУРЕНТОВ' выше — если раздел присутствует. Если качественных кандидатов, "
+            f"удовлетворяющих обоим условиям, меньше, чем не хватает до {lo} — верни меньше H2, "
+            f"чем норма: не заполняй диапазон темами не по адресу и не по конкурентам."
         )
 
+    gate_required_block = ""
+    if gate_required_axes:
+        gate_required_block = (
+            "\n\nЕщё оси, ОБЯЗАННЫЕ получить точку входа (H2 ИЛИ H3 с gsc_axis_ref, "
+            "указывающим точно на эту ось) — их impr>=2%, поэтому это жёсткое условие "
+            "гейта, а не рекомендация, хотя ниже они не в основном списке MANDATORY_*/"
+            "KEEP_CONVERSION (другая классификация 1.4h не отменяет это условие):\n"
+            + "\n".join(f"- {a['axis_name']} (impr={a.get('impr_pct')}%)" for a in gate_required_axes)
+        )
+
+    competitor_block = _format_competitor_block(competitor_headings) if competitor_headings else ""
+
     return (
-        f"Главный запрос страницы: {target_query!r}.\n\n"
-        f"Обязательные оси (MANDATORY_H2/MANDATORY_MID) — каждая обязана получить H2/H3:\n"
+        f"Главный запрос страницы: {target_query!r}."
+        + competitor_block
+        + f"\n\nОбязательные оси (MANDATORY_H2/MANDATORY_MID) — каждая обязана получить H2/H3:\n"
         + "\n".join(f"- {a['axis_name']} (impr={a.get('impr_pct')}%)" for a in mandatory_axes)
+        + gate_required_block
+        + global_topic_block
         + "\n\nKEEP_CONVERSION оси (обязательны несмотря на низкий impr):\n"
         + "\n".join(f"- {a['axis_name']}" for a in keep_conversion_axes)
+        + (
+            f"\n\nВАЖНО про V4 (5.1e): норма — не больше 2 KEEP_CONVERSION H2 на "
+            f"странице, а осей выше {len(keep_conversion_axes)}. Не пытайся впихнуть "
+            f"все {len(keep_conversion_axes)} как H2 — гейт это отклонит. Возьми H2 "
+            f"только для 1-2 самых заметных (выбирай по impr, если он не у всех "
+            f"одинаково мал — по своей оценке значимости для читателя), остальные "
+            f"KEEP_CONVERSION оси ОБЯЗАНЫ получить точку входа (V3 это требует "
+            f"безусловно), но level=\"H3\", не H2 — не пропускай их, просто понизь "
+            f"уровень заголовка."
+            if len(keep_conversion_axes) > 2 else ""
+        )
         + "\n\nNICHE_DIFFERENTIATOR оси (опционально, 0-2 штуки):\n"
         + "\n".join(f"- {a['axis_name']}" for a in niche_axes)
         + "\n\nВершины-подсказки для формулировки заголовков (A.7):\n"
         + "\n".join(f"- {v}" for v in vertex_hints[:15])
         + "\n\nH2-предложения, одобренные человеком по итогам GAP-анализа конкурентов (A.11) — "
-        "ОБЯЗАТЕЛЬНО включи КАЖДОЕ без исключения как отдельный H2 (не пропускай ни одно "
-        "молча — если тебе кажется, что оно похоже на что-то из списка reserved ниже, это "
+        "содержание КАЖДОГО обязано попасть на страницу без исключения, но НЕ обязательно "
+        "отдельным H2 (см. финальную проверку на семантические дубли ниже — если тема "
+        "пересекается с другим твоим H2, слей их в один, не выбрасывая ни один аспект). "
+        "Если тебе кажется, что предложение похоже на что-то из списка reserved ниже, это "
         "НЕ повод его выбросить: reserved-список — это то, что добавит код ОТДЕЛЬНО, а не "
         "признак дубликата):\n"
         + "\n".join(f"- {p.get('heading')} — {p.get('rationale')}" for p in accepted_gap_h2)
@@ -171,6 +297,23 @@ def build_skeleton_user_content(
         "одну строку — это не пройдёт проверку V2. Укажи только axis_name той оси, у "
         "которой impr выше остальных в этой группе; остальные не потеряются — они и так "
         "ниже порога обязательного покрытия."
+        + "\n\nФИНАЛЬНАЯ ПРОВЕРКА ПЕРЕД ВЫДАЧЕЙ (тест 1.5, семантические дубли — код это НЕ "
+        "проверяет, только буквальное совпадение строк, вся ответственность на тебе): пройди "
+        "по ВСЕМ H2 в своём ответе попарно (оси + GAP-предложения + темы конкурентов вместе, "
+        "не по отдельности) и найди пары, отвечающие на один и тот же вопрос читателя разными "
+        "словами. Типичный сигнал — однокоренной глагол действия про один и тот же процесс в "
+        "двух заголовках (напр. 'вывод выигрыша'/'как вывести фрибет' — оба про вывод денег, "
+        "'активировать'/'активация' про одно и то же действие). Если нашёл такую пару — ОДИН "
+        "из двух вариантов:\n"
+        "  (1) слей в единственный H2 с формулировкой, явно покрывающей ВСЕ аспекты обоих "
+        "(не потеряй GAP-содержание — юридический/налоговый аспект не должен пропасть, если "
+        "сливаешь с практическим 'как это сделать');\n"
+        "  (2) оставь оба H2, но переформулируй заголовки так, чтобы разница была ОЧЕВИДНА из "
+        "самого текста заголовка, не только в уме (напр. один — 'Налог с выигрыша по фрибету "
+        "БетБум: кто и сколько платит', другой — 'Как использовать фрибет БетБум: лимиты и "
+        "правила отыгрыша', без слова 'вывести'/'вывод' в обоих сразу).\n"
+        "Не оставляй пару как есть, если по заголовкам непонятно, какой из двух отвечает на "
+        "конкретный вопрос читателя."
     )
 
 
@@ -178,7 +321,7 @@ class SkeletonBuilderClient(Protocol):
     def build_content_skeleton(
         self, *, axes: list[dict], vertex_hints: list[str], accepted_gap_h2: list[dict], target_query: str,
         rules: str, target_h2_count: tuple[int, int] | None = None, reserved_headings: list[str] | None = None,
-        intent_candidates: list[dict] | None = None,
+        intent_candidates: list[dict] | None = None, competitor_headings: list[dict] | None = None,
     ) -> SkeletonBuildResult: ...
 
 
@@ -195,12 +338,12 @@ class AnthropicSkeletonBuilderClient:
     def build_content_skeleton(
         self, *, axes: list[dict], vertex_hints: list[str], accepted_gap_h2: list[dict], target_query: str,
         rules: str, target_h2_count: tuple[int, int] | None = None, reserved_headings: list[str] | None = None,
-        intent_candidates: list[dict] | None = None,
+        intent_candidates: list[dict] | None = None, competitor_headings: list[dict] | None = None,
     ) -> SkeletonBuildResult:
         user_content = build_skeleton_user_content(
             axes=axes, vertex_hints=vertex_hints, accepted_gap_h2=accepted_gap_h2, target_query=target_query,
             target_h2_count=target_h2_count, reserved_headings=reserved_headings,
-            intent_candidates=intent_candidates,
+            intent_candidates=intent_candidates, competitor_headings=competitor_headings,
         )
 
         response = self._client.messages.parse(
@@ -233,12 +376,12 @@ class HeadlessSkeletonBuilderClient:
     def build_content_skeleton(
         self, *, axes: list[dict], vertex_hints: list[str], accepted_gap_h2: list[dict], target_query: str,
         rules: str, target_h2_count: tuple[int, int] | None = None, reserved_headings: list[str] | None = None,
-        intent_candidates: list[dict] | None = None,
+        intent_candidates: list[dict] | None = None, competitor_headings: list[dict] | None = None,
     ) -> SkeletonBuildResult:
         user_content = build_skeleton_user_content(
             axes=axes, vertex_hints=vertex_hints, accepted_gap_h2=accepted_gap_h2, target_query=target_query,
             target_h2_count=target_h2_count, reserved_headings=reserved_headings,
-            intent_candidates=intent_candidates,
+            intent_candidates=intent_candidates, competitor_headings=competitor_headings,
         )
         result = headless_claude_mod.call_structured(
             system_prompt=rules, user_content=user_content, output_model=SkeletonBuildResult,
@@ -302,7 +445,7 @@ class OpenRouterSkeletonBuilderClient:
                     )
                 response.raise_for_status()
                 content = response.json()["choices"][0]["message"]["content"]
-                return SkeletonBuildResult.model_validate(json.loads(content))
+                return SkeletonBuildResult.model_validate(json.loads(model_transport.strip_json_fence(content)))
             except (requests.exceptions.ConnectionError, requests.exceptions.Timeout,
                     requests.exceptions.HTTPError, requests.exceptions.ChunkedEncodingError) as exc:
                 last_exc = exc
@@ -314,12 +457,12 @@ class OpenRouterSkeletonBuilderClient:
     def build_content_skeleton(
         self, *, axes: list[dict], vertex_hints: list[str], accepted_gap_h2: list[dict], target_query: str,
         rules: str, target_h2_count: tuple[int, int] | None = None, reserved_headings: list[str] | None = None,
-        intent_candidates: list[dict] | None = None,
+        intent_candidates: list[dict] | None = None, competitor_headings: list[dict] | None = None,
     ) -> SkeletonBuildResult:
         user_content = build_skeleton_user_content(
             axes=axes, vertex_hints=vertex_hints, accepted_gap_h2=accepted_gap_h2, target_query=target_query,
             target_h2_count=target_h2_count, reserved_headings=reserved_headings,
-            intent_candidates=intent_candidates,
+            intent_candidates=intent_candidates, competitor_headings=competitor_headings,
         )
         return self._parse(system=rules, user_content=user_content)
 
@@ -335,12 +478,12 @@ class StubSkeletonBuilderClient:
     def build_content_skeleton(
         self, *, axes: list[dict], vertex_hints: list[str], accepted_gap_h2: list[dict], target_query: str,
         rules: str, target_h2_count: tuple[int, int] | None = None, reserved_headings: list[str] | None = None,
-        intent_candidates: list[dict] | None = None,
+        intent_candidates: list[dict] | None = None, competitor_headings: list[dict] | None = None,
     ) -> SkeletonBuildResult:
         self.calls += 1
         self.last_kwargs = {
             "axes": axes, "vertex_hints": vertex_hints, "accepted_gap_h2": accepted_gap_h2,
             "target_query": target_query, "target_h2_count": target_h2_count, "reserved_headings": reserved_headings,
-            "intent_candidates": intent_candidates,
+            "intent_candidates": intent_candidates, "competitor_headings": competitor_headings,
         }
         return self.result

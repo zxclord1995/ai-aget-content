@@ -66,12 +66,40 @@ set -a && source .env && set +a
 | Переменная | Для чего |
 |---|---|
 | `ANTHROPIC_API_KEY` | Прямой Anthropic API (запасной путь; основной — `agents/headless_claude.py` через CLI `claude` вашей Claude Code-сессии, без этого ключа) |
-| `OPENROUTER_API_KEY` | Классификатор Block A (`OpenRouterClassifierClient`) и другие OpenRouter-вызовы |
+| `OPENROUTER_API_KEY` | Классификатор Block A (`OpenRouterClassifierClient`) + генерация пассажей Block C (`OpenRouterPassageWriterClient`, Gemini 3.8 Flash по умолчанию в `production_agents.real_client_set()` — отдельный usage-based биллинг, не лимит сессии Claude Code) и другие OpenRouter-вызовы |
 | `GOOGLE_KNOWLEDGE_GRAPH_API_KEY` | `agents/block_d/kg_lookup.py` — реальный HTTPS-вызов Knowledge Graph Search API |
 | `GOOGLE_SEARCH_API_KEY` | Google Custom Search (если используется в сборе конкурентов) |
-| `XMLRIVER_USER_ID` / `XMLRIVER_API_KEY` | `integrations/serp_client.py` — реальный SERP через xmlriver (прокси Google) |
+| `XMLRIVER_USER_ID` / `XMLRIVER_API_KEY` | `integrations/serp_client.py` — реальный SERP через xmlriver (прокси Google), автоматически на каждом прогоне через `production_agents.block_a_runner` (топ-20 запросов GSC/Wordstat/Ahrefs → живой SERP + bold/top → 1-2 живых конкурента поверх сохранённых файлов, см. `agents/block_a/live_serp_collector.py`). Обязательная проверка в preflight — без рабочего XMLRIVER `scripts/run_pipeline.py` не стартует |
+| `LOGFIRE_TOKEN` | `agents/observability.py` — опционально, трекинг LLM-вызовов (промпт/ответ/токены/латентность/block+agent) через Logfire. Без токена трейсинг не отправляется в облако — не запускать пайплайн не мешает |
+| `LLM_TRACE_LOG_DIR` | `agents/observability.py` — опционально, локальный JSONL-лог LLM-вызовов (`<dir>/llm_calls.jsonl`) без внешних зависимостей, если `LOGFIRE_TOKEN` не задан. Без обеих переменных трейсинг выключен (`NoopLlmCallTracer`) |
 
 См. `.env.example` для актуального списка ключей без значений.
+
+## Observability LLM-вызовов
+
+`agents/observability.py` — трекинг вызовов `agents/openrouter_client.py` и
+`agents/headless_claude.py`: промпт (system+user), ответ, prompt/completion
+tokens, латентность попытки, имя блока/агента. По умолчанию выключен
+(`NoopLlmCallTracer`) — не пишет никуда, не требует зависимостей, не влияет на
+тесты. Включается `LOGFIRE_TOKEN` (нужен `pip install logfire`, не прогнано
+вживую в этой среде — нет сети/токена) или `LLM_TRACE_LOG_DIR` (локальный
+JSONL, прогнан и покрыт `tests/test_observability.py`).
+
+`call_structured()` в обоих транспортах принимает опциональные `block`/`agent`
+(напр. `block="block_c", agent="passage_writer_agent"`) — попадают в трейс
+каждой попытки вызова. Подключено пока только в
+`agents/block_c/passage_writer_agent.py` (Headless- и OpenRouterPassageWriterClient)
+как рабочий пример — остальные `*_agent.py` продолжают работать без меток
+(`block`/`agent` опциональны, дефолт "unknown" в трейсе), подключать
+адресно по необходимости, не массово.
+
+Трейс оборачивает ОДНУ попытку вызова (`_attempt` внутри `call_structured()`),
+не весь вызов с ретраями/фолбэком — иначе латентность/токены нескольких
+попыток схлопнутся в одну запись. Обёрнут ВНУТРИ `rate_limiter.throttle()`,
+не снаружи — иначе в латентность попадёт время ожидания слота лимитера.
+Конфликтов с `rate_limiter.py` нет и не может быть по построению: трейсер —
+либо no-op, либо append-only запись в свой файл, либо исходящий запрос к
+Logfire, ни один не берёт лок `rate_limiter`'а.
 
 ## Архитектура блоков и гейтов
 

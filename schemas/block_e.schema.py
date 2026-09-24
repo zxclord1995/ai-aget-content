@@ -57,6 +57,15 @@ class CitationGroupAuditRow(BaseModel):
     impr_sum: Annotated[int, Field(ge=0)]
     min_required: Annotated[int, Field(ge=0)]
     found_count: Annotated[int, Field(ge=0)] = 0
+    headings_with_occurrence: list[str] = Field(
+        default_factory=list,
+        description=(
+            "H2 content-пассажей (block_c.passages[].h2_ref), которые УЖЕ содержат "
+            "хотя бы одно буквальное вхождение phrase — кандидаты на усиление, если "
+            "фраза не закрыта (2026-09-21, для точечного retry_scope гейта E->publish "
+            "вместо полной пересборки Block C, см. orchestrator/gates.py)."
+        ),
+    )
 
     @property
     def is_satisfied(self) -> bool:

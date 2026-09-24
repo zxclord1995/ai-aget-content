@@ -74,7 +74,51 @@ from schemas.common import PipelineBlock
 
 from orchestrator import gates as gates_mod
 
+from fact_library import generator_feed as fl_generator_feed_mod
+from fact_library import normalize as fl_normalize_mod
+from fact_library import store as fl_store_mod
+
 _WORD_RE = re.compile(r"[a-zа-яё0-9]+", re.IGNORECASE)
+
+# niche_config.niche.vertical — человекочитаемое поле (NicheMeta.vertical docstring:
+# "беттинг / МФО / страхование / медицина / e-com / ..."), а library/<vertical>/ и
+# intent_library используют латинский слаг (пример: intent_library_vertical="betting"
+# в тестах/run-скриптах, library/betting/intents.json). Явного fact_library_vertical
+# параметром функции не заводим (в отличие от intent_library_vertical) — раз слаг для
+# ниши один и тот же на все вызовы, проще держать маленький alias-словарь здесь, чем
+# требовать от каждого текущего run-скрипта проекта передавать ещё один аргумент,
+# чтобы автослияние ниже реально сработало на существующих проектах (см. niche.vertical
+# ="беттинг" в scripts/run_end_to_end_legalbet_bookmakers_hub.py и во всех niche_config
+# существующих проектов). Новая ниша с латинским vertical сразу совпадёт без правки.
+_VERTICAL_SLUG_ALIASES: dict[str, str] = {
+    "беттинг": "betting",
+}
+
+
+def _fact_library_vertical_slug(niche_vertical: str) -> str:
+    return _VERTICAL_SLUG_ALIASES.get(niche_vertical.strip().lower(), niche_vertical)
+
+
+def _resolve_fact_library_entity(vertical: str, niche_config: "A.NicheConfig") -> str | None:
+    """
+    generator_feed.derive_target отдаёт entity_frame.main_entity ЦЕЛИКОМ (напр.
+    'промокод BetBoom', а не просто 'BetBoom') — точного совпадения со слагом
+    бренда в library/<vertical>/ обычно нет, хотя бренд-факты там реально есть
+    (реальный кейс: страница промокода BetBoom, library/betting/betboom/facts.jsonl
+    существует, но без этого резолва подмешивался бы только _generic). Ищем среди
+    уже накопленных в библиотеке сущностей ту, чей слаг входит подстрокой в слаг
+    main_entity (транслит+casefold, fact_library/normalize.py — тот же нормализатор,
+    что строит id факта). Без совпадения — None, merge_into_pfs_section всё равно
+    подмешает хотя бы _generic (см. pfs_rows: entity=None -> не падает).
+    """
+    _, raw_entity = fl_generator_feed_mod.derive_target(niche_config)
+    if not raw_entity:
+        return None
+    raw_slug = fl_normalize_mod.entity_slug(raw_entity)
+    for candidate in fl_store_mod.list_entities(vertical):
+        if candidate is not None and fl_normalize_mod.entity_slug(candidate) in raw_slug:
+            return candidate
+    return None
 
 
 def _tokenize(text: str) -> set[str]:
@@ -91,6 +135,8 @@ def build_block_a_artifact(
     classifier: classifier_agent_mod.ClassifierClient,
     revision: int = 1,
     max_tail_queries_for_classifier: int = 80,
+    extra_serp_rows: list | None = None,
+    extra_competitor_pages: list | None = None,
     official_source_domain: str | None = None,
     attribute_map_client: "attribute_map_agent_mod.AttributeMapClient | None" = None,
     paa_questions: list[str] | None = None,
@@ -186,15 +232,23 @@ def build_block_a_artifact(
                 },
             )
 
-    serp_rows: list = []
+    # extra_serp_rows — живой сбор XMLRIVER по топ-20 запросам (см.
+    # agents/block_a/live_serp_collector.py), смешивается с офлайн-файлом
+    # ниже наравне: downstream-код (a6/a9/a10/a11/a16) не знает и не должен
+    # знать, откуда взялась конкретная SerpSnippetRow.
+    serp_rows: list = list(extra_serp_rows or [])
     a6_section = A.FlexibleSection(available=False)
     a10_section = A.FlexibleSection(available=False)
     a11_section = A.FlexibleSection(available=False)
     a16_section = A.FlexibleSection(available=False)
 
     if serp_export_path is not None:
-        serp_rows = collector_serp_mod.parse_serp_bold_export(serp_export_path)
+        serp_rows = serp_rows + collector_serp_mod.parse_serp_bold_export(serp_export_path)
 
+    # Секции ниже строятся из serp_rows целиком (файл + живой сбор смешаны выше) —
+    # раньше условием было "serp_export_path задан", из-за чего extra_serp_rows без
+    # файла молча не порождал a9/a10/a16 вообще, хотя данные уже были в serp_rows.
+    if serp_rows:
         # A.16 — Featured Snippets конкурентов (9.5c/9.12 FSM.1), чистый код.
         # impr досчитывается из GSC-выгрузки, если она доступна (иначе остаётся 0 —
         # FSM.1 в Block E не использует impr, только сам факт FS-покрытия запроса).
@@ -284,9 +338,15 @@ def build_block_a_artifact(
             )
 
     a13_section = A.FlexibleSection(available=False)
-    pages: list = []
+    # extra_competitor_pages — живой фетч 1-2 URL из топ-20-запросной живой выдачи
+    # (agents/block_a/live_serp_collector.py), смешивается с сохранёнными файлами
+    # ниже наравне — тот же CompetitorPage, та же обработка (classify_headings,
+    # body_text для hallucination_audit Block D), downstream-коду безразлично,
+    # откуда страница взялась.
+    pages: list = list(extra_competitor_pages or [])
     if competitor_page_paths:
-        pages = collector_competitors_mod.load_competitor_pages(competitor_page_paths)
+        pages = pages + collector_competitors_mod.load_competitor_pages(competitor_page_paths)
+    if pages:
         axis_names = [ax["axis_name"] for ax in a1_section.data.get("axes", [])] if a1_section.available else []
         competitors_data = []
         for page in pages:
@@ -500,10 +560,21 @@ def build_block_a_artifact(
             {"heading": p.heading, "rationale": p.rationale, "evidence": p.evidence, "status": "PENDING"}
             for p in (gaps_batch.h2_proposals if gaps_batch is not None else [])
         ] + [
+            # detect_gaps — "у конкурентов этого НЕТ вообще" — предположение, риск
+            # придумать нишу-однодневку, поэтому остаётся PENDING (человек решает,
+            # gap_approval_decisions.py в legalbet_legalnye_bukmekery_hub). Consensus
+            # topics — обратный случай: тему УЖЕ раскрывает БОЛЬШИНСТВО конкурентов
+            # (>=min_coverage, отфильтровано самим промптом detect_consensus_topics),
+            # то есть это не гипотеза, а подтверждённый спрос по смыслу (не дословно —
+            # см. запрос оператора после ревью пайплайна на реальном прогоне: "если
+            # заголовок по смыслу есть у 2-3 конкурентов, не дословно, его нужно
+            # внедрить"). Автопринятие только при coverage_count >= min_coverage
+            # (двойная проверка кодом поверх самоотчёта модели, ТЗ 2.5 — не берём
+            # число на веру) — иначе остаётся PENDING, как раньше.
             {
                 "heading": p.heading, "rationale": p.rationale,
                 "evidence": f"detect_consensus_topics: coverage={p.coverage_count}; {p.evidence}",
-                "status": "PENDING",
+                "status": "ACCEPTED" if p.coverage_count >= min_coverage else "PENDING",
             }
             for p in consensus_proposals
         ]
@@ -599,6 +670,38 @@ def build_block_a_artifact(
                     "page_intent_set": intent_coverage_mod.page_intent_set(matrix),
                 },
             )
+
+    # --- fact_library авто-обогащение (ТЗ пользователя, сессия 2026-09-14: "нужно,
+    # чтобы работало ВСЕГДА при генерации текста в нише беттинг", не только когда
+    # run-скрипт конкретного проекта сам вручную вызвал generator_feed, как было
+    # раньше у BetCity/legalbet-hub). Домешивает library/<vertical>/ в A.5 PFS
+    # ПРЯМО ЗДЕСЬ, в общем коде Block A — тогда действует одинаково на ОБОИХ путях
+    # входа (scripts/run_pipeline.py и historical run_end_to_end_*.py), не нужно
+    # править каждый run-скрипт по отдельности.
+    #
+    # Безопасно для ниш без накопленной библиотеки: если library/<vertical>/ не
+    # существует на диске — блок ничего не делает, a5_section не трогается.
+    #
+    # HUB-страницы (page_type=HUB) по смыслу перечисляют/сравнивают НЕСКОЛЬКО
+    # сущностей сразу (напр. «Легальные букмекерские конторы России») — единой
+    # target-сущности у них нет, поэтому берём ВСЕ сущности, накопленные в
+    # библиотеке этой ниши (store.list_entities) через pfs_rows_multi (префикс
+    # бренда на каждой строке). Остальные типы страниц (NICHE/PILLAR, обычно один
+    # бренд/продукт) — резолвим бренд со страницы через _resolve_fact_library_entity
+    # (fuzzy-match main_entity против уже накопленных в библиотеке сущностей);
+    # merge_into_pfs_section сам подмешает ещё и _generic (уровень ниши), даже если
+    # entity не резолвился (entity=None -> только _generic, не падает).
+    fl_vertical = _fact_library_vertical_slug(niche_config.niche.vertical)
+    if fl_store_mod.vertical_dir(fl_vertical).exists():
+        if niche_config.niche.page_type == A.PageType.HUB:
+            fl_entities = [e for e in fl_store_mod.list_entities(fl_vertical) if e is not None]
+            if fl_entities:
+                fl_generator_feed_mod.merge_multi_into_pfs_section(a5_section, fl_vertical, fl_entities)
+            else:
+                fl_generator_feed_mod.merge_into_pfs_section(a5_section, fl_vertical, None)
+        else:
+            fl_entity = _resolve_fact_library_entity(fl_vertical, niche_config)
+            fl_generator_feed_mod.merge_into_pfs_section(a5_section, fl_vertical, fl_entity)
 
     artifact = A.BlockAArtifact(
         meta=A.ArtifactMeta(

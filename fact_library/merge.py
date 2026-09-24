@@ -157,5 +157,6 @@ def apply_corrections(
 
 
 def for_generator(facts: list["FL.Fact"]) -> list["FL.Fact"]:
-    """Что можно отдавать в генератор текста: ACTIVE + доверие OSL/SERP-3+."""
+    """Что можно отдавать в генератор текста: ACTIVE + любой уровень доверия из
+    _GENERATOR_OK (OSL/SERP-3+/SERP-1-2 — все три, см. verify.py docstring)."""
     return [f for f in facts if f.status == FL.FactStatus.ACTIVE and f.verification in _GENERATOR_OK]

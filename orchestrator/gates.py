@@ -28,7 +28,9 @@ from schemas import block_b as B
 from schemas import block_c as C
 from schemas import block_d as D
 from schemas import block_e as E
-from schemas.common import GateStatus, PipelineBlock
+from schemas.common import (
+    CITATION_RETRY_SCOPE_SEP, NATURALNESS_RETRY_TAG, UNVERIFIED_FACT_RETRY_TAG, GateStatus, PipelineBlock,
+)
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -47,6 +49,17 @@ class GateResult(BaseModel):
     )
     reason: str
     warnings: list[str] = Field(default_factory=list)
+    retry_scope: list[str] | None = Field(
+        None,
+        description=(
+            "Идентификаторы конкретных элементов блока (h2_ref/heading_path), которые "
+            "гейт может назвать поимённо как причину провала — позволяет раннеру блока "
+            "перегенерировать только их, а не блок целиком (см. orchestrator/state_machine.py "
+            "_run_block). None означает 'гейт не может сузить' (напр. проверки на весь текст "
+            "страницы разом, вроде citation groups) — честно, не выдумывается, если гейт этого "
+            "не знает."
+        ),
+    )
 
     @property
     def passed(self) -> bool:
@@ -159,6 +172,21 @@ def _page_type_warnings_b(block_b: "B.BlockBArtifact") -> list[str]:
     return []
 
 
+# V2 (охват осей impr>=2%), V3 (охват KEEP_CONVERSION-осей) и V4 (структурный
+# баланс числа H2 по ролям) временно смягчены оператором 2026-09-20 с FAILED
+# (откат на Шаг 6) до warning: на реальных прогонах эта тройка формальных
+# количественных норм — не логическая поломка skeleton (тем ведает V1 и тест
+# 1.5 на дубли, они остаются блокирующими) — регулярно не проходила с первой
+# попытки из-за пограничных значений (напр. KEEP_CONVERSION H2 = 3 вместо
+# нормы 1-2), и цикл ретраев на стыке B->C сжигал лимиты токенов/времени, ни
+# разу реально не поправляя данные ко второй попытке. Сами проверки по-прежнему
+# считаются и остаются видны оператору в GateResult.warnings — выключен только
+# БЛОК гейта. Чтобы вернуть жёсткую блокировку — поставить нужный флаг в True.
+ENFORCE_V2_AXIS_COVERAGE = False
+ENFORCE_V3_KEEP_CONVERSION_COVERAGE = False
+ENFORCE_V4_STRUCTURAL_BALANCE = False
+
+
 def gate_b_to_c(block_b: "B.BlockBArtifact") -> GateResult:
     warnings = _page_type_warnings_b(block_b)
 
@@ -180,17 +208,17 @@ def gate_b_to_c(block_b: "B.BlockBArtifact") -> GateResult:
 
     uncovered_v2 = [a.axis_name for a in v.v2_axis_coverage if a.covered_by is None]
     if uncovered_v2:
-        return GateResult(
-            gate_name="B->C", status=GateStatus.FAILED, retry_step=6,
-            reason=f"V2: оси impr>=2% без точки входа в Skeleton: {uncovered_v2}", warnings=warnings,
-        )
+        msg = f"V2: оси impr>=2% без точки входа в Skeleton: {uncovered_v2}"
+        if ENFORCE_V2_AXIS_COVERAGE:
+            return GateResult(gate_name="B->C", status=GateStatus.FAILED, retry_step=6, reason=msg, warnings=warnings)
+        warnings.append(f"{msg} (смягчено до warning, ENFORCE_V2_AXIS_COVERAGE=False)")
 
     uncovered_v3 = [a.axis_name for a in v.v3_keep_conversion_coverage if a.covered_by is None]
     if uncovered_v3:
-        return GateResult(
-            gate_name="B->C", status=GateStatus.FAILED, retry_step=6,
-            reason=f"V3: KEEP_CONVERSION оси без H2/H3: {uncovered_v3}", warnings=warnings,
-        )
+        msg = f"V3: KEEP_CONVERSION оси без H2/H3: {uncovered_v3}"
+        if ENFORCE_V3_KEEP_CONVERSION_COVERAGE:
+            return GateResult(gate_name="B->C", status=GateStatus.FAILED, retry_step=6, reason=msg, warnings=warnings)
+        warnings.append(f"{msg} (смягчено до warning, ENFORCE_V3_KEEP_CONVERSION_COVERAGE=False)")
 
     b4 = v.v4_structural_balance
     problems: list[str] = []
@@ -207,13 +235,13 @@ def gate_b_to_c(block_b: "B.BlockBArtifact") -> GateResult:
     if not (0 <= b4.niche_differentiator_count <= 2):
         problems.append(f"NICHE_DIFFERENTIATOR H2 = {b4.niche_differentiator_count}, норма 0-2")
     if problems:
-        return GateResult(
-            gate_name="B->C", status=GateStatus.FAILED, retry_step=6,
-            reason="V4 структурный баланс нарушен: " + "; ".join(problems), warnings=warnings,
-        )
+        msg = "V4 структурный баланс нарушен: " + "; ".join(problems)
+        if ENFORCE_V4_STRUCTURAL_BALANCE:
+            return GateResult(gate_name="B->C", status=GateStatus.FAILED, retry_step=6, reason=msg, warnings=warnings)
+        warnings.append(f"{msg} (смягчено до warning, ENFORCE_V4_STRUCTURAL_BALANCE=False)")
 
     return GateResult(
-        gate_name="B->C", status=GateStatus.PASSED, reason="Тест 1.5 и V1-V4 пройдены", warnings=warnings,
+        gate_name="B->C", status=GateStatus.PASSED, reason="Тест 1.5 и V1 пройдены (V2-V4 — см. warnings)", warnings=warnings,
     )
 
 
@@ -222,19 +250,95 @@ def gate_b_to_c(block_b: "B.BlockBArtifact") -> GateResult:
 # ---------------------------------------------------------------------------
 
 
+# Правило 9.1c (Snippet Sentence Score >= 0.9 у КАЖДОГО пассажа) было временно
+# отключено оператором 2026-09-16 (ловило семантически верные, но не буквально
+# фразированные формулировки, дорогие полные перегенерации ради формальности).
+# Возвращено обратно оператором 2026-09-21 вместе с ENFORCE_EDITOR_MAJOR_BLOCKS —
+# решение убрать все смягчения разом, раз строгим уже стало правило 2.15
+# (ENFORCE_IMPERATIVE_RULE ниже): смягчать один блокер и оставлять жёстким
+# соседний непоследовательно. Метрика по-прежнему считается и лежит в
+# block_c.passages[].audit.snippet_sentence_score, если понадобится снова
+# смягчить — вернуть False.
+ENFORCE_SNIPPET_SENTENCE_SCORE = True
+
+# Правило 2.15 (императивы вне двух допустимых случаев — дедлайн/пошаговая
+# инструкция) до 2026-09-21 существовало только на бумаге: passage_auditor его
+# ловил (SemanticAuditResult.naturalness_issues), но результат уходил только в
+# GateResult.warnings — не блокировал ничего, поэтому нарушения регулярно
+# доезжали до публикации (прямой вопрос оператора: "а тогда зачем правила, если
+# модель не следует"). Теперь блокирует: каждый пассаж с хотя бы одним
+# naturalness_issues-замечанием, буквально цитирующим "2.15", проваливает
+# гейт и уходит в точечный retry_scope (NATURALNESS_RETRY_TAG, см.
+# schemas/common.py) — та же механика точечной правки, что у цитатных фраз в
+# gate_e_to_publish ниже, не слепая полная пересборка Block C.
+ENFORCE_IMPERATIVE_RULE = True
+
+# editor_review.severity="major" — история качелей: изначально (2026-09-17)
+# чисто текстовый warning; после реального прогона, где оператор прочитал
+# черновик и оценил структуру как "кал", сделали блокирующим; 2026-09-20
+# смягчено обратно до warning (editor_agent отдавал "major" почти на каждом
+# прогоне, откат на Шаг 8 сжигал лимиты, не успевая поправить текст за 1-2
+# попытки). 2026-09-21 — снова блокирующее: оператор прямо попросил убрать
+# все смягчения ("раньше не было императивов") после того, как 2.15
+# (ENFORCE_IMPERATIVE_RULE выше) стало жёстким по этой же логике — держать один
+# блокер строгим, а рядом стоящий смягчённым, значит не факт-чекинг, а лотерея.
+# Если снова начнёт душить публикацию систематически — вернуть False, это не
+# навсегда закрытый вопрос.
+ENFORCE_EDITOR_MAJOR_BLOCKS = True
+
+
 def gate_c_to_d(block_c: "C.BlockCArtifact") -> GateResult:
+    # editor_review is None (editor не передан раннеру) -> проверка пропускается,
+    # не блокирует — тот же принцип, что у FlexibleSection.available=False в
+    # Block A (см. докстринг файла).
+    warnings: list[str] = []
+    if block_c.editor_review is not None and block_c.editor_review.severity == "major":
+        msg = f"editor[major]: {block_c.editor_review.overall_assessment}"
+        if ENFORCE_EDITOR_MAJOR_BLOCKS:
+            return GateResult(gate_name="C->D", status=GateStatus.FAILED, retry_step=8, reason=msg)
+        warnings.append(f"{msg} (смягчено до warning, ENFORCE_EDITOR_MAJOR_BLOCKS=False)")
+
+    imperative_rows = [
+        (p.h2_ref, issue)
+        for p in block_c.passages
+        for issue in p.audit.naturalness_issues
+        if "2.15" in issue
+    ]
+    if imperative_rows and ENFORCE_IMPERATIVE_RULE:
+        scope_entries = [
+            f"{heading}{CITATION_RETRY_SCOPE_SEP}{NATURALNESS_RETRY_TAG}{issue}"
+            for heading, issue in imperative_rows
+        ]
+        return GateResult(
+            gate_name="C->D", status=GateStatus.FAILED, retry_step=9,
+            reason=f"2.15: приказной тон вне двух допустимых случаев у пассажей: "
+                   f"{sorted({h for h, _ in imperative_rows})}",
+            retry_scope=scope_entries,
+        )
+    if imperative_rows:
+        warnings.append(
+            f"2.15: приказной тон у {len({h for h, _ in imperative_rows})} пассажей "
+            f"(смягчено до warning, ENFORCE_IMPERATIVE_RULE=False)"
+        )
+
     failing = [
         p.h2_ref for p in block_c.passages
         if p.audit.snippet_sentence_score.score < 0.9
     ]
-    if failing:
+    if failing and ENFORCE_SNIPPET_SENTENCE_SCORE:
         return GateResult(
             gate_name="C->D", status=GateStatus.FAILED, retry_step=9,
             reason=f"Snippet Sentence Score < 0.9 у пассажей (вернуться к Шагу 9): {failing}",
         )
+    reason = "Все пассажи имеют Snippet Sentence Score >= 0.9"
+    if failing:
+        reason = (
+            f"Snippet Sentence Score < 0.9 у {len(failing)} пассажей, но проверка "
+            f"временно отключена оператором (ENFORCE_SNIPPET_SENTENCE_SCORE=False): {failing}"
+        )
     return GateResult(
         gate_name="C->D", status=GateStatus.PASSED,
-        reason="Все пассажи имеют Snippet Sentence Score >= 0.9",
+        reason=reason, warnings=warnings,
     )
 
 
@@ -257,6 +361,26 @@ def gate_d_to_e(block_d: "D.BlockDArtifact") -> GateResult:
     # альтернатива TITLE+CONTENT это Meta, короткое поле на всю страницу, физически
     # не вмещающее формулировки больше 1-2 триплетов разом. Жёсткий блок здесь душил
     # бы публикацию систематически, не по вине конкретного прогона.
+    # Text-level UNVERIFIED-заявки (правило 3.11, применённое к сырому тексту
+    # пассажа — см. hallucination_audit.find_text_claims, 2026-09-21, "есть
+    # странные расхождения в тексте, не только триплеты") — проверяется ДО
+    # триплетов: если в самой прозе уже сидит непроверенная цифра, чинить надо
+    # Block C (retry_step=8), не тратить ретрай Block D на триплеты того же
+    # пассажа, пока прозу не поправили.
+    unverified_text = block_d.unverified_text_claims
+    if unverified_text:
+        affected_text_headings = sorted({c.heading_path for c in unverified_text})
+        scope_entries = [
+            f"{c.heading_path}{CITATION_RETRY_SCOPE_SEP}{UNVERIFIED_FACT_RETRY_TAG}{c.claim_text}"
+            for c in unverified_text
+        ]
+        return GateResult(
+            gate_name="D->E", status=GateStatus.FAILED, retry_step=8,
+            reason=f"3.11: заявки в тексте без подтверждения ни PFS, ни конкурентами: "
+                   f"{affected_text_headings}",
+            retry_scope=scope_entries,
+        )
+
     warnings: list[str] = []
     missing_channels = [t.index for t in block_d.high_ps_triplets_missing_channels]
     if missing_channels:
@@ -268,11 +392,17 @@ def gate_d_to_e(block_d: "D.BlockDArtifact") -> GateResult:
 
     unverified = [t.index for t in block_d.unverified_triplets]
     if unverified:
+        # heading_path (не index) — потому что раннер Block D перегенерирует по
+        # пассажам (h2_ref), а не по отдельным триплетам внутри пассажа: у одного
+        # пассажа обычно несколько триплетов, регенерировать их поодиночке нельзя
+        # (одиночный триплет вне контекста своего пассажа не воспроизвести).
+        affected_headings = sorted({t.heading_path for t in block_d.unverified_triplets})
         return GateResult(
             gate_name="D->E", status=GateStatus.FAILED, retry_step=16,
             reason=f"Триплеты с Verified_Source=UNVERIFIED, не прошли Hallucination Audit "
                    f"(правило 3.11): №{unverified}",
             warnings=warnings,
+            retry_scope=affected_headings,
         )
 
     return GateResult(
@@ -292,10 +422,28 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
     four = block_e.four_in_one_yandex_check
 
     if not four.citation_groups.all_closed:
-        unsatisfied = [r.phrase for r in four.citation_groups.unsatisfied]
+        unsatisfied_rows = four.citation_groups.unsatisfied
+        unsatisfied = [r.phrase for r in unsatisfied_rows]
+        # retry_scope точечный (2026-09-21, по запросу оператора — "полная
+        # пересборка Block C ради 1-2 фраз слишком дорогая, второй промпт должен
+        # быть с явной правкой, не слепым повтором"): "heading :: phrase" на
+        # каждую (заголовок, недостающая фраза) пару, где заголовок — content-
+        # пассаж, УЖЕ содержащий фразу хотя бы раз (headings_with_occurrence,
+        # см. CitationGroupAuditRow) — безопасный кандидат на усиление, тема уже
+        # раскрыта там. Фразы, которых нет НИГДЕ на странице (headings_with_
+        # occurrence пуст), сюда не попадают — для них нет надёжного заголовка-
+        # кандидата, честнее уйти в полную пересборку, чем гадать; если таких
+        # большинство — retry_scope в итоге пуст, и block_c_runner сам трактует
+        # None/пустой список как "перегенерировать всё" (см. её докстринг).
+        scope_entries = [
+            f"{heading}{CITATION_RETRY_SCOPE_SEP}{row.phrase}"
+            for row in unsatisfied_rows
+            for heading in row.headings_with_occurrence
+        ]
         return GateResult(
             gate_name="E->publish", status=GateStatus.FAILED, retry_step=8,
             reason=f"4.1f: цитатные группы не закрыты буквальными вхождениями: {unsatisfied}",
+            retry_scope=scope_entries or None,
         )
 
     if not four.bert_fields.all_4_fields_ok:

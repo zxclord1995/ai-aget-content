@@ -1,0 +1,541 @@
+{
+  "meta": {
+    "page_slug": "/bonus/sets/vse-promokodi/",
+    "block": "B",
+    "revision": 1,
+    "generated_at": "2026-09-21T21:35:24.524475Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "pillar"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "skeleton": [
+    {
+      "number": 1,
+      "heading": "Что такое промокод букмекерской конторы: определение и как это работает",
+      "level": "H2",
+      "gsc_axis_ref": "definitional",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "definitional",
+      "content_brief": "Даёт сжатое определение промокода как механики привязки бонуса/фрибета к аккаунту и общий принцип действия (получаешь код → вводишь на этапе регистрации/пополнения → активируется условие). Не перечисляет конкретные коды, суммы или БК — это база для остальных H2, без каталогов и инструкций «куда нажать».",
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 2,
+      "heading": "Какие промокоды букмекеров действуют сегодня и как проверить актуальность",
+      "level": "H2",
+      "gsc_axis_ref": "актуальность",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": 2.83,
+      "role": "content",
+      "axis_class": "MANDATORY_MID",
+      "fanout_axis_type": "trust",
+      "content_brief": "Как самостоятельно проверить, что код ещё не истёк и не отозван (дата обновления страницы, поддержка БК, отсутствие подтверждения на официальном домене) — методологический фокус на верификации, без повторного перечисления самих кодов (они уже в H2 про фрибеты).",
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 3,
+      "heading": "Промокоды на фрибет: какие суммы и условия дают букмекеры",
+      "level": "H2",
+      "gsc_axis_ref": "фрибет",
+      "paa_cluster_ref": null,
+      "formula": "F6",
+      "impr_pct": 22.71,
+      "role": "content",
+      "axis_class": "MANDATORY_H2",
+      "fanout_axis_type": "quantitative",
+      "content_brief": "Каталог конкретных актуальных промокодов на фрибет от разных БК с указанием, что это именно фрибет-тип (в отличие от общего обзора видов в предыдущем H2). Приводит сами коды как примеры действующих предложений.",
+      "must_use_facts": [
+        "Промокод (консенсус конкурентов, official-домен недоступен): SAVE3",
+        "Промокод (консенсус конкурентов, official-домен недоступен): BETBOOM",
+        "Промокод (консенсус конкурентов, official-домен недоступен): LUXURY",
+        "Промокод (консенсус конкурентов, official-домен недоступен): DRAGONS2627",
+        "Промокод (консенсус конкурентов, official-домен недоступен): BETTERY"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 4,
+      "heading": "Где дают промокоды — сравнение условий по букмекерским конторам",
+      "level": "H2",
+      "gsc_axis_ref": "where_to_find_catalog",
+      "paa_cluster_ref": null,
+      "formula": "F6",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "comparative",
+      "content_brief": "Сравнительная таблица/обзор по конкретным лицензированным БК (список брендов, кто последний получил лицензию, масштаб рынка) — в отличие от каталога фрибетов выше, здесь фокус на брендах и легальности, а не на суммах конкретных кодов.",
+      "must_use_facts": [
+        "Список действующих лицензированных букмекеров: BETBOOM, Winline, Leon, PARI, Fonbet, БЕТСИТИ, Лига Ставок, Олимпбет, Tennisi, Балтбет, Марафон, Мелбет, Zenit, СпортБет, Bettery, Бет-М, 24bet",
+        "Последний по времени лицензированный букмекер: Бет-М, осень 2025",
+        "Объем рынка легальных ставок: Выручка букмекеров в 2024 году"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 5,
+      "heading": "Промокод или бонус без кода: что выгоднее и в чём разница",
+      "level": "H2",
+      "gsc_axis_ref": "comparison",
+      "paa_cluster_ref": null,
+      "formula": "F7",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "comparative",
+      "content_brief": "Табличное сравнение двух механик получения бонуса — с промокодом и без него (автоматический бонус), включая смежную механику кэшаута как ещё одно отличие в гибкости распоряжения выигрышем. Не про выбор БК, а про выбор формата бонуса.",
+      "must_use_facts": [
+        "Что такое кэшаут (выкуп ставки): продажа пари до окончания события; комиссия БК 10-40%"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 6,
+      "heading": "Виды промокодов букмекерских контор: по статусу игрока, типу бонуса и условиям",
+      "level": "H2",
+      "gsc_axis_ref": "types_classification",
+      "paa_cluster_ref": null,
+      "formula": "F8",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Классификация промокодов по трём осям: статус игрока (новый/действующий), тип бонуса (фрибет, бонус на депозит, безриск) и условия (с депозитом/без депозита). Только систематизация типов, без сумм и без пошагового «как получить» — это в других H2.",
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 7,
+      "heading": "Промокоды на фрибет без депозита: условия и лимиты",
+      "level": "H3",
+      "gsc_axis_ref": "без депозита",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": 2.66,
+      "role": "content",
+      "axis_class": "NICHE_DIFFERENTIATOR",
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Узкий подраздел именно про no-deposit фрибеты: отличие от депозитных фрибетов из предыдущего H2 — не требуется пополнение счёта, но лимиты по сумме и повышенные требования к отыгрышу/верификации. Не повторяет список кодов, фокус на условиях этого конкретного типа.",
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 8,
+      "heading": "Промокоды для новых и действующих игроков: как получить при регистрации и после",
+      "level": "H2",
+      "gsc_axis_ref": "регистрация",
+      "paa_cluster_ref": null,
+      "formula": "F4",
+      "impr_pct": 4.13,
+      "role": "content",
+      "axis_class": "MANDATORY_MID",
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Пошаговый процесс: как ввести промокод именно в момент регистрации (поле в форме) и отдельно — как получить/использовать код уже существующему игроку (не через регистрацию). Включает обязательную идентификацию в ЦУПИС и возрастной ценз — то, что не упомянуто в общей классификации видов.",
+      "must_use_facts": [
+        "Минимальный возраст для ставок в РФ: 18",
+        "Способы идентификации: Идентификация или упрощенная идентификация, в том числе через единую систему идентификации и аутентификации (ЕСИА)",
+        "Общий порядок регистрации в легальной БК: сайт БК -> форма (имя/телефон/email/пароль/промокод) -> 18+ -> SMS-код -> отдельно идентификация в ЦУПИС",
+        "Срок предоставления сведений банком: 5 рабочих дней"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 9,
+      "heading": "Как выбрать выгодный промокод букмекера: на что смотреть",
+      "level": "H2",
+      "gsc_axis_ref": "selection_guide",
+      "paa_cluster_ref": null,
+      "formula": "F8",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Критерии выбора: легальность БК (банковская гарантия, требование к юрлицу) как гарантия того, что промокод вообще безопасно активировать, плюс риски работы с нелегальными конторами. Отличие от каталога-сравнения выше — это чек-лист критериев, а не список БК.",
+      "must_use_facts": [
+        "Риски игрока у нелегального букмекера: нет правовой защиты, риск потери депозита, возможна блокировка РКН; уголовной ответственности для игрока не установлено",
+        "Размер банковской гарантии БК: 500000000 ₽",
+        "Срок действия банковской гарантии: не менее чем пять лет",
+        "Требование к регистрации юрлица: Исключительно юридические лица, зарегистрированные на территории Российской Федерации"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 10,
+      "heading": "Почему промокод не срабатывает: типичные ошибки и что делать",
+      "level": "H2",
+      "gsc_axis_ref": "diagnostic",
+      "paa_cluster_ref": null,
+      "formula": "F5",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "conditional",
+      "content_brief": "Диагностика сбоев (опечатка, истёк срок, уже использован, не тот регион/статус) и что делать дальше — куда жаловаться, если БК не реагирует: порядок эскалации через поддержку и СРО со сроками ответа. Отличие от H2 про вывод выигрыша — тут именно неполадка, а не штатный процесс.",
+      "must_use_facts": [
+        "Порядок эскалации жалобы на букмекера: поддержка БК -> Единый ЦУПИС / СРО -> решение СРО",
+        "Срок ответа букмекера на запрос СРО: 3 рабочих дня"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 11,
+      "heading": "Как активировать и куда ввести промокод в букмекерской конторе",
+      "level": "H2",
+      "gsc_axis_ref": "activation_howto",
+      "paa_cluster_ref": null,
+      "formula": "F1",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "procedural",
+      "content_brief": "Строго техническая инструкция: в каком именно поле интерфейса (форма регистрации либо личный кабинет/промо-раздел) ввести код, в каком порядке относительно пополнения счёта. В отличие от H2 про регистрацию новых/действующих игроков, здесь нет обсуждения кто и когда получает код — только механика ввода.",
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 12,
+      "heading": "Отыгрыш бонуса и вывод выигрыша по промокоду",
+      "level": "H2",
+      "gsc_axis_ref": "wagering_withdrawal_howto",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "next_step",
+      "content_brief": "Что происходит после активации: условия отыгрыша и ключевое отличие фрибета — выводится только выигрыш, тело фрибета не выводится. Отдельно от диагностики ошибок ниже — здесь нормальный сценарий, а не сбой.",
+      "must_use_facts": [
+        "Что такое фрибет: бесплатная ставка; выигрыш выводится, тело фрибета — нет"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 13,
+      "heading": "Часто задаваемые вопросы",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 14,
+      "heading": "Методология проверки промокоды букмекеров",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 15,
+      "heading": "Ответственная игра",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 16,
+      "heading": "Источники",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    }
+  ],
+  "validation": {
+    "v1_results": [
+      {
+        "heading": "Какие промокоды букмекеров действуют сегодня и как проверить актуальность",
+        "axis_class": "MANDATORY_MID",
+        "is_valid": true
+      },
+      {
+        "heading": "Промокоды на фрибет: какие суммы и условия дают букмекеры",
+        "axis_class": "MANDATORY_H2",
+        "is_valid": true
+      },
+      {
+        "heading": "Промокоды на фрибет без депозита: условия и лимиты",
+        "axis_class": "NICHE_DIFFERENTIATOR",
+        "is_valid": true
+      },
+      {
+        "heading": "Промокоды для новых и действующих игроков: как получить при регистрации и после",
+        "axis_class": "MANDATORY_MID",
+        "is_valid": true
+      }
+    ],
+    "v2_axis_coverage": [
+      {
+        "axis_name": "фрибет",
+        "impr_pct": 22.71,
+        "covered_by": "Промокоды на фрибет: какие суммы и условия дают букмекеры"
+      },
+      {
+        "axis_name": "без депозита",
+        "impr_pct": 2.66,
+        "covered_by": "Промокоды на фрибет без депозита: условия и лимиты"
+      },
+      {
+        "axis_name": "регистрация",
+        "impr_pct": 4.13,
+        "covered_by": "Промокоды для новых и действующих игроков: как получить при регистрации и после"
+      },
+      {
+        "axis_name": "актуальность",
+        "impr_pct": 2.83,
+        "covered_by": "Какие промокоды букмекеров действуют сегодня и как проверить актуальность"
+      }
+    ],
+    "v3_keep_conversion_coverage": [
+      {
+        "axis_name": "конкретные бк",
+        "covered_by": null
+      }
+    ],
+    "v4_structural_balance": {
+      "definitional_count": 1,
+      "catalog_with_f7_table_count": 1,
+      "procedural_count": 1,
+      "conditional_count": 1,
+      "keep_conversion_count": 0,
+      "niche_differentiator_count": 1
+    }
+  },
+  "faq_outline": [
+    {
+      "question": "Что такое промокод букмекерской конторы?",
+      "content_brief": "Сверхкороткий прямой ответ-definition для сниппета (1-2 предложения), без механики шагов — в отличие от развёрнутого H2-определения выше, это просто быстрый ответ на вопрос.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Где взять промокод Лига Ставок и как его использовать?",
+      "content_brief": "Бренд-специфичный быстрый ответ именно про Лигу Ставок (где искать, куда вводить), объединяет несколько похожих запросов про этот конкретный бренд — в отличие от общего сравнения по всем БК в content-H2.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Где получить промокоды на фрибет?",
+      "content_brief": "Короткий список источников получения кодов на фрибет (сайт БК, партнёрские страницы, соцсети) без таблицы условий и сумм — та часть уже раскрыта в content-H2 про фрибеты.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Какие промокоды сейчас актуальны у букмекеров?",
+      "content_brief": "Краткий ответ о том, что список обновляется и где смотреть свежие коды, без повторного перечисления самих кодов (они в H2 про фрибеты) и без методологии проверки (она в H2 про актуальность).",
+      "must_use_facts": []
+    },
+    {
+      "question": "Как вывести выигрыш по промокоду?",
+      "content_brief": "Сжатый прямой ответ-снип для featured snippet, дополняющий подробный H2 про отыгрыш и вывод — не повторяет условие про тело фрибета детально, а даёт быстрый итог.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Как отбираются и проверяются промокоды букмекерских контор на этой странице?",
+      "content_brief": "Короткий ответ о принципе отбора (сверка по нескольким источникам, регулярное обновление) — не подменяет отдельный раздел «Методология», который добавляется кодом отдельно; здесь только сжатая версия для FAQ-блока.",
+      "must_use_facts": []
+    },
+    {
+      "question": "В каких БК действующие игроки могут использовать промокоды?",
+      "content_brief": "Прямой ответ, что промокоды для действующих игроков доступны у лицензированных операторов (без полной сравнительной таблицы условий, которая уже дана в content-H2 про сравнение БК).",
+      "must_use_facts": []
+    }
+  ],
+  "baseline_sections": [
+    {
+      "section_type": "FAQ",
+      "heading": "Часто задаваемые вопросы",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Методология проверки",
+      "heading": "Методология проверки промокоды букмекеров",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Ответственная игра / Дисклеймер",
+      "heading": "Ответственная игра",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Источники",
+      "heading": "Источники",
+      "is_present": true,
+      "required": true
+    }
+  ],
+  "product_ymyl_5_1f": {},
+  "decision_support_5_1h": {
+    "when_not_to_take": null,
+    "scenario_table": null
+  }
+}

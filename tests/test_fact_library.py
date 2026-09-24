@@ -284,3 +284,77 @@ def test_generator_feed_merge_into_a5_pfs(monkeypatch):
     added = GF.merge_into_a5_pfs(block_a, "betting", "BetCity")
     params = {r["parameter"] for r in block_a.a5_pfs.data["rows"]}
     assert added == 1 and params == {"Промокод", "Мин. ставка"}
+
+
+def _multi_lib(v, e):
+    """Разные факты по (vertical, entity) — для мульти-брендовых тестов hub-страниц."""
+    by_entity = {
+        None: [_fact(fid="_generic/REGULATION/gambling_age_limit", entity=None, value="18",
+                      unit="лет", category="OTHER", predicate="age_limit",
+                      predicate_label="Возраст участника")],
+        "Fonbet": [_fact(fid="fonbet/LIMITS/min_bet", entity="Fonbet", value="10", unit="₽",
+                          predicate_label="Мин. ставка")],
+        "Winline": [_fact(fid="winline/LIMITS/min_bet", entity="Winline", value="50", unit="₽",
+                           predicate_label="Мин. ставка")],
+    }
+    return by_entity.get(e, [])
+
+
+def test_generator_feed_atomic_facts_multi_prefixes_brand_and_includes_generic(monkeypatch):
+    monkeypatch.setattr(GF.store, "load_facts", _multi_lib)
+    atoms = GF.atomic_facts_multi("betting", ["Fonbet", "Winline"])
+    assert "Возраст участника: 18 лет" in atoms  # generic без префикса бренда
+    assert "Fonbet — Мин. ставка: 10 ₽" in atoms
+    assert "Winline — Мин. ставка: 50 ₽" in atoms
+
+
+def test_generator_feed_atomic_facts_multi_limit_per_entity_not_shared(monkeypatch):
+    many = [
+        _fact(fid=f"fonbet/OTHER/f{i}", entity="Fonbet", value=str(i), predicate=f"f{i}",
+              predicate_label=f"Факт {i}")
+        for i in range(5)
+    ]
+    monkeypatch.setattr(GF.store, "load_facts", lambda v, e: many if e == "Fonbet" else [])
+    atoms = GF.atomic_facts_multi("betting", ["Fonbet"], limit_per_entity=2, include_generic=False)
+    assert len(atoms) == 2  # лимит применяется НА бренд, не срезает список раньше
+
+
+def test_generator_feed_pfs_rows_multi_prefixes_parameter(monkeypatch):
+    monkeypatch.setattr(GF.store, "load_facts", _multi_lib)
+    rows = GF.pfs_rows_multi("betting", ["Fonbet", "Winline"])
+    params = {r["parameter"] for r in rows}
+    assert "Fonbet — Мин. ставка" in params and "Winline — Мин. ставка" in params
+    assert "Возраст участника" in params  # generic без префикса
+
+
+def test_generator_feed_atomic_facts_multi_round_robins_brands_not_sequential_blocks():
+    """16 брендов x несколько фактов каждый, но ниже по конвейеру (Block C
+    _key_facts_from_block_a) всё обрежется до первых 20 строк — если бренды идут
+    последовательными блоками, весь остаток квоты после _generic достаётся ОДНОМУ
+    первому бренду, остальные 15 не попадут в текст вообще. Round-robin должен
+    вместо этого дать каждому бренду шанс попасть хотя бы одной строкой раньше,
+    чем второй бренд."""
+    many_brands = [f"Brand{i}" for i in range(16)]
+
+    def _load(v, e):
+        if e is None:
+            return []
+        return [
+            _fact(fid=f"{e.lower()}/OTHER/f{j}", entity=e, value=str(j), predicate=f"f{j}",
+                  predicate_label=f"Факт {j}")
+            for j in range(3)
+        ]
+
+    import fact_library.generator_feed as GF2
+    orig = GF2.store.load_facts
+    GF2.store.load_facts = _load
+    try:
+        atoms = GF2.atomic_facts_multi("betting", many_brands, limit_per_entity=3, include_generic=False)
+    finally:
+        GF2.store.load_facts = orig
+
+    first_20 = atoms[:20]
+    brands_in_first_20 = {a.split(" — ")[0] for a in first_20}
+    # round-robin: первый проход (0-й факт каждого бренда) уже покрывает всех 16
+    # брендов внутри первых 20 строк — последовательный порядок дал бы только 6-7.
+    assert len(brands_in_first_20) >= 16

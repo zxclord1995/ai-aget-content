@@ -28,6 +28,10 @@ from agents import model_transport as mt
         "You exceeded your current quota",
         "This account has been disabled",
         "usage limit reached for claude-opus-5",
+        "Ignoring 3 permissions.allow entries from .claude/settings.json: "
+        "this workspace has not been trusted. Run Claude Code interactively "
+        "here once and accept the trust dialog, or set "
+        'projects["/repo"].hasTrustDialogAccepted: true in ~/.claude.json.',
     ],
 )
 def test_is_fatal_message_true(msg):
@@ -122,3 +126,36 @@ def test_headless_resolve_chain_default_and_overrides(monkeypatch):
     assert hc._resolve_chain("claude-opus-5", ["x"]) == ["claude-opus-5", "x"]
     monkeypatch.setenv("LLM_FALLBACK_DISABLE", "1")
     assert hc._resolve_chain("claude-opus-5", None) == ["claude-opus-5"]
+
+
+# ---------------------------------------------------------------------------
+# strip_json_fence — обмен данными между блоками пайплайна (Block A/B/C ->
+# json.loads(content) в openrouter_client.py / classifier_agent.py /
+# outline_builder_agent.py / skeleton_builder_agent.py): response_format=
+# json_schema strict почти всегда даёт "голый" JSON, но не 100% моделей
+# фолбэк-цепочки следуют этому одинаково строго.
+# ---------------------------------------------------------------------------
+
+
+def test_strip_json_fence_passes_through_bare_json():
+    assert mt.strip_json_fence('{"a": 1}') == '{"a": 1}'
+
+
+def test_strip_json_fence_strips_json_labeled_fence():
+    text = '```json\n{"a": 1, "b": [1, 2]}\n```'
+    assert mt.strip_json_fence(text) == '{"a": 1, "b": [1, 2]}'
+
+
+def test_strip_json_fence_strips_bare_fence_without_language_tag():
+    text = '```\n{"a": 1}\n```'
+    assert mt.strip_json_fence(text) == '{"a": 1}'
+
+
+def test_strip_json_fence_strips_surrounding_prose_without_fence():
+    text = 'Вот результат:\n{"a": 1}\nНадеюсь, это поможет!'
+    assert mt.strip_json_fence(text) == '{"a": 1}'
+
+
+def test_strip_json_fence_handles_whitespace_around_fence():
+    text = '  \n```json\n  {"a": 1}  \n```\n  '
+    assert mt.strip_json_fence(text) == '{"a": 1}'

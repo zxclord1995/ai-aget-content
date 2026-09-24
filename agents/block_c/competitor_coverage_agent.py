@@ -32,7 +32,10 @@ from agents import prompt_safety
 
 _RULES_PATH = Path(__file__).resolve().parent.parent.parent / "rules" / "competitor_coverage_rules.md"
 
-DEFAULT_MODEL = "claude-opus-5"
+# opus-5 -> sonnet-5 (2026-09-17, по запросу оператора): разбор паттерна
+# конкурентов (формат/тон/факты/пробелы по H2) — структурный анализ готового
+# текста конкурентов, не творческая генерация.
+DEFAULT_MODEL = "claude-sonnet-5"
 
 _VALID_FORMATS = ("procedure", "options_list", "comparison_table", "short_definition", "scenario", "narrative")
 

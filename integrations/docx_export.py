@@ -4,13 +4,26 @@ docx_export.py — человекочитаемый экспорт готово�
 BlockC.docx + BlockC.xlsx"). BlockC.xlsx (таблица аудита 7 критериев на пассаж)
 не реализован на этом проходе — здесь только текстовый .docx для ревью/копирайтера.
 
-Экспортируется ТОЛЬКО текст, готовый к публикации (title/meta/H1/lead/H2-пассажи/
+Экспортируется ТОЛЬКО текст, готовый к публикации (H1/lead/H2-пассажи/
 baseline-секции/FAQ) — не JSON-метаданные аудита (word_count, snippet_score и т.п.),
-те остаются в block_c.json для машинной проверки.
+те остаются в block_c.json для машинной проверки. Title/meta description (SEO-теги,
+не читательский текст) в документ не идут — этот .docx для чтения/вычитки, а не
+CMS-полей.
+
+Формат — плоский (2026-09-22, по прямому запросу оператора: "формат который лежит
+в папке final намного лучше"; референс — final/promokody_bukmekerov_na_vychitku.docx,
+собранный вручную оператором): везде стиль Word "Normal", иерархия только через
+размер шрифта (H1 20pt bold, H2 16pt, вопрос FAQ 14pt, тело/списки 12pt, таблицы
+10pt) — без стилей Heading N/List Bullet/List Number (Word-навигация по ним не нужна
+для вычитки) и без **жирного** внутри текста (markdown-разметка модели схлопывается
+в обычный текст, не в форматирование). Списки — литеральные "• "/"N. " в теле
+абзаца. Таблицы остаются настоящими таблицами Word (стиль Table Grid) — их читать
+построчно неудобно, в отличие от списков/подзаголовков.
 
 Модель-писатель, несмотря на инструкции, иногда возвращает в text остаточный
-markdown (**жирный**, ## подзаголовки, > цитаты, | pipe | таблицы). Раньше это
-печаталось сырьём одним абзацем — теперь конвертируется в реальные элементы Word.
+markdown (**жирный**, ## подзаголовки, > цитаты, | pipe | таблицы) — здесь это
+распознаётся и раскладывается на абзацы/списки/pipe-таблицы, но без превращения
+в Word-стили forматирования (см. выше).
 """
 
 from __future__ import annotations
@@ -22,32 +35,31 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from docx import Document
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
 from docx.shared import Pt
 
 from schemas import block_b as B
 from schemas import block_c as C
 
 _BULLET_LINE_RE = re.compile(r"^\s*[-*+]\s+(.*)$")
-_NUMBERED_LINE_RE = re.compile(r"^\s*\d+[.)]\s+(.*)$")
-_HEADING_RE = re.compile(r"^\s*(#{1,6})\s+(.*?)\s*#*\s*$")
+_NUMBERED_LINE_RE = re.compile(r"^\s*(\d+[.)]\s+.*)$")
+_HEADING_RE = re.compile(r"^\s*#{1,6}\s+(.*?)\s*#*\s*$")
 _QUOTE_RE = re.compile(r"^\s*>\s?(.*)$")
 _HR_RE = re.compile(r"^\s*([-*_])(?:\s*\1){2,}\s*$")
 _PIPE_ROW_RE = re.compile(r"^\s*\|.*\|\s*$")
 _PIPE_SEP_RE = re.compile(r"^[\s:|-]+$")
-
-_INLINE_TOKEN_RE = re.compile(
-    r"(\*\*.+?\*\*|__.+?__|\*(?!\s)[^*\n]+?(?<!\s)\*|_(?!\s)[^_\n]+?(?<!\s)_|`[^`\n]+?`|\[[^\]]+?\]\([^)\s]+?\))"
-)
 _LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 
-_LIST_NUMBER_ABSTRACT_NUM_ID = "7"
 _BASELINE_TYPE_VALUES = {t.value for t in B.BaselineSectionType}
+_DOC_FONT = "Aptos"
+_TITLE_SIZE = Pt(20)
+_H2_SIZE = Pt(16)
+_H3_SIZE = Pt(14)
+_BODY_SIZE = Pt(12)
+_TABLE_SIZE = Pt(10)
 
 
 def _strip_markdown(text: str) -> str:
-    """Плоский текст без inline-разметки — для мест, где нельзя добавлять runs (заголовки)."""
+    """Плоский текст без markdown-разметки — везде здесь, разметка не превращается в форматирование."""
     text = _LINK_RE.sub(r"\1 (\2)", text)
     text = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda m: m.group(1) or m.group(2), text)
     text = re.sub(r"(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)|_(?!\s)([^_\n]+?)(?<!\s)_",
@@ -56,34 +68,18 @@ def _strip_markdown(text: str) -> str:
     return text.strip()
 
 
-def _add_inline_runs(paragraph, text: str) -> None:
-    """Разбирает **жирный**/*курсив*/`код`/[текст](ссылка) в runs одного абзаца."""
-    text = text.rstrip()
-    pos = 0
-    for m in _INLINE_TOKEN_RE.finditer(text):
-        if m.start() > pos:
-            paragraph.add_run(text[pos : m.start()])
-        tok = m.group(0)
-        if tok.startswith(("**", "__")):
-            paragraph.add_run(tok[2:-2]).bold = True
-        elif tok.startswith(("*", "_")):
-            paragraph.add_run(tok[1:-1]).italic = True
-        elif tok.startswith("`"):
-            run = paragraph.add_run(tok[1:-1])
-            run.font.name = "Consolas"
-        else:  # [text](url)
-            lm = _LINK_RE.match(tok)
-            paragraph.add_run(f"{lm.group(1)} ({lm.group(2)})" if lm else tok)
-        pos = m.end()
-    if pos < len(text):
-        paragraph.add_run(text[pos:])
-    if not paragraph.runs:
-        paragraph.add_run("")
+def _set_default_font(doc: "Document") -> None:
+    style = doc.styles["Normal"]
+    style.font.name = _DOC_FONT
+    style.font.size = _BODY_SIZE
 
 
-def _add_paragraph(doc: "Document", text: str, *, style: str | None = None):
-    p = doc.add_paragraph(style=style) if style else doc.add_paragraph()
-    _add_inline_runs(p, text)
+def _add_flat_paragraph(doc: "Document", text: str, *, size: Pt = _BODY_SIZE, bold: bool = False):
+    p = doc.add_paragraph()
+    run = p.add_run(_strip_markdown(text))
+    run.bold = bold
+    run.font.size = size
+    run.font.name = _DOC_FONT
     return p
 
 
@@ -104,65 +100,21 @@ def _add_pipe_table(doc: "Document", lines: list[str]) -> None:
         return
     cols = max(len(r) for r in rows)
     table = doc.add_table(rows=len(rows), cols=cols)
-    table.style = "Light Grid Accent 1"
+    table.style = "Table Grid"
     for r_idx, row in enumerate(rows):
         for c_idx in range(cols):
             cell = table.rows[r_idx].cells[c_idx]
             cell.text = ""
-            _add_inline_runs(cell.paragraphs[0], row[c_idx] if c_idx < len(row) else "")
-            if r_idx == 0:
-                for run in cell.paragraphs[0].runs:
-                    run.bold = True
-
-
-def _new_numbering_instance(doc: "Document") -> str | None:
-    """Регистрирует новый <w:num> для отдельного нумерованного списка (иначе Word
-    печатает все "List Number"-абзацы документа сквозным списком). Возвращает None,
-    если в шаблоне нет ожидаемого abstractNum — тогда вызывающий откатывается на
-    стиль "List Number" без своего numId (сквозная нумерация, но не сбой)."""
-    try:
-        numbering_part = doc.part.numbering_part
-        numbering_elem = numbering_part.element
-    except (NotImplementedError, KeyError, AttributeError):
-        return None
-
-    abstract_ids = {n.get(qn("w:val")) for n in numbering_elem.findall(qn("w:abstractNum") + "/" + qn("w:abstractNumId"))}
-    abstract_ids |= {n.get(qn("w:abstractNumId")) for n in numbering_elem.findall(qn("w:abstractNum"))}
-    abstract_ids.discard(None)
-    target = _LIST_NUMBER_ABSTRACT_NUM_ID if _LIST_NUMBER_ABSTRACT_NUM_ID in abstract_ids else (
-        sorted(abstract_ids, key=lambda x: int(x) if str(x).isdigit() else 0)[0] if abstract_ids else None
-    )
-    if target is None:
-        return None
-
-    existing_ids = [int(n.get(qn("w:numId"))) for n in numbering_elem.findall(qn("w:num")) if n.get(qn("w:numId"))]
-    new_id = str(max(existing_ids, default=0) + 1)
-    new_num = OxmlElement("w:num")
-    new_num.set(qn("w:numId"), new_id)
-    abstract_ref = OxmlElement("w:abstractNumId")
-    abstract_ref.set(qn("w:val"), target)
-    new_num.append(abstract_ref)
-    numbering_elem.append(new_num)
-    return new_id
-
-
-def _set_paragraph_num_id(paragraph, num_id: str) -> None:
-    pPr = paragraph._p.get_or_add_pPr()
-    numPr = OxmlElement("w:numPr")
-    ilvl = OxmlElement("w:ilvl")
-    ilvl.set(qn("w:val"), "0")
-    numId = OxmlElement("w:numId")
-    numId.set(qn("w:val"), num_id)
-    numPr.append(ilvl)
-    numPr.append(numId)
-    pPr.append(numPr)
+            run = cell.paragraphs[0].add_run(_strip_markdown(row[c_idx] if c_idx < len(row) else ""))
+            run.font.size = _TABLE_SIZE
+            run.font.name = _DOC_FONT
+            run.bold = r_idx == 0
 
 
 def _add_markdown_text(doc: "Document", text: str) -> None:
-    """text -> абзацы / списки / цитаты / pipe-таблицы + inline-разметка."""
+    """text -> плоские абзацы / литеральные списки / pipe-таблицы, без Word-стилей форматирования."""
     lines = (text or "").splitlines()
     i = 0
-    current_num_id: str | None = None
     while i < len(lines):
         line = lines[i]
         if not line.strip():
@@ -175,7 +127,6 @@ def _add_markdown_text(doc: "Document", text: str) -> None:
                 block.append(lines[i])
                 i += 1
             _add_pipe_table(doc, block)
-            current_num_id = None
             continue
 
         heading_match = _HEADING_RE.match(line)
@@ -184,75 +135,58 @@ def _add_markdown_text(doc: "Document", text: str) -> None:
         numbered_match = _NUMBERED_LINE_RE.match(line)
 
         if _HR_RE.match(line):
-            current_num_id = None
+            pass
         elif heading_match:
-            current_num_id = None
-            level = min(len(heading_match.group(1)) + 2, 4)  # ## внутри пассажа -> H4, не ломает иерархию H2
-            doc.add_heading(_strip_markdown(heading_match.group(2)), level=level)
+            # ## внутри пассажа — редкий остаточный markdown модели, не должен
+            # перебивать H2 самого пассажа: печатаем чуть крупнее тела, не как H2.
+            _add_flat_paragraph(doc, heading_match.group(1), size=_H3_SIZE)
         elif quote_match:
-            current_num_id = None
-            _add_paragraph(doc, quote_match.group(1), style="Quote")
+            _add_flat_paragraph(doc, quote_match.group(1))
         elif bullet_match:
-            current_num_id = None
-            _add_paragraph(doc, bullet_match.group(1), style="List Bullet")
+            _add_flat_paragraph(doc, f"• {bullet_match.group(1)}")
         elif numbered_match:
-            if current_num_id is None:
-                current_num_id = _new_numbering_instance(doc)
-            p = _add_paragraph(doc, numbered_match.group(1), style="List Number")
-            if current_num_id:
-                _set_paragraph_num_id(p, current_num_id)
+            _add_flat_paragraph(doc, numbered_match.group(1))
         else:
-            current_num_id = None
-            _add_paragraph(doc, line)
+            _add_flat_paragraph(doc, line)
         i += 1
 
 
 def _add_table_block(doc: "Document", table: "C.TableBlock", *, print_heading: bool = True) -> None:
     if not table.rows:
-        table_note = doc.add_paragraph()
-        table_note.add_run(f"[Таблица: {table.table_type.value}, {table.row_count}×{table.col_count}]").italic = True
+        note = doc.add_paragraph()
+        run = note.add_run(f"[Таблица: {table.table_type.value}, {table.row_count}×{table.col_count}]")
+        run.italic = True
+        run.font.size = _BODY_SIZE
+        run.font.name = _DOC_FONT
         return
 
     if table.heading and print_heading:
-        doc.add_heading(table.heading, level=3)
+        _add_flat_heading(doc, table.heading, size=_H3_SIZE)
     cols = max(table.col_count, max((len(r.cells) for r in table.rows), default=table.col_count), 1)
     docx_table = doc.add_table(rows=len(table.rows), cols=cols)
-    docx_table.style = "Light Grid Accent 1"
+    docx_table.style = "Table Grid"
     for row_idx, row in enumerate(table.rows):
         for col_idx, cell in enumerate(row.cells):
             if col_idx >= cols:
                 break
             docx_cell = docx_table.rows[row_idx].cells[col_idx]
-            docx_cell.text = cell.text
-            if cell.is_header:
-                for run in docx_cell.paragraphs[0].runs:
-                    run.bold = True
+            docx_cell.text = ""
+            run = docx_cell.paragraphs[0].add_run(_strip_markdown(cell.text))
+            run.font.size = _TABLE_SIZE
+            run.font.name = _DOC_FONT
+            run.bold = cell.is_header
+
+
+def _add_flat_heading(doc: "Document", text: str, *, size: Pt = _H2_SIZE):
+    return _add_flat_paragraph(doc, text, size=size, bold=False)
 
 
 def build_block_c_docx(block_c: "C.BlockCArtifact") -> "Document":
     doc = Document()
+    _set_default_font(doc)
 
-    doc.add_heading(block_c.title, level=0)
-
-    meta_table = doc.add_table(rows=3, cols=2)
-    meta_table.style = "Light Grid Accent 1"
-    for row, (label, value) in zip(
-        meta_table.rows, [("Title", block_c.title), ("Meta description", block_c.meta_description), ("H1", block_c.h1)]
-    ):
-        row.cells[0].text = label
-        row.cells[1].text = value
-    doc.add_paragraph()
-
-    if block_c.toc:
-        doc.add_heading("Оглавление", level=2)
-        for entry in block_c.toc:
-            doc.add_paragraph(entry.heading, style="List Bullet")
-
-    doc.add_heading(block_c.h1, level=1)
-    lead_p = doc.add_paragraph()
-    _add_inline_runs(lead_p, block_c.lead.text or "")
-    for run in lead_p.runs:
-        run.italic = True
+    _add_flat_paragraph(doc, block_c.h1, size=_TITLE_SIZE, bold=True)
+    _add_flat_paragraph(doc, block_c.lead.text or "")
 
     tables_by_heading: dict[str, list["C.TableBlock"]] = {}
     unmatched_tables: list["C.TableBlock"] = []
@@ -264,7 +198,7 @@ def build_block_c_docx(block_c: "C.BlockCArtifact") -> "Document":
             unmatched_tables.append(table)
 
     for passage in block_c.passages:
-        doc.add_heading(passage.h2_ref, level=2)
+        _add_flat_heading(doc, passage.h2_ref)
         _add_markdown_text(doc, passage.text)
         for table in tables_by_heading.get(passage.h2_ref, []):
             _add_table_block(doc, table, print_heading=False)
@@ -280,20 +214,17 @@ def build_block_c_docx(block_c: "C.BlockCArtifact") -> "Document":
     true_baseline_sections = [s for s in block_c.baseline_sections if s.section_type in _BASELINE_TYPE_VALUES]
 
     for section in structural_sections:
-        doc.add_heading(section.section_type, level=2)
+        _add_flat_heading(doc, section.section_type)
         _add_markdown_text(doc, section.text)
 
     if block_c.faq.questions:
-        doc.add_heading("Часто задаваемые вопросы", level=2)
+        _add_flat_heading(doc, "Часто задаваемые вопросы")
         for q in block_c.faq.questions:
-            question_p = doc.add_paragraph()
-            run = question_p.add_run(q.question)
-            run.bold = True
-            run.font.size = Pt(12)
+            _add_flat_paragraph(doc, q.question, size=_H3_SIZE)
             _add_markdown_text(doc, q.answer)
 
     for section in true_baseline_sections:
-        doc.add_heading(section.section_type, level=2)
+        _add_flat_heading(doc, section.section_type)
         _add_markdown_text(doc, section.text)
 
     return doc

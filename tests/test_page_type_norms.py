@@ -221,7 +221,7 @@ def test_toc_empty_for_pillar_under_10_h2():
     assert artifact.toc == []
 
 
-def test_docx_export_renders_toc_section_when_present():
+def test_docx_export_skips_toc_section_in_flat_format():
     toc_artifact = C.BlockCArtifact(
         meta=C.ArtifactMeta(page_slug="/x/", block=C.PipelineBlock.C),
         title="x" * 60, meta_description="x" * 145, h1="H1",
@@ -244,7 +244,9 @@ def test_docx_export_renders_toc_section_when_present():
     )
     doc = build_block_c_docx(toc_artifact)
     all_text = "\n".join(p.text for p in doc.paragraphs)
-    assert "Оглавление" in all_text
+    # Плоский формат (2026-09-22) не печатает отдельное "Оглавление" — toc
+    # остаётся служебным полем артефакта; сам раздел всё равно виден как H2.
+    assert "Оглавление" not in all_text
     assert "Раздел 1" in all_text
 
 

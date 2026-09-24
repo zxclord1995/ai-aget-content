@@ -20,6 +20,7 @@ RETRY не требует отдельной "cascade"-логики: если г
 
 from __future__ import annotations
 
+import inspect
 import sys
 from enum import Enum
 from pathlib import Path
@@ -108,10 +109,20 @@ class StateMachine:
         retry_counts: dict[PipelineBlock, int] = {}
         revisions: dict[PipelineBlock, int] = {}
         artifacts: dict[PipelineBlock, object] = {}
+        # Не None только когда текущая итерация — RETRY именно current_block (не
+        # первый визит блока после ADVANCE и не RETRY, откатившийся В ДРУГОЙ, более
+        # ранний блок при первом заходе туда) — см. докстринг _run_block.
+        pending_retry_scope: list[str] | None = None
+        is_retry_of_current = False
 
         for iteration in range(1, self._max_total_iterations + 1):
             revision = revisions.get(current_block, 0) + 1
-            artifact = self._run_block(current_block, page_slug, niche_config, artifacts, revision)
+            previous_artifact = artifacts.get(current_block) if is_retry_of_current else None
+            artifact = self._run_block(
+                current_block, page_slug, niche_config, artifacts, revision,
+                previous_artifact=previous_artifact,
+                retry_scope=pending_retry_scope if is_retry_of_current else None,
+            )
 
             self.artifact_store.save(page_slug, current_block, revision, artifact.model_dump(mode="json"))
             revisions[current_block] = revision
@@ -144,11 +155,15 @@ class StateMachine:
                         revisions={b.value: r for b, r in revisions.items()},
                     )
                 current_block = plan.target_block
+                is_retry_of_current = False
+                pending_retry_scope = None
                 continue
 
             if plan.decision == RetryDecision.RETRY:
                 retry_counts[plan.target_block] = plan.attempt_number
                 current_block = plan.target_block
+                is_retry_of_current = True
+                pending_retry_scope = plan.retry_scope
                 continue
 
             if plan.decision == RetryDecision.HUMAN_REVIEW:
@@ -176,16 +191,43 @@ class StateMachine:
         niche_config: "A.NicheConfig",
         artifacts: dict[PipelineBlock, object],
         revision: int,
+        *,
+        previous_artifact: object | None = None,
+        retry_scope: list[str] | None = None,
     ):
+        """
+        previous_artifact/retry_scope — не None только при RETRY этого же блока
+        (см. run(): is_retry_of_current). Раннер получает их ТОЛЬКО если сам их
+        объявляет в сигнатуре (проверка через inspect.signature) — так раннеры,
+        которые не умеют частичную перегенерацию (стабы в тестах, исторические
+        run_end_to_end_*.py скрипты), продолжают вызываться ровно как раньше, без
+        изменения поведения. Раннер, который умеет (см. orchestrator/production_agents.py
+        block_d_runner), может перегенерировать только элементы из retry_scope и
+        переиспользовать остальное из previous_artifact — вместо полной пересборки
+        блока на каждый ретрай (см. GateResult.retry_scope docstring — почему это
+        не всегда возможно, и обсуждение с оператором, из-за которого добавлено:
+        Block D раньше пересобирал ВСЕ триплеты страницы даже когда Hallucination
+        Audit находил проблему в одном-двух пассажах).
+        """
         runner = self._runners[block]
+        try:
+            accepted_params = inspect.signature(runner).parameters
+        except (TypeError, ValueError):
+            accepted_params = {}
+        extra_kwargs: dict[str, object] = {}
+        if "previous_artifact" in accepted_params:
+            extra_kwargs["previous_artifact"] = previous_artifact
+        if "retry_scope" in accepted_params:
+            extra_kwargs["retry_scope"] = retry_scope
+
         if block == PipelineBlock.A:
-            return runner(page_slug, niche_config, revision)
+            return runner(page_slug, niche_config, revision, **extra_kwargs)
         if block == PipelineBlock.B:
-            return runner(page_slug, artifacts[PipelineBlock.A], revision)
+            return runner(page_slug, artifacts[PipelineBlock.A], revision, **extra_kwargs)
         if block == PipelineBlock.C:
-            return runner(page_slug, artifacts[PipelineBlock.B], revision)
+            return runner(page_slug, artifacts[PipelineBlock.B], revision, **extra_kwargs)
         if block == PipelineBlock.D:
-            return runner(page_slug, artifacts[PipelineBlock.C], revision)
+            return runner(page_slug, artifacts[PipelineBlock.C], revision, **extra_kwargs)
         if block == PipelineBlock.E:
-            return runner(page_slug, artifacts[PipelineBlock.D], revision)
+            return runner(page_slug, artifacts[PipelineBlock.D], revision, **extra_kwargs)
         raise ValueError(f"Неизвестный блок {block!r}")

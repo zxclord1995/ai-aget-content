@@ -4,8 +4,9 @@ generator_feed.py — проекция фактовой библиотеки в 
 предложение `statement_ru` — чтобы модель писала свою формулировку, а не копировала
 факт целиком (иначе дубли и неестественный текст).
 
-Что берётся: только merge.for_generator — status=ACTIVE и verification OSL/SERP-3+.
-CONFLICTED / SERP-1-2 / DELETED в генератор не уходят.
+Что берётся: merge.for_generator — status=ACTIVE и любой уровень доверия
+(OSL/SERP-3+/SERP-1-2 — все три, см. verify.py docstring). В генератор не уходят
+только CONFLICTED/STALE/SUPERSEDED/DELETED (status != ACTIVE).
 
 Три формы вывода:
   atomic_facts(...)  -> list[str]   "Размер APK Android: 44.7 МБ"   (для key_facts Блока C)
@@ -87,22 +88,127 @@ def as_a5_pfs_section(vertical: str, entity: str | None, *, limit: int = 25) -> 
     }
 
 
+def _merge_rows_into_section(section, rows: list[dict], *, source_tag: str) -> int:
+    """
+    Общая механика для merge_into_pfs_section/merge_multi_into_pfs_section: дописать
+    rows в section.data['rows'] (дедуп по parameter, существующие строки не трогаются),
+    вернуть число реально добавленных. section — любой объект с .available/.source/.data
+    (duck typing, НЕ импортируем schemas.block_a здесь — как и остальной модуль).
+    """
+    data = section.data if isinstance(section.data, dict) else {}
+    existing = data.get("rows", []) or []
+    have = {str(r.get("parameter", "")).lower() for r in existing if isinstance(r, dict)}
+    added = [r for r in rows if r["parameter"].lower() not in have]
+    section.available = True
+    section.data = {**data, "rows": existing + added}
+    if not section.source:
+        section.source = source_tag
+    return len(added)
+
+
+def merge_into_pfs_section(section, vertical: str, entity: str | None, *, limit: int = 25) -> int:
+    """
+    Как merge_into_a5_pfs, но принимает саму FlexibleSection (или любой duck-typed
+    объект с .available/.source/.data), а не весь BlockAArtifact — чтобы вызывающий
+    код мог смёрджить факты библиотеки ДО сборки финального артефакта, не только
+    после (см. agents/block_a/pipeline.py — автослияние прямо внутри build_block_a_artifact).
+    entity=None — только _generic (факты уровня ниши, не про бренд).
+    """
+    rows = pfs_rows(vertical, entity, limit=limit)
+    return _merge_rows_into_section(section, rows, source_tag=f"fact_library/{vertical}")
+
+
+def merge_multi_into_pfs_section(
+    section, vertical: str, entities: list[str], *,
+    limit_per_entity: int = 15, include_generic: bool = True, limit_generic: int = 10,
+) -> int:
+    """Как merge_into_pfs_section, но для нескольких сущностей сразу (hub/сравнительные
+    страницы, см. pfs_rows_multi) — parameter каждой строки получает префикс бренда."""
+    rows = pfs_rows_multi(
+        vertical, entities, limit_per_entity=limit_per_entity,
+        include_generic=include_generic, limit_generic=limit_generic,
+    )
+    return _merge_rows_into_section(section, rows, source_tag=f"fact_library/{vertical}(multi:{len(entities)})")
+
+
 def merge_into_a5_pfs(block_a, vertical: str, entity: str | None, *, limit: int = 25) -> int:
     """
     Дописывает факты библиотеки в block_a.a5_pfs.data['rows'] (дедуп по parameter,
     существующие OSL-строки PFS не трогаются). Возвращает число добавленных строк.
     Вызывать в project run-скрипте ПОСЛЕ Block A, ПЕРЕД Block C/D.
     """
-    section = block_a.a5_pfs
-    data = section.data if isinstance(section.data, dict) else {}
-    existing = data.get("rows", []) or []
-    have = {str(r.get("parameter", "")).lower() for r in existing if isinstance(r, dict)}
-    added = [r for r in pfs_rows(vertical, entity, limit=limit) if r["parameter"].lower() not in have]
-    section.available = True
-    section.data = {**data, "rows": existing + added}
-    if not section.source:
-        section.source = f"fact_library/{vertical}"
-    return len(added)
+    return merge_into_pfs_section(block_a.a5_pfs, vertical, entity, limit=limit)
+
+
+def atomic_facts_multi(
+    vertical: str, entities: list[str], *, limit_per_entity: int = 15,
+    include_generic: bool = True, limit_generic: int = 10,
+) -> list[str]:
+    """
+    Как atomic_facts, но для hub/сравнительных страниц с несколькими брендами сразу
+    (напр. «Легальные букмекерские конторы России») — там нет одной target-сущности,
+    как у страницы одного продукта. Берёт до limit_per_entity фактов НА КАЖДЫЙ бренд
+    (не общий лимит на всех, иначе первые в списке entities забьют квоту) + до
+    limit_generic фактов _generic (уровень ниши), с префиксом бренда в ярлыке, чтобы
+    факты разных БК не сливались в один безымянный список.
+
+    limit_generic ОБЯЗАТЕЛЬНО конечный (не как раньше — весь _generic без лимита):
+    ниже по конвейеру Block C (_key_facts_from_block_a) сам берёт только первые 20
+    строк a5_pfs — если _generic окажется здесь длиннее (реально в library/betting/
+    их уже 78), он один займёт всю квоту и ни один бренд не попадёт в текст вообще.
+
+    Порядок брендов — ROUND-ROBIN (по одному факту от КАЖДОГО бренда за проход), не
+    последовательными блоками "все факты бренда 1, потом все факты бренда 2...": при
+    16 брендах и том же обрезании до 20 строк ниже по конвейеру последовательный
+    порядок отдал бы весь остаток квоты одному первому бренду, а остальные 15 не
+    попали бы в текст вообще. Round-robin гарантирует хоть какое-то представительство
+    каждого бренда в итоговом пуле, даже если он потом обрежется.
+    """
+    generic = _load(vertical, None) if include_generic else []
+    generic.sort(key=lambda f: (f.verification.value != "OSL", f.id))
+
+    out: list[str] = []
+    seen: set[str] = set()
+    for f in generic[:limit_generic]:
+        line = f"{f.predicate_label}: {_atomic_value(f)}"
+        if line not in seen:
+            seen.add(line)
+            out.append(line)
+
+    per_entity: list[list[str]] = []
+    for entity in entities:
+        facts = _load(vertical, entity)
+        facts.sort(key=lambda f: (f.verification.value != "OSL", f.id))
+        per_entity.append([f"{entity} — {f.predicate_label}: {_atomic_value(f)}" for f in facts[:limit_per_entity]])
+    for i in range(limit_per_entity):
+        for lines in per_entity:
+            if i < len(lines) and lines[i] not in seen:
+                seen.add(lines[i])
+                out.append(lines[i])
+    return out
+
+
+def pfs_rows_multi(
+    vertical: str, entities: list[str], *, limit_per_entity: int = 15,
+    include_generic: bool = True, limit_generic: int = 10,
+) -> list[dict]:
+    """Как pfs_rows, но для нескольких сущностей сразу (см. atomic_facts_multi) — parameter
+    получает префикс бренда, чтобы hallucination_audit мог сверить факт с правильным брендом.
+    limit_generic конечный, порядок брендов round-robin — по той же причине, что в
+    atomic_facts_multi (docstring там)."""
+    generic = pfs_rows(vertical, None, limit=limit_generic) if include_generic else []
+    rows: list[dict] = list(generic)
+    per_entity: list[list[dict]] = []
+    for entity in entities:
+        per_entity.append([
+            {**r, "parameter": f"{entity} — {r['parameter']}"}
+            for r in pfs_rows(vertical, entity, limit=limit_per_entity, include_generic=False)
+        ])
+    for i in range(limit_per_entity):
+        for entity_rows in per_entity:
+            if i < len(entity_rows):
+                rows.append(entity_rows[i])
+    return rows
 
 
 def derive_target(niche_config) -> tuple[str, str | None]:

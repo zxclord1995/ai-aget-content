@@ -1,6 +1,7 @@
 # Автособранные новые предикаты. Разнеси в taxonomy.yaml или удали как мусор.
 categories:
   APP_BONUS:
+    freebet_availability: Наличие фрибетов
     freebet_validity_period: Срок использования фрибета
     loyalty_program_cashback: Кэшбэк по программе лояльности
   APP_TECH:
@@ -12,35 +13,148 @@ categories:
     brand_awards: Награды и премии бренда
     sponsorship_deals: Спонсорские соглашения и партнёрства
   FEATURES:
+    dubl_definition: Определение дубля
+    hat_trick_definition: Определение хет-трика
     multi_stream_viewing: Просмотр нескольких трансляций одновременно
     offline_bet_slip: Возможность делать ставки в офлайн-режиме
     social_chat: Чат и соцсеть в приложении
     traffic_saving: Экономия трафика за счёт кэширования
+  IDENTITY:
+    min_age: Минимальный возраст игрока
   LICENSE:
+    bank_guarantee_amount: Размер банковской гарантии БК
+    bank_guarantee_term: Срок действия банковской гарантии
+    legal_entity_registration: Требование к регистрации юрлица
     license_issue_date: Дата выдачи лицензии
     license_status: Наличие лицензии
+  LIMITS:
+    bet_void_logic: Расчет при отмене события
+    max_withdrawal_visit_threshold: Порог выплаты для личного визита
+    no_info_void_period: Срок отсутствия информации для отмены
+    syndicate_bet_restriction: Запрет на групповые ставки
+    withdrawal_requests_daily_limit: Лимит запросов на вывод в сутки
   MARKETS:
+    basketball_ot_rule: Учет овертайма в баскетболе
+    bet_types: Типы прогнозов
+    football_main_time_rule: Время расчета футбольных матчей
+    hockey_main_time_rule: Время расчета хоккейных матчей
+    live_betting_cricket_settlement: Расчет live-ставок на крикет
+    max_events_in_system: Макс. количество событий в системе
+    tennis_void_rules: Расчет при отказе в теннисе
     total_outcomes_count: Общее число исходов в линии
   OTHER:
     age_rating: Возрастное ограничение приложения
+    american_football_week_rule: Срок действия прогноза на амер. футбол
     app_no_pin_code: Отсутствие PIN-кода для входа
     app_sections: Разделы нижней панели приложения
     app_update_no_redownload: Обновление без повторного скачивания APK
     auto_update_support: Поддержка автообновления
+    baseball_half_game_definition: Определение первой половины в бейсболе
     bet_slip_editor_missing: Отсутствие редактора ставки в купоне
+    box_stats_source: Источник статистики для бокса
     cashback_amount: Размер кешбэка
+    chess_move_count_rule: Метод расчета тотала ходов в шахматах
     combined_bets: Комбинированные и долгосрочные ставки
+    cricket_draw_definition: Определение ничьей-дроу в крикете
+    cricket_draw_tie_definition: Определение ничьей-тай в крикете
+    cricket_prediction_void_weather: Отмена прогнозов на крикет по погоде
+    cricket_superover_accounting: Учет суперовера в крикете
+    cricket_total_runs_void_threshold: Порог отмены прогноза на тотал оверов
+    cs2_map_start_condition: Условие начала матча в Counter-Strike 2
+    cs2_max_rounds_regulation: Максимальное число раундов в CS2 без овертаймов
+    cyber_score_finalization: Условие определения финального счета в киберспорте
+    cyber_void_roster_change_threshold: Порог замены состава для отмены ставок
+    cybersport_teamkill_rule: Учет убийств своих в киберспорте
+    deadlock_patron_win_condition: Условие победы в Deadlock
+    dota2_day_night_cycle: Длительность цикла дня и ночи в Dota 2
+    football_interval_1min: Интервал 1 минута в футболе
+    football_main_time_definition: Определение основного времени в футболе
+    hockey_shootout_points: Очки за серию буллитов в хоккее
     industry_award: Отраслевые награды
     industry_awards: Отраслевые премии и награды
+    info_request_deadline_bank: Срок предоставления сведений банком
+    kabaddi_match_duration: Продолжительность матча в кабадди
+    kabaddi_postponement_void: Срок переноса матча кабадди для отмены
     limit_metric_unclear: Показатель «Ограничение» (значение неясно)
     live_matches_per_day: Число доступных трансляций матчей в день
+    lol_pause_void_limit: Лимит технической паузы в League of Legends
+    mandatory_audit: Обязательный аудит отчетности
+    max_card_sum_per_player: Максимальная сумма карточек игрока
     min_balance_for_stream: Минимальный баланс для трансляций
+    min_charter_capital_bk: Минимальный уставный капитал БК
+    net_assets_bk_min: Минимальная стоимость чистых активов БК
     no_live_chat_in_app: Отсутствие live-чата в приложении
     odds_format_selection: Выбор формата коэффициентов
+    olympic_medals_settlement_source: Источник расчета олимпийских медалей
+    olympic_neutral_athletes_status: Статус нейтральных спортсменов в Fonbet
+    red_card_weight: Вес красной карточки при расчете
     registration_fields: Поля регистрации
     registration_to_deposit_time: Время от регистрации до пополнения баланса
     self_exclusion_program: Наличие программы самоограничения
     signal_feature: Функция «Сигнал» (просмотр ставок других игроков)
     sponsorship_partnerships: Спонсорские и партнёрские соглашения бренда
+    technical_failure_void: Расчет при техсбоях
+    tennis_interrupted_match_refund: Расчет прерванного теннисного матча
+    tennis_super_tiebreak_rule: Расчет супер тай-брейка в теннисе
+    ufc_stats_source: Источник статистики для UFC
+    valorant_overtime_format: Формат овертайма в Valorant
+    yellow_card_weight: Вес желтой карточки при расчете
+    yellow_cards_calculation: Учет желтых карточек
   PAYMENTS:
     withdrawal_commission: Комиссия за вывод средств
+  REGULATION:
+    arai_information_processing_period: Срок обработки информации от ЕРАИ регулятором
+    bet_definition: Законное определение ставки
+    blacklist_exclusion_application_review_period: Срок рассмотрения заявления об
+      исключении из перечня
+    blacklist_exclusion_review_extension: Срок продления рассмотрения заявления на
+      исключение из списка
+    blacklisted_person_inclusion_deadline: Срок принятия решения о включении в перечень
+      запрещенных лиц
+    casino_min_area: Минимальная площадь казино
+    casino_min_tables: Минимальное количество игровых столов в казино
+    contract_termination_blacklist_deadline: Срок расторжения договоров с лицами из
+      черного списка
+    ecupis_definition: Статус ЕЦУПИС
+    ecupis_notification_period: Срок уведомления о договоре с ЦУПИС
+    erai_reporting_to_authorities_deadline: Срок ежеквартальной отчетности ЕРАИ регулятору
+    erai_reporting_to_federations_deadline: Срок предоставления отчетности ЕРАИ федерациям
+    foreign_bank_exclusion_review_extension: Срок продления рассмотрения заявления
+      иностранного банка
+    foreign_psp_violation_remedy_period: Срок устранения нарушения иностранным платежным
+      провайдером
+    gambling_age_limit: Минимальный возраст посетителя
+    gambling_law_adoption_date: Дата принятия закона об азартных играх
+    gambling_regulation_methods: Способы госрегулирования азартных игр
+    gambling_zone_liquidation_moratorium: Срок моратория на ликвидацию игорной зоны
+    gambling_zone_locations: Разрешенные места для игорных зон
+    gambling_zones_count: Количество игорных зон в РФ
+    gambling_zones_list: Список субъектов РФ с игорными зонами
+    illegal_transfer_notification_period: Срок уведомления финансовых организаций
+      о запрете переводов
+    interactive_bet_definition: Определение интерактивной ставки
+    investment_info_requirement: Обязанность информирования об инвестициях
+    legal_age_gambling: Минимальный возраст участника азартных игр
+    new_law_effective_date: Дата вступления новых правил в силу
+    new_site_requirements: Требования к информированию на сайте
+    niche_betting_location_restrictions: Запрещенные места для размещения БК
+    niche_ecupis_legal_status: Статус организации ЕЦУПИС
+    niche_ecupis_restriction: Запрет ЕЦУПИС на организацию игр
+    niche_legal_bet_events_bk: Разрешенные события для ставок в БК
+    niche_legal_bet_events_totalizator: Разрешенные события для тотализатора
+    niche_legal_notification_period: Срок уведомления о счетах и приеме ставок
+    niche_license_revocation_inactivity: Срок простоя БК для аннулирования лицензии
+    niche_license_revocation_tax: Срок устранения задолженности по отчислениям
+    niche_totalizator_max_fee: Максимальная комиссия тотализатора
+    niche_youth_sports_bet_ban: Запрет на детско-юношеский спорт
+    online_gambling_ban_rf: Запрет на азартные игры в интернете
+    payment_transfer_ban_list: Перечень лиц с запретом переводов
+    slot_hall_min_area: Минимальная площадь зала игровых автоматов
+    slot_hall_min_machines: Минимальное число автоматов в зале
+    slot_machine_payout_rate: Минимальный процент выигрыша игрового автомата
+    target_deductions_payment_deadline: Срок перечисления целевых отчислений
+  SUPPORT:
+    complaint_deadline: Срок подачи претензии
+    complaint_resolution_time: Срок рассмотрения претензии
+  TAXATION:
+    min_target_deductions_quarter: Минимальный объем целевых отчислений

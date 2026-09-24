@@ -23,7 +23,11 @@ from agents import headless_claude as headless_claude_mod
 
 _RULES_PATH = Path(__file__).resolve().parent.parent.parent / "rules" / "block_e_rules.md"
 
-DEFAULT_MODEL = "claude-opus-5"
+# opus-5 -> sonnet-5 (2026-09-17, по запросу оператора): сверка факта с
+# текстами конкурентов (совпадает/не совпадает + risk) — верификация, тот же
+# класс задачи, что hallucination_audit решает кодом, а не более сложное
+# творческое решение.
+DEFAULT_MODEL = "claude-sonnet-5"
 
 
 def load_rules_slice() -> str:

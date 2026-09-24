@@ -35,9 +35,17 @@ def build_library(
     extractor: FactExtractorClient,
     official_domain: str | None = None,
     threshold: int = verify_mod.DEFAULT_CONSENSUS_THRESHOLD,
+    chunk_chars: int | None = None,
     dry_run: bool = False,
     verbose: bool = True,
 ) -> tuple["FL.BuildReport", list["FL.Fact"]]:
+    """
+    chunk_chars — если задан, крупные документы (>chunk_chars символов после
+    очистки: законы, многостраничные PDF-регламенты) режутся на куски
+    (ingest.split_clean_doc) ПЕРЕД extract — иначе один вызов на весь документ
+    рискует не покрыть текст целиком/срезаться по выходным токенам. None (по
+    умолчанию) — старое поведение, без чанкинга, как было для страниц конкурентов.
+    """
     def log(msg: str) -> None:
         if verbose:
             print(msg, flush=True)
@@ -46,7 +54,11 @@ def build_library(
     if not (taxonomy.get("categories")):
         raise RuntimeError(f"Пустая таксономия {store.taxonomy_path(vertical)} — заполни categories/predicates")
 
-    docs = ingest.clean_documents(competitor_paths)
+    docs = (
+        ingest.clean_documents_chunked(competitor_paths, max_chars=chunk_chars)
+        if chunk_chars is not None
+        else ingest.clean_documents(competitor_paths)
+    )
     log(f"[ingest] {len(docs)} документ(ов): " + ", ".join(f"{d.source_file}({len(d.text)}c)" for d in docs))
 
     report = FL.BuildReport(vertical=vertical, entity=entity, docs_ingested=len(docs))

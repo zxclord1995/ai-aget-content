@@ -152,7 +152,10 @@ def build_block_e_artifact(
     triplets_dumped = [t.model_dump(mode="json") for t in block_d.triplets]
 
     # (а)-(г) 4-в-1 Яндекс-проверка
-    citation_groups_audit = citation_groups_mod.build_citation_groups_audit(full_text, _citation_rows_from_block_a(block_a))
+    citation_groups_audit = citation_groups_mod.build_citation_groups_audit(
+        full_text, _citation_rows_from_block_a(block_a),
+        content_passages=[(p.h2_ref, p.text) for p in block_c.passages],
+    )
     bert_fields_check = bert_fields_mod.build_bert_fields_check(
         title=block_c.title, h1=block_c.h1, content_headings=content_headings,
         lead_text=block_c.lead.text, first_passage_text=block_c.passages[0].text if block_c.passages else "",

@@ -98,3 +98,37 @@ def assemble_full_skeleton(
 
     ordered = list(content_rows) + ymyl_rows + decision_rows + baseline_rows
     return [row.model_copy(update={"number": i + 1}) for i, row in enumerate(ordered)]
+
+
+_BASELINE_TYPE_PREFIXES: list[tuple[str, "B.BaselineSectionType"]] = [
+    ("часто задаваемые вопросы", B.BaselineSectionType.FAQ),
+    ("методология проверки", B.BaselineSectionType.METHODOLOGY),
+    ("ответственная игра", B.BaselineSectionType.RESPONSIBLE_GAMING),
+    ("источники", B.BaselineSectionType.SOURCES),
+]
+
+
+def infer_baseline_section_entries(full_skeleton: list["B.SkeletonRow"]) -> list["B.BaselineSectionEntry"]:
+    """
+    Обратный маппинг BASELINE-строк full_skeleton (заголовки строит build_baseline_rows()
+    выше, по фиксированным префиксам правила 5.1d) в B.BlockBArtifact.baseline_sections —
+    Block C (agents/block_c/pipeline.py) читает именно это поле, а не role==BASELINE
+    напрямую, чтобы знать section_type. До этой функции build_block_b_artifact() не
+    заполнял baseline_sections вовсе (оставался default_factory=list), из-за чего
+    Block C молча пропускал генерацию Методологии/Отв.игры/Источников на прогонах через
+    scripts/run_pipeline.py — единственный прежний источник этого маппинга был инлайновый
+    _infer_baseline_type() в scripts/run_end_to_end_legalbet_bookmakers_hub.py, который не
+    подключён к общему пути (и обслуживал только 1 конкретный ручной прогон).
+    """
+    entries: list["B.BaselineSectionEntry"] = []
+    for row in full_skeleton:
+        if row.role != B.SkeletonSectionRole.BASELINE:
+            continue
+        h = row.heading.strip().lower()
+        section_type = next((st for prefix, st in _BASELINE_TYPE_PREFIXES if h.startswith(prefix)), None)
+        if section_type is None:
+            continue
+        entries.append(
+            B.BaselineSectionEntry(section_type=section_type, heading=row.heading, is_present=True, required=True)
+        )
+    return entries

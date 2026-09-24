@@ -155,6 +155,20 @@ def test_retry_policy_escalates_after_limit():
     assert plan3.attempt_number == 3
 
 
+def test_retry_policy_max_retries_zero_escalates_immediately():
+    """
+    max_retries_per_block=0 (2026-09-21, по запросу оператора: "не хочу ретраи без
+    моего присутствия, буду отсматривать и сам делать правки") — ПЕРВЫЙ же провал
+    гейта уходит в ESCALATE, ни одного автоматического RETRY.
+    """
+    policy = RetryPolicy(max_retries_per_block=0)
+    gate_result = G.GateResult(gate_name="C->D", status=GateStatus.FAILED, retry_step=9, reason="2.15")
+
+    plan = policy.decide(PipelineBlock.C, gate_result, {})
+    assert plan.decision == RetryDecision.ESCALATE
+    assert plan.attempt_number == 1
+
+
 def test_retry_policy_human_review_is_not_retry():
     policy = RetryPolicy()
     gate_result = G.GateResult(gate_name="E->publish", status=GateStatus.BLOCKED_HUMAN_REVIEW, reason="9.6b")
@@ -251,7 +265,12 @@ def _always_bad_stub_agent_c(page_slug: str, block_b: "B.BlockBArtifact", revisi
     return good.model_copy(update={"passages": [broken_passage]})
 
 
-def test_state_machine_escalates_after_max_retries():
+def test_state_machine_escalates_after_max_retries(monkeypatch):
+    # ENFORCE_SNIPPET_SENTENCE_SCORE=False по умолчанию с 2026-09-16 (см. gates.py)
+    # — этот тест не про саму метрику, а про generic-эскалацию StateMachine после
+    # исчерпания ретраев; включаем обратно только здесь, чтобы стабовый
+    # "плохой" block_c реально проваливал гейт, как и было задумано тестом.
+    monkeypatch.setattr(G, "ENFORCE_SNIPPET_SENTENCE_SCORE", True)
     sm = StateMachine(
         block_a_runner=S.stub_agent_a,
         block_b_runner=S.stub_agent_b,
@@ -311,6 +330,58 @@ def test_state_machine_stops_at_human_gate_not_retry():
     assert history[-1].gate_status == GateStatus.BLOCKED_HUMAN_REVIEW
     assert history[-1].retry_decision == RetryDecision.HUMAN_REVIEW
     assert history[-1].to_block == PipelineBlock.E  # остаёмся на E, не откатываемся
+
+
+# ---------------------------------------------------------------------------
+# StateMachine — точечный ретрай: previous_artifact/retry_scope прокидываются
+# ТОЛЬКО раннеру, который сам их объявляет в сигнатуре (2026-09-17, по запросу
+# оператора: "Block D жрёт лимиты, ретрай — это ПОЛНАЯ пересборка блока")
+# ---------------------------------------------------------------------------
+
+
+def test_state_machine_passes_retry_scope_and_previous_artifact_to_opted_in_runner():
+    """
+    _run_block инспектирует сигнатуру раннера (см. её докстринг) — раннер, который
+    объявляет previous_artifact/retry_scope, получает их только на настоящем RETRY
+    того же блока (не на первом визите, не когда откат пришёл из другого блока
+    в ЭТОТ впервые). agents/block_d/pipeline.py использует их, чтобы не звать
+    triplet_generator за пассажи вне retry_scope — здесь проверяем именно то, что
+    state_machine доносит эти данные до раннера корректно, а не саму логику
+    переиспользования (она в tests/test_block_d_pipeline.py).
+    """
+    calls: list[dict] = []
+    bad_heading: dict[str, str] = {}
+
+    def flaky_block_d_runner(
+        page_slug: str, block_c: "C.BlockCArtifact", revision: int,
+        *, previous_artifact: "D.BlockDArtifact | None" = None, retry_scope: list[str] | None = None,
+    ) -> "D.BlockDArtifact":
+        calls.append({"revision": revision, "previous_artifact": previous_artifact, "retry_scope": retry_scope})
+        artifact = S.stub_agent_d(page_slug, block_c, revision)
+        if revision == 1:
+            bad_heading["value"] = artifact.triplets[0].heading_path
+            broken = artifact.triplets[0].model_copy(update={"verified_source": D.VerifiedSource.UNVERIFIED})
+            artifact = artifact.model_copy(update={"triplets": [broken] + artifact.triplets[1:]})
+        return artifact
+
+    sm = StateMachine(
+        block_a_runner=S.stub_agent_a,
+        block_b_runner=S.stub_agent_b,
+        block_c_runner=S.stub_agent_c,
+        block_d_runner=flaky_block_d_runner,
+        block_e_runner=S.stub_agent_e,
+    )
+    result = sm.run("/bk/betboom/promokod/", make_niche_config())
+
+    assert result.status == PipelineRunStatus.READY
+    assert len(calls) == 2
+
+    assert calls[0]["previous_artifact"] is None  # первый визит блока D — нечего переиспользовать
+    assert calls[0]["retry_scope"] is None
+
+    assert calls[1]["previous_artifact"] is not None  # ревизия 1 передана как previous_artifact
+    assert calls[1]["previous_artifact"].meta.revision == 1
+    assert calls[1]["retry_scope"] == [bad_heading["value"]]  # гейт назвал ровно виновный пассаж
 
 
 if __name__ == "__main__":

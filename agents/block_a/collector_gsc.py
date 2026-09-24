@@ -28,7 +28,12 @@ class GscQueryRow:
 
 
 _QUERY_HEADERS = ("query", "queries", "запрос", "keyword")
-_IMPR_HEADERS = ("impressions", "показы")
+# "число запросов"/"частот*" — колонки Wordstat-экспорта (частотность фразы, не
+# показы), "volume" — колонка Ahrefs Keywords Explorer. Один и тот же "запрос +
+# частотный вес" контракт для функции ниже, источник таблицы ей не важен (см.
+# докстринг модуля) — используется как fallback-источник частотности запросов,
+# когда GSC-выгрузки нет (см. agents/block_a/live_serp_collector.py).
+_IMPR_HEADERS = ("impressions", "показы", "число запросов", "частот", "volume")
 _CLICKS_HEADERS = ("clicks", "клики")
 _CTR_HEADERS = ("ctr",)
 _POS_HEADERS = ("position", "позиция", "avg. pos")

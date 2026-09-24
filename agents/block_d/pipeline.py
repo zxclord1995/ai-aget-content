@@ -96,10 +96,27 @@ def build_block_d_artifact(
     triplet_generator: "triplet_generator_agent_mod.TripletGeneratorClient",
     revision: int = 1,
     extra_pfs_rows: list[dict] | None = None,
+    previous_artifact: "D.BlockDArtifact | None" = None,
+    retry_scope: list[str] | None = None,
 ) -> tuple["D.BlockDArtifact", list[str]]:
     # extra_pfs_rows — атомарные факты из fact_library (generator_feed.pfs_rows),
     # форма PfsRow. Verified_Source триплета сверяется с ними наравне с a5_pfs
     # (hallucination_audit.matches_pfs). Пусто по умолчанию — обратная совместимость.
+    #
+    # previous_artifact/retry_scope (2026-09-17, по прямому запросу оператора —
+    # "Block C D сильно жрут лимиты, ретрай — это ПОЛНАЯ пересборка блока, косяк"):
+    # раньше гейт D->E, найдя UNVERIFIED-триплеты хотя бы в одном пассаже, откатывал
+    # RetryPolicy на Block D целиком — весь build_block_d_artifact вызывался заново,
+    # заново генерируя триплеты ДЛЯ ВСЕХ пассажей (batch generate_triplets_batch на
+    # каждый), хотя Hallucination Audit (rule 3.11) — код, не LLM, и он уже точно
+    # знает, какие ИМЕННО пассажи виноваты (gates.gate_d_to_e теперь кладёт их
+    # heading_path в GateResult.retry_scope). Если оба параметра переданы (раннер
+    # это делает только при настоящем ретрае того же блока — см.
+    # orchestrator/state_machine.py._run_block), пассажи ВНЕ retry_scope не идут
+    # на новый LLM-вызов вообще: их триплеты берутся из previous_artifact как есть
+    # (verified_source/channels не пересчитываются намеренно — они зависят только от
+    # pfs_rows/competitor_body_texts/content_texts, которые между двумя вызовами
+    # ЭТОГО блока не меняются, раз block_c не менялся).
     rules = triplet_generator_agent_mod.load_rules_slice()
     main_entity = block_a.niche_config.entity_frame.main_entity
     pfs_rows = _pfs_rows_from_block_a(block_a)
@@ -114,12 +131,77 @@ def build_block_d_artifact(
     content_texts = [block_c.lead.text] + [p.text for p in block_c.passages] + [q.answer for q in block_c.faq.questions]
     content_blob = "\n".join(content_texts)
 
+    # Text-level claims (2026-09-21, "есть странные расхождения в тексте, не только
+    # триплеты") — сырой текст КАЖДОГО пассажа (не только 2-4 факта, отобранных
+    # triplet_generator'ом), проверенный тем же буквальным substring-механизмом,
+    # что и триплеты выше (см. докстрин hallucination_audit.find_text_claims).
+    # Дёшево (чистый regex, без LLM) — пересчитывается заново на каждый вызов,
+    # без reuse-по-retry_scope оптимизации триплетов (та существует ради дорогого
+    # LLM-вызова, здесь его нет).
+    text_claims: list["D.TextClaimCheck"] = []
+    for passage in [*block_c.passages]:
+        for claim in hallucination_audit_mod.find_text_claims(passage.text):
+            verified = hallucination_audit_mod.compute_verified_source_for_text(
+                claim, pfs_rows=pfs_rows, competitor_body_texts=competitor_body_texts,
+            )
+            text_claims.append(D.TextClaimCheck(heading_path=passage.h2_ref, claim_text=claim, verified_source=verified))
+    for claim in hallucination_audit_mod.find_text_claims(block_c.lead.text):
+        verified = hallucination_audit_mod.compute_verified_source_for_text(
+            claim, pfs_rows=pfs_rows, competitor_body_texts=competitor_body_texts,
+        )
+        text_claims.append(D.TextClaimCheck(heading_path="LEAD", claim_text=claim, verified_source=verified))
+
+    # Внутренняя самосогласованность (advisory — см. докстринг find_inconsistent_counts):
+    # то же "17 БК" в LEAD, не подтверждённое фактическим перечислением брендов
+    # по тексту — расхождение внутри страницы, не с внешним источником.
+    warnings.extend(
+        f"Внутреннее расхождение: {w}" for w in hallucination_audit_mod.find_inconsistent_counts(content_blob)
+    )
+
+    # Переиспользуемые триплеты (см. докстринг previous_artifact/retry_scope выше):
+    # пассажи, которых нет в retry_scope, вообще не идут на новый LLM-вызов — их
+    # триплеты копируются из предыдущей ревизии как есть.
+    reused_by_heading: dict[str, list["D.TripletRow"]] = {}
+    if previous_artifact is not None and retry_scope is not None:
+        scope_set = set(retry_scope)
+        for t in previous_artifact.triplets:
+            if t.heading_path not in scope_set:
+                reused_by_heading.setdefault(t.heading_path, []).append(t)
+
+    passages_for_llm = [p for p in block_c.passages if p.h2_ref not in reused_by_heading]
+
+    # Батч по несколько пассажей на LLM-вызов, если клиент это умеет (hasattr —
+    # generate_triplets_batch опциональна в протоколе, см. её докстринг) — раньше
+    # это было 1 вызов НА КАЖДЫЙ content-H2 (14 вызовов на реальном прогоне этой
+    # страницы, самая дорогая по числу вызовов часть блока D). Старые клиенты/
+    # обёртки без этого метода (напр. _QaRetryingTripletGeneratorClient в
+    # scripts/run_end_to_end_legalbet_bookmakers_hub.py) продолжают работать по
+    # одному — обратная совместимость, не поведенческое изменение для них.
+    if not passages_for_llm:
+        batches: list = []
+    elif hasattr(triplet_generator, "generate_triplets_batch"):
+        batches = triplet_generator.generate_triplets_batch(
+            items=[{"heading": p.h2_ref, "passage_text": p.text} for p in passages_for_llm],
+            main_entity=main_entity, rules=rules,
+        )
+    else:
+        batches = [
+            triplet_generator.generate_triplets(
+                heading=p.h2_ref, passage_text=p.text, main_entity=main_entity, rules=rules
+            )
+            for p in passages_for_llm
+        ]
+    batches_by_heading = dict(zip((p.h2_ref for p in passages_for_llm), batches))
+
     triplets: list["D.TripletRow"] = []
     index = 1
     for passage in block_c.passages:
-        batch = triplet_generator.generate_triplets(
-            heading=passage.h2_ref, passage_text=passage.text, main_entity=main_entity, rules=rules
-        )
+        if passage.h2_ref in reused_by_heading:
+            for prev_triplet in reused_by_heading[passage.h2_ref]:
+                triplets.append(prev_triplet.model_copy(update={"index": index}))
+                index += 1
+            continue
+        batch = batches_by_heading[passage.h2_ref]
         for draft in batch.triplets:
             normalized_predicate, predicate_valid = predicate_validator_mod.validate_predicate(
                 draft.predicate, allow_geo_overlay=is_geo_page
@@ -152,6 +234,7 @@ def build_block_d_artifact(
             verified_source = hallucination_audit_mod.compute_verified_source(
                 subject=draft.subject, object_=draft.object, triplet_type=triplet_type, pfs_rows=pfs_rows,
                 competitor_body_texts=competitor_body_texts,
+                provenance_text_span=draft.provenance_text_span,
             )
             channels = mention_channels_mod.compute_mention_channels(
                 subject=draft.subject, object_=draft.object,
@@ -197,6 +280,7 @@ def build_block_d_artifact(
             page_type=block_a.niche_config.niche.page_type,
         ),
         triplets=triplets, page_roles=page_roles, path_chains=path_chains, anchor_triplets=[],
+        text_claims=text_claims,
     )
     return artifact, warnings
 

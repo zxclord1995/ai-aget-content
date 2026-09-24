@@ -52,6 +52,7 @@ from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 from agents import headless_claude as headless_claude_mod
+from agents import model_transport
 
 _RULES_PATH = Path(__file__).resolve().parent.parent.parent / "rules" / "block_a_rules.md"
 
@@ -465,7 +466,7 @@ class OpenRouterClassifierClient:
                 response.raise_for_status()
                 payload = response.json()
                 content = payload["choices"][0]["message"]["content"]
-                return output_format.model_validate(json.loads(content))
+                return output_format.model_validate(json.loads(model_transport.strip_json_fence(content)))
             except (requests.exceptions.ConnectionError, requests.exceptions.Timeout,
                     requests.exceptions.HTTPError, requests.exceptions.ChunkedEncodingError) as exc:
                 last_exc = exc
