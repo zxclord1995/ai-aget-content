@@ -107,6 +107,20 @@ def test_gate_d_to_e_fails_on_implicit_entity():
     assert result.retry_step == 8
 
 
+def test_gate_e_to_publish_warns_not_blocks_on_title_h2_misalignment_ф28():
+    """Ф28 (SPEC legalbet-text, 1.3): непроверенный на когорте heuristic-гейт —
+    warning, не блокер (см. gates.py комментарий про V2-V4 в gate_b_to_c)."""
+    artifact = S.stub_agent_e("/x/", S.stub_agent_d("/x/", S.stub_agent_c("/x/", S.stub_agent_b("/x/", S.stub_agent_a("/x/", make_niche_config())))))
+    artifact = artifact.model_copy(update={
+        "title_alignment": E.TitleAlignmentCheck(
+            narrowing_markers=["уникальный"], uncovered_markers=["уникальный"],
+        ),
+    })
+    result = G.gate_e_to_publish(artifact)
+    assert result.status == GateStatus.PASSED
+    assert any("Ф28" in w for w in result.warnings)
+
+
 def test_gate_e_to_publish_fails_on_internal_consistency_ф27():
     """Ф27 (SPEC legalbet-text, 1.2): непустой internal_consistency блокирует
     публикацию и откатывает на Block C (шаг 8), без точечного retry_scope —

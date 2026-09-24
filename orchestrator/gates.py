@@ -420,6 +420,7 @@ def gate_d_to_e(block_d: "D.BlockDArtifact") -> GateResult:
 
 def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
     four = block_e.four_in_one_yandex_check
+    warnings: list[str] = []
 
     if not four.citation_groups.all_closed:
         unsatisfied_rows = four.citation_groups.unsatisfied
@@ -443,7 +444,7 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
         return GateResult(
             gate_name="E->publish", status=GateStatus.FAILED, retry_step=8,
             reason=f"4.1f: цитатные группы не закрыты буквальными вхождениями: {unsatisfied}",
-            retry_scope=scope_entries or None,
+            retry_scope=scope_entries or None, warnings=warnings,
         )
 
     if not four.bert_fields.all_4_fields_ok:
@@ -451,6 +452,22 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
         return GateResult(
             gate_name="E->publish", status=GateStatus.FAILED, retry_step=8,
             reason=f"4.1c: BERT-поля без буквальных слов главного запроса: {bad_fields}",
+            warnings=warnings,
+        )
+
+    # Ф28 (SPEC-перестройка legalbet-text, 2026-09-24): Title сужает тему словом,
+    # которого нет ни в H1, ни в составе content-H2. Смягчено до warning сразу
+    # (в отличие от Ф27 ниже) — лексический heuristic-детект без морфологии/LLM
+    # ложноположит на минимальных фикстурах и коротких страницах (проверено:
+    # 1-пассажная тестовая фикстура ловит "регистрацию" как несогласованное,
+    # хотя H1 покрывает то же смыслом через "получить" — тот же урок, что уже
+    # был с V2-V4 в gate_b_to_c: не блокировать непроверенным на когорте
+    # порогом). Калибровать на реальных лидер/середина парах прежде чем
+    # заводить ENFORCE_TITLE_H2_ALIGNMENT.
+    if not block_e.title_alignment.is_aligned:
+        warnings.append(
+            f"Ф28: Title сужает тему словами, не раскрытыми в H1/структуре: "
+            f"{block_e.title_alignment.uncovered_markers}"
         )
 
     # Ф27 (SPEC-перестройка legalbet-text, 2026-09-24): одно и то же число под
@@ -466,6 +483,7 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
         return GateResult(
             gate_name="E->publish", status=GateStatus.FAILED, retry_step=8,
             reason=f"Ф27: внутренняя непротиворечивость чисел нарушена: {block_e.internal_consistency}",
+            warnings=warnings,
         )
 
     # Правило 9.6b + ТЗ раздел 7: факт высокого риска без верификации -> НЕ retry,
@@ -480,7 +498,7 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
                 "9.6b: факты высокого риска без верификации требуют ручной проверки: "
                 + str([f.fact for f in blocking_facts])
             ),
-            warnings=[f"{f.fact}: {f.action}" for f in blocking_facts],
+            warnings=warnings + [f"{f.fact}: {f.action}" for f in blocking_facts],
         )
 
     gap_unpassed = [
@@ -492,6 +510,7 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
         return GateResult(
             gate_name="E->publish", status=GateStatus.FAILED, retry_step=8,
             reason=f"1.5: блокирующие GAP-строки (E.6) не закрыты в Skeleton/FAQ: №{gap_unpassed}",
+            warnings=warnings,
         )
 
     l5 = next((layer for layer in block_e.score_audit.layers if layer.layer.value == "L5"), None)
@@ -499,6 +518,7 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
         return GateResult(
             gate_name="E->publish", status=GateStatus.FAILED, retry_step=8,
             reason=f"5.1i: слой L5 (Пайплайн) score={l5.score_pct}% ниже целевых {l5.target_pct}%",
+            warnings=warnings,
         )
 
     blocking_unpassed = [
@@ -510,11 +530,14 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
         return GateResult(
             gate_name="E->publish", status=GateStatus.FAILED, retry_step=8,
             reason=f"Блокирующие пункты финального чек-листа не пройдены: {blocking_unpassed}",
+            warnings=warnings,
         )
 
     return GateResult(
         gate_name="E->publish", status=GateStatus.PASSED,
-        reason="4-в-1, Ф27 непротиворечивость, consensus check, L5 score и финальный чек-лист — без блокеров",
+        reason="4-в-1, Ф27 непротиворечивость, consensus check, L5 score и финальный чек-лист — без блокеров"
+        + (" (Ф28 — см. warnings)" if warnings else ""),
+        warnings=warnings,
     )
 
 

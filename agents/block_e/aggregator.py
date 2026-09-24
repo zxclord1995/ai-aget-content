@@ -34,6 +34,7 @@ import structural_baseline_checklist as structural_baseline_checklist_mod
 import style_antipatterns as style_antipatterns_mod
 import text_hygiene as text_hygiene_mod
 import title_goldmine as title_goldmine_mod
+import title_h2_alignment as title_h2_alignment_mod
 import vertex_audit as vertex_audit_mod
 
 from agents.block_c import redundancy as passage_redundancy_mod
@@ -164,6 +165,9 @@ def build_block_e_artifact(
     )
     sentence_based_check = bert_fields_mod.build_sentence_based_check(full_text, query_words)
     title_formula_check = title_goldmine_mod.build_title_formula_check(block_c.title, main_entity)
+    title_alignment = title_h2_alignment_mod.check_title_scope_alignment(
+        title=block_c.title, h1=block_c.h1, content_headings=content_headings,
+    )
     four_in_one = E.FourInOneYandexCheck(
         citation_groups=citation_groups_audit, bert_fields=bert_fields_check,
         sentence_based=sentence_based_check, title_formula=title_formula_check,
@@ -597,6 +601,7 @@ def build_block_e_artifact(
             page_type=block_a.niche_config.niche.page_type,
         ),
         four_in_one_yandex_check=four_in_one,
+        title_alignment=title_alignment,
         consensus_check=consensus_check,
         freshness=freshness,
         gap_checklist=gap_checklist,

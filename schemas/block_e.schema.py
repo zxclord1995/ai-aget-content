@@ -155,6 +155,33 @@ class TitleFormulaCheck(BaseModel):
         return 60 <= self.length_chars <= 70
 
 
+class TitleAlignmentCheck(BaseModel):
+    """
+    Ф28 (SPEC-перестройка legalbet-text, §6C): Title, H1 и состав блоков должны
+    описывать один и тот же объём темы. Если Title сужает тему словом, которого
+    нет в H1 ("промокод ... для старых пользователей"), а контент этот срез не
+    раскрывает — расхождение, блокер на приёмке (не просто warning, в отличие от
+    большинства проверок этого модуля — правило в SPEC прямо названо блокером,
+    найдено на негативном контроле как устойчивый дискриминант на обеих
+    независимых проверках).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    narrowing_markers: list[str] = Field(
+        default_factory=list,
+        description="Слова Title длиной >=4 символов, которых нет в H1 (после отсечения бренда за '|').",
+    )
+    uncovered_markers: list[str] = Field(
+        default_factory=list,
+        description="Подмножество narrowing_markers, которое не встречается ни в одном content-H2.",
+    )
+
+    @property
+    def is_aligned(self) -> bool:
+        return len(self.uncovered_markers) == 0
+
+
 class FourInOneYandexCheck(BaseModel):
     """Шаг 18 — 4-в-1 защита трафика под Яндекс, собирает (а)-(г)."""
 
@@ -582,6 +609,7 @@ class BlockEArtifact(BaseModel):
     active_overlays: OverlayFlags = Field(default_factory=OverlayFlags)
 
     four_in_one_yandex_check: FourInOneYandexCheck
+    title_alignment: TitleAlignmentCheck = Field(default_factory=TitleAlignmentCheck)
     consensus_check: ConsensusCheck
     freshness: FreshnessDates
     gap_checklist: list[GapChecklistItem] = Field(default_factory=list)
