@@ -1085,6 +1085,38 @@ def test_passage_writer_receives_opposition_hints_from_fact_library(monkeypatch)
     assert "100" in kw["opposition_hints"][0] and "500" in kw["opposition_hints"][0]
 
 
+def test_passage_writer_receives_homonym_hints_for_betting_vertical():
+    """2.4 (план внедрения legalbet-skill): library/betting/homonyms.yaml
+    доезжает до write_passage(homonym_hints=...) для ниши 'беттинг'."""
+    block_a = _make_synthetic_block_a()  # niche.vertical="беттинг" -> слаг "betting"
+    block_b = _make_synthetic_block_b()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )
+
+    kw = passage_client.kwargs_by_heading["Что такое промокод бетбум"]
+    assert kw["homonym_hints"]
+    assert "депозит" in kw["homonym_hints"]
+
+
 def test_planned_triplet_hints_from_block_a_does_not_fake_pair_predicate_and_object():
     """
     1.9: _planned_triplet_hints_from_block_a должна отдавать предикаты и объекты

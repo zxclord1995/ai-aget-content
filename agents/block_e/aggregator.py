@@ -39,7 +39,9 @@ import topic_drift as topic_drift_mod
 import vertex_audit as vertex_audit_mod
 
 from agents.block_c import counters as block_c_counters_mod
+from agents.block_c import homonym_check as homonym_check_mod
 from agents.block_c import redundancy as passage_redundancy_mod
+from agents.block_a import pipeline as block_a_pipeline_mod
 from agents.block_d import hallucination_audit as hallucination_audit_mod
 from fact_library import consistency as fl_consistency_mod
 
@@ -330,6 +332,10 @@ def build_block_e_artifact(
     formal_conclusion_found = text_hygiene_mod.find_formal_conclusion(full_text)
     long_dash_count = block_c_counters_mod.count_long_dashes(full_text)
     yo_letter_count = block_c_counters_mod.count_yo_letter(full_text)
+    homonym_table = homonym_check_mod.load_homonym_table(
+        block_a_pipeline_mod._fact_library_vertical_slug(block_a.niche_config.niche.vertical)
+    )
+    homonym_ambiguities = homonym_check_mod.check_homonym_disambiguation(full_text, homonym_table)
 
     # Answer Type Taxonomy (9.1d) / IGS Function Types (1.4m) — эвристическая
     # пост-фактум классификация H2 по заголовку (см. docstring heading_taxonomy.py
@@ -478,6 +484,12 @@ def build_block_e_artifact(
             description="Буква 'ё' встречается в тексте (норма — только в названиях брендов, проверить вручную)",
             item_type=E.ChecklistItemType.WARNING, passed=yo_letter_count == 0,
             notes=f"Найдено: {yo_letter_count}" if yo_letter_count else None,
+        ),
+        E.ChecklistItem(
+            item_id="П21-homonym-disambiguation", category="style",
+            description="Термины-омонимы (депозит/срок/коэффициент...) не смешаны под одним числом (SPEC П21)",
+            item_type=E.ChecklistItemType.WARNING, passed=len(homonym_ambiguities) == 0,
+            notes="; ".join(f"{a.term}: {a.numbers_found}" for a in homonym_ambiguities) or None,
         ),
         E.ChecklistItem(
             item_id="9.9-canonical-predicates-top7", category="triplets",

@@ -159,6 +159,7 @@ def build_passage_user_content(
     citation_phrases: list[str] | None = None,
     triplet_hints: list[str] | None = None,
     opposition_hints: list[str] | None = None,
+    homonym_hints: dict[str, list[str]] | None = None,
 ) -> str:
     fmt = (passage_format or "narrative").lower()
     fmt_line = _FORMAT_INSTRUCTION.get(fmt, _FORMAT_INSTRUCTION["narrative"])
@@ -238,6 +239,21 @@ def build_passage_user_content(
             + "\n".join(f"- {o}" for o in opposition_hints) + "\n\n"
         )
 
+    # homonym_hints (П21 SPEC-перестройка legalbet-text, 2026-09-24, 2.4 плана
+    # внедрения legalbet-skill) — library/<vertical>/homonyms.yaml. Если тема
+    # этого H2 использует омонимичный термин, явно разводи его значения (что
+    # именно означает термин ЗДЕСЬ), не смешивай их под одним числом.
+    homonym_block = ""
+    if homonym_hints:
+        lines = "\n".join(
+            f"- {term}: " + " / ".join(meanings) for term, meanings in homonym_hints.items()
+        )
+        homonym_block = (
+            "Термины-омонимы этой ниши (у слова несколько разных значений — если "
+            "используешь термин ниже, явно укажи, о каком именно значении речь, "
+            "не смешивай числа под одним словом):\n" + lines + "\n\n"
+        )
+
     reader_block = ""
     if reader_position in ("mid", "late") and already_covered_headings:
         reader_block = (
@@ -303,6 +319,7 @@ def build_passage_user_content(
         f"{attrs_block}"
         f"{triplet_hints_block}"
         f"{opposition_block}"
+        f"{homonym_block}"
         f"{_sibling_block(sibling_briefs)}"
         f"{dns_block}"
         f"{reader_block}"
@@ -496,6 +513,7 @@ class PassageWriterClient(Protocol):
         citation_phrases: list[str] | None = None,
         triplet_hints: list[str] | None = None,
         opposition_hints: list[str] | None = None,
+        homonym_hints: dict[str, list[str]] | None = None,
     ) -> PassageDraft: ...
 
     def revise_passage(
@@ -565,6 +583,7 @@ class AnthropicPassageWriterClient:
         citation_phrases: list[str] | None = None,
         triplet_hints: list[str] | None = None,
         opposition_hints: list[str] | None = None,
+        homonym_hints: dict[str, list[str]] | None = None,
     ) -> PassageDraft:
         user_content = build_passage_user_content(
             heading=heading, formula=formula, gsc_axis_name=gsc_axis_name,
@@ -575,7 +594,7 @@ class AnthropicPassageWriterClient:
             attribute_lines=attribute_lines, must_answer_questions=must_answer_questions,
             reader_position=reader_position, already_covered_headings=already_covered_headings,
             len_band=len_band, do_not_say=do_not_say, citation_phrases=citation_phrases,
-            triplet_hints=triplet_hints, opposition_hints=opposition_hints,
+            triplet_hints=triplet_hints, opposition_hints=opposition_hints, homonym_hints=homonym_hints,
         )
         response = self._client.messages.parse(
             model=self._model,
@@ -694,6 +713,7 @@ class HeadlessPassageWriterClient:
         citation_phrases: list[str] | None = None,
         triplet_hints: list[str] | None = None,
         opposition_hints: list[str] | None = None,
+        homonym_hints: dict[str, list[str]] | None = None,
     ) -> PassageDraft:
         user_content = build_passage_user_content(
             heading=heading, formula=formula, gsc_axis_name=gsc_axis_name,
@@ -704,7 +724,7 @@ class HeadlessPassageWriterClient:
             attribute_lines=attribute_lines, must_answer_questions=must_answer_questions,
             reader_position=reader_position, already_covered_headings=already_covered_headings,
             len_band=len_band, do_not_say=do_not_say, citation_phrases=citation_phrases,
-            triplet_hints=triplet_hints, opposition_hints=opposition_hints,
+            triplet_hints=triplet_hints, opposition_hints=opposition_hints, homonym_hints=homonym_hints,
         )
         result = headless_claude_mod.call_structured(
             system_prompt=rules, user_content=user_content, output_model=PassageDraft,
@@ -816,6 +836,7 @@ class OpenRouterPassageWriterClient:
         citation_phrases: list[str] | None = None,
         triplet_hints: list[str] | None = None,
         opposition_hints: list[str] | None = None,
+        homonym_hints: dict[str, list[str]] | None = None,
     ) -> PassageDraft:
         user_content = build_passage_user_content(
             heading=heading, formula=formula, gsc_axis_name=gsc_axis_name,
@@ -826,7 +847,7 @@ class OpenRouterPassageWriterClient:
             attribute_lines=attribute_lines, must_answer_questions=must_answer_questions,
             reader_position=reader_position, already_covered_headings=already_covered_headings,
             len_band=len_band, do_not_say=do_not_say, citation_phrases=citation_phrases,
-            triplet_hints=triplet_hints, opposition_hints=opposition_hints,
+            triplet_hints=triplet_hints, opposition_hints=opposition_hints, homonym_hints=homonym_hints,
         )
         result = openrouter_client_mod.call_structured(
             system_prompt=rules, user_content=user_content, output_model=PassageDraft,

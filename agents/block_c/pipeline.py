@@ -59,6 +59,7 @@ from block_a import pipeline as block_a_pipeline_mod
 from block_d import hallucination_audit as hallucination_audit_mod
 import editor_agent as editor_agent_mod
 import lead_writer_agent as lead_writer_agent_mod
+import homonym_check as homonym_check_mod
 import opposition_candidates as opposition_candidates_mod
 import passage_auditor_agent as passage_auditor_agent_mod
 import passage_context as passage_context_mod
@@ -516,6 +517,9 @@ def build_block_c_artifact(
     attribute_rows = _attribute_rows_from_block_a(block_a)  # A.12 (3.12), пусто если не собрана
     competitor_bodies_for_facts = _competitor_body_texts_from_block_a(block_a)
     opposition_hints = _opposition_candidates_from_block_a(block_a, competitor_bodies_for_facts)
+    homonym_hints = homonym_check_mod.load_homonym_table(
+        block_a_pipeline_mod._fact_library_vertical_slug(block_a.niche_config.niche.vertical)
+    )
 
     semantic_warnings: list[str] = []
 
@@ -796,7 +800,7 @@ def build_block_c_artifact(
                 len_band=ctx.len_band,
                 do_not_say=ctx.do_not_say,
                 citation_phrases=citation_phrases_by_heading.get(row.heading),
-                triplet_hints=triplet_hints, opposition_hints=opposition_hints,
+                triplet_hints=triplet_hints, opposition_hints=opposition_hints, homonym_hints=homonym_hints,
             )
             audit_targets.append((f"content::{row.heading}", draft.text))
             passage_drafts.append((row, draft.text))
