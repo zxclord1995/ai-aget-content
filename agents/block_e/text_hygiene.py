@@ -61,9 +61,31 @@ _FILLER_PLACEHOLDER_PATTERNS: tuple[str, ...] = (
     r'точная\s+информация\s+появится\s+позже',
 )
 
+# Стоп-слова канцелярита/AI-почерка (SPEC-перестройка legalbet-text, Часть 4
+# п.5) — не переносим весь их список 1:1 (часть уже покрыта местными правилами
+# 2.11/2.16 в rules/block_c_rules.md, проверяется LLM-аудитором), берём только
+# те, что дёшево и однозначно ловятся regex без ложных срабатываний на обычной
+# речи. \b границы слова — "отражает" не должно ловить "отражающий" некорректно
+# как часть другого разбора, но здесь достаточно словоформы целиком.
+_STOP_WORD_PATTERNS: tuple[str, ...] = (
+    r'\bобеспечивает\b', r'\bспособствует\b', r'\bотражает\b', r'\bдемонстрирует\b',
+    r'\bсоответствует\b', r'\bв\s+целом\b', r'\bнеобходимо\s+отметить\b',
+    r'\bстоит\s+учитывать\b', r'\bважно\s+отметить\b', r'\bследует\s+отметить\b',
+    r'\bбезусловно\b', r'\bна\s+сегодняшний\s+день\b', r'\bкрайне\b',
+)
+
+# Формальное заключение в финале (SPEC Часть 4 п.7) — запрещённые вводные
+# финального абзаца/предложения, не только слово само по себе (иначе "Итак"
+# как обычное вводное в середине текста ложно ловится).
+_FORMAL_CONCLUSION_PATTERNS: tuple[str, ...] = (
+    r'\bтаким\s+образом\b', r'\bв\s+заключение\b', r'\bподводя\s+итог\b', r'^\s*итак[,\s]',
+)
+
 _METAZACHIN_RE = [re.compile(p, re.IGNORECASE) for p in _METAZACHIN_PATTERNS]
 _QUERY_STATS_RE = [re.compile(p, re.IGNORECASE) for p in _QUERY_STATS_PATTERNS]
 _FILLER_PLACEHOLDER_RE = [re.compile(p, re.IGNORECASE) for p in _FILLER_PLACEHOLDER_PATTERNS]
+_STOP_WORD_RE = [re.compile(p, re.IGNORECASE) for p in _STOP_WORD_PATTERNS]
+_FORMAL_CONCLUSION_RE = [re.compile(p, re.IGNORECASE | re.MULTILINE) for p in _FORMAL_CONCLUSION_PATTERNS]
 
 
 def find_metazachins(text: str) -> list[str]:
@@ -93,3 +115,23 @@ def find_filler_phrases(text: str) -> list[str]:
 def count_quoted_keywords(text: str) -> int:
     """Норма: кавычки вокруг ключей <=5 на текст (предупреждение, не блокирующее)."""
     return len(_QUOTED_KEYWORD_RE.findall(text))
+
+
+def find_stop_words(text: str) -> list[str]:
+    """SPEC Часть 4 п.5 — канцелярит/AI-почерк. WARNING, не BLOCKING (в отличие
+    от metazachin/query_stats/filler выше) — список не проверен на реальных
+    прогонах этого пайплайна, только перенесён из SPEC; см. план про калибровку
+    перед тем, как заводить жёсткий гейт."""
+    found = []
+    for pattern in _STOP_WORD_RE:
+        found.extend(m.group(0) for m in pattern.finditer(text))
+    return found
+
+
+def find_formal_conclusion(text: str) -> list[str]:
+    """SPEC Часть 4 п.7 — финал без 'таким образом'/'подводя итог'/'итак'/
+    'в заключение'. WARNING — тот же статус калибровки, что find_stop_words."""
+    found = []
+    for pattern in _FORMAL_CONCLUSION_RE:
+        found.extend(m.group(0) for m in pattern.finditer(text))
+    return found

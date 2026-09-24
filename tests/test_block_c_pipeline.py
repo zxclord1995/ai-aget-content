@@ -113,6 +113,16 @@ def test_fit_title_length_enforces_60_70_without_keyword_stuffing():
     assert len(fitted) <= 70
 
 
+def test_count_long_dashes_counts_em_dash_occurrences():
+    assert CT.count_long_dashes("Промокод — это код. Фрибет — бонус.") == 2
+    assert CT.count_long_dashes("Текст без длинного тире вообще.") == 0
+
+
+def test_count_yo_letter_counts_both_cases():
+    assert CT.count_yo_letter("Фрибет ещё не начислен. Ёлка не нужна.") == 2
+    assert CT.count_yo_letter("Текст без буквы е с точками совсем.") == 0
+
+
 def test_fit_meta_description_length_enforces_140_160():
     fitted = CT.fit_meta_description_length("Короткое описание")
     assert len(fitted) <= 160

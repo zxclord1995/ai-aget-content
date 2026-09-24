@@ -60,6 +60,26 @@ def test_count_quoted_keywords_no_quotes():
     assert TH.count_quoted_keywords("Промокод BetBoom без кавычек в тексте.") == 0
 
 
+def test_find_stop_words_detects_kancelyarit():
+    text = "Это безусловно способствует росту доверия, что необходимо отметить отдельно."
+    found = TH.find_stop_words(text)
+    assert len(found) == 3  # безусловно, способствует, необходимо отметить
+
+
+def test_find_stop_words_clean_text_returns_empty():
+    assert TH.find_stop_words("Промокод активирует фрибет 10000 рублей за регистрацию.") == []
+
+
+def test_find_formal_conclusion_detects_taким_образом_and_podvodya_itog():
+    text = "Таким образом, промокод выгоден новичкам. Подводя итог, выбор очевиден."
+    found = TH.find_formal_conclusion(text)
+    assert len(found) == 2
+
+
+def test_find_formal_conclusion_clean_text_returns_empty():
+    assert TH.find_formal_conclusion("Если выбираете букмекера, начните с проверки лицензии.") == []
+
+
 # ---------------------------------------------------------------------------
 # 9.1d — heading_taxonomy.classify_answer_type
 # ---------------------------------------------------------------------------

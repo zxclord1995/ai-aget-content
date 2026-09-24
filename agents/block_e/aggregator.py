@@ -38,6 +38,7 @@ import title_h2_alignment as title_h2_alignment_mod
 import topic_drift as topic_drift_mod
 import vertex_audit as vertex_audit_mod
 
+from agents.block_c import counters as block_c_counters_mod
 from agents.block_c import redundancy as passage_redundancy_mod
 from agents.block_d import hallucination_audit as hallucination_audit_mod
 
@@ -324,6 +325,10 @@ def build_block_e_artifact(
     query_stats_found = text_hygiene_mod.find_query_stats(full_text)
     quoted_keyword_count = text_hygiene_mod.count_quoted_keywords(full_text)
     filler_phrases_found = text_hygiene_mod.find_filler_phrases(full_text)
+    stop_words_found = text_hygiene_mod.find_stop_words(full_text)
+    formal_conclusion_found = text_hygiene_mod.find_formal_conclusion(full_text)
+    long_dash_count = block_c_counters_mod.count_long_dashes(full_text)
+    yo_letter_count = block_c_counters_mod.count_yo_letter(full_text)
 
     # Answer Type Taxonomy (9.1d) / IGS Function Types (1.4m) — эвристическая
     # пост-фактум классификация H2 по заголовку (см. docstring heading_taxonomy.py
@@ -448,6 +453,30 @@ def build_block_e_artifact(
             description="Кавычки вокруг ключей <=5 на текст",
             item_type=E.ChecklistItemType.WARNING, passed=quoted_keyword_count <= 5,
             notes=f"Найдено: {quoted_keyword_count}",
+        ),
+        E.ChecklistItem(
+            item_id="SPEC-4.5-stop-words", category="style",
+            description="Без канцелярита/AI-почерка ('обеспечивает', 'безусловно' и т.п., SPEC Часть 4 п.5)",
+            item_type=E.ChecklistItemType.WARNING, passed=len(stop_words_found) == 0,
+            notes="; ".join(stop_words_found) or None,
+        ),
+        E.ChecklistItem(
+            item_id="SPEC-4.7-formal-conclusion", category="style",
+            description="Без формального заключения ('таким образом', 'подводя итог', SPEC Часть 4 п.7)",
+            item_type=E.ChecklistItemType.WARNING, passed=len(formal_conclusion_found) == 0,
+            notes="; ".join(formal_conclusion_found) or None,
+        ),
+        E.ChecklistItem(
+            item_id="SPEC-4.8-long-dash-norm", category="style",
+            description="Длинное тире (—) — маркер AI-почерка сверх нормы (SPEC Часть 4 п.8)",
+            item_type=E.ChecklistItemType.WARNING, passed=long_dash_count <= 10,
+            notes=f"Найдено: {long_dash_count}",
+        ),
+        E.ChecklistItem(
+            item_id="SPEC-4.8-yo-letter", category="style",
+            description="Буква 'ё' встречается в тексте (норма — только в названиях брендов, проверить вручную)",
+            item_type=E.ChecklistItemType.WARNING, passed=yo_letter_count == 0,
+            notes=f"Найдено: {yo_letter_count}" if yo_letter_count else None,
         ),
         E.ChecklistItem(
             item_id="9.9-canonical-predicates-top7", category="triplets",

@@ -439,3 +439,18 @@ def fit_title_length(title_draft: str, fallback_suffix: str = "актуальн�
 
 def fit_meta_description_length(meta_draft: str, fallback_suffix: str = "Проверенная информация.") -> str:
     return _fit_length(meta_draft, 140, 160, fallback_suffix)
+
+
+def count_long_dashes(text: str) -> int:
+    """SPEC Часть 4 п.8 — длинное тире (—) как маркер AI-почерка. Сырой счётчик,
+    без allow-list: интерпретация порога (у legalbet — <=5 на весь текст) —
+    дело гейта/оператора, не этой функции."""
+    return text.count("—")
+
+
+def count_yo_letter(text: str) -> int:
+    """SPEC Часть 4 п.8 — буква 'ё' вне названий брендов. Сырой счётчик без
+    распознавания брендов (у нас нет надёжного allow-list на уровне этой
+    чистой функции) — 0 для текста без 'ё' тривиально проходит, ненулевое
+    значение гейт интерпретирует с учётом брендов ниши, не эта функция."""
+    return text.count("ё") + text.count("Ё")
