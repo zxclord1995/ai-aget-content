@@ -11,6 +11,7 @@ happy-path (PASSED) и Human Gate (BLOCKED_HUMAN_REVIEW, факт высоког
 from __future__ import annotations
 
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -39,12 +40,14 @@ from agents.block_e import title_goldmine as TG  # noqa: E402
 from agents.block_e import vertex_audit as VA  # noqa: E402
 from agents.block_e import attribute_coverage as AC  # noqa: E402
 from agents.block_e import canonical_predicate_report as CPR  # noqa: E402
+from agents.block_e import aggregator as block_e_aggregator  # noqa: E402
 from agents.block_e import pipeline as block_e_pipeline  # noqa: E402
 from agents.block_e.consensus_check_agent import (  # noqa: E402
     StubConsensusCheckClient, ConsensusCheckBatch, ConsensusFactDraft,
 )
 
 from schemas import block_a as A  # noqa: E402
+from schemas import fact_library as FL  # noqa: E402
 from schemas import block_b as B  # noqa: E402
 from schemas import block_c as C  # noqa: E402
 from schemas import block_d as D  # noqa: E402
@@ -487,6 +490,56 @@ def test_long_dash_threshold_is_configurable_per_niche_config():
     )
     item_strict = next(i for i in artifact_strict.final_checklist if i.item_id == "SPEC-4.8-long-dash-norm")
     assert item_strict.passed is False  # 3 > узкий порог проекта 2
+
+
+def test_opposition_count_checklist_item_reflects_realized_oppositions(monkeypatch):
+    """
+    Ф16 (2.3 плана внедрения legalbet-skill): гейт E должен видеть, сколько
+    кандидатов на опровержение (find_opposition_candidates, тот же источник,
+    что _opposition_candidates_from_block_a в block_c/pipeline.py уже
+    использует для хинтов писателю ДО генерации) реально попали в готовый
+    текст как явный contrast, а не просто были предложены и проигнорированы.
+    """
+    block_a = _make_block_a(attribute_rows=_FULL_ATTRIBUTE_ROWS, predicate_groups=_FULL_PREDICATE_GROUPS)
+    # _make_block_a уже даёт a6_csm с конкурентом: "Фонбет даёт фрибет 10000
+    # рублей за регистрацию для новых игроков." — канон ниже (5000) с ним разойдётся.
+    block_b = _make_block_b()
+    passage_text = (
+        _FULL_PASSAGE_TEXT
+        + " Другие обзоры пишут про фрибет 10000 рублей, но фактически фрибет составляет 5000 рублей."
+    )
+    block_c = _make_block_c(passage_text)
+    block_d = _make_block_d()
+
+    fact = FL.Fact(
+        id="fonbet/BONUS/freebet", vertical="беттинг", entity="Fonbet", category="BONUS",
+        predicate="freebet_amount", predicate_label="фрибет", value="5000",
+        statement_ru="фрибет: 5000", verification="OSL", consensus_count=3,
+        status=FL.FactStatus.ACTIVE, locked=True, first_seen=date(2026, 9, 1), last_seen=date(2026, 9, 1),
+    )
+    monkeypatch.setattr(
+        block_e_aggregator.block_a_pipeline_mod, "_resolve_fact_library_entity",
+        lambda vertical, niche_config: "Fonbet",
+    )
+    monkeypatch.setattr(
+        block_e_aggregator.fl_store_mod, "load_facts",
+        lambda vertical, entity: [fact] if entity == "Fonbet" else [],
+    )
+
+    consensus_client = StubConsensusCheckClient(batch=ConsensusCheckBatch(facts=[
+        ConsensusFactDraft(
+            fact="Сумма фрибета: 10000 рублей", occurrences_in_top10=5, verdict="full_consensus",
+            action="Оставить", reasoning="Совпадает с конкурентами",
+        )
+    ]))
+    artifact, _ = block_e_pipeline.run_block_e(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b, block_c=block_c, block_d=block_d,
+        consensus_client=consensus_client,
+    )
+
+    item = next(i for i in artifact.final_checklist if i.item_id == "Ф16-opposition-count")
+    assert item.passed is False  # 1 реализованное опровержение < минимума 2
+    assert "1" in item.notes
 
 
 # ---------------------------------------------------------------------------

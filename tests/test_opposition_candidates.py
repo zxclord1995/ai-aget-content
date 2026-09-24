@@ -80,6 +80,56 @@ def test_max_candidates_caps_result_length():
     assert len(candidates) == 2
 
 
+# ---------------------------------------------------------------------------
+# count_realized_oppositions (Ф16, 2.3 плана внедрения legalbet-skill)
+# ---------------------------------------------------------------------------
+
+
+def _candidate(predicate_label: str, canonical_value: str) -> "OC.OppositionCandidate":
+    return OC.OppositionCandidate(
+        fact_id="x", predicate_label=predicate_label, canonical_value=canonical_value,
+        competitor_value="999", context="",
+    )
+
+
+def test_count_realized_oppositions_zero_when_candidate_not_mentioned_at_all():
+    candidates = [_candidate("минимальный депозит", "100")]
+    text = "Здесь текст страницы вообще ни разу не упоминает эту тему."
+    assert OC.count_realized_oppositions(text, candidates) == 0
+
+
+def test_count_realized_oppositions_zero_when_predicate_mentioned_without_contrast():
+    """Предикат+канон рядом, но без contrast-маркера — не считается опровержением,
+    просто факт мог быть упомянут по другому поводу."""
+    candidates = [_candidate("минимальный депозит", "100")]
+    text = "Минимальный депозит в Фонбет составляет 100 рублей."
+    assert OC.count_realized_oppositions(text, candidates) == 0
+
+
+def test_count_realized_oppositions_counts_when_contrast_marker_present():
+    candidates = [_candidate("минимальный депозит", "100")]
+    text = "Другой обзор пишет про минимальный депозит 500 рублей, но фактически он составляет 100 рублей."
+    assert OC.count_realized_oppositions(text, candidates) == 1
+
+
+def test_count_realized_oppositions_counts_at_most_once_per_candidate():
+    candidates = [_candidate("минимальный депозит", "100")]
+    text = (
+        "Минимальный депозит на самом деле 100 рублей, а не выше. "
+        "Повторим: минимальный депозит на самом деле 100 рублей, не путайте."
+    )
+    assert OC.count_realized_oppositions(text, candidates) == 1
+
+
+def test_count_realized_oppositions_sums_across_distinct_candidates():
+    candidates = [_candidate("минимальный депозит", "100"), _candidate("срок отыгрыша", "7")]
+    text = (
+        "Минимальный депозит на самом деле 100 рублей, не 500. "
+        "Срок отыгрыша по факту 7 дней, хотя часто пишут другое."
+    )
+    assert OC.count_realized_oppositions(text, candidates) == 2
+
+
 if __name__ == "__main__":
     import pytest
 

@@ -31,6 +31,15 @@ from schemas import fact_library as FL
 _NUMBER_RE = re.compile(r"\d[\d\s]*(?:[.,]\d+)?")
 _DEFAULT_WINDOW = 60
 
+# Ф16 (SPEC-перестройка legalbet-text, 2.3 плана внедрения legalbet-skill):
+# минимум 2 опровержения на страницу — не просто упоминание предиката канона,
+# а явный contrast рядом с ним. Фразы из того же прямого хинта, который уже
+# идёт писателю (см. _opposition_candidates_from_block_a в block_c/pipeline.py:
+# "Х указывает Y ₽, но фактически Z ₽") плюс естественные синонимы.
+_CONTRAST_MARKERS = (
+    "но фактически", "на самом деле", "в действительности", "по факту", "но на деле",
+)
+
 
 @dataclass(frozen=True)
 class OppositionCandidate:
@@ -90,3 +99,36 @@ def find_opposition_candidates(
                     break
 
     return candidates
+
+
+def count_realized_oppositions(
+    full_page_text: str, candidates: list[OppositionCandidate], *, window: int = 80,
+) -> int:
+    """
+    Ф16 приёмки (SPEC-перестройка legalbet-text, 2.3 плана внедрения
+    legalbet-skill): сколько из найденных кандидатов (find_opposition_candidates)
+    реально дошли до готового текста как явное опровержение, а не просто
+    затерялись в списке хинтов писателю. "Реально дошло" — предикат канона в
+    тексте рядом (в пределах window символов) И с каноническим значением, И с
+    хотя бы одним contrast-маркером — простое упоминание предиката без цифры и
+    без контраста не считается (иначе любой абзац, где предикат встретился по
+    другому поводу, ложно засчитывался бы как опровержение).
+
+    Считает по КАНДИДАТАМ (максимум 1 засчёт на кандидата), не по маркерам
+    странице целиком — иначе одно яркое "на самом деле" в вводном абзаце,
+    не имеющее отношения ни к одному кандидату, засчитывалось бы как
+    опровержение факта, которого текст вообще не касается.
+    """
+    text_lower = full_page_text.lower()
+    count = 0
+    for cand in candidates:
+        label_lower = cand.predicate_label.lower()
+        if not label_lower:
+            continue
+        for m in re.finditer(re.escape(label_lower), text_lower):
+            start, end = max(0, m.start() - window), min(len(text_lower), m.end() + window)
+            window_text = text_lower[start:end]
+            if cand.canonical_value in window_text and any(marker in window_text for marker in _CONTRAST_MARKERS):
+                count += 1
+                break
+    return count

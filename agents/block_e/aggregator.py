@@ -40,9 +40,11 @@ import vertex_audit as vertex_audit_mod
 
 from agents.block_c import counters as block_c_counters_mod
 from agents.block_c import homonym_check as homonym_check_mod
+from agents.block_c import opposition_candidates as opposition_candidates_mod
 from agents.block_c import redundancy as passage_redundancy_mod
 from agents.block_a import pipeline as block_a_pipeline_mod
 from agents.block_d import hallucination_audit as hallucination_audit_mod
+from fact_library import store as fl_store_mod
 from fact_library import consistency as fl_consistency_mod
 
 from schemas import block_a as A
@@ -339,6 +341,22 @@ def build_block_e_artifact(
     )
     homonym_ambiguities = homonym_check_mod.check_homonym_disambiguation(full_text, homonym_table)
 
+    # Ф16 (2.3 плана внедрения legalbet-skill): минимум 2 реализованных
+    # опровержения ложного консенсуса на странице — тот же fact_library/
+    # competitor-bodies источник, что _opposition_candidates_from_block_a в
+    # block_c/pipeline.py использует для хинтов писателю ДО генерации; здесь —
+    # проверка ПОСЛЕ, реально ли материал дошёл до готового текста.
+    fl_vertical_slug = block_a_pipeline_mod._fact_library_vertical_slug(block_a.niche_config.niche.vertical)
+    fl_entity = block_a_pipeline_mod._resolve_fact_library_entity(fl_vertical_slug, block_a.niche_config)
+    canonical_facts = list(fl_store_mod.load_facts(fl_vertical_slug, fl_entity)) if fl_entity else []
+    canonical_facts += fl_store_mod.load_facts(fl_vertical_slug, None)
+    competitor_bodies = (
+        [c["body_text"] for c in (block_a.a6_csm.data.get("competitors") or []) if isinstance(c, dict) and c.get("body_text")]
+        if block_a.a6_csm.available and isinstance(block_a.a6_csm.data, dict) else []
+    )
+    opposition_candidates_list = opposition_candidates_mod.find_opposition_candidates(competitor_bodies, canonical_facts)
+    realized_oppositions = opposition_candidates_mod.count_realized_oppositions(full_text, opposition_candidates_list)
+
     # Answer Type Taxonomy (9.1d) / IGS Function Types (1.4m) — эвристическая
     # пост-фактум классификация H2 по заголовку (см. docstring heading_taxonomy.py
     # про честную оговорку: по-хорошему решение автора ДО написания текста).
@@ -494,6 +512,12 @@ def build_block_e_artifact(
             description="Термины-омонимы (депозит/срок/коэффициент...) не смешаны под одним числом (SPEC П21)",
             item_type=E.ChecklistItemType.WARNING, passed=len(homonym_ambiguities) == 0,
             notes="; ".join(f"{a.term}: {a.numbers_found}" for a in homonym_ambiguities) or None,
+        ),
+        E.ChecklistItem(
+            item_id="Ф16-opposition-count", category="triplets",
+            description="Минимум 2 явных опровержения ложного консенсуса конкурентов на странице (SPEC Ф16)",
+            item_type=E.ChecklistItemType.WARNING, passed=realized_oppositions >= 2,
+            notes=f"Реализовано: {realized_oppositions} из {len(opposition_candidates_list)} кандидатов",
         ),
         E.ChecklistItem(
             item_id="9.9-canonical-predicates-top7", category="triplets",
