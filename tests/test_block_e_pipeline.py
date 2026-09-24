@@ -27,6 +27,7 @@ from agents.block_b import pipeline as block_b_pipeline  # noqa: E402
 from agents.block_c.lead_writer_agent import StubLeadWriterClient, LeadDraft  # noqa: E402
 from agents.block_c.passage_writer_agent import StubPassageWriterClient, PassageDraft  # noqa: E402
 from agents.block_c.passage_auditor_agent import StubPassageAuditorClient, SemanticAuditResult  # noqa: E402
+from agents.block_c import counters as block_c_counters_mod  # noqa: E402
 from agents.block_c import pipeline as block_c_pipeline  # noqa: E402
 from agents.block_d.triplet_generator_agent import StubTripletGeneratorClient, TripletDraft, TripletDraftBatch  # noqa: E402
 from agents.block_d import pipeline as block_d_pipeline  # noqa: E402
@@ -450,6 +451,42 @@ def test_gate_e_to_publish_blocks_for_human_review_on_high_risk_fact():
     assert artifact.publication_status == E.PublicationStatus.READY_BLOCKED
     assert artifact.human_gate.status == E.HumanGateStatus.PENDING_VERIFICATION
     assert "Коэффициент отыгрыша 1.50" in artifact.human_gate.blocking_fact_refs
+
+
+def test_long_dash_threshold_is_configurable_per_niche_config():
+    """
+    1.6 (SPEC-перестройка legalbet-text 4.8): порог тире — специфика сайта/ниши,
+    не глобальная константа. Один и тот же текст должен проходить проверку при
+    дефолтном пороге (10) и не проходить при узком, заданном в niche_config.
+    """
+    text_with_3_dashes = _FULL_PASSAGE_TEXT + " Это — важно — очень — сильно."
+    assert block_c_counters_mod.count_long_dashes(text_with_3_dashes) == 3
+
+    block_b = _make_block_b()
+    block_d = _make_block_d()
+    consensus_client = StubConsensusCheckClient(batch=ConsensusCheckBatch(facts=[
+        ConsensusFactDraft(
+            fact="Сумма фрибета: 10000 рублей", occurrences_in_top10=5, verdict="full_consensus",
+            action="Оставить", reasoning="Совпадает с конкурентами",
+        )
+    ]))
+
+    block_a_default = _make_block_a(attribute_rows=_FULL_ATTRIBUTE_ROWS, predicate_groups=_FULL_PREDICATE_GROUPS)
+    artifact_default, _ = block_e_pipeline.run_block_e(
+        page_slug="/bk/betboom/promokod/", block_a=block_a_default, block_b=block_b,
+        block_c=_make_block_c(text_with_3_dashes), block_d=block_d, consensus_client=consensus_client,
+    )
+    item_default = next(i for i in artifact_default.final_checklist if i.item_id == "SPEC-4.8-long-dash-norm")
+    assert item_default.passed is True  # 3 <= дефолт 10
+
+    block_a_strict = _make_block_a(attribute_rows=_FULL_ATTRIBUTE_ROWS, predicate_groups=_FULL_PREDICATE_GROUPS)
+    block_a_strict.niche_config.niche.long_dash_max = 2
+    artifact_strict, _ = block_e_pipeline.run_block_e(
+        page_slug="/bk/betboom/promokod/", block_a=block_a_strict, block_b=block_b,
+        block_c=_make_block_c(text_with_3_dashes), block_d=block_d, consensus_client=consensus_client,
+    )
+    item_strict = next(i for i in artifact_strict.final_checklist if i.item_id == "SPEC-4.8-long-dash-norm")
+    assert item_strict.passed is False  # 3 > узкий порог проекта 2
 
 
 # ---------------------------------------------------------------------------

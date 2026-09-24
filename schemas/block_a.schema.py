@@ -175,6 +175,24 @@ class NicheMeta(BaseModel):
             "agents/block_e/topic_drift.py."
         ),
     )
+    long_dash_max: Annotated[int, Field(ge=0)] = Field(
+        10,
+        description=(
+            "SPEC-перестройка legalbet-text (4.8): порог числа длинных тире (—) на "
+            "странице — маркер AI-почерка сверх нормы. Специфика конкретного сайта/ниши "
+            "(SPEC называет для legalbet ≤5), не глобальная константа пайплайна — 10 "
+            "здесь просто сохраняет прежнее поведение проектов без явной настройки "
+            "(agents/block_e/aggregator.py, SPEC-4.8-long-dash-norm)."
+        ),
+    )
+    yo_letter_max: Annotated[int, Field(ge=0)] = Field(
+        0,
+        description=(
+            "SPEC-перестройка legalbet-text (4.8): порог числа буквы «ё» на странице "
+            "(норма — только в названиях брендов, проверяется вручную). Per-project, "
+            "как long_dash_max (agents/block_e/aggregator.py, SPEC-4.8-yo-letter)."
+        ),
+    )
 
 
 class SearchEngine(str, Enum):

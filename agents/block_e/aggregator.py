@@ -332,6 +332,8 @@ def build_block_e_artifact(
     formal_conclusion_found = text_hygiene_mod.find_formal_conclusion(full_text)
     long_dash_count = block_c_counters_mod.count_long_dashes(full_text)
     yo_letter_count = block_c_counters_mod.count_yo_letter(full_text)
+    long_dash_max = block_a.niche_config.niche.long_dash_max
+    yo_letter_max = block_a.niche_config.niche.yo_letter_max
     homonym_table = homonym_check_mod.load_homonym_table(
         block_a_pipeline_mod._fact_library_vertical_slug(block_a.niche_config.niche.vertical)
     )
@@ -475,14 +477,16 @@ def build_block_e_artifact(
         ),
         E.ChecklistItem(
             item_id="SPEC-4.8-long-dash-norm", category="style",
-            description="Длинное тире (—) — маркер AI-почерка сверх нормы (SPEC Часть 4 п.8)",
-            item_type=E.ChecklistItemType.WARNING, passed=long_dash_count <= 10,
+            description=f"Длинное тире (—) <= {long_dash_max} — маркер AI-почерка сверх нормы (SPEC Часть 4 п.8)",
+            item_type=E.ChecklistItemType.WARNING, passed=long_dash_count <= long_dash_max,
             notes=f"Найдено: {long_dash_count}",
         ),
         E.ChecklistItem(
             item_id="SPEC-4.8-yo-letter", category="style",
-            description="Буква 'ё' встречается в тексте (норма — только в названиях брендов, проверить вручную)",
-            item_type=E.ChecklistItemType.WARNING, passed=yo_letter_count == 0,
+            description=(
+                f"Буква 'ё' <= {yo_letter_max} (норма — только в названиях брендов, проверить вручную)"
+            ),
+            item_type=E.ChecklistItemType.WARNING, passed=yo_letter_count <= yo_letter_max,
             notes=f"Найдено: {yo_letter_count}" if yo_letter_count else None,
         ),
         E.ChecklistItem(
