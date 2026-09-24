@@ -37,6 +37,7 @@ import title_goldmine as title_goldmine_mod
 import vertex_audit as vertex_audit_mod
 
 from agents.block_c import redundancy as passage_redundancy_mod
+from agents.block_d import hallucination_audit as hallucination_audit_mod
 
 from schemas import block_a as A
 from schemas import block_b as B
@@ -604,5 +605,6 @@ def build_block_e_artifact(
         score_audit=score_audit,
         structural_baseline_checklist=structural_baseline_checklist,
         attribute_coverage=attribute_coverage,
+        internal_consistency=hallucination_audit_mod.find_inconsistent_counts(full_text),
         final_checklist=final_checklist,
     )

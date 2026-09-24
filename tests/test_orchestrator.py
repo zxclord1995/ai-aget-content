@@ -107,6 +107,23 @@ def test_gate_d_to_e_fails_on_implicit_entity():
     assert result.retry_step == 8
 
 
+def test_gate_e_to_publish_fails_on_internal_consistency_ф27():
+    """Ф27 (SPEC legalbet-text, 1.2): непустой internal_consistency блокирует
+    публикацию и откатывает на Block C (шаг 8), без точечного retry_scope —
+    find_inconsistent_counts не даёт привязки к конкретному заголовку."""
+    artifact = S.stub_agent_e("/x/", S.stub_agent_d("/x/", S.stub_agent_c("/x/", S.stub_agent_b("/x/", S.stub_agent_a("/x/", make_niche_config())))))
+    artifact = artifact.model_copy(update={
+        "internal_consistency": [
+            "'букмекеров': разные числа в разных местах страницы — ['13', '17']",
+        ],
+    })
+    result = G.gate_e_to_publish(artifact)
+    assert result.status == GateStatus.FAILED
+    assert result.retry_step == 8
+    assert "Ф27" in result.reason
+    assert result.retry_scope is None
+
+
 def test_gate_e_to_publish_returns_human_review_not_retry():
     artifact = S.stub_agent_e("/x/", S.stub_agent_d("/x/", S.stub_agent_c("/x/", S.stub_agent_b("/x/", S.stub_agent_a("/x/", make_niche_config())))))
     artifact = artifact.model_copy(

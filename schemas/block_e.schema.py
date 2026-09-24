@@ -590,6 +590,12 @@ class BlockEArtifact(BaseModel):
     score_audit: ScoreBasedAudit
     structural_baseline_checklist: StructuralBaselineChecklist
     attribute_coverage: AttributeCoverageCheck = Field(default_factory=AttributeCoverageCheck)
+    # Ф27 (SPEC-перестройка legalbet-text): одно и то же число под одним словом-
+    # риск-термом ("17 букмекеров" в лиде vs "13 букмекеров" в теле) — до 2026-09-24
+    # находилось hallucination_audit.find_inconsistent_counts(), но результат никуда
+    # не попадал типизированно и не блокировал публикацию. Пусто = страница
+    # непротиворечива. Заполняется в aggregator.py, блокирует в gate_e_to_publish.
+    internal_consistency: list[str] = Field(default_factory=list)
     final_checklist: list[ChecklistItem] = Field(default_factory=list)
 
     human_gate: HumanGate = Field(default_factory=HumanGate)

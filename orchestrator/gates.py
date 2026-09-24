@@ -453,6 +453,21 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
             reason=f"4.1c: BERT-поля без буквальных слов главного запроса: {bad_fields}",
         )
 
+    # Ф27 (SPEC-перестройка legalbet-text, 2026-09-24): одно и то же число под
+    # одним словом-риск-термом в разных местах страницы (block_e.internal_
+    # consistency, см. hallucination_audit.find_inconsistent_counts) —
+    # блокирует. retry_scope здесь НЕ точечный, в отличие от цитатных групп
+    # выше: find_inconsistent_counts работает по full_text без привязки
+    # найденного числа к конкретному H2 (сама фраза встречается в нескольких
+    # местах, откуда именно — не восстановить без attribution по секциям),
+    # так что честнее откатить Block C целиком (retry_scope=None), чем
+    # угадывать заголовок.
+    if block_e.internal_consistency:
+        return GateResult(
+            gate_name="E->publish", status=GateStatus.FAILED, retry_step=8,
+            reason=f"Ф27: внутренняя непротиворечивость чисел нарушена: {block_e.internal_consistency}",
+        )
+
     # Правило 9.6b + ТЗ раздел 7: факт высокого риска без верификации -> НЕ retry,
     # а точечный Human Gate. Страница получает статус ready_blocked, не откатывается
     # на предыдущий блок автоматически.
@@ -499,7 +514,7 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
 
     return GateResult(
         gate_name="E->publish", status=GateStatus.PASSED,
-        reason="4-в-1, consensus check, L5 score и финальный чек-лист — без блокеров",
+        reason="4-в-1, Ф27 непротиворечивость, consensus check, L5 score и финальный чек-лист — без блокеров",
     )
 
 
