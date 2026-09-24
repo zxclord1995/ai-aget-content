@@ -470,6 +470,16 @@ def gate_e_to_publish(block_e: "E.BlockEArtifact") -> GateResult:
             f"{block_e.title_alignment.uncovered_markers}"
         )
 
+    # AS8 Topic Drift (SPEC-перестройка legalbet-text, 2026-09-24): та же логика
+    # смягчения, что у Ф28 — устойчивый дискриминант в SPEC, но чёрный список
+    # excluded_topics конкретной ниши здесь не откалиброван (заполняется
+    # оператором вручную, легко переспамить или недосыпать термов) — warning.
+    if not block_e.topic_drift.is_ok:
+        warnings.append(
+            f"AS8: доля блоков с уходом в смежную нишу {block_e.topic_drift.drift_ratio:.0%} "
+            f"выше нормы (<=29%): {block_e.topic_drift.drifted_headings}"
+        )
+
     # Ф27 (SPEC-перестройка legalbet-text, 2026-09-24): одно и то же число под
     # одним словом-риск-термом в разных местах страницы (block_e.internal_
     # consistency, см. hallucination_audit.find_inconsistent_counts) —

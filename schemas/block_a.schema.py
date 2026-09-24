@@ -165,6 +165,16 @@ class NicheMeta(BaseModel):
         ProductPivot.NONE,
         description="Если задан и is_ymyl — активирует обязательные H2 из правил 5.1f/5.1h",
     )
+    excluded_topics: list[str] = Field(
+        default_factory=list,
+        description=(
+            "AS8 Topic Drift Penalty (SPEC-перестройка legalbet-text): термины смежных "
+            "ниш, которых не должно быть в содержательных блоках (для беттинга — "
+            "казино, слоты, покер, лотереи, форекс, МФО — principles-bukmekery 2.4). "
+            "Заполняется один раз под нишу, не требует LLM на каждый прогон — "
+            "agents/block_e/topic_drift.py."
+        ),
+    )
 
 
 class SearchEngine(str, Enum):

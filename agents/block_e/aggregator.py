@@ -35,6 +35,7 @@ import style_antipatterns as style_antipatterns_mod
 import text_hygiene as text_hygiene_mod
 import title_goldmine as title_goldmine_mod
 import title_h2_alignment as title_h2_alignment_mod
+import topic_drift as topic_drift_mod
 import vertex_audit as vertex_audit_mod
 
 from agents.block_c import redundancy as passage_redundancy_mod
@@ -167,6 +168,9 @@ def build_block_e_artifact(
     title_formula_check = title_goldmine_mod.build_title_formula_check(block_c.title, main_entity)
     title_alignment = title_h2_alignment_mod.check_title_scope_alignment(
         title=block_c.title, h1=block_c.h1, content_headings=content_headings,
+    )
+    topic_drift = topic_drift_mod.compute_topic_drift(
+        block_c.passages, block_a.niche_config.niche.excluded_topics,
     )
     four_in_one = E.FourInOneYandexCheck(
         citation_groups=citation_groups_audit, bert_fields=bert_fields_check,
@@ -602,6 +606,7 @@ def build_block_e_artifact(
         ),
         four_in_one_yandex_check=four_in_one,
         title_alignment=title_alignment,
+        topic_drift=topic_drift,
         consensus_check=consensus_check,
         freshness=freshness,
         gap_checklist=gap_checklist,

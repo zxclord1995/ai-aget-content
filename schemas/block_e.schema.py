@@ -182,6 +182,32 @@ class TitleAlignmentCheck(BaseModel):
         return len(self.uncovered_markers) == 0
 
 
+class TopicDriftReport(BaseModel):
+    """
+    AS8 Topic Drift Penalty (SPEC-перестройка legalbet-text): доля content-блоков,
+    ушедших в смежную нишу (niche_config.niche.excluded_topics) — устойчивый
+    дискриминант на обеих независимых негативных проверках SPEC, но НЕ
+    откалиброван на данных этого пайплайна — WARNING, не блокер (тот же вывод,
+    что уже у Ф28: непроверенный порог не заводится жёстким гейтом сразу).
+    Упрощение: только словарь-блоклист смежных ниш, без второй части правила
+    из плана ("сущности вне каталога, занимающие весь блок") — она требует
+    более сложной атрибуции, чем оправдано для MVP этого пункта.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    drifted_headings: list[str] = Field(default_factory=list)
+    total_blocks: Annotated[int, Field(ge=0)] = 0
+
+    @property
+    def drift_ratio(self) -> float:
+        return round(len(self.drifted_headings) / self.total_blocks, 4) if self.total_blocks else 0.0
+
+    @property
+    def is_ok(self) -> bool:
+        return self.drift_ratio <= 0.29
+
+
 class FourInOneYandexCheck(BaseModel):
     """Шаг 18 — 4-в-1 защита трафика под Яндекс, собирает (а)-(г)."""
 
@@ -610,6 +636,7 @@ class BlockEArtifact(BaseModel):
 
     four_in_one_yandex_check: FourInOneYandexCheck
     title_alignment: TitleAlignmentCheck = Field(default_factory=TitleAlignmentCheck)
+    topic_drift: TopicDriftReport = Field(default_factory=TopicDriftReport)
     consensus_check: ConsensusCheck
     freshness: FreshnessDates
     gap_checklist: list[GapChecklistItem] = Field(default_factory=list)
