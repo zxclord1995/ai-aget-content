@@ -55,13 +55,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 import competitor_coverage_agent as competitor_coverage_agent_mod
 import counters as counters_mod
+from block_a import pipeline as block_a_pipeline_mod
 from block_d import hallucination_audit as hallucination_audit_mod
 import editor_agent as editor_agent_mod
 import lead_writer_agent as lead_writer_agent_mod
+import opposition_candidates as opposition_candidates_mod
 import passage_auditor_agent as passage_auditor_agent_mod
 import passage_context as passage_context_mod
 import passage_writer_agent as passage_writer_agent_mod
 import redundancy as redundancy_mod
+from fact_library import store as fl_store_mod
 
 from schemas import block_a as A
 from schemas import block_b as B
@@ -296,6 +299,34 @@ def _planned_triplet_hints_from_block_a(block_a: "A.BlockAArtifact", limit: int 
     return hints[:limit]
 
 
+def _opposition_candidates_from_block_a(
+    block_a: "A.BlockAArtifact", competitor_bodies: list[str]
+) -> list[str]:
+    """
+    П13 (SPEC-перестройка legalbet-text, 2.3 плана внедрения legalbet-skill):
+    находит числа в телах конкурентов, расходящиеся с каноном fact_library —
+    готовый материал для явного опровержения ("Х указывает Y ₽, но фактически
+    Z ₽"), а не просто пропущенный ложный факт. Использует ту же реentity-
+    резолюцию, что auto-обогащение Block A (agents/block_a/pipeline.py::
+    _resolve_fact_library_entity) — единая точка правды, не второй способ
+    угадать бренд по main_entity.
+    """
+    if not competitor_bodies:
+        return []
+    vertical = block_a_pipeline_mod._fact_library_vertical_slug(block_a.niche_config.niche.vertical)
+    entity = block_a_pipeline_mod._resolve_fact_library_entity(vertical, block_a.niche_config)
+    facts = list(fl_store_mod.load_facts(vertical, entity)) if entity else []
+    facts += fl_store_mod.load_facts(vertical, None)
+    if not facts:
+        return []
+    candidates = opposition_candidates_mod.find_opposition_candidates(competitor_bodies, facts)
+    return [
+        f"Конкурент указывает {c.predicate_label} = {c.competitor_value}, "
+        f"по нашим проверенным данным {c.canonical_value} — материал для явного опровержения"
+        for c in candidates
+    ]
+
+
 def _attribute_rows_from_block_a(block_a: "A.BlockAArtifact") -> list[dict]:
     """A.12 Attribute Map (правило 3.12), если собрана — структурированные атрибуты
     для писателя пассажа вместо плоских key_facts (тот же аксессор, что в
@@ -484,6 +515,7 @@ def build_block_c_artifact(
     triplet_hints = _planned_triplet_hints_from_block_a(block_a)
     attribute_rows = _attribute_rows_from_block_a(block_a)  # A.12 (3.12), пусто если не собрана
     competitor_bodies_for_facts = _competitor_body_texts_from_block_a(block_a)
+    opposition_hints = _opposition_candidates_from_block_a(block_a, competitor_bodies_for_facts)
 
     semantic_warnings: list[str] = []
 
@@ -764,7 +796,7 @@ def build_block_c_artifact(
                 len_band=ctx.len_band,
                 do_not_say=ctx.do_not_say,
                 citation_phrases=citation_phrases_by_heading.get(row.heading),
-                triplet_hints=triplet_hints,
+                triplet_hints=triplet_hints, opposition_hints=opposition_hints,
             )
             audit_targets.append((f"content::{row.heading}", draft.text))
             passage_drafts.append((row, draft.text))
