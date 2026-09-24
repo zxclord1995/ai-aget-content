@@ -542,6 +542,39 @@ def test_opposition_count_checklist_item_reflects_realized_oppositions(monkeypat
     assert "1" in item.notes
 
 
+def test_accept_p_checklist_item_flags_passage_with_no_gain_over_lead():
+    """
+    Ф12 Accept(p) (табличная строка #13, без своей фазы в плане внедрения
+    legalbet-skill): пассаж, который только пересказывает уже сказанное в
+    LEAD (ни новой сущности, ни нового числа), должен попасть в notes как
+    "без прироста".
+    """
+    block_a = _make_block_a(attribute_rows=_FULL_ATTRIBUTE_ROWS, predicate_groups=_FULL_PREDICATE_GROUPS)
+    block_b = _make_block_b()
+    # _make_block_c даёт фиксированный LEAD "Промокод бетбум даёт фрибет 10000
+    # рублей за регистрацию новым игрокам." (без заглавных букв кроме начала
+    # предложения) — пассаж ниже пересказывает то же самое число, без единой
+    # новой именованной сущности не в начале предложения.
+    no_gain_text = "Промокод бетбум активирует фрибет 10000 рублей при регистрации — то же самое, что уже сказано выше."
+    block_c = _make_block_c(no_gain_text)
+    block_d = _make_block_d()
+
+    consensus_client = StubConsensusCheckClient(batch=ConsensusCheckBatch(facts=[
+        ConsensusFactDraft(
+            fact="Сумма фрибета: 10000 рублей", occurrences_in_top10=5, verdict="full_consensus",
+            action="Оставить", reasoning="Совпадает с конкурентами",
+        )
+    ]))
+    artifact, _ = block_e_pipeline.run_block_e(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b, block_c=block_c, block_d=block_d,
+        consensus_client=consensus_client,
+    )
+
+    item = next(i for i in artifact.final_checklist if i.item_id == "Ф12-accept-p")
+    assert item.passed is False
+    assert "Что такое промокод бетбум" in item.notes
+
+
 # ---------------------------------------------------------------------------
 # Полный пайплайн block_a -> block_b -> block_c -> block_d -> block_e ->
 # gate E->publish, на РЕАЛЬНЫХ данных проекта

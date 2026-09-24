@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
+import accept_gate as accept_gate_mod
 import attribute_coverage as attribute_coverage_mod
 import bert_fields as bert_fields_mod
 import bold_anchor_checklist as bold_anchor_checklist_mod
@@ -357,6 +358,14 @@ def build_block_e_artifact(
     opposition_candidates_list = opposition_candidates_mod.find_opposition_candidates(competitor_bodies, canonical_facts)
     realized_oppositions = opposition_candidates_mod.count_realized_oppositions(full_text, opposition_candidates_list)
 
+    # Ф12 Accept(p) (SPEC-перестройка legalbet-text §8, таблица приёмов #13 —
+    # единственный пункт без своей фазы в плане внедрения legalbet-skill; см.
+    # докстринг accept_gate.py про то, почему ΔSubIntent здесь не считается).
+    accept_results = accept_gate_mod.compute_passage_accept(
+        accept_gate_mod.ordered_passages_from_block_c(block_c)
+    )
+    rejected_passages = [r.label for r in accept_results if not r.accepted]
+
     # Answer Type Taxonomy (9.1d) / IGS Function Types (1.4m) — эвристическая
     # пост-фактум классификация H2 по заголовку (см. docstring heading_taxonomy.py
     # про честную оговорку: по-хорошему решение автора ДО написания текста).
@@ -518,6 +527,15 @@ def build_block_e_artifact(
             description="Минимум 2 явных опровержения ложного консенсуса конкурентов на странице (SPEC Ф16)",
             item_type=E.ChecklistItemType.WARNING, passed=realized_oppositions >= 2,
             notes=f"Реализовано: {realized_oppositions} из {len(opposition_candidates_list)} кандидатов",
+        ),
+        E.ChecklistItem(
+            item_id="Ф12-accept-p", category="density",
+            description=(
+                "Accept(p): каждый пассаж добавляет >=2 новые сущности или >=1 новый факт-с-числом "
+                "относительно уже написанной части (SPEC Ф12, без ΔSubIntent — см. accept_gate.py)"
+            ),
+            item_type=E.ChecklistItemType.WARNING, passed=len(rejected_passages) == 0,
+            notes=f"Без прироста: {rejected_passages}" if rejected_passages else None,
         ),
         E.ChecklistItem(
             item_id="9.9-canonical-predicates-top7", category="triplets",
