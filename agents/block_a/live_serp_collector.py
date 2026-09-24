@@ -84,6 +84,21 @@ def collect_live_serp(
     return LiveSerpCollectionResult(rows=rows, related_questions=related_questions, failed_queries=failed_queries)
 
 
+def _exclude_own_domain(rows: list, own_domain: str | None) -> list:
+    """
+    У1 / exclude_own_urls (SPEC-перестройка legalbet-text, П1 "паспорт съёма"):
+    строки живого SERP с base_domain сайта-публикатора отфильтровываются ДО
+    того, как они попадут в bold-семьи/подсчёт конкурентов — иначе на повторных
+    харвестах модель учится на собственном ранее опубликованном выводе, а не на
+    выдаче конкурентов. own_domain=None -> фильтр не применяется (обратная
+    совместимость: до этой правки исключения не было вообще).
+    """
+    if not own_domain:
+        return rows
+    needle = own_domain.lower().removeprefix("www.")
+    return [r for r in rows if needle not in r.base_domain.lower()]
+
+
 def select_new_competitor_urls(
     rows: list, *, existing_domains: set[str], limit: int = DEFAULT_COMPETITOR_LIMIT
 ) -> list[str]:
@@ -133,6 +148,7 @@ def collect_live_serp_and_competitors(
     api_key: str | None = None,
     query_limit: int = DEFAULT_QUERY_LIMIT,
     competitor_limit: int = DEFAULT_COMPETITOR_LIMIT,
+    own_domain: str | None = None,
 ) -> LiveCollectionOutcome:
     """Точка входа для agents/block_a/pipeline.py — весь живой сбор одним вызовом."""
     warnings: list[str] = []
@@ -146,12 +162,13 @@ def collect_live_serp_and_competitors(
             f"Живой SERP (XMLRIVER): {len(serp_result.failed_queries)} из {len(queries)} "
             f"запросов не ответили после ретраев: {serp_result.failed_queries}"
         )
-    if not serp_result.rows:
+    live_rows = _exclude_own_domain(serp_result.rows, own_domain)
+    if not live_rows:
         warnings.append("Живой SERP (XMLRIVER): ни один из топ-запросов не дал результата.")
         return LiveCollectionOutcome(serp_rows=[], competitor_pages=[], warnings=warnings)
 
     urls = select_new_competitor_urls(
-        serp_result.rows, existing_domains=existing_competitor_domains, limit=competitor_limit
+        live_rows, existing_domains=existing_competitor_domains, limit=competitor_limit
     )
     pages = []
     for url in urls:
@@ -161,4 +178,4 @@ def collect_live_serp_and_competitors(
             continue
         pages.append(page)
 
-    return LiveCollectionOutcome(serp_rows=serp_result.rows, competitor_pages=pages, warnings=warnings)
+    return LiveCollectionOutcome(serp_rows=live_rows, competitor_pages=pages, warnings=warnings)

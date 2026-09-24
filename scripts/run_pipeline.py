@@ -79,6 +79,11 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--serp-export", type=Path, default=None)
     p.add_argument("--competitor-page", action="append", type=Path, default=[], dest="competitor_pages")
     p.add_argument("--official-source-domain", default=None)
+    p.add_argument(
+        "--own-domain", default=None,
+        help="Домен сайта-публикатора (напр. legalbet.ru) — исключается из живого SERP-харвеста "
+             "(У1/exclude_own_urls), чтобы модель не училась на собственном ранее опубликованном выводе.",
+    )
     p.add_argument("--stub-clients", action="store_true", help="Без сети/ключей — только смоук-тест проводки")
     p.add_argument(
         "--max-retries", type=int, default=0,
@@ -329,6 +334,7 @@ def main() -> int:
         serp_export_path=args.serp_export,
         competitor_page_paths=list(args.competitor_pages),
         official_source_domain=args.official_source_domain,
+        own_domain=args.own_domain,
     )
     if args.stub_clients:
         clients = stub_client_set()

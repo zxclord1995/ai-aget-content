@@ -89,6 +89,12 @@ class ProjectPaths:
     serp_export_path: Path | None = None
     competitor_page_paths: list[Path] = field(default_factory=list)
     official_source_domain: str | None = None
+    # У1/exclude_own_urls (SPEC-перестройка legalbet-text): домен сайта-публикатора
+    # (напр. "legalbet.ru") — исключается из живого SERP-харвеста ДО построения
+    # bold-семей/подсчёта конкурентов, иначе на повторных прогонах модель учится
+    # на собственном ранее опубликованном выводе. Не путать с official_source_domain
+    # выше (это домен ОПЕРАТОРА для PFS-доверия, напр. fonbet.ru) — разные роли.
+    own_domain: str | None = None
 
 
 @dataclass
@@ -269,6 +275,7 @@ def make_runners(
                     }
                     live_outcome = live_serp_collector_mod.collect_live_serp_and_competitors(
                         gsc_rows, existing_competitor_domains=existing_domains,
+                        own_domain=paths.own_domain,
                     )
                     extra_serp_rows = live_outcome.serp_rows
                     extra_competitor_pages = live_outcome.competitor_pages

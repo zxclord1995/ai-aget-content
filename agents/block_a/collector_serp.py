@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 import openpyxl
@@ -32,6 +33,20 @@ class SerpSnippetRow:
     # bbbold.xlsx исторически этого не содержит, поэтому по умолчанию None и
     # офлайн-парсинг ничего не теряет (см. докстринг parse_serp_bold_export).
     text_full: str | None = None
+    # Харвест-паспорт (SPEC-перестройка legalbet-text, П1): класс источника
+    # bold-фрагмента внутри сниппета — эвристика classify_source_class() ниже,
+    # НЕ реальная зона страницы донора (её у нас нет — только SERP-выдача, не
+    # DOM конкурента). Пока не используется family-builder'ом (bold_family_
+    # builder.py трогать рискованно — реализует правило 9.10 дословно), но
+    # доступно как данные для будущего потребителя без ещё одного прохода
+    # парсинга. source_class="unknown", если не удалось классифицировать.
+    source_class: str = "unknown"
+    # Дата харвеста (П1 "паспорт съёма"). None для офлайн-парсинга bbbold.xlsx —
+    # выгрузка могла быть сделана недели назад, честнее не проставлять дату вовсе,
+    # чем выдать дату парсинга файла за дату наблюдения в выдаче (см. docstring
+    # parse_serp_bold_export — тот же принцип не выдумывать, что и у text_full).
+    # Заполняется по-настоящему только в live_serp_collector.py — там сбор live.
+    harvested_at: date | None = None
 
 
 _QUERY_HEADERS = ("query", "запрос")
@@ -43,6 +58,35 @@ _TITLE_BOLD_HEADERS = ("title_bold",)
 _TEXT_BOLD_HEADERS = ("text_bold",)
 _TEXT_FULL_HEADERS = ("text_full",)
 _FEATURED_HEADERS = ("is_featured", "featured")
+
+
+def classify_source_class(
+    *, title_bold: str | None, text_bold: str | None, is_featured: bool
+) -> str:
+    """
+    Эвристика "класса источника" bold-фрагмента внутри сниппета (П1 паспорт
+    съёма) — не зона страницы донора (у нас нет её DOM, только выдача), а грубая
+    классификация по тому, ИЗ ЧЕГО собран сниппет:
+      - featured snippet почти всегда собирается из definitional-абзаца страницы
+        (первый экран/лид) -> "lead";
+      - подсветка есть только в title, текста нет -> "meta" (заголовок/сниппет
+        сгенерирован из title+meta, не из тела);
+      - текст с маркерами списка/нумерации -> "list" (переиспользует те же
+        regex, что classify_fs_format ниже — тот же сигнал, другая цель);
+      - иначе -> "body".
+    Честная неопределённость, не скрытый дефолт (тот же принцип, что у
+    classify_fs_format) — но "body" как терминальный случай, не None, потому что
+    отсутствие подсветки уже отфильтровано выше по стеку (bold_text_corpus).
+    """
+    if is_featured:
+        return "lead"
+    if title_bold and not text_bold:
+        return "meta"
+    if text_bold and (_FS_BULLET_RE.search(text_bold) or _FS_NUMBERED_STEP_RE.search(text_bold)):
+        return "list"
+    if text_bold:
+        return "body"
+    return "unknown"
 
 
 def _find_column(header_row: tuple, keywords: tuple[str, ...]) -> int | None:
@@ -97,6 +141,9 @@ def parse_serp_bold_export(path: str | Path, sheet_name: str | None = None) -> l
             if not query or not url or not domain:
                 continue
             pos_val = _cell(row, pos_col)
+            title_bold_val = str(v) if (v := _cell(row, title_bold_col)) else None
+            text_bold_val = str(v) if (v := _cell(row, text_bold_col)) else None
+            is_featured_val = bool(_cell(row, featured_col) or 0)
             results.append(
                 SerpSnippetRow(
                     query=str(query).strip(),
@@ -104,10 +151,13 @@ def parse_serp_bold_export(path: str | Path, sheet_name: str | None = None) -> l
                     url=str(url),
                     domain=str(domain),
                     base_domain=str(_cell(row, base_domain_col) or domain),
-                    title_bold=(str(v) if (v := _cell(row, title_bold_col)) else None),
-                    text_bold=(str(v) if (v := _cell(row, text_bold_col)) else None),
-                    is_featured=bool(_cell(row, featured_col) or 0),
+                    title_bold=title_bold_val,
+                    text_bold=text_bold_val,
+                    is_featured=is_featured_val,
                     text_full=(str(v) if (v := _cell(row, text_full_col)) else None),
+                    source_class=classify_source_class(
+                        title_bold=title_bold_val, text_bold=text_bold_val, is_featured=is_featured_val,
+                    ),
                 )
             )
         if results:
