@@ -353,6 +353,7 @@ def build_block_e_artifact(
     density = style_antipatterns_mod.compute_density_metrics(
         full_text=full_text, triplet_subjects_objects=triplet_entities,
         h2_count=len([r for r in block_b.skeleton if r.role == B.SkeletonSectionRole.CONTENT]),
+        skeleton_headings=content_headings, tables=block_c.tables,
     )
 
     # Норма объёма текста по типу страницы (v8.2 LITE, п.6.4): niche 1200-2500,
@@ -387,6 +388,24 @@ def build_block_e_artifact(
         E.ChecklistItem(
             item_id="5.2-density-h2", category="density", description=">=2 H2/1000 слов",
             item_type=E.ChecklistItemType.WARNING, passed=density.h2_ok,
+        ),
+        E.ChecklistItem(
+            item_id="П22-eav-h2-with-number", category="density",
+            description=">=40% content-H2 содержат число (SPEC legalbet П22, [ГИП] до калибровки)",
+            item_type=E.ChecklistItemType.WARNING, passed=density.h2_with_number_ok,
+            notes=f"Фактически: {density.h2_with_number_ratio:.0%}",
+        ),
+        E.ChecklistItem(
+            item_id="П22-eav-table-cells", category="density",
+            description=">=30 ячеек таблиц/1000 слов (SPEC legalbet П22, [ГИП] до калибровки)",
+            item_type=E.ChecklistItemType.WARNING, passed=density.table_cells_ok,
+            notes=f"Фактически: {density.table_cells_per_1000}",
+        ),
+        E.ChecklistItem(
+            item_id="П22-eav-definitions", category="density",
+            description=">=3 дефиниции ('— это'/'означает'/'называют') на 1000 слов (SPEC legalbet П22, [ГИП] до калибровки)",
+            item_type=E.ChecklistItemType.WARNING, passed=density.definitions_ok,
+            notes=f"Фактически: {density.definitions_per_1000}",
         ),
         E.ChecklistItem(
             item_id="2.8-technical-markers", category="antipattern", description="Без утёкших технических меток",
