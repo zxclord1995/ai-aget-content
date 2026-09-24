@@ -665,7 +665,9 @@ def build_block_e_artifact(
         score_audit=score_audit,
         structural_baseline_checklist=structural_baseline_checklist,
         attribute_coverage=attribute_coverage,
-        internal_consistency=hallucination_audit_mod.find_inconsistent_counts(full_text),
+        internal_consistency=hallucination_audit_mod.find_inconsistent_counts(
+            full_text, homonym_table=homonym_table,
+        ),
         library_consistency=[
             f"{m.fact_id} ({m.predicate_label}): канон {m.canonical_value!r}, в тексте {m.found_values} — {m.context!r}"
             for m in library_mismatches

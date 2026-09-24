@@ -280,6 +280,13 @@ _MONEY_CLAIM_RE = re.compile(r"\d[\d\s]{0,12}\d(?:[.,]\d+)?\s*(?:₽|%)")
 
 _RISK_COUNT_NOUNS = (
     "БК", "букмекер", "букмекерск", "контор", "промокод", "бренд", "оператор", "казино",
+    # П21-омонимы (SPEC-перестройка legalbet-text, 1.2 плана внедрения legalbet-skill,
+    # library/<vertical>/homonyms.yaml) — до этой правки find_inconsistent_counts вообще
+    # не смотрел на числа рядом с этими словами, только на подсчёт СУЩНОСТЕЙ (БК/бренд/...),
+    # не на АТРИБУТЫ. Добавлены сюда вместе с параметром homonym_table ниже — без него
+    # разные атрибуты под одним словом ("срок отыгрыша" vs "срок жизни фрибета") ложно
+    # считались бы противоречием; homonym_table разводит их по (noun_phrase, значение).
+    "срок", "депозит", "коэффициент", "купон",
 )
 # Число сразу перед ПЕРВЫМ словом после себя (не где-то в окне до 4 слов, как
 # было раньше — см. докстринг find_text_claims про ложное срабатывание на
@@ -311,7 +318,13 @@ def find_text_claims(text: str) -> list[str]:
     return claims
 
 
-def find_inconsistent_counts(full_page_text: str) -> list[str]:
+_ATTRIBUTE_MEANING_PREFIX_LEN = 20  # то же частичное совпадение начала формулировки,
+# что и agents/block_c/homonym_check.py::_MEANING_PREFIX_LEN — намеренно тот же принцип.
+
+
+def find_inconsistent_counts(
+    full_page_text: str, *, homonym_table: dict[str, list[str]] | None = None, window: int = 40,
+) -> list[str]:
     """
     Внутренняя самосогласованность страницы (не сверка с внешним источником —
     для этого есть compute_verified_source_for_text выше): один и тот же
@@ -323,11 +336,33 @@ def find_inconsistent_counts(full_page_text: str) -> list[str]:
     Группировка по noun_phrase грубая (без лемматизации/синонимии) — намеренно
     консервативная: лучше пропустить часть реальных расхождений, чем ложно
     сработать на двух РАЗНЫХ по смыслу подсчётах со случайно похожими словами.
-    Возвращает warnings (advisory, НЕ блокирует гейт — эвристика калибруется по
-    первым реальным прогонам, тот же путь, каким 2.15 сначала был warning и
-    только потом стал блокирующим, см. orchestrator/gates.py.ENFORCE_IMPERATIVE_RULE).
+
+    Поведение (BLOCKING/advisory) зависит от вызывающей стороны, не от этой
+    функции: agents/block_e/aggregator.py кладёт результат в
+    BlockEArtifact.internal_consistency, и orchestrator/gates.py::gate_e_to_publish
+    (Ф27) делает его ЖЁСТКИМ блокером безусловно (retry_step=8) — а
+    agents/block_d/pipeline.py отдельно зовёт ту же функцию для собственного
+    advisory-списка warnings, который никуда не блокирует. Раньше здесь было
+    написано "advisory, не блокирует гейт" — верно только для второго вызова,
+    не для первого; не полагаться на эту функцию как на источник истины о
+    блокировке, смотреть на конкретный вызывающий код.
+
+    homonym_table (П21, 1.2 плана внедрения legalbet-skill; та же структура,
+    что agents/block_c/homonym_check.load_homonym_table — term -> список
+    формулировок значений) разводит АТРИБУТЫ-омонимы ("срок"/"депозит"/
+    "коэффициент"/"купон" — см. _RISK_COUNT_NOUNS выше), у которых одно и то
+    же слово называет РАЗНЫЕ параметры (окно сбора серии vs. срок жизни
+    фрибета). Без homonym_table такие пары ложно считались бы противоречием.
+    Когда noun_phrase содержит известный термин и рядом с КОНКРЕТНЫМ
+    вхождением однозначно (ровно одна) находится формулировка значения из
+    таблицы — вхождение группируется по (noun_phrase, эта формулировка), не по
+    одному noun_phrase на все вхождения термина. Неоднозначные/нераспознанные
+    вхождения (0 или >=2 совпавших формулировок в окне) остаются в общей
+    группе noun_phrase — тот же консервативный принцип, что и группировка в
+    целом: лучше не развести, чем развести и случайно скрыть настоящее
+    противоречие.
     """
-    by_noun_phrase: dict[str, set[str]] = {}
+    by_group: dict[str, set[str]] = {}
     occurrences: dict[str, list[str]] = {}
     for m in _COUNT_CLAIM_RE.finditer(full_page_text):
         number, noun_phrase = m.group(1), m.group(2).strip().lower()
@@ -335,13 +370,28 @@ def find_inconsistent_counts(full_page_text: str) -> list[str]:
             continue
         if not any(noun.lower() in noun_phrase for noun in _RISK_COUNT_NOUNS):
             continue
-        by_noun_phrase.setdefault(noun_phrase, set()).add(number)
-        occurrences.setdefault(noun_phrase, []).append(m.group(0).strip())
+
+        group_key = noun_phrase
+        if homonym_table:
+            term = next((t for t in homonym_table if t.lower() in noun_phrase), None)
+            if term is not None:
+                start = max(m.start() - window, 0)
+                end = min(m.end() + window, len(full_page_text))
+                window_text = full_page_text[start:end].lower()
+                matched = [
+                    meaning for meaning in homonym_table[term]
+                    if meaning[:_ATTRIBUTE_MEANING_PREFIX_LEN].lower() in window_text
+                ]
+                if len(matched) == 1:
+                    group_key = f"{noun_phrase} :: {matched[0]}"
+
+        by_group.setdefault(group_key, set()).add(number)
+        occurrences.setdefault(group_key, []).append(m.group(0).strip())
 
     return [
-        f"{noun_phrase!r}: разные числа в разных местах страницы — {sorted(numbers)} "
-        f"(встречи: {occurrences[noun_phrase]})"
-        for noun_phrase, numbers in by_noun_phrase.items()
+        f"{group_key!r}: разные числа в разных местах страницы — {sorted(numbers)} "
+        f"(встречи: {occurrences[group_key]})"
+        for group_key, numbers in by_group.items()
         if len(numbers) > 1
     ]
 

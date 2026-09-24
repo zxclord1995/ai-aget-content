@@ -43,6 +43,8 @@ import kg_lookup as kg_lookup_mod
 import mention_channels as mention_channels_mod
 import predicate_validator as predicate_validator_mod
 import triplet_generator_agent as triplet_generator_agent_mod
+from block_c import homonym_check as homonym_check_mod
+from block_a import pipeline as block_a_pipeline_mod
 
 from schemas import block_a as A
 from schemas import block_c as C
@@ -151,11 +153,17 @@ def build_block_d_artifact(
         )
         text_claims.append(D.TextClaimCheck(heading_path="LEAD", claim_text=claim, verified_source=verified))
 
-    # Внутренняя самосогласованность (advisory — см. докстринг find_inconsistent_counts):
+    # Внутренняя самосогласованность (advisory для ЭТОГО вызова — итог уходит в
+    # warnings, не в гейт; см. обновлённый докстринг find_inconsistent_counts про
+    # то, что у функции есть и другой, блокирующий вызывающий код в aggregator.py):
     # то же "17 БК" в LEAD, не подтверждённое фактическим перечислением брендов
     # по тексту — расхождение внутри страницы, не с внешним источником.
+    homonym_table = homonym_check_mod.load_homonym_table(
+        block_a_pipeline_mod._fact_library_vertical_slug(block_a.niche_config.niche.vertical)
+    )
     warnings.extend(
-        f"Внутреннее расхождение: {w}" for w in hallucination_audit_mod.find_inconsistent_counts(content_blob)
+        f"Внутреннее расхождение: {w}"
+        for w in hallucination_audit_mod.find_inconsistent_counts(content_blob, homonym_table=homonym_table)
     )
 
     # Переиспользуемые триплеты (см. докстринг previous_artifact/retry_scope выше):
