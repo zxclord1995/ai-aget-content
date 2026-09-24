@@ -252,6 +252,41 @@ def test_state_machine_happy_path_reaches_ready():
     assert stored_a is not None and stored_a["meta"]["revision"] == 1
 
 
+def test_state_machine_stop_after_block_halts_before_next_runner():
+    """
+    2026-09-25 (прямой запрос оператора — "сейчас нужно сделать только блоки
+    A и B"): stop_after_block=B должен остановить run() СРАЗУ после того, как
+    B пройдёт свой гейт (ADVANCE), не запуская block_c_runner вообще — не
+    просто "не дойти до E", а буквально ни одного вызова раннера C.
+    """
+    calls: list[str] = []
+
+    def _counting_runner(label: str, fn):
+        def wrapper(*args, **kwargs):
+            calls.append(label)
+            return fn(*args, **kwargs)
+        return wrapper
+
+    sm = StateMachine(
+        block_a_runner=_counting_runner("A", S.stub_agent_a),
+        block_b_runner=_counting_runner("B", S.stub_agent_b),
+        block_c_runner=_counting_runner("C", S.stub_agent_c),
+        block_d_runner=_counting_runner("D", S.stub_agent_d),
+        block_e_runner=_counting_runner("E", S.stub_agent_e),
+    )
+    result = sm.run("/bk/betboom/promokod/", make_niche_config(), stop_after_block=PipelineBlock.B)
+
+    assert result.status == PipelineRunStatus.PAUSED
+    assert result.final_block == PipelineBlock.B
+    assert result.revisions == {"A": 1, "B": 1}
+    assert calls == ["A", "B"]  # C/D/E ни разу не вызваны
+
+    # Чекпойнты A и B реально на диске (in-memory store здесь, но тот же принцип) —
+    # резюмируемый повторный sm.run() без stop_after_block продолжил бы с C.
+    stored_b = sm.artifact_store.load_latest("/bk/betboom/promokod/", PipelineBlock.B)
+    assert stored_b is not None and stored_b["meta"]["revision"] == 1
+
+
 # ---------------------------------------------------------------------------
 # StateMachine — retry path (Блок B один раз проваливает тест 1.5, потом чинится)
 # ---------------------------------------------------------------------------

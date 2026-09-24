@@ -57,6 +57,7 @@ class PipelineRunStatus(str, Enum):
     READY = "ready"  # гейт E->publish пройден, страница готова к публикации (Этап 8)
     READY_BLOCKED = "ready_blocked"  # Human Gate (9.6b), ТЗ раздел 7
     ESCALATED = "escalated"  # лимит retry исчерпан для какого-то блока
+    PAUSED = "paused"  # run() остановлен по stop_after_block — оператор просил именно эти блоки, не весь пайплайн
 
 
 class PipelineRunResult(BaseModel):
@@ -104,7 +105,18 @@ class StateMachine:
         self.retry_policy = retry_policy or RetryPolicy()
         self._max_total_iterations = max_total_iterations
 
-    def run(self, page_slug: str, niche_config: "A.NicheConfig") -> PipelineRunResult:
+    def run(
+        self, page_slug: str, niche_config: "A.NicheConfig", *, stop_after_block: PipelineBlock | None = None,
+    ) -> PipelineRunResult:
+        """
+        stop_after_block (2026-09-25, по прямому запросу оператора — "сейчас
+        нужно сделать только блоки A и B", не весь пайплайн до публикации):
+        после того как ЭТОТ блок реально пройдёт свой гейт (ADVANCE, не RETRY/
+        ESCALATE/HUMAN_REVIEW), run() останавливается и возвращает PAUSED, не
+        трогая следующий блок вообще — ни одного вызова раннера/LLM на нём.
+        None (по умолчанию) — прежнее поведение, до конца пайплайна, полностью
+        обратная совместимость с существующими вызовами/тестами.
+        """
         current_block = PipelineBlock.A
         retry_counts: dict[PipelineBlock, int] = {}
         revisions: dict[PipelineBlock, int] = {}
@@ -151,6 +163,12 @@ class StateMachine:
                 if plan.target_block is None:
                     return PipelineRunResult(
                         page_slug=page_slug, status=PipelineRunStatus.READY,
+                        final_block=current_block,
+                        revisions={b.value: r for b, r in revisions.items()},
+                    )
+                if stop_after_block is not None and current_block == stop_after_block:
+                    return PipelineRunResult(
+                        page_slug=page_slug, status=PipelineRunStatus.PAUSED,
                         final_block=current_block,
                         revisions={b.value: r for b, r in revisions.items()},
                     )

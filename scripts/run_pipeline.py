@@ -117,6 +117,15 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--non-interactive", action="store_true", help="Никогда не спрашивать оператора — падать/блокироваться вместо этого")
     p.add_argument("--allow-todo-markers", action="store_true", help="Не блокировать публикацию из-за [TODO] (для смоук-тестов)")
     p.add_argument("--reviewer", default="seo.advert21@gmail.com", help="Кто резолвит Human Gate записи")
+    p.add_argument(
+        "--stop-after-block", choices=["A", "B", "C", "D"], default=None,
+        help=(
+            "Остановить прогон после того, как этот блок реально пройдёт свой гейт — "
+            "следующий блок не запускается вообще (ни одного вызова раннера/LLM). "
+            "Чекпойнт остановленного блока на диске — повторный запуск БЕЗ этого флага "
+            "продолжит именно с него, не с нуля. Без флага — обычный прогон до публикации."
+        ),
+    )
     return p.parse_args()
 
 
@@ -375,12 +384,17 @@ def main() -> int:
         retry_policy=RetryPolicy(max_retries_per_block=args.max_retries),
     )
 
-    result = sm.run(args.page_slug, niche_config)
+    stop_after = PipelineBlock(args.stop_after_block) if args.stop_after_block else None
+    result = sm.run(args.page_slug, niche_config, stop_after_block=stop_after)
     print(f"StateMachine: status={result.status.value}, final_block={result.final_block.value}, revisions={result.revisions}")
 
     if result.status == PipelineRunStatus.ESCALATED:
         _print_journal_tail(journal, args.page_slug)
         return 1
+
+    if result.status == PipelineRunStatus.PAUSED:
+        print(f"Остановлено по --stop-after-block={args.stop_after_block} — чекпойнт на диске, {args.page_slug} готов к продолжению.")
+        return 0
 
     c_rev = result.revisions[PipelineBlock.C.value]
     e_rev = result.revisions[PipelineBlock.E.value]
