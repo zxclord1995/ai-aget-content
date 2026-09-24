@@ -57,6 +57,7 @@ import competitor_coverage_agent as competitor_coverage_agent_mod
 import counters as counters_mod
 from block_a import pipeline as block_a_pipeline_mod
 from block_d import hallucination_audit as hallucination_audit_mod
+from block_d import triplet_generator_agent as triplet_generator_agent_mod
 import editor_agent as editor_agent_mod
 import lead_writer_agent as lead_writer_agent_mod
 import homonym_check as homonym_check_mod
@@ -300,6 +301,69 @@ def _planned_triplet_hints_from_block_a(block_a: "A.BlockAArtifact", limit: int 
     return hints[:limit]
 
 
+def _plan_real_triplets_by_heading(
+    *,
+    block_a: "A.BlockAArtifact",
+    content_rows: list["B.SkeletonRow"],
+    main_entity: str,
+    triplet_generator: "triplet_generator_agent_mod.TripletGeneratorClient | None",
+) -> dict[str, list[str]]:
+    """
+    2026-09-25, прямой запрос оператора после разбора legalbet-text-1-0.zip:
+    _planned_triplet_hints_from_block_a выше (1.9 плана внедрения legalbet-skill)
+    даёт писателю только раздельные частотные списки предикатов/объектов
+    конкурентов — сознательный компромисс, зафиксированный в плане, чтобы не
+    трогать тиринг моделей Block D (см. docstring triplet_generator_agent.py).
+    Но это не настоящие триплеты: legalbet-протокол (`{triplets}` в ТЗ Шаг 6)
+    формирует их ДО текста той же методологией, что использует финальное
+    извлечение, и передаёт как материал.
+
+    Эта функция закрывает разрыв: та же LLM/схема, что Block D (тот же
+    triplet_generator_agent, тот же rules/block_d_rules.md, тот же контролируемый
+    словарь предикатов), но запущенная ДО написания пассажа — на фрагментах
+    конкурентов по оси (passage_context.build_competitor_excerpts), а не на ещё
+    не написанном собственном тексте. Block D продолжает работать после Block C
+    без изменений — извлекает/валидирует то, что реально попало в финальный
+    текст; эта функция не заменяет его, а даёт писателю реальный материал
+    заранее (вместо слепого сочинения + постфактум-извлечения).
+
+    Optional (None по умолчанию — обратная совместимость со старыми вызовами и
+    тестами, которые не передают triplet_generator вообще). Не best-effort:
+    падение реального вызова здесь означает то же самое, что падение любого
+    другого LLM-вызова этого файла (write_passage и т.п.) — пайплайн должен
+    честно упасть, а не тихо откатиться на менее качественный материал.
+    """
+    if triplet_generator is None:
+        return {}
+    items: list[dict] = []
+    headings_order: list[str] = []
+    for row in content_rows:
+        excerpts = passage_context_mod.build_competitor_excerpts(
+            block_a, gsc_axis_ref=row.gsc_axis_ref, heading=row.heading,
+        )
+        excerpt_text = "\n\n".join(text for _name, text in excerpts if text)
+        if not excerpt_text.strip():
+            continue
+        items.append({"heading": row.heading, "passage_text": excerpt_text})
+        headings_order.append(row.heading)
+    if not items:
+        return {}
+    rules_d = triplet_generator_agent_mod.load_rules_slice()
+    if hasattr(triplet_generator, "generate_triplets_batch"):
+        batches = triplet_generator.generate_triplets_batch(items=items, main_entity=main_entity, rules=rules_d)
+    else:
+        batches = [
+            triplet_generator.generate_triplets(
+                heading=it["heading"], passage_text=it["passage_text"], main_entity=main_entity, rules=rules_d,
+            )
+            for it in items
+        ]
+    return {
+        heading: [f"{t.subject} — {t.predicate} — {t.object}" for t in batch.triplets]
+        for heading, batch in zip(headings_order, batches)
+    }
+
+
 def _opposition_candidates_from_block_a(
     block_a: "A.BlockAArtifact", competitor_bodies: list[str]
 ) -> list[str]:
@@ -443,6 +507,7 @@ def build_block_c_artifact(
     extra_key_facts: list[str] | None = None,
     editor: "editor_agent_mod.EditorClient | None" = None,
     coverage_analyst: "competitor_coverage_agent_mod.CompetitorCoverageClient | None" = None,
+    triplet_generator: "triplet_generator_agent_mod.TripletGeneratorClient | None" = None,
     previous_artifact: "C.BlockCArtifact | None" = None,
     retry_scope: list[str] | None = None,
 ) -> tuple["C.BlockCArtifact", list[str]]:
@@ -569,6 +634,11 @@ def build_block_c_artifact(
     content_rows = [r for r in block_b.skeleton if r.role == B.SkeletonSectionRole.CONTENT]
     ranked_by_impr = sorted(content_rows, key=lambda r: r.impr_pct or 0, reverse=True)
     top3_headings = {r.heading for r in ranked_by_impr[:3]}
+
+    real_triplet_hints_by_heading = _plan_real_triplets_by_heading(
+        block_a=block_a, content_rows=content_rows, main_entity=main_entity,
+        triplet_generator=triplet_generator,
+    )
 
     # citation_rows считается здесь (не только ниже у audit-секции, где он был
     # раньше) — нужен ДО генерации пассажей для _distribute_citation_phrases, см.
@@ -800,7 +870,8 @@ def build_block_c_artifact(
                 len_band=ctx.len_band,
                 do_not_say=ctx.do_not_say,
                 citation_phrases=citation_phrases_by_heading.get(row.heading),
-                triplet_hints=triplet_hints, opposition_hints=opposition_hints, homonym_hints=homonym_hints,
+                triplet_hints=real_triplet_hints_by_heading.get(row.heading) or triplet_hints,
+                opposition_hints=opposition_hints, homonym_hints=homonym_hints,
             )
             audit_targets.append((f"content::{row.heading}", draft.text))
             passage_drafts.append((row, draft.text))

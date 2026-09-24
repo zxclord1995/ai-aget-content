@@ -31,6 +31,9 @@ from agents.block_c.competitor_coverage_agent import (  # noqa: E402
 )
 from agents.block_c.passage_auditor_agent import StubPassageAuditorClient, SemanticAuditResult  # noqa: E402
 from agents.block_c.editor_agent import StubEditorClient, EditorReport, RedundantThesis  # noqa: E402
+from agents.block_d.triplet_generator_agent import (  # noqa: E402
+    StubTripletGeneratorClient, TripletDraft, TripletDraftBatch,
+)
 
 from schemas import block_a as A  # noqa: E402
 from schemas import block_b as B  # noqa: E402
@@ -1188,6 +1191,145 @@ def test_passage_writer_receives_triplet_hints_from_predicate_map():
     kw = passage_client.kwargs_by_heading["Что такое промокод бетбум"]
     assert kw["triplet_hints"] and "промокод бетбум" in kw["triplet_hints"][0]
     assert "начисляет" in kw["triplet_hints"][0]
+
+
+def test_plan_real_triplets_by_heading_calls_generator_on_competitor_excerpt():
+    """
+    2026-09-25, по прямому запросу оператора (легалбетовский протокол формирует
+    триплеты ДО текста той же методологией, что использует финальное извлечение):
+    _plan_real_triplets_by_heading должна найти фрагмент конкурента по оси H2
+    (passage_context.build_competitor_excerpts) и прогнать его через
+    triplet_generator — тот же клиент/схему, что Block D.
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a6_csm = A.FlexibleSection(available=True, data={"competitors": [{
+        "competitor_name": "Metaratings",
+        "body_text": "Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        "headings": [{"heading_text": "Промокод бетбум", "level": 2,
+                      "heading_class": "SEMANTIC", "mapped_axis": "промокод бетбум"}],
+    }]})
+    block_b = _make_synthetic_block_b()
+    content_rows = [r for r in block_b.skeleton if r.role == B.SkeletonSectionRole.CONTENT]
+
+    triplet_client = StubTripletGeneratorClient(
+        default_batch=TripletDraftBatch(triplets=[
+            TripletDraft(
+                subject="промокод бетбум", canonical_entity="промокод бетбум",
+                predicate="начисляет", object="фрибет 10000 рублей",
+                triplet_type="MECHANICS", ps=8, entity_confidence=8, mention_confidence=8,
+                sentiment_polarity="neutral", ud_pattern="nsubj + obj",
+                best_realization_form="промокод бетбум начисляет фрибет 10000 рублей",
+                provenance_text_span="Промокод бетбум начисляет фрибет 10000 рублей",
+            ),
+            TripletDraft(
+                subject="промокод бетбум", canonical_entity="промокод бетбум",
+                predicate="требует", object="регистрацию",
+                triplet_type="CONSTRAINT", ps=6, entity_confidence=7, mention_confidence=7,
+                sentiment_polarity="neutral", ud_pattern="nsubj + obj",
+                best_realization_form="промокод бетбум требует регистрацию",
+                provenance_text_span="новым игрокам при регистрации",
+            ),
+        ])
+    )
+
+    hints_by_heading = block_c_pipeline._plan_real_triplets_by_heading(
+        block_a=block_a, content_rows=content_rows, main_entity="промокод бетбум",
+        triplet_generator=triplet_client,
+    )
+
+    assert triplet_client.calls == ["Что такое промокод бетбум"]  # реально вызван, не пропущен
+    assert hints_by_heading["Что такое промокод бетбум"] == [
+        "промокод бетбум — начисляет — фрибет 10000 рублей",
+        "промокод бетбум — требует — регистрацию",
+    ]
+
+
+def test_plan_real_triplets_by_heading_empty_without_generator_or_excerpts():
+    block_a = _make_synthetic_block_a()  # a6_csm недоступен -> нет фрагментов конкурентов
+    block_b = _make_synthetic_block_b()
+    content_rows = [r for r in block_b.skeleton if r.role == B.SkeletonSectionRole.CONTENT]
+
+    assert block_c_pipeline._plan_real_triplets_by_heading(
+        block_a=block_a, content_rows=content_rows, main_entity="x", triplet_generator=None,
+    ) == {}
+
+    triplet_client = StubTripletGeneratorClient()
+    assert block_c_pipeline._plan_real_triplets_by_heading(
+        block_a=block_a, content_rows=content_rows, main_entity="x", triplet_generator=triplet_client,
+    ) == {}
+    assert triplet_client.calls == []  # нет фрагментов -> клиент вообще не дёрнут
+
+
+def test_passage_writer_receives_real_triplets_over_predicate_map_hints():
+    """
+    Реальные сформированные триплеты (новый шаг) должны перекрывать старые
+    раздельные предикат/объект-списки (1.9) для того же заголовка, когда оба
+    источника доступны — писатель получает лучший материал, не оба вперемешку.
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a9_predicate_map = A.FlexibleSection(available=True, data={"entries": [
+        {
+            "vertex": "промокод бетбум",
+            "top_predicates": [{"predicate": "активирует", "count": 4}],
+            "top_objects": ["бонус"],
+        },
+    ]})
+    block_a.a6_csm = A.FlexibleSection(available=True, data={"competitors": [{
+        "competitor_name": "Metaratings",
+        "body_text": "Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        "headings": [{"heading_text": "Промокод бетбум", "level": 2,
+                      "heading_class": "SEMANTIC", "mapped_axis": "промокод бетбум"}],
+    }]})
+    block_b = _make_synthetic_block_b()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+    triplet_client = StubTripletGeneratorClient(
+        default_batch=TripletDraftBatch(triplets=[
+            TripletDraft(
+                subject="промокод бетбум", canonical_entity="промокод бетбум",
+                predicate="начисляет", object="фрибет 10000 рублей",
+                triplet_type="MECHANICS", ps=8, entity_confidence=8, mention_confidence=8,
+                sentiment_polarity="neutral", ud_pattern="nsubj + obj",
+                best_realization_form="промокод бетбум начисляет фрибет 10000 рублей",
+                provenance_text_span="Промокод бетбум начисляет фрибет 10000 рублей",
+            ),
+            TripletDraft(
+                subject="промокод бетбум", canonical_entity="промокод бетбум",
+                predicate="требует", object="регистрацию",
+                triplet_type="CONSTRAINT", ps=6, entity_confidence=7, mention_confidence=7,
+                sentiment_polarity="neutral", ud_pattern="nsubj + obj",
+                best_realization_form="промокод бетбум требует регистрацию",
+                provenance_text_span="новым игрокам при регистрации",
+            ),
+        ])
+    )
+
+    block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+        triplet_generator=triplet_client,
+    )
+
+    kw = passage_client.kwargs_by_heading["Что такое промокод бетбум"]
+    assert kw["triplet_hints"] == [
+        "промокод бетбум — начисляет — фрибет 10000 рублей",
+        "промокод бетбум — требует — регистрацию",
+    ]
+    assert "активирует" not in kw["triplet_hints"][0]  # старые предикат/объект-хинты (1.9) перекрыты
 
 
 if __name__ == "__main__":
