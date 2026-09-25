@@ -53,7 +53,7 @@ from schemas import block_b as B
 from schemas import block_c as C
 from schemas import block_d as D
 from schemas import block_e as E
-from schemas.common import PipelineBlock
+from schemas.common import PassageFormat, PipelineBlock
 
 _RISK_LEVEL_MAP: dict[str, "E.ConsensusRiskLevel"] = {
     "уникальное_trust": E.ConsensusRiskLevel.UNIQUE_TRUST,
@@ -137,6 +137,38 @@ def _key_facts_for_consensus(block_a: "A.BlockAArtifact", limit: int = 8) -> lis
         return []
     rows = block_a.a5_pfs.data.get("rows", []) or []
     return [f"{r['parameter']}: {r['value']}" for r in rows[:limit] if isinstance(r, dict) and "parameter" in r]
+
+
+def _headings_missing_promised_table(block_b: "B.BlockBArtifact", block_c: "C.BlockCArtifact") -> list[str]:
+    """
+    2026-09-26, найдено по прямому замечанию оператора ("бывает баги и нет
+    таблиц, хотя они подразумеваются"): формат COMPARISON_TABLE решается ДО
+    генерации (agents/block_c/passage_context.decide_passage_format — по
+    ключевым словам заголовка "сравнен"/"отличия"/"vs" ИЛИ по формуле F7; для
+    структурных ролей PRODUCT_COMPARISON/PROS_CONS формат тоже форсируется,
+    см. agents/block_c/pipeline._STRUCTURAL_ROLE_FORMAT), но ни один гейт нигде
+    не проверял, что для раздела с этим форматом реально появился TableBlock
+    в block_c.tables — целиком на усмотрение LLM в конкретном вызове. Именно
+    так раздел "Таблица сценариев выбора" молча остался без таблицы на
+    реальном прогоне (обнаружено только вручную оператором, не гейтом).
+
+    Два источника ожидания таблицы, разные схемы хранения:
+      - content-пассажи: Passage.passage_format == COMPARISON_TABLE (персистится).
+      - структурные секции (5.1f): роль в skeleton PRODUCT_COMPARISON/PROS_CONS —
+        их passage_format НЕ персистится в BaselineSectionContent (только
+        section_type/text/word_count), поэтому ожидание берётся из block_b.skeleton
+        напрямую, не из block_c.
+    """
+    expected = {
+        p.h2_ref for p in block_c.passages
+        if p.passage_format == PassageFormat.COMPARISON_TABLE
+    }
+    expected |= {
+        row.heading for row in block_b.skeleton
+        if row.role in (B.SkeletonSectionRole.PRODUCT_COMPARISON, B.SkeletonSectionRole.PROS_CONS)
+    }
+    have_table = {t.heading for t in block_c.tables if t.heading and t.rows}
+    return sorted(expected - have_table)
 
 
 def build_block_e_artifact(
@@ -366,6 +398,8 @@ def build_block_e_artifact(
     )
     rejected_passages = [r.label for r in accept_results if not r.accepted]
 
+    missing_tables = _headings_missing_promised_table(block_b, block_c)
+
     # Answer Type Taxonomy (9.1d) / IGS Function Types (1.4m) — эвристическая
     # пост-фактум классификация H2 по заголовку (см. docstring heading_taxonomy.py
     # про честную оговорку: по-хорошему решение автора ДО написания текста).
@@ -536,6 +570,15 @@ def build_block_e_artifact(
             ),
             item_type=E.ChecklistItemType.WARNING, passed=len(rejected_passages) == 0,
             notes=f"Без прироста: {rejected_passages}" if rejected_passages else None,
+        ),
+        E.ChecklistItem(
+            item_id="2.4-table-format-promised-but-missing", category="structure",
+            description=(
+                "Раздел с форматом comparison_table (роль 5.1f или эвристика по заголовку/формуле) "
+                "реально получил TableBlock — формат не может молча остаться прозой"
+            ),
+            item_type=E.ChecklistItemType.WARNING, passed=len(missing_tables) == 0,
+            notes=f"Без таблицы: {missing_tables}" if missing_tables else None,
         ),
         E.ChecklistItem(
             item_id="9.9-canonical-predicates-top7", category="triplets",

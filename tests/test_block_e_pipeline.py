@@ -53,6 +53,7 @@ from schemas import block_c as C  # noqa: E402
 from schemas import block_d as D  # noqa: E402
 from schemas import block_e as E  # noqa: E402
 from orchestrator.gates import GateStatus  # noqa: E402
+from schemas.common import PassageFormat  # noqa: E402
 
 GSC_EXPORT = _ROOT / "https___legalbet.ru_-Performance-on-Search-2026-07-27.xlsx"
 SERP_EXPORT = _ROOT / "bbbold.xlsx"
@@ -573,6 +574,55 @@ def test_accept_p_checklist_item_flags_passage_with_no_gain_over_lead():
     item = next(i for i in artifact.final_checklist if i.item_id == "Ф12-accept-p")
     assert item.passed is False
     assert "Что такое промокод бетбум" in item.notes
+
+
+def test_headings_missing_promised_table_flags_structural_role_without_table():
+    """
+    2026-09-26, по прямому замечанию оператора: формат comparison_table
+    (роль 5.1f PRODUCT_COMPARISON/PROS_CONS, или эвристика по заголовку/
+    формуле для content-пассажей) раньше нигде не сверялся с тем, реально ли
+    появился TableBlock — так "Таблица сценариев выбора" молча осталась без
+    таблицы на реальном прогоне. block_b.skeleton здесь даёт раздел с ролью
+    PRODUCT_COMPARISON, block_c.tables — пуст.
+    """
+    block_b = _make_block_b()
+    block_b.skeleton = block_b.skeleton + [
+        B.SkeletonRow(number=2, heading="Сравнение промокода с другими", role=B.SkeletonSectionRole.PRODUCT_COMPARISON),
+    ]
+    block_c = _make_block_c("Промокод бетбум даёт фрибет.")
+
+    missing = block_e_aggregator._headings_missing_promised_table(block_b, block_c)
+    assert missing == ["Сравнение промокода с другими"]
+
+
+def test_headings_missing_promised_table_passes_when_table_present():
+    block_b = _make_block_b()
+    block_b.skeleton = block_b.skeleton + [
+        B.SkeletonRow(number=2, heading="Сравнение промокода с другими", role=B.SkeletonSectionRole.PRODUCT_COMPARISON),
+    ]
+    block_c = _make_block_c("Промокод бетбум даёт фрибет.")
+    block_c = block_c.model_copy(update={"tables": [
+        C.TableBlock(
+            table_type=C.TableType.COMPARISON, heading="Сравнение промокода с другими",
+            row_count=1, col_count=2,
+            rows=[C.TableRow(cells=[C.TableCell(text="x", is_header=True), C.TableCell(text="y", is_header=True)])],
+        ),
+    ]})
+
+    assert block_e_aggregator._headings_missing_promised_table(block_b, block_c) == []
+
+
+def test_headings_missing_promised_table_flags_content_passage_by_format_heuristic():
+    """Content-пассаж с passage_format=COMPARISON_TABLE (не структурная роль,
+    эвристика decide_passage_format по заголовку/формуле) тоже должен считаться."""
+    block_b = _make_block_b()
+    block_c = _make_block_c("Промокод бетбум даёт фрибет.")
+    block_c = block_c.model_copy(update={
+        "passages": [p.model_copy(update={"passage_format": PassageFormat.COMPARISON_TABLE}) for p in block_c.passages],
+    })
+
+    missing = block_e_aggregator._headings_missing_promised_table(block_b, block_c)
+    assert missing == ["Что такое промокод бетбум"]
 
 
 # ---------------------------------------------------------------------------
