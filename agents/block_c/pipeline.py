@@ -1258,13 +1258,33 @@ def build_block_c_artifact(
 
     # Финальный проход «главреда» по всей собранной статье (1 LLM-вызов, опционально).
     if editor is not None:
+        # 2026-09-26 баг: article_text ни разу не включал содержимое `tables` — редактор
+        # видел только прозу пассажей/baseline-секций и системно принимал реально
+        # заполненные таблицы (генерируются в `tables` выше, до этого блока) за
+        # "физически отсутствующие", блокируя гейт ложноположительно. Таблица привязана
+        # к заголовку через TableBlock.heading — та же связка, что уже использует
+        # integrations/docx_export.py (сопоставление по h2_ref/section_type).
+        tables_by_heading: dict[str, list["C.TableBlock"]] = {}
+        for t in tables:
+            if t.heading:
+                tables_by_heading.setdefault(t.heading, []).append(t)
+
+        def _table_lines(heading: str) -> list[str]:
+            out: list[str] = []
+            for t in tables_by_heading.get(heading, []):
+                if not t.rows:
+                    continue
+                out.append("")
+                out += [" | ".join(cell.text for cell in row.cells) for row in t.rows]
+            return out
+
         article_lines = [f"TITLE: {title}", f"H1: {h1}", "", f"LEAD: {lead_draft.text}", ""]
         for row, text in passage_drafts:
-            article_lines += [f"## {row.heading}", text, ""]
+            article_lines += [f"## {row.heading}", text] + _table_lines(row.heading) + [""]
         for q, a in faq_answers:
             article_lines += [f"### FAQ: {q}", a, ""]
         for b in baseline_sections:
-            article_lines += [f"## {b.section_type}", b.text, ""]
+            article_lines += [f"## {b.section_type}", b.text] + _table_lines(b.section_type) + [""]
         report = editor.review_article(article_text="\n".join(article_lines), rules=rules_audit)
         if report.severity and report.severity != "ok":
             semantic_warnings.append(f"editor[{report.severity}]: {report.overall_assessment}".strip())

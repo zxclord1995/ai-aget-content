@@ -191,8 +191,16 @@ def build_block_c_docx(block_c: "C.BlockCArtifact") -> "Document":
     tables_by_heading: dict[str, list["C.TableBlock"]] = {}
     unmatched_tables: list["C.TableBlock"] = []
     passage_headings = {p.h2_ref for p in block_c.passages}
+    # 2026-09-26: структурные роли (Сравнение/Плюсы-минусы/Сценарии выбора) — это
+    # baseline_sections с section_type==текст заголовка, не block_c.passages (см.
+    # agents/block_c/pipeline.py) — раньше их таблицы не матчились сюда и уходили в
+    # unmatched_tables, печатаясь оторванно от своего текста.
+    structural_headings = {
+        s.section_type for s in block_c.baseline_sections if s.section_type not in _BASELINE_TYPE_VALUES
+    }
+    known_headings = passage_headings | structural_headings
     for table in block_c.tables:
-        if table.heading and table.heading in passage_headings:
+        if table.heading and table.heading in known_headings:
             tables_by_heading.setdefault(table.heading, []).append(table)
         else:
             unmatched_tables.append(table)
@@ -216,6 +224,8 @@ def build_block_c_docx(block_c: "C.BlockCArtifact") -> "Document":
     for section in structural_sections:
         _add_flat_heading(doc, section.section_type)
         _add_markdown_text(doc, section.text)
+        for table in tables_by_heading.get(section.section_type, []):
+            _add_table_block(doc, table, print_heading=False)
 
     if block_c.faq.questions:
         _add_flat_heading(doc, "Часто задаваемые вопросы")

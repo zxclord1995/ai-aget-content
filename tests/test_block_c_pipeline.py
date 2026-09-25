@@ -787,6 +787,57 @@ def test_editor_findings_are_appended_to_gate_warnings():
     assert "editor[major]" in "\n".join(gate_result.warnings)
 
 
+def test_editor_article_text_includes_generated_table_content():
+    """
+    Регрессия на реальный баг (legalbet_freebet_bez_depozita, 2026-09-26): article_text,
+    собираемый для editor_agent, включал только прозу пассажей/baseline-секций, а
+    `tables` (реальное содержимое, сгенерированное passage_writer) — никогда. Редактор
+    системно принимал заполненные таблицы за "физически отсутствующие" и блокировал
+    гейт ложноположительно. Проверяем, что содержимое ячеек реально попадает в
+    article_text, который видит editor.review_article().
+    """
+    block_a = _make_synthetic_block_a()
+    block_b = _make_synthetic_block_b()
+    heading = "Что такое промокод бетбум"
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум в 2026 году даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум на август 2026 года — фрибет до 10000 рублей "
+        "за регистрацию в БК, проверено редакцией сайта.",
+    ))
+    table_draft = PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        includes_hook=True,
+        tables=[
+            passage_writer_agent_mod.PassageDraftTableRow(cells=["Букмекер", "Сумма фрибета"]),
+            passage_writer_agent_mod.PassageDraftTableRow(cells=["BetBoom", "10000 рублей"]),
+            passage_writer_agent_mod.PassageDraftTableRow(cells=["Fonbet", "500 рублей"]),
+        ],
+    )
+    passage_client = StubPassageWriterClient(
+        default_draft=PassageDraft(text="Ответ по умолчанию для FAQ и прочих вызовов.", includes_hook=False),
+        draft_by_heading={heading: table_draft},
+    )
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+    editor_client = StubEditorClient()
+
+    block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+        editor=editor_client,
+    )
+    assert editor_client.calls, "editor.review_article должен быть вызван"
+    article_text = editor_client.calls[0]
+    assert "10000 рублей" in article_text and "Fonbet" in article_text and "500 рублей" in article_text, (
+        "содержимое таблицы должно попасть в article_text, иначе редактор судит вслепую"
+    )
+
+
 def test_editor_minor_severity_does_not_block_gate():
     """severity='minor'/'ok' — информационно (warnings), гейт не блокирует, в отличие от 'major'."""
     block_a = _make_synthetic_block_a()

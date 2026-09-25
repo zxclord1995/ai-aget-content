@@ -37,7 +37,9 @@ from agents import headless_claude as headless_claude_mod
 
 _RULES_PATH = Path(__file__).resolve().parent.parent.parent / "rules" / "block_a_rules.md"
 
-DEFAULT_MODEL = "claude-sonnet-5"  # извлечение + классификация по фиксированной таблице 11 классов — effort="low"
+DEFAULT_MODEL = "claude-opus-5"  # 2026-09-26: оператор запросил opus по умолчанию для всех
+# суждений блока A (см. classifier_agent.py); не влияет на реальные прогоны сейчас —
+# attribute_map_client остаётся None в production_agents.real_client_set()/headless_client_set().
 
 
 def load_rules_slice() -> str:

@@ -50,7 +50,9 @@ from agents import headless_claude as headless_claude_mod
 from agents import prompt_safety
 
 _RULES_PATH = Path(__file__).resolve().parent.parent.parent / "rules" / "catalog_entity_extractor_rules.md"
-DEFAULT_MODEL = "claude-sonnet-5"
+DEFAULT_MODEL = "claude-opus-5"  # 2026-09-26: оператор запросил opus по умолчанию для всех
+# суждений блока A (см. classifier_agent.py); не влияет на реальные прогоны сейчас — этот
+# агент нигде не подключён в orchestrator/production_agents.py (не вызывается вообще).
 
 # Порог консенсуса "подтверждённая запись" — тот же принцип SERP-3+, что в
 # fact_library (hallucination_audit.py/pfs_builder.py): >=2 независимых
