@@ -408,6 +408,7 @@ def make_runners(
                 editor=clients.editor,
                 coverage_analyst=clients.coverage_analyst,
                 triplet_generator=clients.triplet_generator,
+                official_source_domain=paths.official_source_domain,
                 previous_artifact=previous_artifact,
                 retry_scope=retry_scope,
             )

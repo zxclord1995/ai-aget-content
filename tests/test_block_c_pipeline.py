@@ -1282,6 +1282,71 @@ def test_structural_and_baseline_sections_use_deduped_facts_not_full_pool():
     assert len(kw["key_facts"]) <= 3  # _facts_for(None) -> _pick_unassigned(3), не все 10
 
 
+def test_osl_facts_from_block_a_matches_source_url_not_confidence():
+    """
+    2026-09-25: OSL-исключение из консенсус-фильтра должно определяться по
+    source_url на official_source_domain ЭТОГО прогона, не по внутреннему
+    PfsRow.confidence fact_library (на реальных данных даже цитата закона
+    получала confidence=0.9, а source_url на legalbet.ru был у большинства строк).
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a5_pfs = A.FlexibleSection(available=True, data={"rows": [
+        {"parameter": "Гарантия", "value": "500 000 000 ₽", "source_url": "https://legalbet.ru/zakony/", "confidence": 0.9},
+        {"parameter": "Кэшаут", "value": "да", "source_url": "https://metaratings.ru/x/", "confidence": 1.0},
+    ]})
+
+    osl = block_c_pipeline._osl_facts_from_block_a(block_a, "legalbet.ru")
+    assert osl == {"Гарантия: 500 000 000 ₽"}  # source_url на legalbet.ru, не confidence
+
+
+def test_osl_facts_from_block_a_empty_without_official_source_domain():
+    block_a = _make_synthetic_block_a()
+    block_a.a5_pfs = A.FlexibleSection(available=True, data={"rows": [
+        {"parameter": "Гарантия", "value": "500 000 000 ₽", "source_url": "https://legalbet.ru/zakony/"},
+    ]})
+    assert block_c_pipeline._osl_facts_from_block_a(block_a, None) == set()
+
+
+def test_osl_facts_bypass_competitor_consensus_requirement():
+    """
+    Факт с source_url на official_source_domain должен попадать в filler-пул
+    БЕЗ подтверждения конкурентами (в отличие от обычных SERP-3+/SERP-1-2 фактов,
+    которым по-прежнему нужно >=2 конкурента — regression-покрытие уже есть в
+    test_structural_and_baseline_sections_use_deduped_facts_not_full_pool).
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a5_pfs = A.FlexibleSection(available=True, data={"rows": [
+        {"parameter": "Гарантия", "value": "500 000 000 ₽", "source_url": "https://legalbet.ru/zakony/"},
+    ]})
+    block_a.a6_csm = A.FlexibleSection(available=True, data={"competitors": []})  # ни одного конкурента
+    block_b = _make_block_b_with_structural_and_baseline()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    block_c_pipeline.build_block_c_artifact(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+        official_source_domain="legalbet.ru",
+    )
+
+    kw = passage_client.kwargs_by_heading["Методология проверки"]
+    assert kw["key_facts"] == ["Гарантия: 500 000 000 ₽"]  # прошёл без единого конкурента
+
+
 def test_passage_writer_receives_triplet_hints_from_predicate_map():
     """
     1.9: писатель получает триплет-кандидаты ДО генерации, не только Block D

@@ -266,6 +266,51 @@ def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 60) -> lis
     ]
 
 
+def _osl_facts_from_block_a(
+    block_a: "A.BlockAArtifact", official_source_domain: str | None, limit: int = 60,
+) -> set[str]:
+    """
+    Факты с source_url на official_source_domain (наш собственный официальный
+    источник для этого проекта, напр. legalbet.ru — CLI-флаг --official-source-
+    domain) — тем же "parameter: value" форматом, что _key_facts_from_block_a,
+    чтобы напрямую сравнивать со строками key_facts/_unassigned_facts.
+
+    2026-09-25, найдено на прогоне legalbet_freebet_bez_depozita, по прямому
+    запросу оператора ("смягчить фильтр аккуратно"): _pick_unassigned ниже
+    требует подтверждения консенсусом >=2 конкурентов (2026-09-21 anti-
+    hallucination защита) — но это требование буквального ТЕКСТОВОГО совпадения
+    значения факта у >=2 конкурентов. Длинные специфичные факты (полные условия
+    бонуса, точный номинал) почти никогда не совпадают дословно между разными
+    сайтами (каждый формулирует по-своему) — на реальном прогоне фильтр
+    пропускал только 8 из 60 фактов, почти все — короткие значения (числа/
+    да-нет/промокоды), которые оставались главными кандидатами и повторялись
+    почти в каждом разделе. Наш собственный официальный источник не требует
+    независимого подтверждения конкурентами так же, как оно не нужно own-фактам
+    от outline_builder (_facts_for передаёт их без фильтра).
+
+    ПОЧЕМУ НЕ PfsRow.confidence: confidence=1.0 у pfs_builder.py/generator_feed.py
+    маркирует OSL по ВНУТРЕННЕЙ классификации fact_library (across projects), не
+    по official_source_domain ЭТОГО прогона — на реальных данных даже факт из
+    буквальной цитаты закона получил confidence=0.9 (verification=SERP-1-2 в
+    fact_library, не OSL), а source_url у 44 из 60 строк реально был на
+    legalbet.ru. source_url — прямой, а не проксированный сигнал "наш ли это
+    источник для ЭТОГО прогона". Не затрагивает саму защиту — SERP-3+/SERP-1-2
+    факты БЕЗ source_url на official_source_domain по-прежнему требуют консенсуса.
+    """
+    if not official_source_domain:
+        return set()
+    if not block_a.a5_pfs.available or not isinstance(block_a.a5_pfs.data, dict):
+        return set()
+    rows = block_a.a5_pfs.data.get("rows", []) or []
+    domain = official_source_domain.lower()
+    return {
+        f"{r['parameter']}: {r['value']}"
+        for r in rows[:limit]
+        if isinstance(r, dict) and "parameter" in r and "value" in r
+        and domain in str(r.get("source_url", "")).lower()
+    }
+
+
 def _planned_triplet_hints_from_block_a(block_a: "A.BlockAArtifact", limit: int = 20) -> list[str]:
     """
     Триплет-кандидаты для писателя пассажа, ДО того, как он написал хоть слово —
@@ -524,6 +569,7 @@ def build_block_c_artifact(
     editor: "editor_agent_mod.EditorClient | None" = None,
     coverage_analyst: "competitor_coverage_agent_mod.CompetitorCoverageClient | None" = None,
     triplet_generator: "triplet_generator_agent_mod.TripletGeneratorClient | None" = None,
+    official_source_domain: str | None = None,
     previous_artifact: "C.BlockCArtifact | None" = None,
     retry_scope: list[str] | None = None,
 ) -> tuple["C.BlockCArtifact", list[str]]:
@@ -590,6 +636,7 @@ def build_block_c_artifact(
     competitor_codes = _competitor_codes_from_block_a(block_a)
     all_brands, competitor_brands = _brands_from_block_a(block_a)
     key_facts = _key_facts_from_block_a(block_a)
+    osl_facts = _osl_facts_from_block_a(block_a, official_source_domain)
     for f in extra_key_facts or []:
         if f not in key_facts:
             key_facts.append(f)
@@ -753,6 +800,11 @@ def build_block_c_artifact(
     _fact_usage: Counter[str] = Counter()
 
     def _confirmed_by_competitors(fact: str) -> bool:
+        # OSL (наш официальный источник, см. _osl_facts_from_block_a) — исключение
+        # из требования независимого подтверждения конкурентами, тот же принцип,
+        # что уже даёт own-факты от outline_builder (см. комментарий выше).
+        if fact in osl_facts:
+            return True
         value = fact.split(": ", 1)[-1]
         return hallucination_audit_mod.count_competitor_mentions(value, competitor_bodies_for_facts) >= 2
 
