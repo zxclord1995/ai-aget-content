@@ -100,6 +100,28 @@ def load_taxonomy(vertical: str) -> dict:
     return yaml.safe_load(p.read_text(encoding="utf-8")) or {"categories": {}}
 
 
+def brand_names_path(vertical: str) -> Path:
+    return vertical_dir(vertical) / "brand_names.yaml"
+
+
+def load_brand_names(vertical: str) -> dict[str, str]:
+    """
+    slug (имя папки library/<vertical>/<slug>/) -> отображаемое имя бренда
+    (library/<vertical>/brand_names.yaml, ручной, по аналогии с homonyms.yaml/
+    taxonomy.yaml). Найденный баг (2026-09-25, прогон legalbet_freebet_bez_depozita):
+    generator_feed.py подставлял в текст сырой slug ("bet_m", "betcity") вместо
+    имени бренда — Fact.entity у большинства записей library/betting/*/facts.jsonl
+    тоже совпадает со slug (не оформлен), так что читать его напрямую тоже не
+    решение. Отсутствующий slug — {} (пусто, не KeyError) -> вызывающий код сам
+    решает fallback (см. generator_feed.py::_display_name).
+    """
+    p = brand_names_path(vertical)
+    if not p.exists():
+        return {}
+    data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return {k: v for k, v in data.items() if isinstance(v, str)}
+
+
 def load_facts(vertical: str, entity: str | None) -> list["FL.Fact"]:
     p = facts_path(vertical, entity)
     if not p.exists():

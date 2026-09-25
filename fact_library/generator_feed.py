@@ -27,6 +27,22 @@ from fact_library import merge, store
 from schemas import fact_library as FL
 
 
+def _display_name(vertical: str, slug: str, brand_names: dict[str, str] | None = None) -> str:
+    """
+    Отображаемое имя бренда для slug (имя папки library/<vertical>/<slug>/) — см.
+    докстринг store.load_brand_names про найденный баг (сырой slug "bet_m"/"betcity"
+    утекал в текст напрямую). brand_names — передавать явно там, где вызывается в
+    цикле по многим сущностям (не перечитывать YAML на каждую), иначе загружается
+    здесь. Неизвестный slug (нет в library/<vertical>/brand_names.yaml) — best-effort
+    Title Case по словам через "_"/"-", не raise: отсутствие записи в справочнике не
+    должно ронять генерацию, только хуже отформатировать один бренд.
+    """
+    table = brand_names if brand_names is not None else store.load_brand_names(vertical)
+    if slug in table:
+        return table[slug]
+    return " ".join(part.capitalize() for part in slug.replace("-", "_").split("_"))
+
+
 def _atomic_value(f: "FL.Fact") -> str:
     """1–3 слова: значение + единица. Без предложения."""
     if f.value_text and f.value_text != f.value:
@@ -175,11 +191,13 @@ def atomic_facts_multi(
             seen.add(line)
             out.append(line)
 
+    brand_names = store.load_brand_names(vertical)
     per_entity: list[list[str]] = []
     for entity in entities:
         facts = _load(vertical, entity)
         facts.sort(key=lambda f: (f.verification.value != "OSL", f.id))
-        per_entity.append([f"{entity} — {f.predicate_label}: {_atomic_value(f)}" for f in facts[:limit_per_entity]])
+        name = _display_name(vertical, entity, brand_names)
+        per_entity.append([f"{name} — {f.predicate_label}: {_atomic_value(f)}" for f in facts[:limit_per_entity]])
     for i in range(limit_per_entity):
         for lines in per_entity:
             if i < len(lines) and lines[i] not in seen:
@@ -198,10 +216,12 @@ def pfs_rows_multi(
     atomic_facts_multi (docstring там)."""
     generic = pfs_rows(vertical, None, limit=limit_generic) if include_generic else []
     rows: list[dict] = list(generic)
+    brand_names = store.load_brand_names(vertical)
     per_entity: list[list[dict]] = []
     for entity in entities:
+        name = _display_name(vertical, entity, brand_names)
         per_entity.append([
-            {**r, "parameter": f"{entity} — {r['parameter']}"}
+            {**r, "parameter": f"{name} — {r['parameter']}"}
             for r in pfs_rows(vertical, entity, limit=limit_per_entity, include_generic=False)
         ])
     for i in range(limit_per_entity):

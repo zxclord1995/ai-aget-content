@@ -327,6 +327,46 @@ def test_generator_feed_pfs_rows_multi_prefixes_parameter(monkeypatch):
     assert "Возраст участника" in params  # generic без префикса
 
 
+# ---------------------------------------------------------------------------
+# _display_name / brand_names.yaml — найденный баг 2026-09-25 (прогон
+# legalbet_freebet_bez_depozita): _multi-функции подставляли в текст СЫРОЙ
+# slug папки ("bet_m", "betcity") вместо имени бренда.
+# ---------------------------------------------------------------------------
+
+
+def _slug_lib(v, e):
+    by_entity = {
+        None: [],
+        "bet_m": [_fact(fid="bet_m/COMPANY/founded_year", entity="bet_m", value="2025", unit="",
+                         category="COMPANY", predicate="founded_year", predicate_label="Год основания")],
+    }
+    return by_entity.get(e, [])
+
+
+def test_display_name_resolves_slug_to_brand_name():
+    assert GF._display_name("betting", "bet_m", {"bet_m": "Бет-М"}) == "Бет-М"
+
+
+def test_display_name_falls_back_to_title_case_for_unknown_slug():
+    """Неизвестный slug — не raise, best-effort Title Case, не сырой slug как есть."""
+    assert GF._display_name("betting", "some_new_bk", {}) == "Some New Bk"
+
+
+def test_atomic_facts_multi_uses_brand_name_not_raw_slug(monkeypatch):
+    monkeypatch.setattr(GF.store, "load_facts", _slug_lib)
+    monkeypatch.setattr(GF.store, "load_brand_names", lambda v: {"bet_m": "Бет-М"})
+    atoms = GF.atomic_facts_multi("betting", ["bet_m"], include_generic=False)
+    assert atoms == ["Бет-М — Год основания: 2025"]
+    assert not any("bet_m" in a for a in atoms)  # сырой slug нигде не утёк
+
+
+def test_pfs_rows_multi_uses_brand_name_not_raw_slug(monkeypatch):
+    monkeypatch.setattr(GF.store, "load_facts", _slug_lib)
+    monkeypatch.setattr(GF.store, "load_brand_names", lambda v: {"bet_m": "Бет-М"})
+    rows = GF.pfs_rows_multi("betting", ["bet_m"], include_generic=False)
+    assert rows[0]["parameter"] == "Бет-М — Год основания"
+
+
 def test_generator_feed_atomic_facts_multi_round_robins_brands_not_sequential_blocks():
     """16 брендов x несколько фактов каждый, но ниже по конвейеру (Block C
     _key_facts_from_block_a) всё обрежется до первых 20 строк — если бренды идут

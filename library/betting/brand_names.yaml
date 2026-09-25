@@ -1,0 +1,30 @@
+# Каноничные отображаемые имена брендов ниши betting (slug -> имя).
+#
+# Ведётся ВРУЧНУЮ, по аналогии с homonyms.yaml/taxonomy.yaml в этой же директории.
+# Slug — имя папки library/betting/<slug>/, используется ТОЛЬКО для поиска файлов
+# на диске (store.load_facts), не для показа читателю/модели. До этого файла
+# generator_feed.py подставлял в текст сырой slug ("bet_m", "betcity", "betboom") —
+# реальный найденный баг на прогоне legalbet_freebet_bez_depozita (2026-09-25):
+# только 3 из 16 записей library/betting/*/facts.jsonl вообще имели оформленное
+# поле Fact.entity (betcity="BetCity", fonbet="Fonbet", liga_stavok="Лига Ставок"),
+# остальные 13 — тот же нижнерегистровый slug, что и папка. Источник значений
+# ниже — официальная страница легалбет (https://legalbet.ru/bukmekerskye-kontory/
+# sets/legalnye-v-rossii/, official_source_domain), уже присутствовавшая в реальном
+# прогоне как a5_pfs-строка "Список действующих лицензированных букмекеров".
+
+baltbet: "Балтбет"
+bet_m: "Бет-М"
+betboom: "BETBOOM"
+betcity: "БЕТСИТИ"
+bettery: "Bettery"
+fonbet: "Fonbet"
+leon: "Leon"
+liga_stavok: "Лига Ставок"
+marafon: "Марафон"
+melbet: "Мелбет"
+olimpbet: "Олимпбет"
+pari: "PARI"
+sportbet: "СпортБет"
+tennisi: "Tennisi"
+winline: "Winline"
+zenit: "Zenit"
