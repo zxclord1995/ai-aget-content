@@ -19,12 +19,28 @@ generator_feed.py — проекция фактовой библиотеки в 
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from fact_library import merge, store
 from schemas import fact_library as FL
+
+# 5+ подряд цифр без разделителей — крупная сумма, извлечённая экстрактором из
+# словесной формы ("не менее чем 500 миллионов рублей" -> value="500000000",
+# найдено на прогоне legalbet_freebet_bez_depozita: этот же факт разными
+# писателями пассажей копировался и как "500000000 ₽" (сырое значение), и как
+# "500 000 000 ₽" (LLM сама отформатировала при пересказе) — два написания
+# одного факта на одной странице, editor поймал как расхождение формата.
+# Порог 5, не 4: год (2025), индекс/телефон обычно короче или уже с разделителями
+# в исходном value_text — не трогаем их, только чисто цифровую "простыню".
+_PLAIN_DIGITS_RE = re.compile(r"^\d{5,}$")
+
+
+def _format_number(raw: str) -> str:
+    """Разряды пробелом, российское написание крупных чисел: 500000000 -> 500 000 000."""
+    return f"{int(raw):,}".replace(",", " ")
 
 
 def _display_name(vertical: str, slug: str, brand_names: dict[str, str] | None = None) -> str:
@@ -48,7 +64,10 @@ def _atomic_value(f: "FL.Fact") -> str:
     if f.value_text and f.value_text != f.value:
         core = f.value_text
     else:
-        core = f.value + (f" {f.unit}" if f.unit else "")
+        value = f.value.strip()
+        if _PLAIN_DIGITS_RE.match(value):
+            value = _format_number(value)
+        core = value + (f" {f.unit}" if f.unit else "")
     return core.strip()
 
 

@@ -367,6 +367,31 @@ def test_pfs_rows_multi_uses_brand_name_not_raw_slug(monkeypatch):
     assert rows[0]["parameter"] == "Бет-М — Год основания"
 
 
+# ---------------------------------------------------------------------------
+# _atomic_value: разрядка крупных чисел — найденный баг 2026-09-25 (один и тот
+# же факт "500000000 ₽" vs "500 000 000 ₽" в разных пассажах одной страницы).
+# ---------------------------------------------------------------------------
+
+
+def test_atomic_value_adds_thousands_separator_to_plain_digit_money():
+    f = _fact(value="500000000", unit="₽", value_text=None,
+               predicate_label="Размер банковской гарантии БК")
+    assert GF._atomic_value(f) == "500 000 000 ₽"
+
+
+def test_atomic_value_does_not_reformat_short_numbers_like_years():
+    f = _fact(value="2025", unit="", value_text=None, predicate_label="Год основания")
+    assert GF._atomic_value(f) == "2025"
+
+
+def test_atomic_value_does_not_touch_value_text_when_present():
+    """value_text (готовая формулировка вроде 'не менее чем пять лет') не трогаем —
+    разрядка только для чисто цифрового value без своей текстовой формы."""
+    f = _fact(value="5", unit="лет", value_text="не менее чем пять лет",
+               predicate_label="Срок действия банковской гарантии")
+    assert GF._atomic_value(f) == "не менее чем пять лет"
+
+
 def test_generator_feed_atomic_facts_multi_round_robins_brands_not_sequential_blocks():
     """16 брендов x несколько фактов каждый, но ниже по конвейеру (Block C
     _key_facts_from_block_a) всё обрежется до первых 20 строк — если бренды идут
