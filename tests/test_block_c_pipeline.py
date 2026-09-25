@@ -26,6 +26,7 @@ from agents.block_c import counters as CT  # noqa: E402
 from agents.block_c import pipeline as block_c_pipeline  # noqa: E402
 from agents.block_c.lead_writer_agent import StubLeadWriterClient, LeadDraft  # noqa: E402
 from agents.block_c.passage_writer_agent import StubPassageWriterClient, PassageDraft  # noqa: E402
+from agents.block_c import passage_writer_agent as passage_writer_agent_mod  # noqa: E402
 from agents.block_c.competitor_coverage_agent import (  # noqa: E402
     StubCompetitorCoverageClient, CoverageAnalysisResult, CoverageItem,
 )
@@ -1525,6 +1526,25 @@ def test_passage_writer_receives_real_triplets_over_predicate_map_hints():
         "промокод бетбум — требует — регистрацию",
     ]
     assert "активирует" not in kw["triplet_hints"][0]  # старые предикат/объект-хинты (1.9) перекрыты
+
+
+def test_triplet_hints_prompt_distinguishes_real_triplets_from_word_list_hints():
+    """
+    2026-09-25: до этой правки промпт для ЛЮБОГО triplet_hints говорил "не готовые
+    факты, число бери только из Проверенных фактов" — верно для старого формата
+    1.9 (Вершина — частые связи...), но после _plan_real_triplets_by_heading
+    (тот же день) в списке появляются НАСТОЯЩИЕ триплеты "Субъект — предикат —
+    Объект" с реальным числом, и старая формулировка заставляла писателя не
+    доверять им. Промпт должен явно различать оба формата.
+    """
+    content = passage_writer_agent_mod.build_passage_user_content(
+        heading="H2", formula=None, gsc_axis_name=None, gsc_axis_keywords=[],
+        vertex_hints=[], key_facts=[], is_top3_by_impr=False,
+        triplet_hints=["Бет-М — начисляет — фрибет 10000 рублей"],
+    )
+    assert "Субъект — предикат — Объект" in content  # объясняет формат настоящих триплетов
+    assert "можно использовать как есть, включая число" in content
+    assert "Бет-М — начисляет — фрибет 10000 рублей" in content
 
 
 if __name__ == "__main__":
