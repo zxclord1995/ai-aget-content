@@ -855,6 +855,7 @@ def build_block_c_artifact(
                 competitor_coverage_agent_mod.render_coverage_brief(_cov_item) if _cov_item else None
             ),
             coverage_format=_cov_item.get("format") if _cov_item else None,
+            table_headings=block_b.table_headings,
         )
         passage_format_by_heading[row.heading] = ctx.passage_format.value
 

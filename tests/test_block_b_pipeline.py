@@ -759,5 +759,77 @@ def test_gap_differentiators_skipped_when_no_semantic_gap_client():
     assert not any(c.startswith("[ДИФФЕРЕНЦИАТОР") for c in faq_candidates)
 
 
+# ---------------------------------------------------------------------------
+# 2026-09-26: бюджет таблиц на странице (макс. 5 суммарно, по прямому запросу
+# оператора), outline_builder выбирает table_headings разом по всему Skeleton.
+# ---------------------------------------------------------------------------
+
+
+def test_max_additional_tables_subtracts_forced_5_1f_sections():
+    """is_ymyl+product_pivot -> появятся 2 обязательные table-секции (5.1f
+    PRODUCT_COMPARISON/PROS_CONS) -> outline_builder получает бюджет 5-2=3."""
+    block_a = _minimal_block_a(page_type=A.PageType.HUB, product_pivot=A.ProductPivot.PROMOKOD)
+    skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[
+        SBA.SkeletonContentRow(heading="Что такое x", fanout_axis_type="definitional", formula="F2"),
+    ]))
+    outline_stub = OBA.StubOutlineBuilderClient()
+
+    block_b_pipeline.build_block_b_artifact(
+        page_slug="/x/", block_a=block_a, skeleton_builder=skeleton_stub, outline_builder=outline_stub,
+    )
+
+    assert outline_stub.last_kwargs["max_additional_tables"] == 3
+
+
+def test_max_additional_tables_full_budget_without_forced_sections():
+    """product_pivot=NONE -> 5.1f-секции не добавляются -> весь бюджет 5 достаётся outline_builder."""
+    block_a = _minimal_block_a(page_type=A.PageType.NICHE, product_pivot=A.ProductPivot.NONE)
+    skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[
+        SBA.SkeletonContentRow(heading="Что такое x", fanout_axis_type="definitional", formula="F2"),
+    ]))
+    outline_stub = OBA.StubOutlineBuilderClient()
+
+    block_b_pipeline.build_block_b_artifact(
+        page_slug="/x/", block_a=block_a, skeleton_builder=skeleton_stub, outline_builder=outline_stub,
+    )
+
+    assert outline_stub.last_kwargs["max_additional_tables"] == 5
+
+
+def test_table_headings_from_outline_filtered_and_persisted_on_artifact():
+    """outline_result.table_headings: невалидный заголовок отфильтрован, лишнее
+    сверх лимита обрезано, валидное дошло до артефакта."""
+    block_a = _minimal_block_a(page_type=A.PageType.NICHE, product_pivot=A.ProductPivot.NONE)
+    skeleton_stub = SBA.StubSkeletonBuilderClient(result=SBA.SkeletonBuildResult(rows=[
+        SBA.SkeletonContentRow(heading="Заголовок А", fanout_axis_type="definitional", formula="F2"),
+        SBA.SkeletonContentRow(heading="Заголовок Б", fanout_axis_type="definitional", formula="F2"),
+    ]))
+    outline_stub = OBA.StubOutlineBuilderClient(result=OBA.OutlineResult(
+        row_briefs=[], table_headings=["Заголовок А", "Несуществующий заголовок", "Заголовок Б"],
+    ))
+
+    artifact = block_b_pipeline.build_block_b_artifact(
+        page_slug="/x/", block_a=block_a, skeleton_builder=skeleton_stub, outline_builder=outline_stub,
+    )
+
+    assert artifact.table_headings == ["Заголовок А", "Заголовок Б"]  # "Несуществующий" отфильтрован
+
+
+def test_outline_user_content_states_table_budget():
+    content = OBA._user_content(
+        skeleton_headings=[{"heading": "H2", "gsc_axis_ref": None, "formula": None}],
+        key_facts=[], faq_candidate_questions=[], max_additional_tables=3,
+    )
+    assert "от 0 до 3 заголовков" in content
+
+
+def test_outline_user_content_zero_budget_asks_for_empty_list():
+    content = OBA._user_content(
+        skeleton_headings=[{"heading": "H2", "gsc_axis_ref": None, "formula": None}],
+        key_facts=[], faq_candidate_questions=[], max_additional_tables=0,
+    )
+    assert "table_headings пустым списком" in content
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))

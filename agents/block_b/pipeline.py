@@ -144,6 +144,11 @@ def _niche_context_from_block_a(block_a: "A.BlockAArtifact") -> str:
 
 _GAP_TITLE_OVERLAP_THRESHOLD = 0.35  # доля общих нормализованных слов — выше значит "уже раскрыто у нас"
 
+# 2026-09-26, по прямому запросу оператора: не больше 5 таблиц на всю страницу суммарно
+# (обязательные 5.1f + выбор outline_builder), включая обязательные PRODUCT_COMPARISON/
+# PROS_CONS — см. вычисление max_additional_tables в build_block_b_artifact.
+_MAX_PAGE_TABLES = 5
+
 
 def _normalized_words(text: str) -> set[str]:
     return {w for w in re.findall(r"[а-яёa-z0-9]+", text.lower()) if len(w) > 2}
@@ -507,6 +512,19 @@ def build_block_b_artifact(
         )
         faq_candidates = faq_candidates + differentiator_candidates
 
+    # Бюджет таблиц на странице (2026-09-26, по прямому запросу оператора: "минимум 2,
+    # максимум 5 таблиц, модель распределяет по заголовкам") — считается ЗДЕСЬ, до вызова
+    # outline_builder, тем же условием, что baseline_builder.build_product_ymyl_rows ниже
+    # использует для PRODUCT_COMPARISON/PROS_CONS (обе роли форсируют формат comparison_table,
+    # см. agents/block_c/pipeline.py::_STRUCTURAL_ROLE_FORMAT) — эти 2 секции появятся в
+    # Skeleton независимо от LLM, не по выбору outline_builder, поэтому вычитаются из общего
+    # лимита заранее, а не дублируются его собственным решением.
+    _forced_table_sections = (
+        2 if (block_a.niche_config.niche.is_ymyl and block_a.niche_config.niche.product_pivot != A.ProductPivot.NONE)
+        else 0
+    )
+    max_additional_tables = max(0, _MAX_PAGE_TABLES - _forced_table_sections)
+
     outline_result = outline_builder.build_outline(
         skeleton_headings=[
             {"heading": r.heading, "gsc_axis_ref": r.gsc_axis_ref, "formula": r.formula}
@@ -515,8 +533,14 @@ def build_block_b_artifact(
         key_facts=key_facts,
         faq_candidate_questions=faq_candidates,
         rules=rules,
+        max_additional_tables=max_additional_tables,
     )
     brief_by_heading = {b.heading: b for b in outline_result.row_briefs}
+    # Защита от того, что модель вернула heading, которого нет в Skeleton, или превысила
+    # свой же лимит (structured output не гарантирует соблюдение текстовой инструкции) —
+    # тот же принцип, что gate_b_to_c дальше делает с остальными полями outline_result.
+    _valid_content_headings = {r.heading for r in build_result.rows}
+    table_headings = [h for h in outline_result.table_headings if h in _valid_content_headings][:max_additional_tables]
 
     content_rows = [
         _to_skeleton_row(
@@ -561,6 +585,7 @@ def build_block_b_artifact(
         baseline_sections=baseline_sections,
         validation=validation,
         subintent_coverage=subintent_coverage,
+        table_headings=table_headings,
     )
 
 

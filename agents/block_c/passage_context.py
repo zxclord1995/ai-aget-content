@@ -256,7 +256,7 @@ class PassageContext:
     passage_format: PassageFormat
     competitor_excerpts: list[tuple[str, str]] = field(default_factory=list)
     coverage_brief_text: str = ""  # LLM-разбор покрытия темы конкурентами (competitor_coverage_agent); заменяет срез
-    format_source: str = "heuristic"  # 'heuristic' | 'coverage_llm' — откуда взят passage_format
+    format_source: str = "heuristic"  # 'heuristic' | 'coverage_llm' | 'outline_llm' — откуда взят passage_format
     attribute_lines: list[str] = field(default_factory=list)
     must_answer_questions: list[str] = field(default_factory=list)
     reader_position: str = "mid"
@@ -284,6 +284,7 @@ def build_passage_context(
     is_faq: bool = False,
     coverage_brief_text: str | None = None,
     coverage_format: str | None = None,
+    table_headings: "list[str] | None" = None,
 ) -> PassageContext:
     """
     coverage_brief_text / coverage_format — от competitor_coverage_agent (LLM,
@@ -291,6 +292,16 @@ def build_passage_context(
     Если переданы: бриф заменяет строковый срез конкурентов, а формат из брифа
     (если валиден) перебивает эвристику decide_passage_format. Не переданы —
     поведение как раньше: срез build_competitor_excerpts + эвристика формата.
+
+    table_headings (2026-09-26, block_b.table_headings — outline_builder решает
+    РАЗОМ по всему Skeleton, с явным бюджетом таблиц на страницу, см. его
+    докстринг) — высший приоритет из всех источников формата: если heading в
+    этом списке, формат COMPARISON_TABLE безусловно, даже когда coverage_format
+    предлагает что-то другое. Раньше единственным источником comparison_table
+    была keyword-эвристика decide_passage_format ниже — без общего бюджета на
+    страницу и без гарантии, что таблица реально появится (см. agents/block_e/
+    aggregator.py::_headings_missing_promised_table). Пусто/None — поведение
+    как раньше, эвристика/coverage_format решают как обычно.
     """
     if total_sections > 0:
         frac = position_index / max(total_sections - 1, 1)
@@ -300,7 +311,10 @@ def build_passage_context(
 
     do_not_say = list(dict.fromkeys([*competitor_codes, *sibling_headings]))
 
-    if coverage_format in _COVERAGE_FORMATS:
+    if table_headings and heading in table_headings:
+        passage_format = PassageFormat.COMPARISON_TABLE
+        format_source = "outline_llm"
+    elif coverage_format in _COVERAGE_FORMATS:
         passage_format = PassageFormat(coverage_format)
         format_source = "coverage_llm"
     else:

@@ -174,6 +174,38 @@ def test_no_coverage_brief_keeps_heuristic_and_excerpts():
     assert ctx.competitor_excerpts  # строковый срез на месте
 
 
+def test_table_headings_overrides_coverage_format_and_heuristic():
+    """
+    2026-09-26: block_b.table_headings (решение outline_builder разом по всему
+    Skeleton, с бюджетом таблиц на страницу) — высший приоритет из всех
+    источников формата, даже выше coverage_format.
+    """
+    block_a = _block_a_with_competitors()
+    ctx = PC.build_passage_context(
+        block_a=block_a, heading="Что такое промокод БетБум", gsc_axis_ref="где взять промокод",
+        axis_keywords=[], formula=None, role="content", impr_pct=10.0, is_top3=False,
+        position_index=0, total_sections=3, prior_headings=[], sibling_headings=[],
+        attribute_rows=None, competitor_codes=[],
+        coverage_format="procedure",  # без table_headings выиграл бы этот формат
+        table_headings=["Что такое промокод БетБум"],
+    )
+    assert ctx.passage_format == PassageFormat.COMPARISON_TABLE
+    assert ctx.format_source == "outline_llm"
+
+
+def test_table_headings_no_match_falls_back_to_heuristic():
+    block_a = _block_a_with_competitors()
+    ctx = PC.build_passage_context(
+        block_a=block_a, heading="Что такое промокод БетБум", gsc_axis_ref="где взять промокод",
+        axis_keywords=[], formula=None, role="content", impr_pct=10.0, is_top3=False,
+        position_index=0, total_sections=3, prior_headings=[], sibling_headings=[],
+        attribute_rows=None, competitor_codes=[],
+        table_headings=["Другой заголовок, не этот"],
+    )
+    assert ctx.passage_format == PassageFormat.SHORT_DEFINITION
+    assert ctx.format_source == "heuristic"
+
+
 def test_invalid_coverage_format_falls_back_to_heuristic():
     block_a = _block_a_with_competitors()
     ctx = PC.build_passage_context(

@@ -388,6 +388,18 @@ class BlockBArtifact(BaseModel):
         description="Ключи: 'comparison' / 'pros_cons' / 'support_contacts' — только для product-YMYL с pivot",
     )
     decision_support_5_1h: DecisionSupportBlocks = Field(default_factory=DecisionSupportBlocks)
+    table_headings: list[str] = Field(
+        default_factory=list,
+        description=(
+            "2026-09-26, по прямому запросу оператора ('минимум 2, максимум 5 таблиц на "
+            "странице, модель распределяет'): content-H2 (heading, точное совпадение), "
+            "выбранные outline_builder_agent для формата comparison_table — решение разом по "
+            "всему Skeleton с явным бюджетом (agents/block_b/pipeline.py считает остаток после "
+            "обязательных 5.1f PRODUCT_COMPARISON/PROS_CONS секций, см. baseline_builder.py), "
+            "вместо прежней эвристики по ключевым словам заголовка на Block C без общего лимита "
+            "на страницу. Пусто по умолчанию — обратная совместимость со старыми артефактами/тестами."
+        ),
+    )
 
     @model_validator(mode="after")
     def _meta_block_is_b(self) -> "BlockBArtifact":

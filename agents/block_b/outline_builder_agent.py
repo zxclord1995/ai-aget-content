@@ -83,6 +83,17 @@ class OutlineResult(BaseModel):
     faq_outline: list[FaqOutlineEntry] = Field(
         default_factory=list, description="Курированный FAQ-план — обычно КОРОЧЕ списка faq_candidate_questions"
     )
+    table_headings: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Точные heading уже существующих content-H2 (без FAQ/baseline), которые должны "
+            "выйти в формате сравнительной таблицы — не больше max_additional_tables штук. "
+            "Раньше формат comparison_table решался эвристикой по ключевым словам заголовка на "
+            "Block C (agents/block_c/passage_context.decide_passage_format) без общего бюджета "
+            "на страницу и без проверки, что таблица реально появится — теперь решение здесь, "
+            "разом по всему Skeleton, с явным лимитом."
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -98,12 +109,26 @@ class OutlineBuilderClient(Protocol):
         key_facts: list[str],
         faq_candidate_questions: list[str],
         rules: str,
+        max_additional_tables: int = 5,
     ) -> OutlineResult: ...
 
 
 def _user_content(
-    *, skeleton_headings: list[dict], key_facts: list[str], faq_candidate_questions: list[str]
+    *, skeleton_headings: list[dict], key_facts: list[str], faq_candidate_questions: list[str],
+    max_additional_tables: int = 5,
 ) -> str:
+    tables_instruction = (
+        f"\n\nВыбери table_headings — от 0 до {max_additional_tables} заголовков ИЗ Skeleton выше "
+        "(точное совпадение heading), которые реально выиграют от сравнительной таблицы "
+        "(несколько сопоставимых объектов/условий/чисел бок о бок), а не просто содержат слово "
+        "\"сравнение\". Не выбирай заголовок, если данных для >=2 строк x >=2 столбцов по факту "
+        "нет — пустая или однострочная таблица хуже прозы. Не выбирай H2 подряд по одной и той же "
+        "оси сравнения (два разных H2 с таблицей брендов — плохо, один таблицей, другой текстом — "
+        "хорошо)."
+        if max_additional_tables > 0
+        else "\n\nБюджет таблиц на странице исчерпан обязательными секциями — верни table_headings "
+        "пустым списком."
+    )
     return (
         "Ниже — уже готовый Skeleton страницы (заголовки НЕ менять, не добавлять и не убирать) "
         "и весь пул проверенных фактов. Твоя задача — раздать факты по H2 и написать короткий "
@@ -135,6 +160,7 @@ def _user_content(
         "подтверждённого поискового спроса (не из GSC/PAA). Именно поэтому content_brief для них "
         "должен явно требовать короткий ответ (300-500 символов) СТРОГО про указанный узкий угол — "
         "не разворачивать в общую механику темы и не превращать в полноценный H2 по объёму."
+        + tables_instruction
     )
 
 
@@ -155,10 +181,12 @@ class AnthropicOutlineBuilderClient:
         key_facts: list[str],
         faq_candidate_questions: list[str],
         rules: str,
+        max_additional_tables: int = 5,
     ) -> OutlineResult:
         user_content = _user_content(
             skeleton_headings=skeleton_headings, key_facts=key_facts,
             faq_candidate_questions=faq_candidate_questions,
+            max_additional_tables=max_additional_tables,
         )
         response = self._client.messages.parse(
             model=self._model,
@@ -193,10 +221,12 @@ class HeadlessOutlineBuilderClient:
         key_facts: list[str],
         faq_candidate_questions: list[str],
         rules: str,
+        max_additional_tables: int = 5,
     ) -> OutlineResult:
         user_content = _user_content(
             skeleton_headings=skeleton_headings, key_facts=key_facts,
             faq_candidate_questions=faq_candidate_questions,
+            max_additional_tables=max_additional_tables,
         )
         result = headless_claude_mod.call_structured(
             system_prompt=rules, user_content=user_content, output_model=OutlineResult,
@@ -231,6 +261,7 @@ class OpenRouterOutlineBuilderClient:
         key_facts: list[str],
         faq_candidate_questions: list[str],
         rules: str,
+        max_additional_tables: int = 5,
     ) -> OutlineResult:
         import json
         import time
@@ -240,6 +271,7 @@ class OpenRouterOutlineBuilderClient:
         user_content = _user_content(
             skeleton_headings=skeleton_headings, key_facts=key_facts,
             faq_candidate_questions=faq_candidate_questions,
+            max_additional_tables=max_additional_tables,
         )
         body = {
             "model": self._model,

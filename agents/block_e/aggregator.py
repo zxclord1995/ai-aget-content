@@ -143,17 +143,25 @@ def _headings_missing_promised_table(block_b: "B.BlockBArtifact", block_c: "C.Bl
     """
     2026-09-26, найдено по прямому замечанию оператора ("бывает баги и нет
     таблиц, хотя они подразумеваются"): формат COMPARISON_TABLE решается ДО
-    генерации (agents/block_c/passage_context.decide_passage_format — по
-    ключевым словам заголовка "сравнен"/"отличия"/"vs" ИЛИ по формуле F7; для
-    структурных ролей PRODUCT_COMPARISON/PROS_CONS формат тоже форсируется,
-    см. agents/block_c/pipeline._STRUCTURAL_ROLE_FORMAT), но ни один гейт нигде
-    не проверял, что для раздела с этим форматом реально появился TableBlock
-    в block_c.tables — целиком на усмотрение LLM в конкретном вызове. Именно
-    так раздел "Таблица сценариев выбора" молча остался без таблицы на
-    реальном прогоне (обнаружено только вручную оператором, не гейтом).
+    генерации — теперь в первую очередь через block_b.table_headings (решение
+    outline_builder_agent разом по всему Skeleton, с бюджетом до 5 таблиц на
+    страницу, см. его докстринг), запасной вариант — эвристика по ключевым
+    словам заголовка/формуле F7 (agents/block_c/passage_context.
+    decide_passage_format); для структурных ролей PRODUCT_COMPARISON/PROS_CONS
+    формат форсируется отдельно (agents/block_c/pipeline._STRUCTURAL_ROLE_FORMAT).
+    Ни один гейт нигде не проверял, что для раздела с этим форматом реально
+    появился TableBlock в block_c.tables — целиком на усмотрение LLM в
+    конкретном вызове. Именно так раздел "Таблица сценариев выбора" молча
+    остался без таблицы на реальном прогоне (обнаружено только вручную
+    оператором, не гейтом).
 
-    Два источника ожидания таблицы, разные схемы хранения:
-      - content-пассажи: Passage.passage_format == COMPARISON_TABLE (персистится).
+    Три источника ожидания таблицы, разные схемы хранения:
+      - content-пассажи: Passage.passage_format == COMPARISON_TABLE (персистится,
+        уже включает и решение outline_builder, и запасную эвристику — обе
+        проходят через build_passage_context и оседают в этом поле).
+      - block_b.table_headings напрямую — дублирующая проверка на случай сбоя
+        передачи между Block B и Block C (defense in depth, не должна ничего
+        ловить, если цепочка не сломана).
       - структурные секции (5.1f): роль в skeleton PRODUCT_COMPARISON/PROS_CONS —
         их passage_format НЕ персистится в BaselineSectionContent (только
         section_type/text/word_count), поэтому ожидание берётся из block_b.skeleton
@@ -163,6 +171,7 @@ def _headings_missing_promised_table(block_b: "B.BlockBArtifact", block_c: "C.Bl
         p.h2_ref for p in block_c.passages
         if p.passage_format == PassageFormat.COMPARISON_TABLE
     }
+    expected |= set(block_b.table_headings)
     expected |= {
         row.heading for row in block_b.skeleton
         if row.role in (B.SkeletonSectionRole.PRODUCT_COMPARISON, B.SkeletonSectionRole.PROS_CONS)
