@@ -997,22 +997,19 @@ def build_block_c_artifact(
         chosen = fmt or ctx.passage_format.value
         passage_format_by_heading[format_key] = chosen
         return passage_writer.write_passage(
+            # key_facts=key_facts (весь непрофильтрованный пул) был здесь раньше —
+            # найденный баг (2026-09-25, прогон legalbet_freebet_bez_depozita):
+            # структурные/baseline-секции обходили _facts_for/_pick_unassigned
+            # (least-used-first + подтверждение консенсусом конкурентов, см. их
+            # докстринг выше), которым пользуются content_rows/FAQ — поэтому
+            # Методология/Отв.игра/Источники/Сравнение могли независимо "открыть"
+            # одни и те же самые заметные факты (гарантия, 18+) без дедупликации
+            # со всем остальным текстом страницы. Теперь делят один общий счётчик
+            # использования с content-H2 и FAQ.
             heading=heading, formula=None, gsc_axis_name=None, gsc_axis_keywords=[],
-            vertex_hints=vertex_hints, key_facts=key_facts, is_top3_by_impr=False, rules=rules_passage,
+            vertex_hints=vertex_hints, key_facts=_facts_for(None), is_top3_by_impr=False, rules=rules_passage,
             sibling_briefs=_siblings_excluding(heading), passage_format=chosen,
             attribute_lines=ctx.attribute_lines, len_band=ctx.len_band, do_not_say=ctx.do_not_say,
-        )
-
-    # --- Non-FAQ baseline-секции (5.1d: Методология / Отв.игра / Источники) ---
-    baseline_sections: list["C.BaselineSectionContent"] = []
-    for entry in block_b.baseline_sections:
-        if entry.section_type == B.BaselineSectionType.FAQ:
-            continue
-        draft = _write_sectionless(entry.heading, fmt=None, format_key=entry.heading)
-        baseline_sections.append(
-            C.BaselineSectionContent(
-                section_type=entry.section_type.value, text=draft.text, word_count=counters_mod.count_words(draft.text)
-            )
         )
 
     # --- Product-YMYL (5.1f) и Decision Support (5.1h) секции — те же 5 строк
@@ -1023,6 +1020,18 @@ def build_block_c_artifact(
     # DECISION_SCENARIOS) — реальные H2 из Skeleton, которые до этой правки молча
     # оставались без текста на странице. Найдено по прямому замечанию пользователя
     # о слишком коротком выходном тексте.
+    #
+    # ПОРЯДОК (2026-09-25, реальный найденный баг на прогоне legalbet_freebet_
+    # bez_depozita): rules/block_b_rules.md:99-100 задаёт порядок content-H2 ->
+    # 5.1f -> 5.1h -> FAQ -> Методология -> Отв.игра -> Источники — структурные
+    # секции ДО non-FAQ baseline. block_b.skeleton уже приходит в этом порядке
+    # (baseline_builder.assemble_full_skeleton), но этот метод строил
+    # baseline_sections в ОБРАТНОМ порядке (сначала Методология/Отв.игра/
+    # Источники, потом 5.1f/5.1h) — на реальной странице сравнение/плюсы-минусы
+    # оказывались ПОСЛЕ дисклеймера/источников, что editor_agent ловил как
+    # разрыв читательской логики на каждом прогоне (не LLM-каприз, детерминированный
+    # код-баг). Цикл структурных секций теперь идёт первым.
+    baseline_sections: list["C.BaselineSectionContent"] = []
     for row in block_b.skeleton:
         if row.role not in _STRUCTURAL_ROLES:
             continue
@@ -1040,6 +1049,17 @@ def build_block_c_artifact(
         # пользователя о том, что текст не форматируется.
         generated_tables.extend(
             passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+        )
+
+    # --- Non-FAQ baseline-секции (5.1d: Методология / Отв.игра / Источники) ---
+    for entry in block_b.baseline_sections:
+        if entry.section_type == B.BaselineSectionType.FAQ:
+            continue
+        draft = _write_sectionless(entry.heading, fmt=None, format_key=entry.heading)
+        baseline_sections.append(
+            C.BaselineSectionContent(
+                section_type=entry.section_type.value, text=draft.text, word_count=counters_mod.count_words(draft.text)
+            )
         )
 
     # --- Полный текст страницы (для цитатных групп / технических меток / антипаттернов) ---

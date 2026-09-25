@@ -1168,6 +1168,120 @@ def test_key_facts_from_block_a_default_limit_covers_more_than_old_20():
     assert len(facts) == 50  # все 50 вошли, не обрезано на 20
 
 
+# ---------------------------------------------------------------------------
+# 2026-09-25: реальные баги, найденные на прогоне legalbet_freebet_bez_depozita
+# (аудит пайплайна) — порядок 5.1f/5.1h vs baseline и обход анти-повтора для
+# структурных/baseline-секций.
+# ---------------------------------------------------------------------------
+
+
+def _make_block_b_with_structural_and_baseline() -> "B.BlockBArtifact":
+    skeleton = [
+        B.SkeletonRow(
+            number=1, heading="Что такое промокод бетбум", role=B.SkeletonSectionRole.CONTENT,
+            gsc_axis_ref="промокод бетбум", formula=B.PassageFormula.F2, impr_pct=35.0,
+        ),
+        B.SkeletonRow(number=2, heading="Сравнение промокода бетбум с другими", role=B.SkeletonSectionRole.PRODUCT_COMPARISON),
+    ]
+    return B.BlockBArtifact(
+        meta=B.ArtifactMeta(page_slug="/bk/betboom/promokod/", block=B.PipelineBlock.B),
+        skeleton=skeleton,
+        validation=B.SkeletonMatrixValidation(v4_structural_balance=B.V4StructuralBalance(
+            definitional_count=1, catalog_with_f7_table_count=0, procedural_count=0,
+            conditional_count=0, keep_conversion_count=0, niche_differentiator_count=0,
+        )),
+        baseline_sections=[
+            B.BaselineSectionEntry(
+                section_type=B.BaselineSectionType.METHODOLOGY, heading="Методология проверки", is_present=True,
+            ),
+        ],
+    )
+
+
+def test_structural_sections_come_before_non_faq_baseline_in_output_order():
+    """
+    rules/block_b_rules.md:99-100: content-H2 -> 5.1f -> 5.1h -> FAQ ->
+    Методология -> Отв.игра -> Источники. Найденный баг: код строил
+    baseline_sections в обратном порядке (Методология раньше Сравнения) —
+    на реальной странице сравнение/плюсы-минусы оказывались ПОСЛЕ
+    дисклеймера/источников. _assemble_html_body рендерит block_c.baseline_
+    sections буквально в этом list-порядке, так что порядок здесь и есть
+    порядок на опубликованной странице.
+    """
+    block_a = _make_synthetic_block_a()
+    block_b = _make_block_b_with_structural_and_baseline()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    artifact = block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )[0]
+
+    section_types = [b.section_type for b in artifact.baseline_sections]
+    assert section_types.index("Сравнение промокода бетбум с другими") < section_types.index("Методология проверки")
+
+
+def test_structural_and_baseline_sections_use_deduped_facts_not_full_pool():
+    """
+    Найденный баг: _write_sectionless передавал key_facts=key_facts (весь
+    непрофильтрованный пул) в обход _facts_for/_pick_unassigned (least-used-
+    first + подтверждение консенсусом конкурентов), которым пользуются
+    content-H2/FAQ — структурные/baseline-секции могли независимо "открыть"
+    те же самые заметные факты без дедупликации с остальным текстом.
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a5_pfs = A.FlexibleSection(available=True, data={
+        "rows": [{"parameter": f"Параметр{i}", "value": f"значение{i}"} for i in range(10)]
+    })
+    # Все 10 фактов подтверждены >=2 конкурентами -> все проходят фильтр
+    # _confirmed_by_competitors и реально доступны _pick_unassigned как кандидаты.
+    body = " ".join(f"параметр{i}: значение{i}" for i in range(10))
+    block_a.a6_csm = A.FlexibleSection(available=True, data={"competitors": [
+        {"competitor_name": "Fonbet", "body_text": body},
+        {"competitor_name": "Winline", "body_text": body},
+    ]})
+    block_b = _make_block_b_with_structural_and_baseline()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )
+
+    kw = passage_client.kwargs_by_heading["Методология проверки"]
+    assert len(kw["key_facts"]) <= 3  # _facts_for(None) -> _pick_unassigned(3), не все 10
+
+
 def test_passage_writer_receives_triplet_hints_from_predicate_map():
     """
     1.9: писатель получает триплет-кандидаты ДО генерации, не только Block D
