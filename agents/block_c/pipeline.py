@@ -239,7 +239,23 @@ def _competitor_body_texts_from_block_a(block_a: "A.BlockAArtifact") -> list[str
     ]
 
 
-def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 20) -> list[str]:
+def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 60) -> list[str]:
+    """
+    limit был 20 (2026-09-25, найдено на прогоне legalbet_freebet_bez_depozita):
+    для hub-страниц a5_pfs легко доходит до 200+ строк (fact_library мержит
+    факты по ВСЕМ брендам ниши, не одному), но первые ~20 почти всегда общие
+    юридические факты (банковская гарантия, 18+, эскалация жалобы), которые
+    смержены в a5_pfs раньше per-brand специфики. С limit=20 писатель и
+    _pick_unassigned (см. build_block_c_artifact ниже — уже есть анти-повтор
+    least-used-first + подтверждение консенсусом конкурентов) физически не
+    видели специфичные факты по конкретным букмекерам (условия БЕТСИТИ,
+    наличие фрибетов у Fonbet и т.п.) — тот же небольшой набор общих фактов
+    крутился по всем ~19 секциям страницы, что и дало реальную находку
+    редактора: одни и те же тезисы (гарантия/18+/СРО) повторяются в 3-7
+    разделах. Механизм анти-повтора не сломан — ему просто не хватало пула.
+    60, не весь список: outline_builder кладёт key_facts ЦЕЛИКОМ в один
+    промпт (agents/block_b/outline_builder_agent.py) — не раздувать бесконтрольно.
+    """
     if not block_a.a5_pfs.available or not isinstance(block_a.a5_pfs.data, dict):
         return []
     rows = block_a.a5_pfs.data.get("rows", []) or []

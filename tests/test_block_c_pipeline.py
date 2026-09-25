@@ -1152,6 +1152,22 @@ def test_planned_triplet_hints_from_block_a_empty_when_section_unavailable():
     assert block_c_pipeline._planned_triplet_hints_from_block_a(block_a) == []
 
 
+def test_key_facts_from_block_a_default_limit_covers_more_than_old_20():
+    """
+    2026-09-25: лимит был 20 — на hub-страницах (много брендов в a5_pfs) это
+    обрезало пул почти целиком общими юридическими фактами, специфика по
+    конкретным букмекерам не доезжала до писателя вообще (реальная находка —
+    повтор одних и тех же ~15 тезисов по 3-7 разделам). Регрессионный тест на
+    то, что дефолт реально подняли, не просто задокументировали намерение.
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a5_pfs = A.FlexibleSection(available=True, data={
+        "rows": [{"parameter": f"Параметр {i}", "value": f"значение{i}"} for i in range(50)]
+    })
+    facts = block_c_pipeline._key_facts_from_block_a(block_a)
+    assert len(facts) == 50  # все 50 вошли, не обрезано на 20
+
+
 def test_passage_writer_receives_triplet_hints_from_predicate_map():
     """
     1.9: писатель получает триплет-кандидаты ДО генерации, не только Block D

@@ -288,7 +288,11 @@ def _intent_candidates_from_block_a(block_a: "A.BlockAArtifact") -> list[dict]:
     ]
 
 
-def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 20) -> list[str]:
+def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 60) -> list[str]:
+    """limit был 20 — та же правка и то же обоснование, что у одноимённой функции
+    в agents/block_c/pipeline.py (см. её докстринг): на hub-страницах топ-20
+    a5_pfs почти целиком общие юридические факты, per-brand специфика (нужна
+    outline_builder для разумного must_use_facts на H2) обрезалась целиком."""
     if not block_a.a5_pfs.available or not isinstance(block_a.a5_pfs.data, dict):
         return []
     rows = block_a.a5_pfs.data.get("rows", []) or []
