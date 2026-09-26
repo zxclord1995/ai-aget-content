@@ -653,6 +653,11 @@ def build_block_c_artifact(
     homonym_hints = homonym_check_mod.load_homonym_table(
         block_a_pipeline_mod._fact_library_vertical_slug(block_a.niche_config.niche.vertical)
     )
+    # 2026-09-26: см. докстринг brand_spelling_block в passage_writer_agent.py —
+    # без этого каждый изолированный пассаж сам выбирает алфавит для бренда.
+    brand_spelling = fl_store_mod.load_brand_names(
+        block_a_pipeline_mod._fact_library_vertical_slug(block_a.niche_config.niche.vertical)
+    )
 
     semantic_warnings: list[str] = []
 
@@ -946,6 +951,7 @@ def build_block_c_artifact(
                 citation_phrases=citation_phrases_by_heading.get(row.heading),
                 triplet_hints=real_triplet_hints_by_heading.get(row.heading) or triplet_hints,
                 opposition_hints=opposition_hints, homonym_hints=homonym_hints,
+                brand_spelling=brand_spelling,
             )
             audit_targets.append((f"content::{row.heading}", draft.text))
             passage_drafts.append((row, draft.text))
@@ -980,7 +986,7 @@ def build_block_c_artifact(
             sibling_briefs=_siblings_excluding(f"FAQ: {question}"),
             passage_format=ctx.passage_format.value, attribute_lines=ctx.attribute_lines,
             must_answer_questions=[question if question.strip().endswith("?") else question.strip() + "?"],
-            len_band=ctx.len_band, do_not_say=ctx.do_not_say,
+            len_band=ctx.len_band, do_not_say=ctx.do_not_say, brand_spelling=brand_spelling,
         )
         audit_targets.append((f"faq::{question}", draft.text))
         return draft.text
@@ -1068,6 +1074,7 @@ def build_block_c_artifact(
             vertex_hints=vertex_hints, key_facts=_facts_for(None), is_top3_by_impr=False, rules=rules_passage,
             sibling_briefs=_siblings_excluding(heading), passage_format=chosen,
             attribute_lines=ctx.attribute_lines, len_band=ctx.len_band, do_not_say=ctx.do_not_say,
+            brand_spelling=brand_spelling,
         )
 
     # --- Product-YMYL (5.1f) и Decision Support (5.1h) секции — те же 5 строк

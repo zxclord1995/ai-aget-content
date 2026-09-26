@@ -174,7 +174,6 @@ def test_assemble_full_skeleton_order_matches_rule_5_1f():
         B.SkeletonSectionRole.PROS_CONS,
         B.SkeletonSectionRole.SUPPORT_CONTACTS,
         B.SkeletonSectionRole.DECISION_WHEN_NOT,
-        B.SkeletonSectionRole.DECISION_SCENARIOS,
         B.SkeletonSectionRole.BASELINE,
         B.SkeletonSectionRole.BASELINE,
         B.SkeletonSectionRole.BASELINE,
@@ -336,7 +335,7 @@ def test_gate_b_to_c_passes_on_real_data_with_correct_structure():
     assert gate_b.status == GateStatus.PASSED, gate_b.reason
     # Полный Skeleton включает content + 5.1f + 5.1h + 5.1d, без дублей заголовков
     assert artifact_b.exact_duplicate_headings == []
-    assert len(artifact_b.skeleton) == 5 + 3 + 2 + 4  # content + 5.1f + 5.1h + baseline(YMYL+гэмблинг)
+    assert len(artifact_b.skeleton) == 5 + 3 + 1 + 4  # content + 5.1f + 5.1h + baseline(YMYL+гэмблинг)
 
     # round-trip через JSON — артефакт валиден сам по себе
     dumped = artifact_b.model_dump(mode="json")

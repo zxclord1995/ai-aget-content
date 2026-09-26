@@ -72,15 +72,28 @@ def build_product_ymyl_rows(niche_config: "A.NicheConfig", start_number: int) ->
 
 
 def build_decision_support_rows(niche_config: "A.NicheConfig", start_number: int) -> list["B.SkeletonRow"]:
-    """Правило 5.1h: 2 обязательных Decision Support H2 для product/коммерческих страниц."""
+    """
+    Правило 5.1h: Decision Support H2 для product/коммерческих страниц.
+
+    2026-09-26 (прямой запрос оператора, после реального прогона
+    legalbet_freebet_bez_depozita): секция DECISION_SCENARIOS ("Таблица
+    сценариев выбора") исключена НАВСЕГДА, не только для этого проекта — у неё
+    никогда не было реального источника данных (decision_support_5_1h.
+    scenario_table нигде в пайплайне не заполняется, а outline_builder
+    вызывается ДО того, как эта строка попадает в skeleton, — content_brief/
+    must_use_facts для неё гарантированно пустые на каждом прогоне). Без
+    единого факта и без единой инструкции писатель заполнял её тем, что модели
+    ассоциируется со "сценариями выбора" в беттинге вообще (кэшаут у других
+    брендов) — контентом, не относящимся к теме страницы. Решение оператора —
+    не чинить генератор данных для нового раздела, а перестать его обещать.
+    B.SkeletonSectionRole.DECISION_SCENARIOS остаётся в схеме намеренно (не
+    ломать старые чекпойнты/тесты), просто ни одна строка больше не получает
+    эту роль.
+    """
     if niche_config.niche.product_pivot == A.ProductPivot.NONE:
         return []
 
-    n = start_number
-    return [
-        B.SkeletonRow(number=n, heading="Когда не стоит брать", role=B.SkeletonSectionRole.DECISION_WHEN_NOT),
-        B.SkeletonRow(number=n + 1, heading="Таблица сценариев выбора", role=B.SkeletonSectionRole.DECISION_SCENARIOS),
-    ]
+    return [B.SkeletonRow(number=start_number, heading="Когда не стоит брать", role=B.SkeletonSectionRole.DECISION_WHEN_NOT)]
 
 
 def assemble_full_skeleton(

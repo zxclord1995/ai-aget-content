@@ -1172,6 +1172,52 @@ def test_passage_writer_receives_homonym_hints_for_betting_vertical():
     assert "депозит" in kw["homonym_hints"]
 
 
+def test_passage_writer_receives_brand_spelling_for_betting_vertical():
+    """
+    2026-09-26 (реальный прогон legalbet_freebet_bez_depozita): редактор нашёл
+    разнобой Fonbet/Фонбет, Leon/Леон в одной статье — каждый пассаж пишется в
+    изоляции и сам выбирает алфавит. library/betting/brand_names.yaml теперь
+    должен доезжать до write_passage(brand_spelling=...), как и homonym_hints.
+    """
+    block_a = _make_synthetic_block_a()  # niche.vertical="беттинг" -> слаг "betting"
+    block_b = _make_synthetic_block_b()
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )
+
+    kw = passage_client.kwargs_by_heading["Что такое промокод бетбум"]
+    assert kw["brand_spelling"]
+    assert kw["brand_spelling"].get("fonbet") == "Fonbet"
+
+
+def test_build_passage_user_content_renders_brand_spelling_block():
+    content = passage_writer_agent_mod.build_passage_user_content(
+        heading="Что такое фрибет", formula=None, gsc_axis_name=None, gsc_axis_keywords=[],
+        vertex_hints=[], key_facts=[], is_top3_by_impr=False,
+        brand_spelling={"fonbet": "Fonbet", "leon": "Leon"},
+    )
+    assert "Fonbet" in content and "Leon" in content
+    assert "ТОЧНО в этом написании" in content
+
+
 def test_planned_triplet_hints_from_block_a_does_not_fake_pair_predicate_and_object():
     """
     1.9: _planned_triplet_hints_from_block_a должна отдавать предикаты и объекты

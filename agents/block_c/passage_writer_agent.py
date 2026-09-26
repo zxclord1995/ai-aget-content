@@ -160,6 +160,7 @@ def build_passage_user_content(
     triplet_hints: list[str] | None = None,
     opposition_hints: list[str] | None = None,
     homonym_hints: dict[str, list[str]] | None = None,
+    brand_spelling: dict[str, str] | None = None,
 ) -> str:
     fmt = (passage_format or "narrative").lower()
     fmt_line = _FORMAT_INSTRUCTION.get(fmt, _FORMAT_INSTRUCTION["narrative"])
@@ -270,6 +271,19 @@ def build_passage_user_content(
             "не смешивай числа под одним словом):\n" + lines + "\n\n"
         )
 
+    # brand_spelling (2026-09-26, по реальному прогону legalbet_freebet_bez_depozita:
+    # редактор нашёл разнобой Fonbet/Фонбет, Leon/Леон в одной статье — каждый пассаж
+    # пишется в изоляции и сам решает, каким алфавитом писать бренд). library/<vertical>/
+    # brand_names.yaml — единственный источник канонического написания в этом пайплайне.
+    brand_spelling_block = ""
+    if brand_spelling:
+        lines = "\n".join(f"- {name}" for name in dict.fromkeys(brand_spelling.values()))
+        brand_spelling_block = (
+            "Названия букмекеров пиши ТОЧНО в этом написании везде, где упоминаешь бренд "
+            "(не чередуй кириллицу/латиницу для одного и того же бренда в разных местах):\n"
+            + lines + "\n\n"
+        )
+
     reader_block = ""
     if reader_position in ("mid", "late") and already_covered_headings:
         reader_block = (
@@ -338,6 +352,7 @@ def build_passage_user_content(
         f"{triplet_hints_block}"
         f"{opposition_block}"
         f"{homonym_block}"
+        f"{brand_spelling_block}"
         f"{_sibling_block(sibling_briefs)}"
         f"{dns_block}"
         f"{reader_block}"
@@ -535,6 +550,7 @@ class PassageWriterClient(Protocol):
         triplet_hints: list[str] | None = None,
         opposition_hints: list[str] | None = None,
         homonym_hints: dict[str, list[str]] | None = None,
+        brand_spelling: dict[str, str] | None = None,
     ) -> PassageDraft: ...
 
     def revise_passage(
@@ -605,6 +621,7 @@ class AnthropicPassageWriterClient:
         triplet_hints: list[str] | None = None,
         opposition_hints: list[str] | None = None,
         homonym_hints: dict[str, list[str]] | None = None,
+        brand_spelling: dict[str, str] | None = None,
     ) -> PassageDraft:
         user_content = build_passage_user_content(
             heading=heading, formula=formula, gsc_axis_name=gsc_axis_name,
@@ -616,6 +633,7 @@ class AnthropicPassageWriterClient:
             reader_position=reader_position, already_covered_headings=already_covered_headings,
             len_band=len_band, do_not_say=do_not_say, citation_phrases=citation_phrases,
             triplet_hints=triplet_hints, opposition_hints=opposition_hints, homonym_hints=homonym_hints,
+            brand_spelling=brand_spelling,
         )
         response = self._client.messages.parse(
             model=self._model,
@@ -735,6 +753,7 @@ class HeadlessPassageWriterClient:
         triplet_hints: list[str] | None = None,
         opposition_hints: list[str] | None = None,
         homonym_hints: dict[str, list[str]] | None = None,
+        brand_spelling: dict[str, str] | None = None,
     ) -> PassageDraft:
         user_content = build_passage_user_content(
             heading=heading, formula=formula, gsc_axis_name=gsc_axis_name,
@@ -746,6 +765,7 @@ class HeadlessPassageWriterClient:
             reader_position=reader_position, already_covered_headings=already_covered_headings,
             len_band=len_band, do_not_say=do_not_say, citation_phrases=citation_phrases,
             triplet_hints=triplet_hints, opposition_hints=opposition_hints, homonym_hints=homonym_hints,
+            brand_spelling=brand_spelling,
         )
         result = headless_claude_mod.call_structured(
             system_prompt=rules, user_content=user_content, output_model=PassageDraft,
@@ -858,6 +878,7 @@ class OpenRouterPassageWriterClient:
         triplet_hints: list[str] | None = None,
         opposition_hints: list[str] | None = None,
         homonym_hints: dict[str, list[str]] | None = None,
+        brand_spelling: dict[str, str] | None = None,
     ) -> PassageDraft:
         user_content = build_passage_user_content(
             heading=heading, formula=formula, gsc_axis_name=gsc_axis_name,
@@ -869,6 +890,7 @@ class OpenRouterPassageWriterClient:
             reader_position=reader_position, already_covered_headings=already_covered_headings,
             len_band=len_band, do_not_say=do_not_say, citation_phrases=citation_phrases,
             triplet_hints=triplet_hints, opposition_hints=opposition_hints, homonym_hints=homonym_hints,
+            brand_spelling=brand_spelling,
         )
         result = openrouter_client_mod.call_structured(
             system_prompt=rules, user_content=user_content, output_model=PassageDraft,
