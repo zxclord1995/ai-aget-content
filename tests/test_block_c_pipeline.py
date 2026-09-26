@@ -117,6 +117,19 @@ def test_fit_title_length_enforces_60_70_without_keyword_stuffing():
     assert len(fitted) <= 70
 
 
+def test_fit_title_length_does_not_end_on_a_dangling_preposition():
+    """
+    Регрессия на реальный баг (legalbet_freebet_bez_depozita, 2026-09-26): обрезка
+    по границе слова оставила title «...8 из 15 БК разрешают ставку на» — «на»
+    формально целое слово, но повисает без объекта, читается как обрыв.
+    """
+    long_title = "Фрибет без депозита в 2026 году: 8 из 15 БК разрешают ставку на экспресс без ограничений"
+    fitted = CT.fit_title_length(long_title)
+    assert len(fitted) <= 70
+    last_word = fitted.rstrip(".,:;!?—-\"'»").split(" ")[-1].lower()
+    assert last_word not in CT._DANGLING_TRAILING_WORDS, f"title обрывается на предлоге/союзе: {fitted!r}"
+
+
 def test_count_long_dashes_counts_em_dash_occurrences():
     assert CT.count_long_dashes("Промокод — это код. Фрибет — бонус.") == 2
     assert CT.count_long_dashes("Текст без длинного тире вообще.") == 0
