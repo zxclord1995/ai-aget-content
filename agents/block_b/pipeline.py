@@ -301,11 +301,42 @@ def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 60) -> lis
     if not block_a.a5_pfs.available or not isinstance(block_a.a5_pfs.data, dict):
         return []
     rows = block_a.a5_pfs.data.get("rows", []) or []
-    return [
-        f"{r['parameter']}: {r['value']}"
-        for r in rows[:limit]
-        if isinstance(r, dict) and "parameter" in r and "value" in r
-    ]
+    valid_rows = [r for r in rows if isinstance(r, dict) and "parameter" in r and "value" in r]
+    ranked = _rank_facts_by_product_relevance(valid_rows, block_a.niche_config)
+    return [f"{r['parameter']}: {r['value']}" for r in ranked[:limit]]
+
+
+# 2026-09-26 — см. докстринг-объяснение в agents/block_c/pipeline.py (та же функция,
+# та же находка: a5_pfs на 80%+ общие по-брендовые факты, не про продукт страницы;
+# rows[:limit] брал их позиционно, outline_builder получал пул, где нерелевантных
+# фактов физически больше — реальный кейс: "Сравнение фрибетов по условиям" получила
+# в must_use_facts год основания и размер Android-приложения ВСЕХ 14 брендов).
+_PIVOT_RELEVANCE_KEYWORDS: dict["A.ProductPivot", tuple[str, ...]] = {
+    A.ProductPivot.PROMOKOD: ("промокод",),
+    A.ProductPivot.BONUS: ("бонус", "акци"),
+    A.ProductPivot.FREEBET: ("фрибет", "бесплатн"),
+    A.ProductPivot.TARIFF: ("тариф",),
+    A.ProductPivot.POLIS: ("полис", "страхов"),
+}
+
+
+def _product_relevance_keywords(niche_config: "A.NicheConfig") -> tuple[str, ...]:
+    keywords = list(_PIVOT_RELEVANCE_KEYWORDS.get(niche_config.niche.product_pivot, ()))
+    for word in re.findall(r"[а-яё]{5,}", niche_config.entity_frame.main_entity.lower()):
+        keywords.append(word[:6])
+    return tuple(dict.fromkeys(keywords))
+
+
+def _rank_facts_by_product_relevance(rows: list[dict], niche_config: "A.NicheConfig") -> list[dict]:
+    keywords = _product_relevance_keywords(niche_config)
+    if not keywords:
+        return rows
+
+    def _is_relevant(r: dict) -> bool:
+        text = f"{r['parameter']} {r['value']}".lower()
+        return any(kw in text for kw in keywords)
+
+    return sorted(rows, key=lambda r: not _is_relevant(r))
 
 
 def _faq_candidate_questions_from_block_a(block_a: "A.BlockAArtifact", limit: int = 20) -> list[str]:
