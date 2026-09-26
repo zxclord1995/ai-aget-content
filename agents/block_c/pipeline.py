@@ -134,13 +134,18 @@ def _distribute_citation_phrases(
     return result
 
 # Формат вывода для структурных H2 предопределён ролью (2.4/5.1f/5.1h), эвристику
-# по заголовку тут не применяем — сравнение всегда таблицей, сценарии всегда парами.
+# по заголовку тут не применяем — сравнение и сценарии выбора всегда таблицей
+# (2026-09-26, по прямому запросу оператора: skeleton_builder называет этот раздел
+# буквально "Таблица сценариев выбора", формат обязан ей соответствовать — раньше
+# DECISION_SCENARIOS рендерился как "scenario"-список, заголовок и содержимое
+# расходились). DECISION_WHEN_NOT остаётся "scenario" — это отдельная секция
+# "когда не стоит брать", не претендующая на табличную форму по своему заголовку.
 _STRUCTURAL_ROLE_FORMAT: dict["B.SkeletonSectionRole", str] = {
     B.SkeletonSectionRole.PRODUCT_COMPARISON: "comparison_table",
     B.SkeletonSectionRole.PROS_CONS: "comparison_table",
     B.SkeletonSectionRole.SUPPORT_CONTACTS: "options_list",
     B.SkeletonSectionRole.DECISION_WHEN_NOT: "scenario",
-    B.SkeletonSectionRole.DECISION_SCENARIOS: "scenario",
+    B.SkeletonSectionRole.DECISION_SCENARIOS: "comparison_table",
 }
 
 # Аудит пассажей (hook/naturalness/antifake) идёт ОДНИМ batch-вызовом на группу,
