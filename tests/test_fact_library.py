@@ -392,6 +392,36 @@ def test_atomic_value_does_not_touch_value_text_when_present():
     assert GF._atomic_value(f) == "не менее чем пять лет"
 
 
+# ---------------------------------------------------------------------------
+# _atomic_value: скобочные пометки о неуверенности источника — найденный баг
+# 2026-09-27 (legalbet_freebet_bez_depozita): "1997-1998 (расходится)" уходило
+# в key_facts как "проверенный факт", писатель честно его цитировал целиком,
+# включая пометку, — редактор ловил "внутреннюю редакторскую заметку" в тексте.
+# ---------------------------------------------------------------------------
+
+
+def test_atomic_value_strips_source_uncertainty_notes():
+    f = _fact(value="1997-1998 (расходится)", unit="", value_text="1997-1998 (расходится)",
+               predicate_label="Год основания")
+    assert GF._atomic_value(f) == "1997-1998"
+
+
+def test_atomic_value_strips_unconfirmed_note_with_comma():
+    f = _fact(value="595000", unit="₽", value_text="595 000 ₽ (предположительно, не подтверждено явно)",
+               predicate_label="Максимальная выплата")
+    assert GF._atomic_value(f) == "595 000 ₽"
+
+
+def test_atomic_value_keeps_legitimate_parenthetical_clarification():
+    """Скобки — не всегда мусор: легитимное уточнение (не маркер неуверенности
+    источника) должно остаться, иначе теряем реальный факт."""
+    f = _fact(
+        value="500000", unit="₽ (кроме ЮMoney: 15 000 ₽)", value_text="500 000 ₽ (кроме ЮMoney: 15 000 ₽)",
+        predicate_label="Максимальная выплата",
+    )
+    assert GF._atomic_value(f) == "500 000 ₽ (кроме ЮMoney: 15 000 ₽)"
+
+
 def test_generator_feed_atomic_facts_multi_round_robins_brands_not_sequential_blocks():
     """16 брендов x несколько фактов каждый, но ниже по конвейеру (Block C
     _key_facts_from_block_a) всё обрежется до первых 20 строк — если бренды идут

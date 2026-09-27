@@ -43,6 +43,29 @@ def _format_number(raw: str) -> str:
     return f"{int(raw):,}".replace(",", " ")
 
 
+# 2026-09-27, реальный прогон legalbet_freebet_bez_depozita: часть value_text в
+# facts.jsonl несёт редакторскую пометку о качестве самих данных ("1997-1998
+# (расходится)", "595 000 ₽ (предположительно, не подтверждено явно)") — это
+# заметка ДЛЯ НАС, не факт для читателя, но писатель получает всю строку как
+# "проверенный факт" и честно её цитирует, включая пометку. Скобки — не всегда
+# мусор (бывают легитимные уточнения вроде "500 000 ₽ (кроме ЮMoney: 15 000 ₽)"),
+# поэтому вырезаем только те, что содержат явный маркер неуверенности источника,
+# не любые круглые скобки подряд.
+_META_UNCERTAINTY_MARKERS = (
+    "расходится", "не подтверждено", "предположительно", "возможно отсутствует",
+    "не указано в обзоре", "не указана", "требует проверки", "уточняется",
+)
+_PAREN_RE = re.compile(r"\s*\(([^()]*)\)")
+
+
+def _strip_meta_uncertainty_notes(text: str) -> str:
+    def _maybe_drop(m: "re.Match[str]") -> str:
+        inner = m.group(1).lower()
+        return "" if any(marker in inner for marker in _META_UNCERTAINTY_MARKERS) else m.group(0)
+
+    return _PAREN_RE.sub(_maybe_drop, text).strip()
+
+
 def _display_name(vertical: str, slug: str, brand_names: dict[str, str] | None = None) -> str:
     """
     Отображаемое имя бренда для slug (имя папки library/<vertical>/<slug>/) — см.
@@ -68,7 +91,7 @@ def _atomic_value(f: "FL.Fact") -> str:
         if _PLAIN_DIGITS_RE.match(value):
             value = _format_number(value)
         core = value + (f" {f.unit}" if f.unit else "")
-    return core.strip()
+    return _strip_meta_uncertainty_notes(core.strip())
 
 
 def _load(vertical: str, entity: str | None) -> list["FL.Fact"]:
