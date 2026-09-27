@@ -222,6 +222,34 @@ def _competitor_codes_from_block_a(block_a: "A.BlockAArtifact") -> list[str]:
     return codes
 
 
+# 2026-09-27 (реальный прогон legalbet_freebet_bez_depozita, повторяется с самого
+# начала сессии): факт "Tennisi прекратила приём ставок" назначается ОДНОМУ
+# заголовку через must_use_facts, но остальные разделы строят свои таблицы/списки
+# независимо (изоляция пассажей) и включают Tennisi как живой вариант — реальная
+# фактическая нестыковка, не опечатка. Код-детектор + do_not_say для всех
+# заголовков, КРОМЕ того, кому этот факт назначен явно.
+_DISCONTINUED_STATUS_MARKERS = ("прекратил", "приостановил", "отозван", "лишен лиценз", "лишён лиценз", "закрыт")
+
+
+def _discontinued_entities_from_block_a(block_a: "A.BlockAArtifact") -> dict[str, str]:
+    """entity -> полный текст факта ('Entity: value'), для строк a5_pfs, где value
+    описывает прекращение работы/приёма ставок этим брендом."""
+    if not block_a.a5_pfs.available or not isinstance(block_a.a5_pfs.data, dict):
+        return {}
+    result: dict[str, str] = {}
+    for r in block_a.a5_pfs.data.get("rows", []) or []:
+        if not isinstance(r, dict) or "parameter" not in r or "value" not in r:
+            continue
+        param = str(r["parameter"])
+        value = str(r["value"]).lower()
+        if " — " not in param or not any(m in value for m in _DISCONTINUED_STATUS_MARKERS):
+            continue
+        entity = param.split(" — ", 1)[0].strip()
+        if entity:
+            result[entity] = f"{r['parameter']}: {r['value']}"
+    return result
+
+
 def _brands_from_block_a(block_a: "A.BlockAArtifact") -> tuple[list[str], list[str]]:
     """Возвращает (все_бренды, чужие_бренды) — первый = свой (main_entity)."""
     main_brand = block_a.niche_config.entity_frame.main_entity
@@ -695,6 +723,11 @@ def build_block_c_artifact(
     brand_spelling = fl_store_mod.load_brand_names(
         block_a_pipeline_mod._fact_library_vertical_slug(block_a.niche_config.niche.vertical)
     )
+    discontinued_entities = _discontinued_entities_from_block_a(block_a)
+
+    def _discontinued_do_not_say(own_facts: list[str] | None) -> list[str]:
+        own_text = " ".join(own_facts or [])
+        return [name for name, fact in discontinued_entities.items() if fact not in own_text]
 
     semantic_warnings: list[str] = []
 
@@ -903,6 +936,7 @@ def build_block_c_artifact(
             ),
             coverage_format=_cov_item.get("format") if _cov_item else None,
             table_headings=block_b.table_headings,
+            extra_do_not_say=_discontinued_do_not_say(row.must_use_facts),
         )
         passage_format_by_heading[row.heading] = ctx.passage_format.value
 
@@ -1011,6 +1045,7 @@ def build_block_c_artifact(
             position_index=0, total_sections=0, prior_headings=_prior_headings,
             sibling_headings=[h for h, _ in _siblings_excluding(f"FAQ: {question}")],
             attribute_rows=attribute_rows, competitor_codes=competitor_codes, is_faq=True,
+            extra_do_not_say=list(discontinued_entities.keys()),
         )
 
     def _write_faq(question: str, own_facts: list[str] | None, brief: str | None) -> str:
@@ -1094,6 +1129,7 @@ def build_block_c_artifact(
             position_index=0, total_sections=0, prior_headings=_prior_headings,
             sibling_headings=[h for h, _ in _siblings_excluding(heading)],
             attribute_rows=attribute_rows, competitor_codes=competitor_codes,
+            extra_do_not_say=list(discontinued_entities.keys()),
         )
         chosen = fmt or ctx.passage_format.value
         passage_format_by_heading[format_key] = chosen

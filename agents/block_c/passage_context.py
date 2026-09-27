@@ -285,6 +285,7 @@ def build_passage_context(
     coverage_brief_text: str | None = None,
     coverage_format: str | None = None,
     table_headings: "list[str] | None" = None,
+    extra_do_not_say: "list[str] | None" = None,
 ) -> PassageContext:
     """
     coverage_brief_text / coverage_format — от competitor_coverage_agent (LLM,
@@ -309,7 +310,12 @@ def build_passage_context(
     else:
         reader_position = "mid"
 
-    do_not_say = list(dict.fromkeys([*competitor_codes, *sibling_headings]))
+    # extra_do_not_say (2026-09-27) — сущности, прекратившие работу/приём ставок
+    # (see _discontinued_entities_from_block_a в pipeline.py): не должны всплывать
+    # как живой вариант в разделах, которым этот факт не назначен явно, иначе
+    # получается прямое противоречие с тем единственным разделом, где статус
+    # честно объяснён.
+    do_not_say = list(dict.fromkeys([*competitor_codes, *sibling_headings, *(extra_do_not_say or [])]))
 
     if table_headings and heading in table_headings:
         passage_format = PassageFormat.COMPARISON_TABLE
