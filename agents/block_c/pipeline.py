@@ -729,6 +729,25 @@ def build_block_c_artifact(
         own_text = " ".join(own_facts or [])
         return [name for name, fact in discontinued_entities.items() if fact not in own_text]
 
+    def _drop_non_status_discontinued_facts(facts: list[str] | None) -> list[str] | None:
+        # 2026-09-27: outline_builder не знает про "прекратил работу" статус и
+        # спокойно назначает ДРУГИЕ факты про ту же сущность (депозит, срок
+        # вывода) как must_use_facts другому заголовку — тогда key_facts прямо
+        # требует "включи Tennisi: 10-300 ₽", а do_not_say выше просит не
+        # упоминать Tennisi вовсе: конфликт, и key_facts (явное требование)
+        # выигрывает у do_not_say (общий запрет) на практике. Фильтруем СНАЧАЛА,
+        # до конфликта: любой факт про прекратившую работу сущность выбрасываем
+        # из must_use_facts, кроме самого факта о прекращении.
+        if not facts:
+            return facts
+        kept = []
+        for f in facts:
+            entity = f.split(" — ", 1)[0].strip() if " — " in f else None
+            if entity in discontinued_entities and f != discontinued_entities[entity]:
+                continue
+            kept.append(f)
+        return kept
+
     semantic_warnings: list[str] = []
 
     # (label, passage_text) для всех пассажей, требующих семантического аудита.
@@ -1005,7 +1024,7 @@ def build_block_c_artifact(
                 gsc_axis_name=row.gsc_axis_ref,
                 gsc_axis_keywords=axis_keywords,
                 vertex_hints=vertex_hints,
-                key_facts=_facts_for(row.must_use_facts),
+                key_facts=_facts_for(_drop_non_status_discontinued_facts(row.must_use_facts)),
                 is_top3_by_impr=row.heading in top3_headings,
                 rules=rules_passage,
                 content_brief=row.content_brief,
@@ -1053,7 +1072,10 @@ def build_block_c_artifact(
         passage_format_by_heading[f"FAQ: {question}"] = ctx.passage_format.value
         draft = passage_writer.write_passage(
             heading=question, formula=None, gsc_axis_name=None, gsc_axis_keywords=[],
-            vertex_hints=vertex_hints, key_facts=_facts_for(own_facts) if own_facts is not None else key_facts,
+            vertex_hints=vertex_hints,
+            key_facts=(
+                _facts_for(_drop_non_status_discontinued_facts(own_facts)) if own_facts is not None else key_facts
+            ),
             is_top3_by_impr=False, rules=rules_passage, content_brief=brief,
             sibling_briefs=_siblings_excluding(f"FAQ: {question}"),
             passage_format=ctx.passage_format.value, attribute_lines=ctx.attribute_lines,

@@ -1446,6 +1446,48 @@ def test_discontinued_entity_excluded_from_do_not_say_only_where_not_owned():
     assert "Tennisi" not in kw["do_not_say"], "владелец факта не должен получать запрет на упоминание бренда"
 
 
+def test_other_discontinued_entity_facts_dropped_from_must_use_facts():
+    """
+    2026-09-27 (реальный прогон legalbet_freebet_bez_depozita): outline_builder не
+    знает про "прекратил работу" и спокойно назначил ДРУГОЙ факт про Tennisi
+    (минимальный депозит) заголовку — do_not_say просил не упоминать Tennisi, но
+    key_facts прямо требовал его включить: конфликт, на практике выигрывал
+    key_facts. Такой факт должен быть выброшен из must_use_facts ДО конфликта.
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a5_pfs = A.FlexibleSection(available=True, data={"rows": [
+        {"parameter": "Tennisi — Статус работы", "value": "прекратила приём ставок с 01.09.2026"},
+    ]})
+    block_b = _make_synthetic_block_b()
+    block_b.skeleton[0].must_use_facts = ["Tennisi — Минимальный депозит: 10-300 ₽"]
+
+    lead_client = StubLeadWriterClient(draft=LeadDraft(
+        text="Промокод бетбум даёт фрибет до 10000 рублей за регистрацию.",
+        numbers_count=1, brands_count=1,
+        title_draft="Промокод бетбум 2026: фрибет 10000 рублей за регистрацию сейчас",
+        h1_draft="Промокод бетбум: как получить фрибет",
+        meta_description_draft="Актуальный промокод бетбум — фрибет до 10000 рублей за регистрацию в БК, "
+        "проверено редакцией сайта проекта.",
+    ))
+    passage_client = StubPassageWriterClient(default_draft=PassageDraft(
+        text="Промокод бетбум начисляет фрибет 10000 рублей новым игрокам при регистрации.",
+        includes_hook=True,
+    ))
+    auditor_client = StubPassageAuditorClient(
+        default_result=SemanticAuditResult(hook_present=True, hook_quality_ok=True, naturalness_ok=True)
+    )
+
+    block_c_pipeline.run_block_c(
+        page_slug="/bk/betboom/promokod/", block_a=block_a, block_b=block_b,
+        lead_writer=lead_client, passage_writer=passage_client, passage_auditor=auditor_client,
+    )
+    kw = passage_client.kwargs_by_heading["Что такое промокод бетбум"]
+    assert not any("Tennisi" in f for f in kw["key_facts"]), (
+        "неотносящийся к статусу факт про прекратившую работу сущность не должен попасть в key_facts"
+    )
+    assert "Tennisi" in kw["do_not_say"]
+
+
 def test_osl_facts_from_block_a_matches_source_url_not_confidence():
     """
     2026-09-25: OSL-исключение из консенсус-фильтра должно определяться по
