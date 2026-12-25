@@ -1,0 +1,706 @@
+{
+  "meta": {
+    "page_slug": "/bonus/sets/free-bet-bk-baltbet/",
+    "block": "B",
+    "revision": 1,
+    "generated_at": "2026-10-14T11:59:17.526258Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "niche"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "skeleton": [
+    {
+      "number": 1,
+      "heading": "Что такое фрибет в БК Балтбет и чем он отличается от других бонусов",
+      "level": "H2",
+      "gsc_axis_ref": "definitional",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "definitional",
+      "content_brief": "Определение фрибета как бесплатной ставки на сумму номинала и его ключевое отличие от денежных бонусов (нельзя вывести номинал, только выигрыш); контекст легальности и возраста бренда как база доверия, без конкретных сумм отдельных видов фрибета.",
+      "must_use_facts": [
+        "Год основания / запуска бренда: 2003",
+        "Легальность работы в РФ: да",
+        "Правовое основание деятельности: ФЗ №244-ФЗ",
+        "Дата выдачи лицензии: 01.10.2010"
+      ],
+      "key_theses": [
+        "Фрибет — бесплатная ставка на фиксированный номинал, не деньги на счёте",
+        "Балтбет работает легально в РФ с 2003 года по ФЗ №244-ФЗ",
+        "Лицензия букмекера выдана 01.10.2010, расчёты идут через Единый ЦУПИС",
+        "Отличие от обычного бонуса — выводится только чистый выигрыш, не номинал"
+      ],
+      "constraints": [
+        "Не перечислять конкретные суммы и типы фрибетов — это раздел «Виды фрибетов Балтбет»",
+        "Не описывать кэшбэк и повышенные коэффициенты — раздел «Другие бонусы БК Балтбет»"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 2,
+      "heading": "Виды фрибетов Балтбет: чем отличаются типы подарочных пари",
+      "level": "H2",
+      "gsc_axis_ref": "types_classification",
+      "paa_cluster_ref": null,
+      "formula": "F8",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "comparative",
+      "content_brief": "Классификация типов фрибета у Балтбет помимо приветственного (день рождения, случайная сумма, от депозита, за спорт/задания/достижения) — перечень с конкретными суммами по каждому типу, каждая сумма встречается только здесь.",
+      "must_use_facts": [
+        "Размер фрибета на день рождения по VIP-уровню: Золото 5000₽, Изумруд 10000₽, Рубин 25000₽, Алмаз 50000₽",
+        "Срок действия фрибета на день рождения: 14 дней",
+        "Случайное определение суммы бонуса: Сумма фрибета определяется случайным образом: 1000, 2000 или 3000 рублей",
+        "Минимальный размер фрибета от депозита: 20 ₽",
+        "Срок использования фрибета от депозита: 7 дней",
+        "Фрибет за ставки на хоккей: 120 ₽",
+        "Фрибет за выполнение заданий: 250 000 ₽",
+        "Фрибет за ставки на конкретный вид спорта: Фрибет 100 рублей за ставки на хоккей",
+        "Диапазон сумм фрибета за достижения: 200-250000 ₽",
+        "Число категорий заданий в системе достижений: 6 категорий заданий, в каждой по 20 уровней"
+      ],
+      "key_theses": [
+        "Фрибет на день рождения по VIP-уровню: Золото 5000₽, Изумруд 10000₽, Рубин 25000₽, Алмаз 50000₽, срок 14 дней",
+        "Фрибет со случайной суммой: 1000, 2000 или 3000 рублей",
+        "Фрибет от депозита: минимум 20₽, использовать нужно за 7 дней",
+        "Фрибеты за спорт/задания/достижения: от 100–120₽ за ставки на хоккей до 250 000₽ за задания, диапазон достижений 200–250 000₽, 6 категорий заданий по 20 уровней"
+      ],
+      "constraints": [
+        "Не описывать приветственный фрибет за регистрацию — раздел «Как получить фрибет в Балтбет за регистрацию»",
+        "Не раскрывать кэшбэк-фрибеты по программе лояльности — раздел «Другие бонусы БК Балтбет»"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 3,
+      "heading": "Актуальные фрибеты Балтбет: какие предложения действуют сейчас",
+      "level": "H2",
+      "gsc_axis_ref": "актуальность",
+      "paa_cluster_ref": null,
+      "formula": "F7",
+      "impr_pct": 0.46,
+      "role": "content",
+      "axis_class": "KEEP_CONVERSION",
+      "fanout_axis_type": "quantitative",
+      "content_brief": "Табличный срез текущих активных предложений по срокам действия и количеству на выбор — ось «актуальность», без повтора конкретных сумм, которые уже раскрыты в других разделах (только ссылки на название предложения).",
+      "must_use_facts": [
+        "Срок действия акции: 107 дней",
+        "Число приветственных бонусов на выбор: несколько"
+      ],
+      "key_theses": [
+        "Сейчас у Балтбет доступно несколько приветственных бонусов на выбор",
+        "Текущая акция действует 107 дней с момента проверки",
+        "Таблица фиксирует дату проверки и статус действия, не только суммы"
+      ],
+      "constraints": [
+        "Не повторять суммы фрибетов — ссылаться на разделы «Как получить фрибет» и «Виды фрибетов» за цифрами"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 4,
+      "heading": "Другие бонусы БК Балтбет, кроме фрибетов: кэшбэк и повышенные коэффициенты",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": "F4",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "comparative",
+      "content_brief": "Перечень небонусных-фрибетных поощрений: кэшбэк по программе лояльности (в т.ч. выплачиваемый фрибетами), кэшбэк от депозита по VIP, конвертация баллов, отдельный бонус за установку приложения.",
+      "must_use_facts": [
+        "Ставка кешбэка по программе лояльности: Кешбэк фрибетами («Ставка купоном») до 8%, 60 уровней, выплаты от 1 до 4 раз в месяц",
+        "Частота выдачи фрибета от кешбэка по VIP-уровню: Бронза1-Серебро4: 1 раз в месяц; Серебро5-Золото9: 2 раза в месяц; Серебро10-Рубин4: 3 раза в месяц; Рубин8-Алмаз10: 4 раза в месяц",
+        "Ставка кешбэка от депозита по VIP-уровню: Алмаз 1-9: 7%, Алмаз 10: 10%",
+        "Минимальный баланс баллов для использования фрибета: На счету должно оставаться не менее 20000 баллов для оформления бесплатной ставки",
+        "Курс конвертации бонусных баллов в рубли: 1000 бонусных баллов эквивалентны 1 рублю фрибета",
+        "Программа лояльности: до 100",
+        "Размер бонуса за установку приложения: 25 000 ₽"
+      ],
+      "key_theses": [
+        "Кэшбэк по программе лояльности — до 8%, 60 уровней, выплаты 1–4 раза в месяц",
+        "Кэшбэк от депозита для уровня Алмаз — 7–10% в зависимости от подуровня",
+        "1000 бонусных баллов = 1 рубль фрибета, минимум 20 000 баллов на счету для обмена",
+        "За установку приложения отдельно начисляется бонус 25 000 ₽"
+      ],
+      "constraints": [
+        "Не описывать виды и суммы фрибетов — раздел «Виды фрибетов Балтбет»",
+        "Не повторять приветственный welcome-бонус за депозит — раздел «Как получить фрибет в Балтбет за регистрацию»"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 5,
+      "heading": "Как отыграть фрибет Балтбет и вывести выигрыш: коэффициент, сроки и условия",
+      "level": "H2",
+      "gsc_axis_ref": "wagering_withdrawal_howto",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Условия отыгрыша фрибета и правила вывода чистого выигрыша: допустимые коэффициенты, лимит событий в экспрессе, сроки действия — без самого числового примера расчёта, он вынесен в отдельный подраздел-таблицу.",
+      "must_use_facts": [
+        "Диапазон коэффициентов для использования фрибета: от 1.40 до 100.00",
+        "Максимальное число событий в ставке для отыгрыша: 10 событий",
+        "Диапазон коэффициентов для отыгрыша бонуса: Коэффициент каждого события от 1.60 до 10.00",
+        "Срок действия бонуса: 2 дней"
+      ],
+      "key_theses": [
+        "Ставка с фрибетом принимается с коэффициентом от 1.40 до 100.00",
+        "В экспрессе с бонусом — не больше 10 событий",
+        "Каждое событие бонусного экспресса должно иметь коэффициент 1.60–10.00",
+        "Бонус нужно отыграть в течение 2 дней, иначе сгорает"
+      ],
+      "constraints": [
+        "Не приводить числовой пример расчёта выигрыша — это отдельный подраздел «Пример расчёта выигрыша»",
+        "Не повторять суммы конкретных видов фрибета — раздел «Виды фрибетов Балтбет»"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 6,
+      "heading": "Пример расчёта выигрыша",
+      "level": "H3",
+      "gsc_axis_ref": "wagering_withdrawal_howto",
+      "paa_cluster_ref": null,
+      "formula": "F7",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Табличная матрица «номинал фрибета × коэффициент» с несколькими комбинациями в пределах диапазона, заданного в родительском разделе, показывающая итоговый расчётный выигрыш — не повтор текстового объяснения правил, а наглядная таблица.",
+      "must_use_facts": [],
+      "key_theses": [
+        "Таблица показывает несколько пар номинал+коэффициент, а не один пример",
+        "Итоговый выигрыш = (номинал × коэффициент) − номинал фрибета",
+        "Коэффициенты в таблице берутся из диапазона, указанного в разделе про отыгрыш"
+      ],
+      "constraints": [
+        "Не объяснять заново правила коэффициентов и сроков — это раздел «Как отыграть фрибет Балтбет и вывести выигрыш»"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 7,
+      "heading": "Фрибет Балтбет без депозита: дают ли и на каких условиях",
+      "level": "H2",
+      "gsc_axis_ref": "без депозита",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": 20.06,
+      "role": "content",
+      "axis_class": "MANDATORY_H2",
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Прямой ответ на вопрос о бездепозитном фрибете: в Балтбет такого формата нет, любая активация требует депозита от минимальной суммы и доступна только новым игрокам.",
+      "must_use_facts": [
+        "Минимальная сумма депозита для получения бонуса: 300 ₽",
+        "Доступность акции только новым игрокам: Акция доступна только для новых игроков"
+      ],
+      "key_theses": [
+        "Безусловно бездепозитных фрибетов в Балтбет нет",
+        "Минимальная сумма депозита для активации бонуса — 300 ₽",
+        "Приветственная акция доступна только новым игрокам"
+      ],
+      "constraints": [
+        "Не повторять уровни депозита 500/700₽ и суммы 2000/3000₽ — раздел «Как получить фрибет в Балтбет за регистрацию»",
+        "Не описывать типы фрибетов, не связанные с депозитом — раздел «Виды фрибетов Балтбет»"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 8,
+      "heading": "Почему Балтбет не начислил фрибет: основные причины и что делать",
+      "level": "H2",
+      "gsc_axis_ref": "diagnostic",
+      "paa_cluster_ref": null,
+      "formula": "F5",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "conditional",
+      "content_brief": "Качественная (без процентов) диагностика причин неначисления: непройденная идентификация/отсутствие паспорта как основная причина отказа, и порядок действий игрока.",
+      "must_use_facts": [
+        "Обязательность идентификации для получения бонуса: да",
+        "Требуется ли паспорт при регистрации в приложении: да"
+      ],
+      "key_theses": [
+        "Без идентификации и предоставления паспорта фрибет не зачисляется",
+        "Нужно проверить статус верификации в личном кабинете и обратиться в поддержку, если бонус не пришёл"
+      ],
+      "constraints": [
+        "Не повторять пошаговую инструкцию активации — раздел «Как получить фрибет в Балтбет за регистрацию»",
+        "Не описывать типы фрибетов — раздел «Виды фрибетов Балтбет»"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 9,
+      "heading": "Как получить фрибет в Балтбет за регистрацию: промокод и пошаговая инструкция",
+      "level": "H2",
+      "gsc_axis_ref": "activation_howto",
+      "paa_cluster_ref": null,
+      "formula": "F1",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "procedural",
+      "content_brief": "Пошаговая инструкция регистрации и активации приветственного фрибета через депозит и промокод, с конкретными суммами по уровням депозита — главный F1-раздел про получение, а не про отыгрыш.",
+      "must_use_facts": [
+        "Размер фрибета за регистрацию: Фрибет до 3000 рублей за регистрацию и депозит",
+        "Размер фрибета за первый депозит: 100% фрибет на первый депозит, максимум 25 000 рублей",
+        "Условия депозита для получения фрибета по уровням: 300 ₽ для фрибета 1000 ₽; 500 ₽ для фрибета 2000 ₽; 700 ₽ для фрибета 3000 ₽",
+        "Срок активации бонуса: 7 дней",
+        "Совместимость бонуса с другими акциями: Бонус не суммируется с эксклюзивным предложением Legalbet, доступна только одна приветственная акция"
+      ],
+      "key_theses": [
+        "За регистрацию и первый депозит дают фрибет до 3000 рублей",
+        "Первый депозит даёт 100% фрибет, максимум 25 000 рублей",
+        "Сумма фрибета зависит от депозита: 300₽→1000₽, 500₽→2000₽, 700₽→3000₽",
+        "Активировать бонус нужно в течение 7 дней, акция не суммируется с другими"
+      ],
+      "constraints": [
+        "Не раскрывать коэффициенты и сроки отыгрыша — раздел «Как отыграть фрибет Балтбет и вывести выигрыш»",
+        "Не описывать безедпозитные условия — раздел «Фрибет Балтбет без депозита»"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 10,
+      "heading": "Сравнение фрибет Балтбет с другими вариантами",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "product_comparison",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 11,
+      "heading": "Преимущества и недостатки фрибет Балтбет",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "pros_cons",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 12,
+      "heading": "Служба поддержки и контакты",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "support_contacts",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 13,
+      "heading": "Почему букмекер не начисляет фрибет",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "failure_diagnosis",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 14,
+      "heading": "Когда не стоит брать",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "decision_when_not",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 15,
+      "heading": "Часто задаваемые вопросы",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 16,
+      "heading": "Методология проверки фрибет Балтбет",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 17,
+      "heading": "Ответственная игра",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 18,
+      "heading": "Источники",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    }
+  ],
+  "validation": {
+    "v1_results": [
+      {
+        "heading": "Актуальные фрибеты Балтбет: какие предложения действуют сейчас",
+        "axis_class": "KEEP_CONVERSION",
+        "is_valid": true
+      },
+      {
+        "heading": "Фрибет Балтбет без депозита: дают ли и на каких условиях",
+        "axis_class": "MANDATORY_H2",
+        "is_valid": true
+      }
+    ],
+    "v2_axis_coverage": [
+      {
+        "axis_name": "без депозита",
+        "impr_pct": 20.06,
+        "covered_by": "Фрибет Балтбет без депозита: дают ли и на каких условиях"
+      },
+      {
+        "axis_name": "за регистрацию",
+        "impr_pct": 16.28,
+        "covered_by": null
+      },
+      {
+        "axis_name": "промокод",
+        "impr_pct": 2.92,
+        "covered_by": null
+      },
+      {
+        "axis_name": "условия",
+        "impr_pct": 2.03,
+        "covered_by": null
+      },
+      {
+        "axis_name": "как получить и вывести",
+        "impr_pct": 7.04,
+        "covered_by": null
+      }
+    ],
+    "v3_keep_conversion_coverage": [
+      {
+        "axis_name": "актуальность",
+        "covered_by": "Актуальные фрибеты Балтбет: какие предложения действуют сейчас"
+      }
+    ],
+    "v4_structural_balance": {
+      "definitional_count": 1,
+      "catalog_with_f7_table_count": 2,
+      "procedural_count": 1,
+      "conditional_count": 1,
+      "keep_conversion_count": 1,
+      "niche_differentiator_count": 0
+    }
+  },
+  "faq_outline": [
+    {
+      "question": "Нужно ли платить налог при выводе выигрыша по фрибету в Балтбет?",
+      "content_brief": "Короткий ответ (300-500 символов) строго про налоговую сторону вывода выигрыша по фрибету: кто выступает налоговым агентом (ЦУПИС/БК), от какой суммы считается база, почему на руки приходит меньше, чем на счёте. Без конкретных ставок/порогов — только из проверяемого источника (НК РФ), без разворота в общую механику отыгрыша.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Какие ошибки игроков чаще всего приводят к тому, что фрибет сгорает или не отыгрывается?",
+      "content_brief": "Короткий ответ (300-500 символов) — чек-лист типичных ошибок самого игрока после начисления фрибета: просроченный срок, коэффициент ниже требуемого, неподходящий тип пари, попытка кэшаута бонусной ставки, ставка в ППС вместо онлайн. Не повторяет раздел про причины неначисления со стороны БК.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Как самостоятельно проверить, что акция с фрибетом в Балтбет ещё действует?",
+      "content_brief": "Короткий ответ (300-500 символов) — где в личном кабинете/на сайте смотреть актуальный список акций и сроки, что считается официальными правилами акции (приоритетнее обзорных статей), какие признаки указывают на истёкший оффер.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Зачем букмекеры вообще дают игрокам фрибеты?",
+      "content_brief": "Короткий общий ответ про маркетинговую цель фрибетов — привлечение и удержание игроков, снижение порога для первой ставки; не повторяет определение фрибета из основного раздела «Что такое фрибет», фокус именно на мотивации букмекера, а не на механике.",
+      "must_use_facts": []
+    }
+  ],
+  "subintent_coverage": {
+    "core_total": 14,
+    "core_closed": 5,
+    "peripheral_total": 8,
+    "peripheral_closed": 5,
+    "uncovered_core_phrasings": [
+      "Что дадут за регистрацию и что для этого нужно сделать?",
+      "Есть ли фрибет вообще без пополнения счёта?",
+      "Нужен ли промокод и куда его вводить?",
+      "Какая сумма фрибета и от чего она зависит?",
+      "На какой коэффициент и каким пари нужно ставить, чтобы фрибет сыграл?",
+      "Сколько времени есть на использование и что если не успел?",
+      "Сколько в итоге останется у меня после выигрыша по бесплатной ставке?",
+      "Обязательно ли проходить идентификацию, чтобы получить бонус?",
+      "А если я уже зарегистрирован — что доступно мне?"
+    ]
+  },
+  "baseline_sections": [
+    {
+      "section_type": "FAQ",
+      "heading": "Часто задаваемые вопросы",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Методология проверки",
+      "heading": "Методология проверки фрибет Балтбет",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Ответственная игра / Дисклеймер",
+      "heading": "Ответственная игра",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Источники",
+      "heading": "Источники",
+      "is_present": true,
+      "required": true
+    }
+  ],
+  "product_ymyl_5_1f": {},
+  "decision_support_5_1h": {
+    "when_not_to_take": null,
+    "scenario_table": null
+  },
+  "table_headings": [
+    "Пример расчёта выигрыша",
+    "Актуальные фрибеты Балтбет: какие предложения действуют сейчас"
+  ]
+}

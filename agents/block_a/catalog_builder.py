@@ -37,6 +37,7 @@ def build_competitor_promo_codes_cluster(
     competitor_domains: set[str],
     own_codes: set[str],
     brand_words: set[str] | None = None,
+    local_page_texts: list[str] | None = None,
 ) -> "A.TnClusterRow | None":
     """
     Один кластер T-DNM ("НЕ упоминать") с чужими промокодами, встреченными на
@@ -44,6 +45,20 @@ def build_competitor_promo_codes_cluster(
     collector_serp.top_competitor_domains), за вычетом own_codes (наши коды из
     A.5 PFS). Возвращает None, если чужих кодов не нашлось — тогда антипаттерн
     2.6b проверять не на чем, это не ошибка, а честный пустой результат.
+
+    local_page_texts (2026-09-29, реальный кейс — страница промокода Балтбет):
+    body_text локально сохранённых `--competitor-page` (agents/block_a/pipeline.py
+    :: `pages`), ОТДЕЛЬНО от serp_rows.text_bold. Раньше кластер видел только
+    короткие сниппеты живого SERP — код агрегатора (напр. VBRSPORT у sport.vbr.ru,
+    STAVKATV у stavka.tv), упомянутый глубоко в теле сохранённой страницы, но не
+    попавший в bold-сниппет выдачи, "чужим" не считался. При этом
+    passage_context.build_competitor_excerpts() и _plan_real_triplets_by_heading
+    (agents/block_c/pipeline.py) берут материал именно из body_text тех же
+    страниц — разрыв между тем, что сканируется на "чужой код", и тем, что реально
+    попадает в промпт писателя. Эти страницы уже по построению чужие источники
+    (оператор передал их как `--competitor-page`), доменный фильтр им не нужен —
+    в отличие от serp_rows, где та же проверка домена выше защищает от общего
+    шумного SERP-контекста.
     """
     own_codes_upper = {c.upper() for c in own_codes}
     domains_l = {d.lower() for d in competitor_domains}
@@ -56,6 +71,11 @@ def build_competitor_promo_codes_cluster(
             continue
         text_bold = getattr(row, "text_bold", None) or ""
         for code in pfs_builder_mod.extract_promo_codes(text_bold, exclude_words=brand_words):
+            if code.upper() not in own_codes_upper:
+                foreign_codes.add(code)
+
+    for text in local_page_texts or []:
+        for code in pfs_builder_mod.extract_promo_codes(text, exclude_words=brand_words):
             if code.upper() not in own_codes_upper:
                 foreign_codes.add(code)
 

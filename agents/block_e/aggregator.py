@@ -162,10 +162,10 @@ def _headings_missing_promised_table(block_b: "B.BlockBArtifact", block_c: "C.Bl
       - block_b.table_headings напрямую — дублирующая проверка на случай сбоя
         передачи между Block B и Block C (defense in depth, не должна ничего
         ловить, если цепочка не сломана).
-      - структурные секции (5.1f): роль в skeleton PRODUCT_COMPARISON/PROS_CONS —
-        их passage_format НЕ персистится в BaselineSectionContent (только
-        section_type/text/word_count), поэтому ожидание берётся из block_b.skeleton
-        напрямую, не из block_c.
+      - структурные секции (5.1f/5.1j): роль в skeleton PRODUCT_COMPARISON/
+        PROS_CONS/FAILURE_DIAGNOSIS — их passage_format НЕ персистится в
+        BaselineSectionContent (только section_type/text/word_count), поэтому
+        ожидание берётся из block_b.skeleton напрямую, не из block_c.
     """
     expected = {
         p.h2_ref for p in block_c.passages
@@ -174,7 +174,10 @@ def _headings_missing_promised_table(block_b: "B.BlockBArtifact", block_c: "C.Bl
     expected |= set(block_b.table_headings)
     expected |= {
         row.heading for row in block_b.skeleton
-        if row.role in (B.SkeletonSectionRole.PRODUCT_COMPARISON, B.SkeletonSectionRole.PROS_CONS)
+        if row.role in (
+            B.SkeletonSectionRole.PRODUCT_COMPARISON, B.SkeletonSectionRole.PROS_CONS,
+            B.SkeletonSectionRole.FAILURE_DIAGNOSIS,
+        )
     }
     have_table = {t.heading for t in block_c.tables if t.heading and t.rows}
     return sorted(expected - have_table)

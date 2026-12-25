@@ -1,0 +1,32 @@
+{
+  "entity_frame": {
+    "main_entity": "VIP-ставки у букмекеров",
+    "entity_type": "категория",
+    "trigger": "поиск букмекерских контор с условиями для VIP-ставок (повышенные лимиты, кэшбэк, персональный менеджер) перед крупной ставкой на спорт",
+    "context": "YMYL-ниша беттинга: hub-страница-рейтинг букмекерских контор по условиям для VIP-клиентов/хайроллеров (не одного бренда), сравнивает лимиты, кэшбэк и привилегии разных БК"
+  },
+  "niche": {
+    "vertical": "беттинг",
+    "is_ymyl": true,
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false,
+    "page_type": "hub",
+    "product_pivot": "none"
+  },
+  "target": {
+    "target_query": "вип ставки",
+    "url_slug": "/bukmekerskye-kontory/sets/bukmekeri-dlya-vip-klientov/",
+    "language": "ru",
+    "search_engines": [
+      "google",
+      "yandex"
+    ]
+  },
+  "inputs_available": {
+    "gsc_export": false,
+    "serp_highlights": false,
+    "competitors_list": false,
+    "wordstat_export": true
+  }
+}

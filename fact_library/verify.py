@@ -50,21 +50,22 @@ DEFAULT_CONSENSUS_THRESHOLD = 3
 
 _WS_RE = re.compile(r"\s+")
 _PUNCT_RE = re.compile(r"[^\w\s./+-]", re.UNICODE)
-_YES = {"да", "есть", "поддерживается", "доступно", "имеется", "yes", "true", "+"}
-_NO = {"нет", "отсутствует", "не поддерживается", "недоступно", "no", "false", "-"}
 
 
 def _consensus_key(f: "FL.ExtractedFact") -> str:
-    """Ключ, по которому два факта считаются «одним и тем же значением»."""
+    """Ключ, по которому два факта считаются «одним и тем же значением». Словарь
+    да/нет-формулировок — в normalize.canon_bool(), общий с канонизацией value
+    самого факта (не дублируем здесь, см. normalize.py)."""
     if _norm._DIGIT_GROUP_RE.match(f.value):
         return f"num:{f.value}|{(f.unit or '').lower()}"
     raw = (f.value_text or f.value).strip().lower()
+    as_bool = _norm.canon_bool(raw)
+    if as_bool == "да":
+        return "bool:yes"
+    if as_bool == "нет":
+        return "bool:no"
     raw = _PUNCT_RE.sub(" ", raw)
     raw = _WS_RE.sub(" ", raw).strip()
-    if raw in _YES:
-        return "bool:yes"
-    if raw in _NO:
-        return "bool:no"
     return f"text:{raw}"
 
 

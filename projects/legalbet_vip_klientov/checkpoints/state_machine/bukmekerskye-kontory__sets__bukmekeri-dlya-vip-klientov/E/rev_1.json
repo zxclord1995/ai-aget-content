@@ -1,0 +1,874 @@
+{
+  "meta": {
+    "page_slug": "/bukmekerskye-kontory/sets/bukmekeri-dlya-vip-klientov/",
+    "block": "E",
+    "revision": 1,
+    "generated_at": "2026-10-15T16:49:17.999811Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "hub"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "four_in_one_yandex_check": {
+    "citation_groups": {
+      "rows": [
+        {
+          "phrase": "крупные ставки",
+          "impr_sum": 223,
+          "min_required": 1,
+          "found_count": 5,
+          "headings_with_occurrence": [
+            "Что такое VIP-ставки в букмекерских конторах",
+            "Рейтинг лучших легальных букмекеров для VIP-игроков",
+            "Топ-5 БК с лучшими условиями для хайроллеров (детальные карточки БК)",
+            "Как формируется рейтинг VIP-букмекеров: критерии Legalbet",
+            "Как сделать VIP-ставку: пошаговый алгоритм"
+          ]
+        },
+        {
+          "phrase": "вип ставки",
+          "impr_sum": 188,
+          "min_required": 0,
+          "found_count": 6,
+          "headings_with_occurrence": [
+            "Механика функции «VIP-пари» (запрос повышенного лимита)",
+            "Кто может подать заявку на VIP-пари"
+          ]
+        },
+        {
+          "phrase": "vip ставки",
+          "impr_sum": 123,
+          "min_required": 0,
+          "found_count": 6,
+          "headings_with_occurrence": [
+            "Отличие VIP-ставки от стандартного пари с максимальным лимитом",
+            "Рейтинг лучших легальных букмекеров для VIP-игроков",
+            "Как формируется рейтинг VIP-букмекеров: критерии Legalbet",
+            "Плюсы и риски VIP-ставок"
+          ]
+        },
+        {
+          "phrase": "вип бк",
+          "impr_sum": 46,
+          "min_required": 0,
+          "found_count": 1,
+          "headings_with_occurrence": [
+            "Рейтинг лучших легальных букмекеров для VIP-игроков"
+          ]
+        },
+        {
+          "phrase": "букмекерских конторах",
+          "impr_sum": 36,
+          "min_required": 0,
+          "found_count": 3,
+          "headings_with_occurrence": [
+            "Механика функции «VIP-пари» (запрос повышенного лимита)",
+            "Топ-5 БК с лучшими условиями для хайроллеров (детальные карточки БК)"
+          ]
+        },
+        {
+          "phrase": "букмекерские конторы",
+          "impr_sum": 32,
+          "min_required": 0,
+          "found_count": 3,
+          "headings_with_occurrence": [
+            "Отличие VIP-ставки от стандартного пари с максимальным лимитом",
+            "Как формируется рейтинг VIP-букмекеров: критерии Legalbet"
+          ]
+        },
+        {
+          "phrase": "конторы крупные",
+          "impr_sum": 32,
+          "min_required": 0,
+          "found_count": 3,
+          "headings_with_occurrence": [
+            "Отличие VIP-ставки от стандартного пари с максимальным лимитом",
+            "Рейтинг лучших легальных букмекеров для VIP-игроков",
+            "Как сделать VIP-ставку: пошаговый алгоритм"
+          ]
+        },
+        {
+          "phrase": "букмекерская контора",
+          "impr_sum": 32,
+          "min_required": 0,
+          "found_count": 2,
+          "headings_with_occurrence": [
+            "Топ-5 БК с лучшими условиями для хайроллеров (детальные карточки БК)",
+            "Кто может подать заявку на VIP-пари"
+          ]
+        },
+        {
+          "phrase": "контора крупные",
+          "impr_sum": 32,
+          "min_required": 0,
+          "found_count": 3,
+          "headings_with_occurrence": [
+            "Топ-5 БК с лучшими условиями для хайроллеров (детальные карточки БК)",
+            "Как формируется рейтинг VIP-букмекеров: критерии Legalbet",
+            "Регламент и время подтверждения ставки букмекером"
+          ]
+        },
+        {
+          "phrase": "самые крупные",
+          "impr_sum": 18,
+          "min_required": 0,
+          "found_count": 2,
+          "headings_with_occurrence": [
+            "Как сделать VIP-ставку: пошаговый алгоритм",
+            "Причины возможного отклонения ставки"
+          ]
+        },
+        {
+          "phrase": "спорт вип",
+          "impr_sum": 9,
+          "min_required": 0,
+          "found_count": 1,
+          "headings_with_occurrence": [
+            "Плюсы и риски VIP-ставок"
+          ]
+        },
+        {
+          "phrase": "ставки спорт",
+          "impr_sum": 9,
+          "min_required": 0,
+          "found_count": 2,
+          "headings_with_occurrence": [
+            "Кто может подать заявку на VIP-пари",
+            "Преимущества игры на высоких лимитах"
+          ]
+        },
+        {
+          "phrase": "спорт vip",
+          "impr_sum": 3,
+          "min_required": 0,
+          "found_count": 1,
+          "headings_with_occurrence": [
+            "Ответственная игра и банкролл-менеджмент для хайроллеров"
+          ]
+        },
+        {
+          "phrase": "ставки на спорт",
+          "impr_sum": 116,
+          "min_required": 0,
+          "found_count": 2,
+          "headings_with_occurrence": [
+            "Что такое VIP-ставки в букмекерских конторах",
+            "Плюсы и риски VIP-ставок"
+          ]
+        },
+        {
+          "phrase": "ставки в букмекерских",
+          "impr_sum": 67,
+          "min_required": 0,
+          "found_count": 2,
+          "headings_with_occurrence": [
+            "Механика функции «VIP-пари» (запрос повышенного лимита)"
+          ]
+        },
+        {
+          "phrase": "букмекерские конторы крупные",
+          "impr_sum": 32,
+          "min_required": 0,
+          "found_count": 1,
+          "headings_with_occurrence": [
+            "Отличие VIP-ставки от стандартного пари с максимальным лимитом"
+          ]
+        },
+        {
+          "phrase": "конторы крупные ставки",
+          "impr_sum": 32,
+          "min_required": 0,
+          "found_count": 1,
+          "headings_with_occurrence": [
+            "Рейтинг лучших легальных букмекеров для VIP-игроков"
+          ]
+        },
+        {
+          "phrase": "букмекерская контора крупные",
+          "impr_sum": 32,
+          "min_required": 0,
+          "found_count": 1,
+          "headings_with_occurrence": [
+            "Топ-5 БК с лучшими условиями для хайроллеров (детальные карточки БК)"
+          ]
+        },
+        {
+          "phrase": "контора крупные ставки",
+          "impr_sum": 32,
+          "min_required": 0,
+          "found_count": 2,
+          "headings_with_occurrence": [
+            "Топ-5 БК с лучшими условиями для хайроллеров (детальные карточки БК)",
+            "Как формируется рейтинг VIP-букмекеров: критерии Legalbet"
+          ]
+        },
+        {
+          "phrase": "самые крупные ставки",
+          "impr_sum": 18,
+          "min_required": 0,
+          "found_count": 1,
+          "headings_with_occurrence": [
+            "Как сделать VIP-ставку: пошаговый алгоритм"
+          ]
+        },
+        {
+          "phrase": "вип ставки спорт",
+          "impr_sum": 9,
+          "min_required": 0,
+          "found_count": 1,
+          "headings_with_occurrence": [
+            "Кто может подать заявку на VIP-пари"
+          ]
+        },
+        {
+          "phrase": "ставки на теннис",
+          "impr_sum": 3,
+          "min_required": 0,
+          "found_count": 1,
+          "headings_with_occurrence": [
+            "Регламент и время подтверждения ставки букмекером"
+          ]
+        }
+      ]
+    },
+    "bert_fields": {
+      "fields": [
+        {
+          "field": "title",
+          "text_excerpt": "Вип ставки у букмекеров 2026: лимиты до 60 млн рублей в 3 БК",
+          "query_words_expected": [
+            "вип",
+            "ставки"
+          ],
+          "query_words_found": [
+            "вип",
+            "ставки"
+          ]
+        },
+        {
+          "field": "headings_h1_h2_60w",
+          "text_excerpt": "Вип-ставки в букмекерских конторах: лимиты и бренды без этой опции Что такое VIP-ставки в букмекерских конторах Механика функции «VIP-пари» (запрос повышенного лимита) Отличие VIP-ставки от стандартного пари с максимальным лимитом Рейтинг лучших легальных букмекеров для VIP-игроков Топ-5 БК с лучшими условиями для хайроллеров (детальные карточки БК) Как формируется рейтинг VIP-букмекеров: критерии Legalbet Как сделать VIP-ставку: пошаговый алгоритм Кто может подать",
+          "query_words_expected": [
+            "вип",
+            "ставки"
+          ],
+          "query_words_found": [
+            "вип",
+            "ставки"
+          ]
+        },
+        {
+          "field": "first_60w_content",
+          "text_excerpt": "В 2026 году вип-ставки на повышенную сумму предлагают не все российские букмекерские конторы: PARI и Fonbet устанавливают лимит VIP-пари до 60 млн рублей, BETBOOM — до 50 млн рублей, а Олимпбет, Tennisi и Мелбет эту опцию в перечень услуг не включают. VIP-ставка — не отдельный продукт букмекера, а опция превышения стандартного лимита по индивидуальному запросу, которая позволяет поставить на событие",
+          "query_words_expected": [
+            "вип",
+            "ставки"
+          ],
+          "query_words_found": [
+            "вип",
+            "ставки"
+          ]
+        },
+        {
+          "field": "meta_description",
+          "text_excerpt": "Вип ставки в 2026 году: у каких букмекерских контор есть VIP-пари, лимиты до 60 млн рублей у PARI и Fonbet, 50 млн у BETBOOM, кто эту опцию не предоставляет.",
+          "query_words_expected": [
+            "вип",
+            "ставки"
+          ],
+          "query_words_found": [
+            "вип",
+            "ставки"
+          ]
+        }
+      ]
+    },
+    "sentence_based": {
+      "has_single_sentence_with_all_query_words": true,
+      "example_sentence": "Вип ставки у букмекеров 2026: лимиты до 60 млн рублей в 3 БК"
+    },
+    "title_formula": {
+      "title": "Вип ставки у букмекеров 2026: лимиты до 60 млн рублей в 3 БК",
+      "length_chars": 60,
+      "brand_in_first_third": false,
+      "capital_letters_ratio": 0.075
+    }
+  },
+  "title_alignment": {
+    "narrowing_markers": [
+      "букмекеров",
+      "рублей"
+    ],
+    "uncovered_markers": [
+      "рублей"
+    ]
+  },
+  "topic_drift": {
+    "drifted_headings": [],
+    "total_blocks": 13
+  },
+  "consensus_check": {
+    "rows": [
+      {
+        "fact": "Число форматов бонусов в нише: фрибет, депозитный бонус, кешбэк, страховка ставки, экспресс-бустер, персональный купон",
+        "occurrences_in_top10": 2,
+        "verdict": "partial_consensus",
+        "risk_level": "low",
+        "action": "Оставить, но уточнить: экспресс-бустер и персональный купон не встречаются у конкурентов явно — проверить актуальность терминов",
+        "verified": false
+      },
+      {
+        "fact": "Доля неотыгранных бонусов: 70-80 %",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "medium",
+        "action": "Пометить TODO на верификацию источника статистики перед публикацией",
+        "verified": false
+      },
+      {
+        "fact": "Определение кеш-бонуса: 5-15 %",
+        "occurrences_in_top10": 1,
+        "verdict": "outside_consensus",
+        "risk_level": "low",
+        "action": "Оставить как есть, допустимое расширение определения",
+        "verified": false
+      },
+      {
+        "fact": "Виды депозитных бонусов: фрибет за депозит, процентный бонус, кеш-бонус",
+        "occurrences_in_top10": 2,
+        "verdict": "partial_consensus",
+        "risk_level": "low",
+        "action": "Оставить, процентный бонус как отдельный вид не подтверждён у конкурентов — не блокирует",
+        "verified": false
+      },
+      {
+        "fact": "Окно для первого депозита: 7-30 дней",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "high",
+        "action": "Заблокировать публикацию до верификации срока — проверить правилами конкретных БК",
+        "verified": false
+      },
+      {
+        "fact": "Число БК, разрешающих фрибет на экспресс: 8 из 15",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "medium",
+        "action": "Пометить TODO на верификацию актуальности соотношения перед публикацией",
+        "verified": false
+      },
+      {
+        "fact": "Формула прибыли по фрибету: (номинал × КФ) − номинал",
+        "occurrences_in_top10": 1,
+        "verdict": "partial_consensus",
+        "risk_level": "low",
+        "action": "Оставить, формула соответствует описанию конкурента по сути",
+        "verified": false
+      },
+      {
+        "fact": "Ограничение фрибета по видам спорта: только футбол/хоккей/теннис",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "high",
+        "action": "Заблокировать публикацию до верификации — проверить правилами конкретных БК, указанными в тексте",
+        "verified": false
+      }
+    ]
+  },
+  "freshness": {
+    "byline_date": {
+      "value": "2026-10-15",
+      "raw_text": null
+    },
+    "semantic_date": {
+      "value": null,
+      "raw_text": null
+    },
+    "last_significant_update": {
+      "value": "2026-10-15",
+      "raw_text": null
+    },
+    "content_date": {
+      "value": "2026-10-15",
+      "raw_text": null
+    },
+    "footer_date": {
+      "value": "2026-10-15",
+      "raw_text": null
+    },
+    "new_h2_added_on_update": true,
+    "author_schema_present": false,
+    "content_attributions": []
+  },
+  "gap_checklist": [
+    {
+      "item_no": 1,
+      "description": "H2-предложение: Что происходит после заявки на VIP-ставку: одобрение, частичное принятие и отказ",
+      "item_type": "блокирующее",
+      "passed": true
+    },
+    {
+      "item_no": 2,
+      "description": "H2-предложение: Налоги и вывод крупного выигрыша с VIP-ставки",
+      "item_type": "блокирующее",
+      "passed": true
+    },
+    {
+      "item_no": 3,
+      "description": "H2-предложение: Что такое VIP-ставка и как она работает",
+      "item_type": "предупреждение",
+      "passed": false
+    },
+    {
+      "item_no": 4,
+      "description": "Факт-предложение: Расчёт «эффективной» суммы VIP-ставки: при превышении максимума минимум на 10% (условие Favbet) ставка 110 000 ₽ при лимите 100 000 ₽ и кэфе 2,0 даёт выигрыш 220 000 ₽, из которого налоговая база — 110 000 ₽ (выигрыш минус сумма ставки), а не вся выплата. Ни один конкурент не показывает, что чистый результат VIP-ставки считается от разницы, а не от суммы выплаты.",
+      "item_type": "блокирующее",
+      "passed": true
+    }
+  ],
+  "vertex_audit": {
+    "total_core_impr": 9270,
+    "rows": [
+      {
+        "vertex": "крупные ставки",
+        "impr_sum": 8855,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "вип ставки",
+        "impr_sum": 179,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "vip ставки",
+        "impr_sum": 120,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "ставки на спорт",
+        "impr_sum": 116,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      }
+    ]
+  },
+  "canonical_predicate_report": {
+    "rows": [
+      {
+        "vertex": "vip ставки",
+        "impr_rank": 3,
+        "canonical_groups_covered": 0,
+        "gap_predicate_used": false
+      }
+    ]
+  },
+  "score_audit": {
+    "layers": [
+      {
+        "layer": "L1",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L2",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L3",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L4",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L5",
+        "applicable": true,
+        "score_pct": 95.38,
+        "top_issues": []
+      },
+      {
+        "layer": "L8",
+        "applicable": false,
+        "score_pct": null,
+        "top_issues": []
+      },
+      {
+        "layer": "L9",
+        "applicable": true,
+        "score_pct": 76.92,
+        "top_issues": []
+      }
+    ]
+  },
+  "structural_baseline_checklist": {
+    "is_ymyl": true,
+    "baseline_4_sections_present": {
+      "FAQ": true,
+      "Методология проверки": true,
+      "Ответственная игра / Дисклеймер": true,
+      "Источники": true
+    },
+    "product_ymyl_3_h2_present": {},
+    "decision_support_2_h2_present": {
+      "when_not_to_take": false,
+      "scenario_table": false
+    }
+  },
+  "attribute_coverage": {
+    "is_ymyl": true,
+    "rows": []
+  },
+  "internal_consistency": [],
+  "library_consistency": [],
+  "final_checklist": [
+    {
+      "item_id": "v8.2-word-count",
+      "category": "volume",
+      "description": "Объём текста в норме page_type='hub' (4500-7000 слов)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 1740 слов"
+    },
+    {
+      "item_id": "5.2-density-entities",
+      "category": "density",
+      "description": ">=6 distinct entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-numbers",
+      "category": "density",
+      "description": ">=5 чисел с unit/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-named",
+      "category": "density",
+      "description": ">=3 named entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-h2",
+      "category": "density",
+      "description": ">=2 H2/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "П22-eav-h2-with-number",
+      "category": "density",
+      "description": ">=40% content-H2 содержат число (SPEC legalbet П22, [ГИП] до калибровки)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 8%"
+    },
+    {
+      "item_id": "П22-eav-table-cells",
+      "category": "density",
+      "description": ">=30 ячеек таблиц/1000 слов (SPEC legalbet П22, [ГИП] до калибровки)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 8.05"
+    },
+    {
+      "item_id": "П22-eav-definitions",
+      "category": "density",
+      "description": ">=3 дефиниции ('— это'/'означает'/'называют') на 1000 слов (SPEC legalbet П22, [ГИП] до калибровки)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 2.3"
+    },
+    {
+      "item_id": "2.8-technical-markers",
+      "category": "antipattern",
+      "description": "Без утёкших технических меток",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.6b-competitor-promo-codes",
+      "category": "antipattern",
+      "description": "0 чужих промокодов",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-metazachins",
+      "category": "antipattern",
+      "description": "Без метазачинов 'запрос X набирают N раз' (текст про тему, не про SEO-аналитику)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-query-stats",
+      "category": "antipattern",
+      "description": "Без числовой статистики поиска в публикуемом тексте",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-filler-placeholders",
+      "category": "antipattern",
+      "description": "Без фраз-заглушек вместо реальных данных ('уточняется на странице', 'редакция готовит' и т.п.)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-quoted-keywords-norm",
+      "category": "antipattern",
+      "description": "Кавычки вокруг ключей <=5 на текст",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": "Найдено: 5"
+    },
+    {
+      "item_id": "SPEC-4.5-stop-words",
+      "category": "style",
+      "description": "Без канцелярита/AI-почерка ('обеспечивает', 'безусловно' и т.п., SPEC Часть 4 п.5)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "SPEC-4.7-formal-conclusion",
+      "category": "style",
+      "description": "Без формального заключения ('таким образом', 'подводя итог', SPEC Часть 4 п.7)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "SPEC-4.8-long-dash-norm",
+      "category": "style",
+      "description": "Длинное тире (—) <= 10 — маркер AI-почерка сверх нормы (SPEC Часть 4 п.8)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Найдено: 43"
+    },
+    {
+      "item_id": "SPEC-4.8-yo-letter",
+      "category": "style",
+      "description": "Буква 'ё' <= 0 (норма — только в названиях брендов, проверить вручную)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Найдено: 25"
+    },
+    {
+      "item_id": "П21-homonym-disambiguation",
+      "category": "style",
+      "description": "Термины-омонимы (депозит/срок/коэффициент...) не смешаны под одним числом (SPEC П21)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "срок: ['3', '5']; коэффициент: ['30', '50000']; купон: ['1', '3']"
+    },
+    {
+      "item_id": "Ф16-opposition-count",
+      "category": "triplets",
+      "description": "Минимум 2 явных опровержения ложного консенсуса конкурентов на странице (SPEC Ф16)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Реализовано: 0 из 0 кандидатов"
+    },
+    {
+      "item_id": "Ф12-accept-p",
+      "category": "density",
+      "description": "Accept(p): каждый пассаж добавляет >=2 новые сущности или >=1 новый факт-с-числом относительно уже написанной части (SPEC Ф12, без ΔSubIntent — см. accept_gate.py)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Без прироста: ['Что такое VIP-ставки в букмекерских конторах', 'Отличие VIP-ставки от стандартного пари с максимальным лимитом', 'Как сделать VIP-ставку: пошаговый алгоритм', 'Причины возможного отклонения ставки', 'Плюсы и риски VIP-ставок', 'Ответственная игра и банкролл-менеджмент для хайроллеров', 'FAQ: Что делать, если букмекер порезал лимиты или отклонил VIP-пари?', 'Ответственная игра / Дисклеймер']"
+    },
+    {
+      "item_id": "2.4-table-format-promised-but-missing",
+      "category": "structure",
+      "description": "Раздел с форматом comparison_table (роль 5.1f или эвристика по заголовку/формуле) реально получил TableBlock — формат не может молча остаться прозой",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.9-canonical-predicates-top7",
+      "category": "triplets",
+      "description": "Top-7 вершин: >=2/3 canonical predicate groups",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "5.1g-vertex-audit",
+      "category": "vertices",
+      "description": "MISSING-вершины < 5% impr ядра",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "3.12-attribute-coverage",
+      "category": "attributes",
+      "description": "Покрыто >= 9 из 11 классов атрибутов (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.1d-structural-baseline",
+      "category": "structure",
+      "description": "Обязательные baseline-секции присутствуют (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "F-LEAK-1-date-consistency",
+      "category": "freshness",
+      "description": "bylineDate = semanticDate = lastSignificantUpdate",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "2.9-cross-passage-redundancy",
+      "category": "antipattern",
+      "description": "Тезисы не дублируются между H2/FAQ/baseline (containment шинглов < 30%)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.11-duplicate-sentences",
+      "category": "antipattern",
+      "description": "Нет предложений, повторяющихся дословно в разных секциях страницы",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.14-toc-score",
+      "category": "structure",
+      "description": "TOC с якорями для Pillar-страниц 10+ H2 (tocScore)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.1d-answer-type-coverage",
+      "category": "taxonomy",
+      "description": "Все content-H2 имеют определимый answer type (не UNSUPPORTED)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "1.4m-igs-function-coverage",
+      "category": "taxonomy",
+      "description": "Покрыто >=6 из 8 IGS Function Types по странице",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Покрыто: 4/8"
+    },
+    {
+      "item_id": "9.9b-plural-bridge",
+      "category": "taxonomy",
+      "description": "LEAD содержит T_plural_context мостик '[ЕД] — один из N [МН]...'",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "1.4j-question-map-volume",
+      "category": "question-map",
+      "description": "A.13 содержит >=30 question phrases",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Найдено: 1"
+    },
+    {
+      "item_id": "1.4j-top10-question-coverage",
+      "category": "question-map",
+      "description": "Top-10 question phrases по impr имеют H2 или закрыты в FAQ",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": "Не закрыто: ['Как это работает?']"
+    },
+    {
+      "item_id": "CC.1-metric",
+      "category": "fspe-aio",
+      "description": "CC.1 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.0"
+    },
+    {
+      "item_id": "AIO.2-metric",
+      "category": "fspe-aio",
+      "description": "AIO.2 >= 0.8 (A.4 PAA-map недоступна)",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.4 PAA-map недоступна"
+    },
+    {
+      "item_id": "AIO.3-metric",
+      "category": "fspe-aio",
+      "description": "AIO.3 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.0"
+    },
+    {
+      "item_id": "GSC.1-metric",
+      "category": "fspe-aio",
+      "description": "GSC.1 >= 0.7 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.0"
+    },
+    {
+      "item_id": "FSM.1-metric",
+      "category": "fspe-aio",
+      "description": "FSM.1 >= 1.0 (A.13 недоступна или пуста (нет FS в SERP-выгрузке))",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.13 недоступна или пуста (нет FS в SERP-выгрузке)"
+    }
+  ],
+  "human_gate": {
+    "status": "pending_verification",
+    "blocking_fact_refs": [
+      "Окно для первого депозита: 7-30 дней",
+      "Ограничение фрибета по видам спорта: только футбол/хоккей/теннис"
+    ],
+    "reviewer": null,
+    "resolved_at": null
+  },
+  "publication_status": "ready_blocked"
+}

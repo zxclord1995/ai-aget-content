@@ -62,7 +62,15 @@ def _html_to_text(html: str) -> tuple[str | None, str]:
     title = soup.title.get_text(strip=True) if soup.title else None
     for tag in soup(list(_CHROME_TAGS)):
         tag.decompose()
-    main = soup.find("article") or soup.find("main") or soup.body or soup
+    # Раньше брали первый попавшийся <article> или <main> — на страницах, где
+    # каждый пользовательский отзыв обёрнут в свой <article> (типично для
+    # обзорных сайтов вроде legalbet.ru), soup.find("article") хватал первый
+    # отзыв (сотни символов) вместо настоящей статьи в <main> (десятки тысяч
+    # символов), и до extractor_agent почти ничего не доезжало. Теперь берём
+    # кандидата с максимумом текста среди всех <article>/<main> — работает и
+    # для сайтов, где контент реально лежит в одиночном <article> без <main>.
+    candidates = soup.find_all(["article", "main"]) or [soup.body or soup]
+    main = max(candidates, key=lambda t: len(t.get_text(strip=True)))
     text = main.get_text(separator="\n")
     return title, text
 

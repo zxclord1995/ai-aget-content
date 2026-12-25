@@ -1,60 +1,276 @@
 # Автособранные новые предикаты. Разнеси в taxonomy.yaml или удали как мусор.
 categories:
   APP_BONUS:
+    achievement_categories_count: Число категорий заданий в системе достижений
+    bet_coefficient_range_for_freebet: Диапазон коэффициентов для использования фрибета
+    birthday_freebet_amount: Размер фрибета на день рождения по VIP-уровню
+    birthday_freebet_validity: Срок действия фрибета на день рождения
+    bonus_activation_deadline: Срок активации бонуса
+    bonus_activation_location: Где активируется промокод на бонус
+    bonus_amount_randomized: Случайное определение суммы бонуса
+    bonus_bet_settlement_deadline: Срок, за который должна быть рассчитана ставка
+      по бонусу
+    bonus_categories_count: Число форматов бонусов в нише
+    bonus_combination_policy: Совместимость бонуса с другими акциями
+    bonus_combination_restriction: Совместимость бонуса с другими акциями
+    bonus_credit_time: Время зачисления бонуса
+    bonus_eligibility: Кому доступен бонус
+    bonus_max_events: Максимальное число событий в ставке для отыгрыша
+    bonus_min_balance_use: Минимальный баланс баллов для использования фрибета
+    bonus_new_players_only: Акция только для новых игроков
+    bonus_non_wagered_rate: Доля неотыгранных бонусов
+    bonus_odds_range: Диапазон коэффициентов для отыгрыша бонуса
+    bonus_points_conversion_rate: Курс конвертации бонусных баллов в рубли
+    bonus_return_period: Срок возврата бонуса для повторного использования при отмене/коэффициенте
+      1.00
+    bonus_stacking: Суммирование приветственных бонусов
+    bonus_validity_period: Срок действия бонуса
+    bonus_wager_deadline_days: Срок на отыгрыш бонуса
+    cashback_bonus: Кеш-бонус к выигрышу за экспресс
+    cashback_bonus_definition: Определение кеш-бонуса
+    cashback_max_limit: Ограничение максимальной суммы кешбэка
+    cashback_period: Период расчёта кешбэка
+    cashback_rate_max: Максимальная ставка кэшбэка
+    cashback_rate_range: Диапазон кэшбэка по уровням лояльности
+    cashback_usage_period: Срок использования начисленного кешбэка
+    deposit_bonus_amount: Размер бонуса за депозит
+    deposit_bonus_types: Виды депозитных бонусов
+    deposit_cashback_min_amount: Минимальный размер фрибета от депозита
+    deposit_cashback_rate: Ставка кешбэка от депозита по VIP-уровню
+    deposit_cashback_validity: Срок использования фрибета от депозита
+    deposit_freebet_amount: Размер фрибета за первый депозит
+    deposit_freebet_odds_range: Диапазон коэффициентов для бонуса за депозит
+    first_bet_insurance_amount: Размер страховки первой ставки
+    first_deposit_window: Окно для первого депозита
+    freebet_amount: Размер фрибета по акции
+    freebet_app_only: Фрибет доступен только в приложении
     freebet_availability: Наличие фрибетов
+    freebet_cancellation_option: Возможность отменить начисленный фрибет
+    freebet_cancellation_refund: Возврат фрибета при отмене/коэффициенте 1.00
+    freebet_deposit_tiers: Условия депозита для получения фрибета по уровням
+    freebet_eligible_sports: Виды спорта для использования фрибета
+    freebet_express_allowed_bk_count: Число БК, разрешающих фрибет на экспресс
+    freebet_min_odds_usage: Минимальный коэффициент для использования фрибета
+    freebet_payout_rule: Правило расчёта выигрыша по фрибету
+    freebet_prize_tiers: Распределение призов по местам в розыгрыше
+    freebet_profit_formula: Формула прибыли по фрибету
+    freebet_promo_amount: Размер фрибета за ставки на спорт
+    freebet_promo_duration: Срок действия акции фрибета
+    freebet_return_condition: Условие возврата фрибета при отмене/коэффициенте 1.00
+    freebet_sports_restriction: Ограничение фрибета по видам спорта
+    freebet_tournament_first_place: Фрибет за 1 место в розыгрыше
     freebet_validity_period: Срок использования фрибета
+    freebet_wager_odds_range: Диапазон коэффициентов для отыгрыша фрибета
+    freebet_wager_period: Срок отыгрыша фрибета
+    freebet_winners_count: Число призовых мест в розыгрыше
+    game_freebet_amount: Размер фрибета за прохождение уровня в игре
+    game_min_combination_length: Минимальная длина комбинации логотипов в игре
+    game_points_per_logo: Число очков за один логотип в комбинации
+    game_rating_reset_period: Периодичность обновления рейтинга игры
+    game_top_places_prize: Число призовых мест ежемесячного рейтинга игры
+    improved_odds_promo: Акция улучшенных коэффициентов
+    jackpot_payout_structure: Структура начисления джекпот-фрибета
+    leon_exchange_rate_table: Таблица обмена леонов на фрибеты
+    loyalty_cashback: Кешбэк по программе лояльности
+    loyalty_cashback_max: Максимальный кэшбэк программы лояльности
+    loyalty_cashback_max_rate: Максимальный еженедельный кешбэк по программе лояльности
+    loyalty_cashback_min_rate: Минимальный еженедельный кешбэк по программе лояльности
+    loyalty_cashback_rate: Ставка кешбэка по программе лояльности
+    loyalty_freebet_amount: Размер фрибета в программе лояльности
+    loyalty_freebet_max_odds: Максимальный коэффициент для использования фрибета
+    loyalty_freebet_max_status: Максимальный единоразовый фрибет за достижение статуса
+    loyalty_level_bonus_amount: Разовая награда за переход на уровень лояльности
+    loyalty_levels_count: Число уровней программы лояльности
+    loyalty_levels_table: Таблица уровней программы лояльности (оборот/кешбэк/фрибет)
+    loyalty_participation_requirement: Условие участия в программе лояльности (минимальный
+      оборот)
+    loyalty_points_rate: Правило начисления баллов лояльности
     loyalty_program_cashback: Кэшбэк по программе лояльности
+    loyalty_program_name: Название программы лояльности
+    loyalty_promo_amount: Сумма розыгрыша фрибетами
+    loyalty_status_update_frequency: Частота обновления статусов программы лояльности
+    min_deposit_for_bonus: Минимальная сумма депозита для получения бонуса
+    min_odds_for_bonus: Минимальный коэффициент для отыгрыша бонуса
+    min_odds_freebet_use: Минимальный коэффициент для использования фрибета
+    min_odds_requirement: Минимальный коэффициент для отыгрыша бонуса
+    no_deposit_freebet_amount: Размер фрибета без депозита
+    no_deposit_required: Требуется ли депозит для участия в акции
+    one_time_bonus_per_passport: Ограничение приветственного бонуса одной выдачей
+      на документ
+    other_promo_amount: Размер другой акции-фрибета
+    other_promo_hockey_freebet: Фрибет за ставки на хоккей
+    other_promo_loyalty_program: Программа лояльности
+    other_promo_task_freebet: Фрибет за выполнение заданий
+    percent_bonus_definition: Определение процентного бонуса
+    personal_invitation_only_promotions: Персональные акции только по приглашению
+    promo_bet_types: Типы ставок, принимаемых в акции
+    promo_bonus_amount: Размер бездепозитного бонуса
+    promo_duration: Срок действия акции
+    promo_duration_days: Срок действия акции
+    promo_freebet_amount: Размер фрибета за участие в промо-акции
+    promo_min_odds: Минимальный коэффициент квалифицирующей ставки
+    promo_new_players_only: Доступность акции только новым игрокам
+    promo_other_cashback: 'Другой бонус Leon: кеш-бонус за досрочную выплату'
+    promo_other_freebet_table_tennis: 'Другой бонус Leon: фрибеты за ставки на настольный
+      теннис'
+    promo_other_referral: 'Другой бонус Leon: за приглашённого друга'
+    promo_prize_pool_amount: Призовой фонд акции
+    qualifying_bet_odds_range: Диапазон коэффициентов квалификационной ставки
+    qualifying_bet_settlement_days: Срок расчёта квалификационного пари
+    referral_bonus_amount: Размер бонуса за приглашение друга
+    referral_freebet_amount: Размер бонуса за приглашённого друга
+    registration_deposit_bonus: Бонус за регистрацию и первый депозит
+    registration_freebet_amount: Размер фрибета за регистрацию
+    sport_freebet_amount: Размер фрибета за ставки на конкретный вид спорта
+    sport_specific_freebet_amount: Фрибет за ставки на конкретный вид спорта
+    tournament_prize_amount: Призовой фонд турнира
+    vip_cashback_rate: Размер кешбэка для VIP-игроков по программе лояльности
+    vip_express_cashback_bonus: Бонус для VIP-игроков по экспрессу
+    vip_loyalty_program: Бонус для VIP-игроков в виде программы лояльности
+    vip_prediction_bonus: Бонус за верные прогнозы на матчи
+    welcome_bonus_amount: Размер приветственного бонуса
+    welcome_bonus_limit_per_account: Лимит приветственных бонусов на аккаунт
+    welcome_bonus_options_count: Число приветственных бонусов на выбор
+    welcome_bonus_stacking: Суммируются ли приветственные бонусы
   APP_TECH:
     android_app_size: Размер приложения
     android_app_size_installed: Размер установленного приложения Android
   COMPANY:
+    app_developer: Разработчик приложения
     awards: Награды бренда
     brand_ambassadors: Амбассадоры бренда
     brand_awards: Награды и премии бренда
+    company_inn: ИНН компании
+    company_ogrn: ОГРН компании
+    legal_address: Юридический адрес компании
     sponsorship_deals: Спонсорские соглашения и партнёрства
+  DISPUTE_RESOLUTION:
+    court_review_terms: Условия рассмотрения спора в суде
+    ecupis_complaint_response_deadline: Срок ответа ЕЦУПИС на жалобу
+    legalbet_arbitrage_terms: Условия рассмотрения споров Арбитражем Legalbet
   FEATURES:
+    bet_insurance_app: Страховка ставки в приложении
+    daily_express: Экспресс дня
     dubl_definition: Определение дубля
+    early_payout: Досрочная выплата при преимуществе команды
+    early_payout_bet_types: Типы пари для акции досрочной выплаты
+    early_payout_eligible_leagues: Лиги, участвующие в акции досрочной выплаты
+    early_payout_exclusions: Исключения из акции досрочной выплаты
+    early_payout_goal_margin_football: Разница голов для досрочной выплаты (футбол)
+    early_payout_goal_margin_hockey: Разница шайб для досрочной выплаты (хоккей)
+    early_payout_promo: Акция досрочной выплаты
+    express_bonus_percent_per_event: Процент бонуса за каждое событие экспресса
+    express_min_events: Минимальное число событий в экспрессе для бонуса
+    express_min_odds: Минимальный коэффициент события в экспрессе для бонуса
     hat_trick_definition: Определение хет-трика
+    loyalty_program: Программа лояльности
     multi_stream_viewing: Просмотр нескольких трансляций одновременно
     offline_bet_slip: Возможность делать ставки в офлайн-режиме
+    self_exclusion_lock_duration: Срок блокировки при самоисключении
     social_chat: Чат и соцсеть в приложении
     traffic_saving: Экономия трафика за счёт кэширования
   IDENTITY:
+    bonus_requires_identification: Требуется ли идентификация для активации бонуса
+    identification_required_for_bonus: Обязательность идентификации для получения
+      бонуса
     min_age: Минимальный возраст игрока
+    passport_required_for_app_registration: Требуется ли паспорт при регистрации в
+      приложении
+    video_verification_interview: Видео-допрос при верификации
+  INSTALL:
+    app_freebet_bk_count: Число БК с фрибетом за установку приложения
+    appstore_presence: Наличие в App Store
   LICENSE:
     bank_guarantee_amount: Размер банковской гарантии БК
     bank_guarantee_term: Срок действия банковской гарантии
+    identification_law_244fz: Требование идентификации по 244-ФЗ
+    legal_basis: Правовое основание деятельности
     legal_entity_registration: Требование к регистрации юрлица
     license_issue_date: Дата выдачи лицензии
     license_status: Наличие лицензии
+    license_term: Срок действия лицензии
+    payment_verification_law_115fz: Требование верификации платёжных методов по 115-ФЗ
+    payouts_via_cupis: Канал выплат легальных букмекеров
   LIMITS:
+    bet_range_promo: Диапазон ставок в акции
     bet_void_logic: Расчет при отмене события
+    max_bet_promo: Максимальная ставка для акции
+    max_deposit: Максимальный депозит
+    max_withdrawal_amount: Максимальная сумма вывода
     max_withdrawal_visit_threshold: Порог выплаты для личного визита
     no_info_void_period: Срок отсутствия информации для отмены
     syndicate_bet_restriction: Запрет на групповые ставки
+    user_reported_max_bet_limit: Заявленный пользователем лимит на ставку
+    withdrawal_commission: Комиссия за вывод средств
     withdrawal_requests_daily_limit: Лимит запросов на вывод в сутки
+    withdrawal_verification_delay: Максимальная задержка вывода для проверки
+  MARKET:
+    app_install_freebet_market_count: Число БК с фрибетом за установку приложения
+    no_deposit_freebet_availability: Доля легальных БК с бездепозитным фрибетом
+    no_deposit_freebet_market: Рынок бездепозитных фрибетов
   MARKETS:
     basketball_ot_rule: Учет овертайма в баскетболе
     bet_types: Типы прогнозов
+    esports_line_quality: Оценка киберспортивной линии
     football_main_time_rule: Время расчета футбольных матчей
     hockey_main_time_rule: Время расчета хоккейных матчей
     live_betting_cricket_settlement: Расчет live-ставок на крикет
+    margin_football_top5: Маржа на топ-5 футбольных чемпионатов
+    margin_level: Уровень маржи
+    margin_rpl: Маржа на РПЛ
     max_events_in_system: Макс. количество событий в системе
+    overall_margin: Общий уровень маржи
     tennis_void_rules: Расчет при отказе в теннисе
     total_outcomes_count: Общее число исходов в линии
   OTHER:
+    achievement_categories: Категории достижений
+    achievement_cosmetic_rewards: Косметические награды за достижения
+    achievement_freebet_range: Диапазон сумм фрибета за достижения
+    achievement_program_categories: Число категорий в программе достижений
+    achievement_program_levels_per_category: Число уровней в каждой категории достижений
+    achievement_promo_duration: Срок действия акции достижений
+    achievement_reward_types: Типы наград за достижения
+    achievements_program_launch: Запуск программы достижений
     age_rating: Возрастное ограничение приложения
+    ai_bets_feature: Раздел «Пари от нейросетей»
     american_football_week_rule: Срок действия прогноза на амер. футбол
+    android_app_installed_size: Размер приложения после установки на Android
+    android_storage_required: Требуемое свободное место на устройстве
+    app_download_license_type: Тип лицензии загрузки приложения
+    app_exclusive_promos: Эксклюзивные акции внутри приложения
+    app_license_type: Тип лицензии приложения
     app_no_pin_code: Отсутствие PIN-кода для входа
     app_sections: Разделы нижней панели приложения
     app_update_no_redownload: Обновление без повторного скачивания APK
     auto_update_support: Поддержка автообновления
     baseball_half_game_definition: Определение первой половины в бейсболе
+    bet_insurance_amount: Размер страховки первой ставки
+    bet_settlement_deadline: Срок расчёта ставок на отыгрыш
     bet_slip_editor_missing: Отсутствие редактора ставки в купоне
+    birthday_bonus_amount: Размер бонуса за день рождения
+    bonus_credit_time: Срок начисления бонуса после активации промокода
+    bonus_crediting_time: Срок зачисления бонуса
+    bonus_duration_days: Срок действия бонуса
+    bonus_non_credit_reasons: Распределение причин неначисления бонуса за регистрацию
+    bonus_one_time_per_person: Одноразовость бонуса на человека
+    bonus_points_conversion_rate: Курс конвертации бонусных баллов
+    bonus_refund_on_void: Возврат бонуса при отмене/проигрыше ставки
+    bonus_return_on_cancel: Возврат бонуса при отмене/коэф. 1.00
+    bonus_status: Статус акции
+    bonus_winnings_withdrawal_process: Процесс вывода выигрыша с бонуса
+    bookmaker_margin_range: Диапазон маржи легальных букмекеров
     box_stats_source: Источник статистики для бокса
+    branded_merch_store: Фирменный магазин товаров
     cashback_amount: Размер кешбэка
+    cashback_freebet_frequency: Частота выдачи фрибета от кешбэка по VIP-уровню
+    cashback_rate: Ставка кешбэка от проигрышей
+    cashback_rate_range: Диапазон ставки кешбэка
     chess_move_count_rule: Метод расчета тотала ходов в шахматах
     combined_bets: Комбинированные и долгосрочные ставки
+    complaint_response_deadline: Срок рассмотрения запроса документов
+    complaints_count: Число жалоб на букмекера
+    complaints_resolved: Число решённых жалоб
+    coupon_accrual_rate: Правило начисления купонов за ставки
     cricket_draw_definition: Определение ничьей-дроу в крикете
     cricket_draw_tie_definition: Определение ничьей-тай в крикете
     cricket_prediction_void_weather: Отмена прогнозов на крикет по погоде
@@ -66,42 +282,216 @@ categories:
     cyber_void_roster_change_threshold: Порог замены состава для отмены ставок
     cybersport_teamkill_rule: Учет убийств своих в киберспорте
     deadlock_patron_win_condition: Условие победы в Deadlock
+    deposit_bonus_amount: Размер бонуса за депозит и первую ставку
+    deposit_bonus_odds_range: Диапазон коэффициентов для отыгрыша бонуса за депозит
+    deposit_cashback_period: Расчётный период кешбэка от депозита
+    deposit_commission_mobile: Комиссия за пополнение мобильным платежом
+    deposit_crediting_time: Время зачисления депозита
+    deposit_freebet_amount: Размер фрибета за депозит и первую ставку
+    deposit_freebet_ratio: Соотношение депозита и фрибета
+    dispute_resolution_partner: Партнёрство по разрешению споров
     dota2_day_night_cycle: Длительность цикла дня и ночи в Dota 2
+    fast_games_bonus: Бонус за ставки в быстрых играх
+    favorite_leagues_update_schedule: Периодичность обновления «Избранных лиг»
+    first_bet_min_amount: Минимальная сумма первой ставки для бонуса
+    first_bet_odds_range: Диапазон коэффициентов первой ставки для бонуса
+    first_bonus_credit_timing: Срок начисления первого бонуса
+    first_deposit_card_ownership_rule: Требование о владельце карты для первого депозита
+      (115-ФЗ)
     football_interval_1min: Интервал 1 минута в футболе
     football_main_time_definition: Определение основного времени в футболе
+    freebet_accrual_time: Срок начисления фрибета после идентификации
+    freebet_activation_method: Определение размера бонуса
+    freebet_activation_time: Время активации фрибета
+    freebet_activation_window_days: Окно активации серии фрибетов
+    freebet_amount: Размер фрибета по другой акции
+    freebet_amount_new_player: Размер фрибета новым игрокам
+    freebet_amount_range_market: Диапазон сумм фрибетов за регистрацию на рынке
+    freebet_bet_type_restriction: Ограничение фрибета по типу ставки
+    freebet_cancellation_effect: Эффект отказа от фрибета
+    freebet_cancellation_option: Возможность отмены начисленного фрибета
+    freebet_cancellation_option_count: Число БК с опцией отмены фрибета
+    freebet_daily_deposit_limit: Ограничение зачёта депозита по календарным дням
+    freebet_definition: Определение фрибета
+    freebet_deposit_amount: Размер фрибета за депозит
+    freebet_eligibility: Кому доступна акция
+    freebet_event_selection: Способ выбора события для фрибета
+    freebet_excluded_bet_types: Ставки, не участвующие в акции
+    freebet_expiry: Срок действия фрибета
+    freebet_express_allowed: Разрешён ли фрибет на экспресс
+    freebet_lifetime_days: Срок жизни одного фрибета
+    freebet_max_amount: Максимальный размер фрибета/приза в акции
+    freebet_min_amount: Минимальный номинал фрибета
+    freebet_min_coefficient_range: Диапазон минимального коэффициента отыгрыша фрибета
+    freebet_min_odds: Минимальный коэффициент для отыгрыша фрибета
+    freebet_no_deposit_bk_count: Число БК с фрибетом без депозита
+    freebet_odds_range: Диапазон коэффициентов для использования фрибета
+    freebet_payout_formula: Формула расчёта выигрыша по фрибету
+    freebet_payout_rule: Правило расчёта выигрыша по фрибету
+    freebet_payout_scheme: Схема начисления фрибета
+    freebet_per_task_amount: Размер фрибета за одно задание
+    freebet_profit_example: Пример расчёта прибыли с фрибета
+    freebet_promo_amount: Размер фрибета по тематической/истёкшей акции
+    freebet_refund_rule: Правило возврата фрибета при отмене пари
+    freebet_registration_condition: Условие начисления фрибета за регистрацию
+    freebet_return_period: Срок возврата фрибета при отмене/коэффициенте 1.00
+    freebet_split_restriction: Запрет дробления и суммирования фрибетов
+    freebet_task_condition: Условие выполнения задания акции
+    freebet_task_count: Число заданий в акции
+    freebet_total_amount: Общая сумма фрибетов по акции
+    freebet_types_count: Число типов фрибетов в нише
+    freebet_typical_amount: Типичный размер бездепозитного фрибета
+    freebet_usage_limit: Ограничение использования фрибета
+    freebet_validity_days: Срок действия фрибета
+    freebet_validity_period: Срок жизни фрибета
+    freebet_wager_deadline: Срок использования и расчёта фрибета
+    freebet_win_payout: Куда зачисляется выигрыш по фрибету
+    freebet_withdrawal_rule: Правило вывода средств по фрибету
+    gambling_addiction_helpline: Горячая линия помощи при игровой зависимости
+    gambling_addiction_hotline: Горячая линия помощи при игровой зависимости
     hockey_shootout_points: Очки за серию буллитов в хоккее
+    identification_review_period: Срок ожидания при повторной верификации
     industry_award: Отраслевые награды
     industry_awards: Отраслевые премии и награды
     info_request_deadline_bank: Срок предоставления сведений банком
+    insurance_coupon_frequency: Периодичность начисления купона страховки пари
+    insurance_coupon_max_per_month: Максимальное число купонов страховки пари в месяц
     kabaddi_match_duration: Продолжительность матча в кабадди
     kabaddi_postponement_void: Срок переноса матча кабадди для отмены
+    largest_win_record: Крупный исторический выигрыш в беттинге
+    legalbet_popularity_rank: Место в народном рейтинге Legalbet
+    legalbet_reliability_rank: Место в рейтинге надёжности Legalbet
+    license_validity_period: Срок действия лицензии
     limit_metric_unclear: Показатель «Ограничение» (значение неясно)
     live_matches_per_day: Число доступных трансляций матчей в день
+    live_rating_rank: Позиция в рейтинге Live
+    login_method: Способ входа в личный кабинет
     lol_pause_void_limit: Лимит технической паузы в League of Legends
+    loyalty_cashback_max_coef: Максимальный коэффициент программы лояльности
+    loyalty_cashback_rate: Ставка кешбэка по программе лояльности
+    loyalty_cashback_rate_min: Минимальный кешбэк на стартовом уровне
+    loyalty_freebet_frequency: Периодичность начисления фрибета по программе лояльности
+    loyalty_freebet_trigger: Триггер регулярного фрибета по программе лояльности
+    loyalty_levels_per_status: Число уровней на каждый статус лояльности
+    loyalty_min_monthly_turnover: Минимальный оборот для участия в программе лояльности
+    loyalty_payout_frequency: Периодичность выплат кешбэка
+    loyalty_points_per_bet: Начисление баллов лояльности за сумму ставки
+    loyalty_program: Программа лояльности
+    loyalty_program_bk_count: Число БК с программой лояльности для действующих игроков
+    loyalty_program_levels: Уровни программы лояльности
+    loyalty_program_levels_count: Число уровней программы лояльности
+    loyalty_program_name: Название программы лояльности
+    loyalty_status_lookback_period: Период учёта баллов для начального статуса
     mandatory_audit: Обязательный аудит отчетности
+    margin_basketball_nba: Маржа на баскетбол NBA
+    margin_football_top: Маржа на футбол топ-лиги
+    margin_general: Общая маржа букмекера
+    margin_hockey_nhl: Маржа на хоккей НХЛ
     max_card_sum_per_player: Максимальная сумма карточек игрока
+    min_age_registration: Минимальный возраст для регистрации
     min_balance_for_stream: Минимальный баланс для трансляций
+    min_balance_for_withdrawal_freebet_win: Минимальный остаток для вывода выигрыша
+      с фрибета
     min_charter_capital_bk: Минимальный уставный капитал БК
+    minimum_player_age: Минимальный возраст игрока
+    mobile_site_feature_parity: Функционал мобильной версии сайта совпадает с десктопом
+    multiple_accounts_policy: Политика в отношении нескольких аккаунтов
+    multiple_bonuses_allowed: Разрешено ли получать несколько бонусов одновременно
+    ndfl_late_declaration_penalty: Штраф за неподачу налоговой декларации
+    ndfl_withholding_method: Метод удержания НДФЛ с выигрыша
     net_assets_bk_min: Минимальная стоимость чистых активов БК
+    no_deposit_bonus_activation_window: Срок активации бездепозитного бонуса
+    no_deposit_bonus_amount: Размер бездепозитного бонуса
+    no_deposit_bonus_currently_available: Наличие бездепозитных акций на текущую дату
+    no_deposit_freebet_amount: Размер фрибета без депозита
     no_live_chat_in_app: Отсутствие live-чата в приложении
     odds_format_selection: Выбор формата коэффициентов
     olympic_medals_settlement_source: Источник расчета олимпийских медалей
     olympic_neutral_athletes_status: Статус нейтральных спортсменов в Fonbet
+    online_only_format: Отсутствие сети наземных пунктов приёма ставок
+    only_bookmaker_no_deposit_freebet: Единственный букмекер с бездепозитным фрибетом
+    other_freebet_hockey: Фрибет за ставки на хоккей
+    other_freebet_tennis: Фрибет за ставки на теннис
+    password_recovery: Восстановление пароля
+    password_requirements: Требования к паролю аккаунта
+    personal_account_sections: Разделы личного кабинета
+    pin_code_login: Вход по PIN-коду
+    player_eligibility_requirements: Требования к участию в бонусных акциях
+    pps_addresses: Наличие пунктов приёма ставок
+    promo_amount: Размер призового фонда другой акции
+    promo_amount_other: Размер бонуса за ставки на спорт (другая акция)
+    promo_bet_types_allowed: Типы ставок, допустимые в акции
+    promo_code_freebet: Промокод для активации фрибета
+    promo_code_one_time_use: Одноразовость промокода на одни паспортные данные
+    promo_code_retroactive_use: Возможность применить промокод задним числом
+    promo_completion_deadline: Срок выполнения заданий акции
+    promo_draw_date: Дата проведения розыгрыша акции
+    promo_duration: Длительность акции
+    promo_eligibility: Доступность акции
+    promo_eligible_markets: Дисциплины, доступные для отыгрыша бонуса
+    promo_min_bet_amount: Минимальная сумма ставки для участия в акции
+    promo_min_odds: Минимальный коэффициент для акции
+    promo_points_rule: Правило начисления очков в акции
+    promo_prize_distribution: Распределение призов по местам
+    promo_prize_top: Главный приз акции
+    promo_results_date: Дата подведения итогов акции
+    promo_stage_count: Число этапов акции
+    promo_status: Статус акции на странице
+    promo_total_prize_pool: Общий призовой фонд акции
+    promo_tournament_participants_limit: Число участников турнирной таблицы
+    qualifying_bet_type: Тип квалифицирующей ставки для отыгрыша
+    reactivation_bonus_amount: Размер реактивационного бонуса
+    reactivation_freebet_amount: Размер реактивационного фрибета
     red_card_weight: Вес красной карточки при расчете
+    referral_bonus_amount: Размер бонуса за приглашённого друга
+    referral_bonus_tier: Размер бонуса в зависимости от депозита друга
     registration_fields: Поля регистрации
+    registration_promo_code_available: Наличие промокода при регистрации
+    registration_steps_count: Число шагов регистрации для получения бонуса
+    registration_time: Время прохождения регистрации
     registration_to_deposit_time: Время от регистрации до пополнения баланса
+    retail_points_closed: Наличие наземных пунктов приёма ставок
+    seasonal_task_freebet: Фрибет за сезонные задания/миссии
+    self_exclusion_available: Функция самоисключения
     self_exclusion_program: Наличие программы самоограничения
+    self_exclusion_support: Поддержка функции самоограничения
     signal_feature: Функция «Сигнал» (просмотр ставок других игроков)
     sponsorship_partnerships: Спонсорские и партнёрские соглашения бренда
+    super_coupon_rate: Правило начисления суперкупонов
+    superexpress_totalizer: Тотализатор «Суперэкспресс»
     technical_failure_void: Расчет при техсбоях
     tennis_interrupted_match_refund: Расчет прерванного теннисного матча
     tennis_super_tiebreak_rule: Расчет супер тай-брейка в теннисе
+    total_welcome_bonus_market_max: Суммарный максимум приветственных бонусов рынка
+    tournament_prize_amount: Максимальный приз турнирных розыгрышей
     ufc_stats_source: Источник статистики для UFC
+    universal_promo_code: Универсальный промокод для всех легальных БК
     valorant_overtime_format: Формат овертайма в Valorant
+    verification_blocks_betting_deposits: Блокировка пари и депозитов на время верификации
+    vip_bet_eligibility: Доступность VIP-ставки для игроков
+    vip_bet_review_time: Время рассмотрения заявки на VIP-ставку
+    vip_cashback_bonus: Кешбэк-бонус для VIP-игроков
+    wager_excluded_bet_types: Типы ставок, не учитываемые при отыгрыше
+    welcome_bonus_odds_range: Диапазон коэффициентов для отыгрыша приветственного
+      бонуса
+    welcome_bonus_stacking: Суммируются ли приветственные бонусы
+    welcome_bonuses_not_stackable: Несуммируемость приветственных бонусов
+    welcome_freebet_amount: Размер приветственного фрибета за первый депозит
+    withdrawal_fee: Комиссия за вывод средств со стороны БК
     yellow_card_weight: Вес желтой карточки при расчете
     yellow_cards_calculation: Учет желтых карточек
   PAYMENTS:
+    mobile_operator_commission: Комиссия за пополнение с баланса телефона
     withdrawal_commission: Комиссия за вывод средств
+    withdrawal_commission_freebet: Комиссия при выводе выигрыша по фрибету
+    withdrawal_fee: Комиссия при выводе выигрыша по бонусу
+    withdrawal_fee_freebet: Комиссия при выводе выигрыша по фрибету
+    withdrawal_requisite_match: Требование совпадения реквизитов пополнения и вывода
+  RATING:
+    legalbet_reliability_rating: Рейтинг надёжности Legalbet
+    live_rating_position: Позиция в рейтинге Live
+    national_rating_position: Позиция в народном рейтинге
+    players_choice_count: Число игроков, выбравших приложение
   REGULATION:
     arai_information_processing_period: Срок обработки информации от ЕРАИ регулятором
     bet_definition: Законное определение ставки
@@ -111,12 +501,18 @@ categories:
       исключение из списка
     blacklisted_person_inclusion_deadline: Срок принятия решения о включении в перечень
       запрещенных лиц
+    cash_bonus_for_registration: Выдача денег на карту за регистрацию
     casino_min_area: Минимальная площадь казино
     casino_min_tables: Минимальное количество игровых столов в казино
     contract_termination_blacklist_deadline: Срок расторжения договоров с лицами из
       черного списка
+    cupis_definition: Определение Единого ЦУПИС
+    cupis_deposit_guarantee: Гарантийный залог легальных БК в ЕЦУПИС
+    cupis_identification_mandatory: Обязательность идентификации через ЕЦУПИС перед
+      начислением бонуса
     ecupis_definition: Статус ЕЦУПИС
     ecupis_notification_period: Срок уведомления о договоре с ЦУПИС
+    ecupis_role: Роль ЕЦУПИС как финансового посредника
     erai_reporting_to_authorities_deadline: Срок ежеквартальной отчетности ЕРАИ регулятору
     erai_reporting_to_federations_deadline: Срок предоставления отчетности ЕРАИ федерациям
     foreign_bank_exclusion_review_extension: Срок продления рассмотрения заявления
@@ -147,14 +543,20 @@ categories:
     niche_license_revocation_tax: Срок устранения задолженности по отчислениям
     niche_totalizator_max_fee: Максимальная комиссия тотализатора
     niche_youth_sports_bet_ban: Запрет на детско-юношеский спорт
+    one_account_per_person_rule: Правило один паспорт — один аккаунт
+    online_casino_ban_year: Год запрета онлайн-казино в РФ
     online_gambling_ban_rf: Запрет на азартные игры в интернете
     payment_transfer_ban_list: Перечень лиц с запретом переводов
+    personal_data_law: Закон о персональных данных при идентификации
     slot_hall_min_area: Минимальная площадь зала игровых автоматов
     slot_hall_min_machines: Минимальное число автоматов в зале
     slot_machine_payout_rate: Минимальный процент выигрыша игрового автомата
+    sro_membership_mandatory: Обязательность членства в СРО
     target_deductions_payment_deadline: Срок перечисления целевых отчислений
   SUPPORT:
     complaint_deadline: Срок подачи претензии
     complaint_resolution_time: Срок рассмотрения претензии
   TAXATION:
     min_target_deductions_quarter: Минимальный объем целевых отчислений
+    ndfl_declaration_deadline: Срок подачи декларации 3-НДФЛ
+    ndfl_rate_nonresident: Ставка НДФЛ для нерезидентов

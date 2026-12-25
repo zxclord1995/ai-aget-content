@@ -91,7 +91,7 @@ _FALLBACK_FAQ_TEMPLATES: tuple[str, ...] = (
 _STRUCTURAL_ROLES = frozenset({
     B.SkeletonSectionRole.PRODUCT_COMPARISON, B.SkeletonSectionRole.PROS_CONS,
     B.SkeletonSectionRole.SUPPORT_CONTACTS, B.SkeletonSectionRole.DECISION_WHEN_NOT,
-    B.SkeletonSectionRole.DECISION_SCENARIOS,
+    B.SkeletonSectionRole.DECISION_SCENARIOS, B.SkeletonSectionRole.FAILURE_DIAGNOSIS,
 })
 
 # Прокидывать ли a3_citation_groups в промпт passage_writer как ориентир (см.
@@ -146,7 +146,40 @@ _STRUCTURAL_ROLE_FORMAT: dict["B.SkeletonSectionRole", str] = {
     B.SkeletonSectionRole.SUPPORT_CONTACTS: "options_list",
     B.SkeletonSectionRole.DECISION_WHEN_NOT: "scenario",
     B.SkeletonSectionRole.DECISION_SCENARIOS: "comparison_table",
+    B.SkeletonSectionRole.FAILURE_DIAGNOSIS: "diagnostic_table",
 }
+
+# Формат пассажа -> тип таблицы (2.4: market/comparison/decision/diagnostic).
+# Добавлено 2026-09-30 вместе с MARKET_TABLE (по прямому запросу оператора,
+# "разные типы таблиц на странице, не одна форма") — раньше draft_tables_to_
+# table_blocks() ВСЕГДА получал дефолт table_type=MARKET независимо от
+# реальной формы (даже для comparison_table-пассажей), теперь тип таблицы
+# соответствует тому, что писателю реально велели построить.
+_FORMAT_TABLE_TYPE: dict[str, "C.TableType"] = {
+    "comparison_table": C.TableType.COMPARISON,
+    "market_table": C.TableType.MARKET,
+    "diagnostic_table": C.TableType.DIAGNOSTIC,
+}
+
+
+def _table_type_for_format(fmt: str | None) -> "C.TableType":
+    return _FORMAT_TABLE_TYPE.get(fmt or "", C.TableType.MARKET)
+
+# Правило 5.1j (rules/block_b_rules.md) — ключевые слова для отбора из общего
+# пула key_facts тех, что реально описывают причины отказа в начислении
+# (244-ФЗ/115-ФЗ идентификация, депозит не с карты держателя, самозапрет ЕРАИ,
+# арбитраж Legalbet). Простой keyword-match, не отдельная категоризация в
+# fact_library — эти факты уже приходят как niche_generic строки a5_pfs
+# (_format_key_fact), категория из fact_library (DISPUTE_RESOLUTION/LICENSE/
+# REGULATION) здесь не видна напрямую, только текст "parameter: value".
+_FAILURE_DIAGNOSIS_KEYWORDS: tuple[str, ...] = (
+    "идентификац", "верификац", "самозапрет", "арбитраж", "115-фз", "244-фз",
+    "держателя", "заморожен", "отказ",
+)
+
+
+def _diagnostic_facts_for_failure_section(key_facts: list[str], *, limit: int = 5) -> list[str]:
+    return [f for f in key_facts if any(kw in f.lower() for kw in _FAILURE_DIAGNOSIS_KEYWORDS)][:limit]
 
 # Аудит пассажей (hook/naturalness/antifake) идёт ОДНИМ batch-вызовом на группу,
 # а не вызовом на пассаж: см. passage_auditor_agent._BATCH_SIZE. Значение по
@@ -272,6 +305,17 @@ def _competitor_body_texts_from_block_a(block_a: "A.BlockAArtifact") -> list[str
     ]
 
 
+def _format_key_fact(row: dict) -> str:
+    """PfsRow.scope=niche_generic (2026-09-28) — общая норма ниши, не проверена для
+    конкретной сущности страницы (см. схема PfsRowScope) — размечаем текстом прямо
+    в строке key_facts, а не тихо: writer не смотрит на поле scope напрямую, но
+    видит эту фразу и не должен приписывать факт бренду как подтверждённый."""
+    line = f"{row['parameter']}: {row['value']}"
+    if row.get("scope") == "niche_generic":
+        return f"[общее по нише, не подтверждено для бренда] {line}"
+    return line
+
+
 def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 60) -> list[str]:
     """
     limit был 20 (2026-09-25, найдено на прогоне legalbet_freebet_bez_depozita):
@@ -294,7 +338,7 @@ def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 60) -> lis
     rows = block_a.a5_pfs.data.get("rows", []) or []
     valid_rows = [r for r in rows if isinstance(r, dict) and "parameter" in r and "value" in r]
     ranked = _rank_facts_by_product_relevance(valid_rows, block_a.niche_config)
-    return [f"{r['parameter']}: {r['value']}" for r in ranked[:limit]]
+    return [_format_key_fact(r) for r in ranked[:limit]]
 
 
 # 2026-09-26 (прямой запрос оператора, реальный прогон legalbet_freebet_bez_depozita):
@@ -866,12 +910,25 @@ def build_block_c_artifact(
     # Теперь: секция со своими must_use_facts получает их + немного глобально
     # нераспределённых; секция без назначения — только нераспределённый остаток
     # (а если must_use_facts не проставлены нигде — весь пул, как раньше).
+    # _fact_core — сравнение БЕЗ ведущей "[...]"-пометки (2026-09-29, реальный
+    # кейс: outline_builder (Block B) иногда сокращает тег niche_generic-факта
+    # в must_use_facts ("[общее по нише] X") относительно того, как его же
+    # тегирует _format_key_fact выше в общем пуле key_facts ("[общее по нише,
+    # не подтверждено для бренда] X") — тот же факт, разные строки, точное
+    # сравнение НЕ видело совпадения, и filler-подбор ниже отдавал писателю
+    # один и тот же факт дважды: один раз как "свой" (must_use_facts), второй
+    # раз как "общий, не подтверждено для бренда" (filler) — противоречивая
+    # разметка одного и того же утверждения в одном промпте.
+    def _fact_core(f: str) -> str:
+        return re.sub(r"^\[[^\]]*\]\s*", "", f)
+
     _assigned_facts: set[str] = set()
     for r in content_rows:
         _assigned_facts.update(r.must_use_facts or [])
     for e in (block_b.faq_outline or [])[:8]:
         _assigned_facts.update(e.must_use_facts or [])
-    _unassigned_facts = [f for f in key_facts if f not in _assigned_facts]
+    _assigned_fact_cores = {_fact_core(f) for f in _assigned_facts}
+    _unassigned_facts = [f for f in key_facts if _fact_core(f) not in _assigned_fact_cores]
 
     # Реальный прогон показал, что даже эта раздача не спасает от повтора одного
     # тезиса по всей странице (redundancy.py и editor независимо поймали "17 БК +
@@ -908,9 +965,9 @@ def build_block_c_artifact(
         return hallucination_audit_mod.count_competitor_mentions(value, competitor_bodies_for_facts) >= 2
 
     def _pick_unassigned(n: int, exclude: "set[str] | None" = None) -> list[str]:
-        exclude = exclude or set()
+        exclude_cores = {_fact_core(f) for f in (exclude or set())}
         candidates = sorted(
-            (f for f in _unassigned_facts if f not in exclude and _confirmed_by_competitors(f)),
+            (f for f in _unassigned_facts if _fact_core(f) not in exclude_cores and _confirmed_by_competitors(f)),
             key=lambda f: _fact_usage[f],
         )
         picked = candidates[:n]
@@ -929,6 +986,111 @@ def build_block_c_artifact(
     # генерации content-H2 в порядке скелета.
     _prior_headings: list[str] = []
 
+    # attribute_rows (A.12) — ОДИН общий набор атрибутов на всю страницу (rules/
+    # block_a_rules.md: "максимум одна строка на класс, 0-11 строк всего"), но
+    # раньше передавался в build_passage_context ЦЕЛИКОМ и БЕЗ фильтра в КАЖДЫЙ
+    # пассаж — в отличие от key_facts, у которого уже есть дизъюнктное
+    # распределение (must_use_facts/_pick_unassigned/_fact_usage выше). Реальный
+    # кейс (страница промокода Балтбет, 2026-09-29): "Размер — 25 000 ₽" попадал
+    # в промпт раздела, чей собственный content_brief/constraints прямо запрещали
+    # называть сумму здесь ("это отдельный H2") — источник повтора одной и той же
+    # цифры почти в каждом разделе страницы, пойманный редактором как избыточность.
+    # _attr_usage throttling — тот же принцип, что _fact_usage выше: каждая
+    # атрибут-строка (по value — конкретное число/значение, не по классу) один раз
+    # уходит первому пассажу, которому она реально понадобилась (порядок —
+    # порядок разделов в skeleton, затем FAQ, затем baseline/сравнение/итоги —
+    # см. порядок вызовов ниже), дальше не повторяется, полностью убирает повтор
+    # одной и той же атрибут-строки по 8-12 разделам, которого не должно быть по
+    # духу самого правила A.12 ("одна авторитетная строка на класс").
+    #
+    # relevance-фильтр (2026-09-29, прямой запрос оператора после разбора этого
+    # же промпта: "атрибуты не нужно использовать все в одном пассаже, только
+    # при необходимости") — throttling один убирает ПОВТОР, но не чинит то, что
+    # ПЕРВЫЙ раздел получал все 0-11 строк разом, включая явно чужие по теме
+    # (напр. "Партнёрская сеть/каналы" в разделе, который вообще не про каналы).
+    # Строка допускается к разделу, только если имя её класса (A.ATTRIBUTE_CLASS_NAMES)
+    # пересекается по словам с heading/content_brief/key_theses ЭТОГО раздела.
+    #
+    # НЕ passage_context_mod._tokens (точное совпадение слов) — проверено на
+    # реальной странице (промокод Балтбет): "Размер / страховая сумма" против
+    # заголовка "...суммы и условия по номиналам" не пересекается НИ ОДНИМ словом
+    # (сумма/суммы — разные словоформы, точного совпадения нет), а короткие
+    # стоп-слова типа "что" ложно совпадают почти с любым заголовком. Здесь —
+    # усечение до 5-символьной "квази-основы" (дешёвая замена стемминга для
+    # русского) плюс стоп-лист, отдельно от _tokens (тот используется в
+    # build_must_answer_questions и build_competitor_excerpts — трогать их
+    # поведение этой правкой не нужно).
+    _RU_STOPWORDS = frozenset((
+        "что", "как", "и", "в", "на", "для", "или", "от", "до", "по", "с", "у", "о", "а", "но",
+        "не", "это", "эта", "этот", "эти", "за", "из", "к", "же", "ли", "бы", "при", "под",
+        "над", "без", "про", "между", "все", "всё", "его", "она", "они", "того", "своей",
+    ))
+
+    def _content_tokens(text: str) -> set[str]:
+        words = passage_context_mod._WORD_RE.findall((text or "").lower())
+        # усечение до 4 (не 5) символов: "сумма"/"суммы" расходятся уже в 5-м
+        # символе (падежное окончание) — 4-символьная квазиоснова "сумм" ловит
+        # оба варианта, реальная проверка на странице промокода Балтбет.
+        return {w[:4] for w in words if w not in _RU_STOPWORDS and len(w) >= 4}
+
+    _attr_usage: Counter[str] = Counter()
+    _ATTR_MAX_USES = 1
+
+    def _attribute_class_tokens(row: dict) -> set[str]:
+        # Имя класса ("Покрытие (что входит)") почти никогда не пересекается по
+        # словам с реальными заголовками — само ЗНАЧЕНИЕ атрибута ("фрибет",
+        # "отыграть ×10", "25 000 ₽") обычно пересекается гораздо надёжнее
+        # (заголовок "Какой ФРИБЕТ даёт промокод" буквально содержит слово из
+        # значения), поэтому матчим по объединению имени класса И значения.
+        try:
+            cls = A.AttributeClass(int(row["attribute_class"]))
+            cls_name = A.ATTRIBUTE_CLASS_NAMES[cls]
+        except (KeyError, ValueError, TypeError):
+            cls_name = ""
+        return _content_tokens(cls_name) | _content_tokens(str(row.get("value", "")))
+
+    # Страховка от потери покрытия (E.8, Block E требует >=9/11 атрибут-классов
+    # буквально в тексте YMYL-страницы): relevance-фильтр ниже показывает строку
+    # ТОЛЬКО разделам, чьи heading/brief пересекаются с именем класса — но имя
+    # класса ("Размер / страховая сумма") часто не пересекается ни с одним
+    # заголовком дословно, даже когда строка топически всем нужна. Если строка
+    # не подошла НИ ОДНОМУ разделу страницы (page_section_briefs — полный список
+    # heading+brief, включая FAQ/baseline), фильтр для неё отключается — лучше
+    # отдать её первому, кто спросит (старое поведение), чем молча потерять
+    # покрытие класса на всей странице.
+    _attr_relevant_anywhere: dict[str, bool] = {}
+    for r in attribute_rows:
+        if not isinstance(r, dict):
+            continue
+        cls_tokens = _attribute_class_tokens(r)
+        _attr_relevant_anywhere[str(r.get("value"))] = any(
+            cls_tokens & (_content_tokens(h) | _content_tokens(b))
+            for h, b in page_section_briefs
+        )
+
+    def _attribute_rows_for(heading: str = "", extra_text: str = "", exclude_text: str = "") -> list[dict]:
+        section_tokens = _content_tokens(heading) | _content_tokens(extra_text)
+        # exclude_text — row.constraints ("НЕ раскрывай здесь — закреплено за
+        # другим H2"): content_brief иногда УПОМИНАЕТ тему именно затем, чтобы её
+        # исключить ("не описывает конкретные суммы бонусов"), и совпадение по
+        # словам тогда ложно выглядит как релевантность. constraints — явный,
+        # структурный сигнал "не сюда", ему приоритет над текстовым совпадением.
+        exclude_tokens = _content_tokens(exclude_text)
+        picked = [
+            r for r in attribute_rows
+            if isinstance(r, dict)
+            and _attr_usage[str(r.get("value"))] < _ATTR_MAX_USES
+            and not (_attribute_class_tokens(r) & exclude_tokens)
+            and (
+                not section_tokens
+                or _attribute_class_tokens(r) & section_tokens
+                or not _attr_relevant_anywhere.get(str(r.get("value")), False)
+            )
+        ]
+        for r in picked:
+            _attr_usage[str(r.get("value"))] += 1
+        return picked
+
     passage_drafts: list[tuple["B.SkeletonRow", str]] = []
     generated_tables: list["C.TableBlock"] = []
     for position_index, row in enumerate(content_rows):
@@ -938,7 +1100,6 @@ def build_block_c_artifact(
         ctx = passage_context_mod.build_passage_context(
             block_a=block_a,
             heading=row.heading,
-            gsc_axis_ref=row.gsc_axis_ref,
             axis_keywords=axis_keywords,
             formula=row.formula,
             role="content",
@@ -947,8 +1108,11 @@ def build_block_c_artifact(
             position_index=position_index,
             total_sections=len(content_rows),
             prior_headings=_prior_headings,
-            sibling_headings=[h for h, _ in _siblings_excluding(row.heading)],
-            attribute_rows=attribute_rows,
+            attribute_rows=_attribute_rows_for(
+                heading=row.heading,
+                extra_text=f"{row.content_brief or ''} {' '.join(row.key_theses or [])}",
+                exclude_text=" ".join(row.constraints or []),
+            ),
             competitor_codes=competitor_codes,
             coverage_brief_text=(
                 competitor_coverage_agent_mod.render_coverage_brief(_cov_item) if _cov_item else None
@@ -988,7 +1152,10 @@ def build_block_c_artifact(
             passage_drafts.append((row, draft.text))
             _prior_headings.append(row.heading)
             generated_tables.extend(
-                passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+                passage_writer_agent_mod.draft_tables_to_table_blocks(
+                    draft.tables, heading=row.heading,
+                    table_type=_table_type_for_format(passage_format_by_heading.get(row.heading)),
+                )
             )
         elif style_issues and prev_passage is not None and hasattr(passage_writer, "revise_passage_style"):
             # В scope ретрая gate_c_to_d по правилу 2.15 (см. schemas.common.NATURALNESS_RETRY_TAG) —
@@ -1001,7 +1168,10 @@ def build_block_c_artifact(
             passage_drafts.append((row, draft.text))
             _prior_headings.append(row.heading)
             generated_tables.extend(
-                passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+                passage_writer_agent_mod.draft_tables_to_table_blocks(
+                    draft.tables, heading=row.heading,
+                    table_type=_table_type_for_format(passage_format_by_heading.get(row.heading)),
+                )
             )
         elif fact_issues and prev_passage is not None and hasattr(passage_writer, "revise_passage_fact"):
             # В scope ретрая gate_d_to_e по UNVERIFIED text_claims (правило 3.11, см.
@@ -1015,7 +1185,10 @@ def build_block_c_artifact(
             passage_drafts.append((row, draft.text))
             _prior_headings.append(row.heading)
             generated_tables.extend(
-                passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+                passage_writer_agent_mod.draft_tables_to_table_blocks(
+                    draft.tables, heading=row.heading,
+                    table_type=_table_type_for_format(passage_format_by_heading.get(row.heading)),
+                )
             )
         else:
             draft = passage_writer.write_passage(
@@ -1028,9 +1201,10 @@ def build_block_c_artifact(
                 is_top3_by_impr=row.heading in top3_headings,
                 rules=rules_passage,
                 content_brief=row.content_brief,
+                key_theses=row.key_theses,
+                constraints=row.constraints,
                 sibling_briefs=_siblings_excluding(row.heading),
                 passage_format=ctx.passage_format.value,
-                competitor_excerpts=ctx.competitor_excerpts,
                 coverage_brief_text=ctx.coverage_brief_text or None,
                 attribute_lines=ctx.attribute_lines,
                 must_answer_questions=ctx.must_answer_questions,
@@ -1047,7 +1221,10 @@ def build_block_c_artifact(
             passage_drafts.append((row, draft.text))
             _prior_headings.append(row.heading)
             generated_tables.extend(
-                passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+                passage_writer_agent_mod.draft_tables_to_table_blocks(
+                    draft.tables, heading=row.heading,
+                    table_type=_table_type_for_format(passage_format_by_heading.get(row.heading)),
+                )
             )
 
     # --- FAQ (2.5): курированный аутлайн из Block B (outline_builder_agent.py —
@@ -1059,11 +1236,10 @@ def build_block_c_artifact(
     # нет (у FAQ нет gsc_axis_ref), но атрибуты/запрет-лист передаём.
     def _faq_ctx(question: str) -> "passage_context_mod.PassageContext":
         return passage_context_mod.build_passage_context(
-            block_a=block_a, heading=question, gsc_axis_ref=None, axis_keywords=[],
+            block_a=block_a, heading=question, axis_keywords=[],
             formula=None, role="baseline", impr_pct=None, is_top3=False,
             position_index=0, total_sections=0, prior_headings=_prior_headings,
-            sibling_headings=[h for h, _ in _siblings_excluding(f"FAQ: {question}")],
-            attribute_rows=attribute_rows, competitor_codes=competitor_codes, is_faq=True,
+            attribute_rows=_attribute_rows_for(heading=question), competitor_codes=competitor_codes, is_faq=True,
             extra_do_not_say=list(discontinued_entities.keys()),
         )
 
@@ -1144,13 +1320,14 @@ def build_block_c_artifact(
     # Обёртка для секций без GSC-оси (baseline + структурные H2): тот же
     # обогащённый вход, но без фрагментов-по-оси. fmt переопределяет формат там,
     # где он предопределён ролью (сравнение/сценарии), иначе — эвристика по заголовку.
-    def _write_sectionless(heading: str, *, fmt: str | None, format_key: str) -> "passage_writer_agent_mod.PassageDraft":
+    def _write_sectionless(
+        heading: str, *, fmt: str | None, format_key: str, own_facts: list[str] | None = None,
+    ) -> "passage_writer_agent_mod.PassageDraft":
         ctx = passage_context_mod.build_passage_context(
-            block_a=block_a, heading=heading, gsc_axis_ref=None, axis_keywords=[],
+            block_a=block_a, heading=heading, axis_keywords=[],
             formula=None, role="baseline", impr_pct=None, is_top3=False,
             position_index=0, total_sections=0, prior_headings=_prior_headings,
-            sibling_headings=[h for h, _ in _siblings_excluding(heading)],
-            attribute_rows=attribute_rows, competitor_codes=competitor_codes,
+            attribute_rows=_attribute_rows_for(heading=heading), competitor_codes=competitor_codes,
             extra_do_not_say=list(discontinued_entities.keys()),
         )
         chosen = fmt or ctx.passage_format.value
@@ -1166,7 +1343,7 @@ def build_block_c_artifact(
             # со всем остальным текстом страницы. Теперь делят один общий счётчик
             # использования с content-H2 и FAQ.
             heading=heading, formula=None, gsc_axis_name=None, gsc_axis_keywords=[],
-            vertex_hints=vertex_hints, key_facts=_facts_for(None), is_top3_by_impr=False, rules=rules_passage,
+            vertex_hints=vertex_hints, key_facts=_facts_for(own_facts), is_top3_by_impr=False, rules=rules_passage,
             sibling_briefs=_siblings_excluding(heading), passage_format=chosen,
             attribute_lines=ctx.attribute_lines, len_band=ctx.len_band, do_not_say=ctx.do_not_say,
             brand_spelling=brand_spelling,
@@ -1195,8 +1372,13 @@ def build_block_c_artifact(
     for row in block_b.skeleton:
         if row.role not in _STRUCTURAL_ROLES:
             continue
+        own_facts = (
+            _diagnostic_facts_for_failure_section(key_facts)
+            if row.role == B.SkeletonSectionRole.FAILURE_DIAGNOSIS else None
+        )
         draft = _write_sectionless(
-            row.heading, fmt=_STRUCTURAL_ROLE_FORMAT.get(row.role), format_key=row.heading
+            row.heading, fmt=_STRUCTURAL_ROLE_FORMAT.get(row.role), format_key=row.heading,
+            own_facts=own_facts,
         )
         baseline_sections.append(
             C.BaselineSectionContent(
@@ -1207,8 +1389,11 @@ def build_block_c_artifact(
         # LLM-таблиц (2.4), поэтому их draft.tables тоже собираются сюда, не
         # только у content_rows выше — тот же паттерн, найденный по замечанию
         # пользователя о том, что текст не форматируется.
+        _table_type = _table_type_for_format(_STRUCTURAL_ROLE_FORMAT.get(row.role))
         generated_tables.extend(
-            passage_writer_agent_mod.draft_tables_to_table_blocks(draft.tables, heading=row.heading)
+            passage_writer_agent_mod.draft_tables_to_table_blocks(
+                draft.tables, heading=row.heading, table_type=_table_type,
+            )
         )
 
     # --- Non-FAQ baseline-секции (5.1d: Методология / Отв.игра / Источники) ---

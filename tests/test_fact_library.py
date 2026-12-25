@@ -81,6 +81,49 @@ def _extracted(raw, src):
     return N.normalize_fact(raw=raw, vertical="betting", entity="BetCity", taxonomy=_TAX, source_doc=src)
 
 
+def test_canon_bool_known_phrasings_and_unknown():
+    assert N.canon_bool("поддерживается") == "да"
+    assert N.canon_bool(" Есть ") == "да"
+    assert N.canon_bool("не поддерживается") == "нет"
+    assert N.canon_bool("Отсутствует") == "нет"
+    assert N.canon_bool("доступен без ограничений") is None  # не в словаре — не бинарный
+
+
+def test_normalize_fact_canonicalizes_bool_value():
+    fact = _extracted(
+        _raw(predicate_key="cashout", value="поддерживается", unit=None, statement_ru="У BetCity есть кэшаут"),
+        _src("a.ru"),
+    )
+    assert fact.value == "да"
+    assert fact.value_text is None  # value_text не трогаем — его и не было
+
+
+def test_normalize_fact_shortens_long_value_and_warns():
+    long_value = "Приложение доступно для скачивания непосредственно с сайта"
+    warnings: list[str] = []
+    fact = N.normalize_fact(
+        raw=_raw(predicate_key="ios_source", value=long_value, unit=None, statement_ru="..."),
+        vertical="betting", entity="BetCity", taxonomy=_TAX, source_doc=_src("a.ru"),
+        warnings=warnings,
+    )
+    assert fact.value == "Приложение доступно для скачивания непосредственно…"
+    assert fact.value_text == long_value  # полная фраза сохранена
+    assert len(warnings) == 1 and "ios_source" in warnings[0]
+
+
+def test_normalize_fact_keeps_short_multiword_atomic_values():
+    # 4 слова — легитимное атомарное значение (юрлицо/адрес), не обрывок предложения.
+    # Порог 3 резал это на реальном прогоне (legalbet.ru/Winline) — калибровка до 5.
+    fact = _extracted(_raw(predicate_key="legal_entity", value='ООО «Управляющая компания НКС»', unit=None), _src("a.ru"))
+    assert fact.value == 'ООО «Управляющая компания НКС»'
+
+
+def test_normalize_fact_without_warnings_param_still_works():
+    # старые вызовы (без warnings=) не должны падать — обрезка всё равно применяется
+    fact = _extracted(_raw(value="Приложение доступно для скачивания непосредственно с сайта", unit=None), _src("a.ru"))
+    assert fact.value == "Приложение доступно для скачивания непосредственно…"
+
+
 # ------------------------------------------------------------------------ verify
 
 
@@ -269,6 +312,32 @@ def test_generator_feed_pfs_rows_shape(monkeypatch):
     rows = GF.pfs_rows("betting", "BetCity")
     assert rows[0]["parameter"] == "Мин. ставка" and rows[0]["value"] == "10 ₽"
     assert rows[0]["confidence"] == 0.9 and rows[0]["source_consensus_count"] == 3
+
+
+def test_generator_feed_pfs_rows_scope_entity_vs_generic(monkeypatch):
+    """
+    2026-09-28, реальный прогон legalbet_promokod_baltbet: _generic-факты (общие
+    по нише, не про конкретный бренд) шли в PFS неотличимо от entity-фактов —
+    scope должен разделять их (см. схема PfsRowScope).
+    """
+    entity_facts = [_fact(fid="betcity/LIMITS/min_bet", value="10", unit="₽", predicate_label="Мин. ставка")]
+    generic_facts = [_fact(fid="_generic/BONUS/wager_norm", value="x5-x15", unit=None,
+                            predicate_label="Норма вейджера")]
+    monkeypatch.setattr(GF.store, "load_facts", lambda v, e: entity_facts if e else generic_facts)
+    rows = GF.pfs_rows("betting", "BetCity")
+    scopes = {r["parameter"]: r["scope"] for r in rows}
+    assert scopes["Мин. ставка"] == "entity"
+    assert scopes["Норма вейджера"] == "niche_generic"
+
+
+def test_generator_feed_pfs_rows_pure_generic_call_is_niche_generic(monkeypatch):
+    """entity=None (страница без резолвнутого бренда) — единственный источник и
+    есть _generic, весь пул должен быть помечен niche_generic, не "entity"."""
+    generic_facts = [_fact(fid="_generic/BONUS/wager_norm", value="x5-x15", unit=None,
+                            predicate_label="Норма вейджера")]
+    monkeypatch.setattr(GF.store, "load_facts", lambda v, e: [] if e else generic_facts)
+    rows = GF.pfs_rows("betting", None)
+    assert rows[0]["scope"] == "niche_generic"
 
 
 def test_generator_feed_merge_into_a5_pfs(monkeypatch):

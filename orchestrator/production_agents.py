@@ -120,9 +120,22 @@ def real_client_set() -> ClientSet:
     Реальные клиенты — тот же набор классов (Headless*Client через CLI `claude`,
     OpenRouterClassifierClient через OPENROUTER_API_KEY), что уже используется в
     scripts/run_end_to_end_legalbet_bookmakers_hub.py и *_betcity_app_v4.py для
-    настоящей генерации. attribute_map_client оставлен None по умолчанию — ни один
-    реальный прогон до этого момента его не подключал (a12_attribute_map остаётся
-    available=False, это не регресс).
+    настоящей генерации.
+
+    attribute_map_client (2026-09-29, по прямому запросу оператора — аудит на
+    прогоне legalbet_promokod_baltbet показал, что таблицы Block C получаются
+    абстрактными/без чисел ровно там, где писателю не дали конкретных
+    per-entity фактов) — до этой правки оставался None: вся цепочка потребления
+    (agents/block_c/pipeline.py::_attribute_lines_from_block_a ->
+    passage_context -> "Проверенные атрибуты" в passage_writer_agent.py) была
+    готова и ждала данных, но A.12 никогда не строился ни на одном реальном
+    прогоне (a12_attribute_map оставался available=False — не регресс, просто
+    неподключённый клиент). Источник тот же body_text, что уже собран для A.6
+    CSM — включая нашу собственную self-страницу, если она передана как один
+    из --competitor-page. Побочный эффект: Block E::AttributeCoverageCheck
+    (правило E.8, YMYL, >=9/11 классов) теперь реально может блокировать
+    публикацию, если по факту данных не хватает — это честный сигнал о нехватке
+    источников, не баг.
 
     passage_writer — OpenRouterPassageWriterClient (Gemini 3.8 Flash), не Headless:
     решение оператора 2026-09-16 после сравнения вживую (см. докстринг
@@ -142,6 +155,7 @@ def real_client_set() -> ClientSet:
         coverage_analyst=CCA.HeadlessCompetitorCoverageClient(),
         triplet_generator=TGA.HeadlessTripletGeneratorClient(),
         consensus_client=CCH.HeadlessConsensusCheckClient(),
+        attribute_map_client=AMA.HeadlessAttributeMapClient(),
     )
 
 
@@ -174,6 +188,7 @@ def headless_client_set() -> ClientSet:
         coverage_analyst=CCA.HeadlessCompetitorCoverageClient(),
         triplet_generator=TGA.HeadlessTripletGeneratorClient(),
         consensus_client=CCH.HeadlessConsensusCheckClient(),
+        attribute_map_client=AMA.HeadlessAttributeMapClient(),
     )
 
 

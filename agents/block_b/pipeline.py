@@ -293,6 +293,17 @@ def _intent_candidates_from_block_a(block_a: "A.BlockAArtifact") -> list[dict]:
     ]
 
 
+def _format_key_fact(row: dict) -> str:
+    """PfsRow.scope=niche_generic (2026-09-28) — общая норма ниши, не проверена для
+    конкретной сущности страницы (см. схема PfsRowScope) — размечаем текстом прямо
+    в строке key_facts, а не тихо: outline_builder не смотрит на поле scope, но
+    видит эту фразу и не должен приписывать факт брендy как подтверждённый."""
+    line = f"{row['parameter']}: {row['value']}"
+    if row.get("scope") == "niche_generic":
+        return f"[общее по нише, не подтверждено для бренда] {line}"
+    return line
+
+
 def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 60) -> list[str]:
     """limit был 20 — та же правка и то же обоснование, что у одноимённой функции
     в agents/block_c/pipeline.py (см. её докстринг): на hub-страницах топ-20
@@ -303,7 +314,7 @@ def _key_facts_from_block_a(block_a: "A.BlockAArtifact", limit: int = 60) -> lis
     rows = block_a.a5_pfs.data.get("rows", []) or []
     valid_rows = [r for r in rows if isinstance(r, dict) and "parameter" in r and "value" in r]
     ranked = _rank_facts_by_product_relevance(valid_rows, block_a.niche_config)
-    return [f"{r['parameter']}: {r['value']}" for r in ranked[:limit]]
+    return [_format_key_fact(r) for r in ranked[:limit]]
 
 
 # 2026-09-26 — см. докстринг-объяснение в agents/block_c/pipeline.py (та же функция,
@@ -475,6 +486,8 @@ def _to_skeleton_row(
         axis_class=axis_class,
         fanout_axis_type=fanout_type,
         content_brief=brief.content_brief if brief else None,
+        key_theses=brief.key_theses if brief else [],
+        constraints=brief.constraints if brief else [],
         must_use_facts=brief.must_use_facts if brief else [],
     )
 

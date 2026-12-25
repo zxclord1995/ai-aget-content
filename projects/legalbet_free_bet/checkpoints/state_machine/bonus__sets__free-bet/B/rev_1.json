@@ -1,0 +1,878 @@
+{
+  "meta": {
+    "page_slug": "/bonus/sets/free-bet/",
+    "block": "B",
+    "revision": 1,
+    "generated_at": "2026-10-22T11:58:36.036521Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "hub"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "skeleton": [
+    {
+      "number": 1,
+      "heading": "Что такое фрибет в букмекерской конторе",
+      "level": "H2",
+      "gsc_axis_ref": "definitional",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "definitional",
+      "content_brief": "Объяснение сущности фрибета как бесплатной ставки через механику расчёта прибыли и отличие от депозитных бонусов — фокус на формуле и логике, не на условиях конкретных БК.",
+      "must_use_facts": [
+        "Формула прибыли по фрибету: (номинал × КФ) − номинал",
+        "Определение процентного бонуса: 50-200 %",
+        "Определение кеш-бонуса: 5-15 %"
+      ],
+      "key_theses": [
+        "Фрибет — бесплатная ставка, выданная без требования взноса",
+        "Прибыль рассчитывается по формуле: (номинал × КФ) минус номинал",
+        "Отличается от процентного бонуса тем, что сам номинал не добавляется к выигрышу"
+      ],
+      "constraints": [
+        "Не раскрывать подробно сроки и вейджер (раздел H9)",
+        "Не приводить конкретные размеры и промокоды БК (каталоги H4–H5)",
+        "Не развивать ограничения по видам ставок (H8)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 2,
+      "heading": "Где дают фрибет: полный список букмекерских контор с актуальными предложениями",
+      "level": "H2",
+      "gsc_axis_ref": "список БК с фрибетом",
+      "paa_cluster_ref": null,
+      "formula": "F6",
+      "impr_pct": 6.23,
+      "role": "content",
+      "axis_class": "MANDATORY_H2",
+      "fanout_axis_type": "trust",
+      "content_brief": "Расширенный каталог всех БК с любыми видами фрибетов (не только за регистрацию): что дают, суммы, способы активации, обновлено по факту наличия на дату.",
+      "must_use_facts": [
+        "Fonbet — Наличие фрибетов: Фрибет — бесплатный прогноз для типов Одинар или Экспресс",
+        "Leon — Где активируется промокод на бонус: Активировать промокоды на фрибеты можно в личном кабинете в разделе «Бонус-центр»",
+        "БЕТСИТИ — Кэшбэк по программе лояльности: до 25% фрибетами",
+        "Балтбет — Случайное определение суммы бонуса: Сумма фрибета определяется случайным образом: 1000, 2000 или 3000 рублей"
+      ],
+      "key_theses": [
+        "Fonbet: фрибет как бесплатный прогноз на Одинар или Экспресс",
+        "Leon: активация через «Бонус-центр» личного кабинета",
+        "БЕТСИТИ: до 25% фрибетами через программу лояльности",
+        "Балтбет: фрибеты на случайную сумму (1000–3000₽) или по достижениям"
+      ],
+      "constraints": [
+        "Не раскрывать детальные условия отыгрыша (H9)",
+        "Не концентрироваться только на приветственных (H4 специально про регистрацию)",
+        "Не описывать ограничения по видам спорта или ставок (H8)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 3,
+      "heading": "Как выбрать фрибет: критерии сравнения и рейтинг по условиям",
+      "level": "H2",
+      "gsc_axis_ref": "selection_guide",
+      "paa_cluster_ref": null,
+      "formula": "F8",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "comparative",
+      "content_brief": "Методология сравнения фрибетов по ключевым критериям (размер, КФ, срок, ограничения) — как понять, какой фрибет выгоднее для конкретной стратегии игрока.",
+      "must_use_facts": [],
+      "key_theses": [
+        "Размер фрибета: чем больше, тем больше потенциальный выигрыш",
+        "Коэффициент: низкий КФ проще отыграть, высокий — больше прибыль",
+        "Срок отыгрыша: краткие сроки нужны для спешащих, длинные удобнее",
+        "Ограничения: спорт, тип ставки, минимальный коэффициент влияют на доступность"
+      ],
+      "constraints": [
+        "Не приводить конкретные числа и сравнения БК (разрозненно в H4–H5, в таблице в H12)",
+        "Не раскрывать механику вейджера (H9)",
+        "Не описывать пошаговую активацию (H3)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 4,
+      "heading": "Как рассчитать выигрыш с фрибета: формула и примеры",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "quantitative",
+      "content_brief": "Пошаговый расчёт итогового выигрыша через формулу (номинал × КФ) − номинал с несколькими конкретными примерами из каталога БК, чтобы читатель понял логику на практике.",
+      "must_use_facts": [
+        "Балтбет — Минимальный баланс баллов для использования фрибета: На счету должно оставаться не менее 20000 баллов для оформления бесплатной ставки",
+        "Балтбет — Курс конвертации бонусных баллов в рубли: 1000 бонусных баллов эквивалентны 1 рублю фрибета"
+      ],
+      "key_theses": [
+        "Номинал фрибета не прибавляется к выигрышу, только КФ умножается",
+        "Формула: прибыль = (сумма × коэффициент) − сумма",
+        "Пример: фрибет 1000₽ при КФ 2.0 = (1000 × 2.0) − 1000 = 1000₽ прибыли"
+      ],
+      "constraints": [
+        "Не раскрывать вейджер и условия отыгрыша (H9)",
+        "Не описывать механику ставок (H8)",
+        "Не развивать логику выбора БК (H6)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 5,
+      "heading": "Таблица сравнения условий фрибета у топ букмекеров",
+      "level": "H2",
+      "gsc_axis_ref": "comparison",
+      "paa_cluster_ref": null,
+      "formula": "F7",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "comparative",
+      "content_brief": "Структурированная таблица со строками-БК и столбцами-условиями (размер, КФ, срок отыгрыша, ограничения) для быстрого сравнения актуальных предложений бок о бок.",
+      "must_use_facts": [
+        "Winline — Возможность отменить начисленный фрибет: Отказаться от уже начисленного фрибета можно в личном кабинете в разделе «Мои бонусы» → «Отменить акцию»",
+        "Лига Ставок — Условие отыгрыша бонуса: Важно внимательно читать условия каждой акции, включая требования по отыгрышу бонусов",
+        "Олимпбет — Кэшаут (выкуп ставки): да, «продажа ставки» из истории ставок, пре-матч и лайв"
+      ],
+      "key_theses": [
+        "Таблица покрывает размеры фрибетов по основным каналам (регистрация, депозит)",
+        "Столбцы: БК, размер, минимум КФ, срок отыгрыша, вейджер",
+        "Позволяет выбрать фрибет за одно сравнение без переключения между разделами"
+      ],
+      "constraints": [
+        "Не повторять подробные описания из каталога H4–H5 (таблица компактна)",
+        "Не раскрывать пошаговую активацию (H3)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 6,
+      "heading": "Актуальные фрибеты сейчас: какие предложения действуют",
+      "level": "H3",
+      "gsc_axis_ref": "актуальность",
+      "paa_cluster_ref": null,
+      "formula": "F4",
+      "impr_pct": 0.99,
+      "role": "content",
+      "axis_class": "KEEP_CONVERSION",
+      "fanout_axis_type": "quantitative",
+      "content_brief": "Верхний срез текущих активных фрибетов на дату публикации (какие БК, суммы, сроки действия акции) — помощь читателю ориентироваться в предложениях, которые реально можно получить сейчас.",
+      "must_use_facts": [
+        "Fonbet — Истёкшая акция — фрибет за подписку на Telegram: фрибет 50 000 рублей и техника за подписку на Telegram к ЧМ-2026",
+        "Промокод (консенсус конкурентов, official-домен недоступен): UNIVERSE",
+        "Промокод (консенсус конкурентов, official-домен недоступен): FISSURE",
+        "Промокод (консенсус конкурентов, official-домен недоступен): OLIMPBET"
+      ],
+      "key_theses": [
+        "Актуальность проверяется на дату статьи (указать в тексте)",
+        "Берутся только действующие на данный момент акции",
+        "Указываются сроки действия каждой акции"
+      ],
+      "constraints": [
+        "Не раскрывать условия отыгрыша (H9)",
+        "Не переходить в полный каталог (это H5)",
+        "Не описывать пошаговую активацию (H3)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 7,
+      "heading": "Какие виды фрибетов существуют: за регистрацию, за пополнение, за активность, в приложении",
+      "level": "H2",
+      "gsc_axis_ref": "types_classification",
+      "paa_cluster_ref": null,
+      "formula": "F8",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Структурированная классификация всех видов фрибетов по источнику и каналу (регистрация, депозит, активность, мобиль), без раскрытия размеров и условий каждого.",
+      "must_use_facts": [
+        "Число форматов бонусов в нише: фрибет, депозитный бонус, кешбэк, страховка ставки, экспресс-бустер, персональный купон"
+      ],
+      "key_theses": [
+        "За регистрацию — для новых игроков при создании первого аккаунта",
+        "За пополнение — зависит от суммы и условий первого депозита",
+        "За активность — награда за логины, дни рождения, VIP-уровни",
+        "В приложении — отдельные предложения для мобильных клиентов"
+      ],
+      "constraints": [
+        "Не приводить конкретные размеры (раскрываются в каталогах H4–H5)",
+        "Не описывать пошаговую активацию (H3)",
+        "Не развивать условия отыгрыша (H9)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 8,
+      "heading": "Фрибеты без депозита: условия получения и использования",
+      "level": "H2",
+      "gsc_axis_ref": "без депозита",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": 0.74,
+      "role": "content",
+      "axis_class": "KEEP_CONVERSION",
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Специализированный раздел про фрибеты, не требующие взноса собственных денег — условия получения, сроки действия и ограничения по сравнению с фрибетами за депозит.",
+      "must_use_facts": [
+        "Балтбет — Минимальный размер фрибета от депозита: 20 ₽"
+      ],
+      "key_theses": [
+        "Без депозита не требуется вносить собственные деньги",
+        "Обычно предоставляются новым игрокам в течение 7–30 дней после регистрации",
+        "Часто имеют более жёсткие условия отыгрыша или меньший размер"
+      ],
+      "constraints": [
+        "Не раскрывать детали вейджера (H9)",
+        "Не приводить конкретные размеры по всем БК (только общие границы)",
+        "Не описывать фрибеты, требующие депозита (H4, H5)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 9,
+      "heading": "Как использовать фрибет в ставке: на что можно поставить и какие ограничения",
+      "level": "H2",
+      "gsc_axis_ref": "ставки с фрибетом",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": 1.74,
+      "role": "content",
+      "axis_class": "MANDATORY_MID",
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Операционные ограничения на использование фрибета: какие виды ставок (Одинар, Экспресс, Система), виды спорта, диапазон коэффициентов — что получится поставить и что нельзя.",
+      "must_use_facts": [
+        "Число БК, разрешающих фрибет на экспресс: 8 из 15",
+        "Ограничение фрибета по видам спорта: только футбол/хоккей/теннис",
+        "Балтбет — Диапазон коэффициентов для использования фрибета: от 1.40 до 100.00"
+      ],
+      "key_theses": [
+        "Не все БК разрешают фрибет на Экспресс: только 8 из 15",
+        "Часто ограничение по видам спорта: только футбол, хоккей, теннис",
+        "Диапазон коэффициентов: от минимума 1.40 до максимума 100.00 (варьируется)"
+      ],
+      "constraints": [
+        "Не раскрывать механику расчёта прибыли (H1, H10)",
+        "Не описывать условия отыгрыша и вейджер (H9)",
+        "Не приводить полный список по каждой БК (достаточно обобщений и примеров)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 10,
+      "heading": "Почему фрибет не начислили или аннулировали: причины и что делать",
+      "level": "H2",
+      "gsc_axis_ref": "diagnostic",
+      "paa_cluster_ref": null,
+      "formula": "F5",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "conditional",
+      "content_brief": "Диагностика основных причин отказа в начислении или блокировки фрибета (идентификация, регионально ограничения, нарушение правил), указание на способ разрешения ситуации.",
+      "must_use_facts": [],
+      "key_theses": [
+        "Не завершена идентификация личности или регистрация в ЕЦУПИС",
+        "Нарушены требования разового использования приветствия (попытка мультиаккаунт)",
+        "Буквальное истечение срока действия, либо отсутствие прямого разрешения на акцию для вашего региона"
+      ],
+      "constraints": [
+        "Не описывать общие процессы активации (H3)",
+        "Не раскрывать условия отыгрыша как причину отказа (это граница H9)",
+        "Не приводить список всех БК и их требований (обобщённо)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 11,
+      "heading": "Фрибеты для новых игроков: особенности и отдельные условия бонуса",
+      "level": "H3",
+      "gsc_axis_ref": "новым игрокам",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": 0.66,
+      "role": "content",
+      "axis_class": "KEEP_CONVERSION",
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Специализированный раздел про приветственные и новых-игроков бонусы: размеры, КФ, сроки, правило «один раз на документ» и ограничение совместимости с другими акциями.",
+      "must_use_facts": [
+        "Мелбет — Размер бонуса/фрибета для VIP-игроков: Фрибет до 100 000 рублей на день рождения VIP-игрокам",
+        "Балтбет — Размер фрибета на день рождения по VIP-уровню: Золото 5000₽, Изумруд 10000₽, Рубин 25000₽, Алмаз 50000₽",
+        "Балтбет — Срок действия фрибета на день рождения: 14 дней",
+        "Ограничение приветственного бонуса одной выдачей на документ: один раз"
+      ],
+      "key_theses": [
+        "Приветственный фрибет выдаётся только один раз на одного игрока",
+        "Балтбет VIP: от 5000₽ (Золото) до 50000₽ (Алмаз) на день рождения",
+        "Мелбет VIP: до 100000₽ фрибета на день рождения для постоянных игроков",
+        "Часто нельзя комбинировать с другими приветствиями (выбрать нужно одно)"
+      ],
+      "constraints": [
+        "Не раскрывать полный механизм вейджера (H9)",
+        "Не описывать фрибеты для существующих игроков в программах лояльности (H5)",
+        "Не приводить детальные условия активации (H3)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 12,
+      "heading": "Как получить фрибет: пошаговая инструкция",
+      "level": "H2",
+      "gsc_axis_ref": "activation_howto",
+      "paa_cluster_ref": null,
+      "formula": "F1",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "procedural",
+      "content_brief": "Общая последовательность действий от регистрации до появления бонуса в личном кабинете, применимая для большинства БК, без конкретных брендовых деталей.",
+      "must_use_facts": [
+        "Окно для первого депозита: 7-30 дней"
+      ],
+      "key_theses": [
+        "Зарегистрироваться в БК и создать личный аккаунт",
+        "Пройти требуемую идентификацию и верификацию",
+        "Активировать промокод или согласиться с условиями акции",
+        "Проверить зачисление в разделе «Мои бонусы» кабинета"
+      ],
+      "constraints": [
+        "Не перечислять конкретные промокоды по брендам (раздел H4–H5)",
+        "Не раскрывать вейджер и сроки отыгрыша (H9)",
+        "Не описывать разные каналы активации для каждой БК (H4)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 13,
+      "heading": "Фрибет за регистрацию: какие букмекеры дают и на каких условиях",
+      "level": "H2",
+      "gsc_axis_ref": "за регистрацию",
+      "paa_cluster_ref": null,
+      "formula": "F6",
+      "impr_pct": 8.35,
+      "role": "content",
+      "axis_class": "MANDATORY_H2",
+      "fanout_axis_type": "next_step",
+      "content_brief": "Каталог БК с фрибетами для новых игроков: размеры, коэффициенты, срок отыгрыша — с привязкой к конкретным брендам и промокодам для регистрации.",
+      "must_use_facts": [
+        "BETBOOM — Размер фрибета за установку при/регистрацию в приложении: фрибет до 10 000 рублей новым игрокам по промокоду LEGALBET, коэффициент от 1.3 до 3.5",
+        "Zenit — Размер фрибета за установку/регистрацию в приложении: Фрибет до 20000 рублей для новых пользователей",
+        "Мелбет — Размер фрибета за первый депозит: Эксклюзивный фрибет до 30000 рублей за первый депозит",
+        "BETBOOM — Промокод для активации бонуса в приложении: Промокод LEGALBET для получения фрибета до 10 000 рублей",
+        "Мелбет — Промокод для активации бонуса: Промокод LEGALBET для фрибета за первый депозит",
+        "Leon — Совместимость бонуса с другими акциями: Эксклюзивный фрибет не суммируется с другими приветственными бонусами, новый игрок может выбрать только одно приветственное предложение"
+      ],
+      "key_theses": [
+        "BETBOOM: до 10 000₽ по промокоду LEGALBET, КФ 1.3–3.5",
+        "Zenit: до 20 000₽ для новых пользователей",
+        "Мелбет: до 30 000₽ за первый депозит по промокоду LEGALBET"
+      ],
+      "constraints": [
+        "Не раскрывать вейджер и полный срок отыгрыша (детально в H9)",
+        "Не описывать другие виды фрибетов (за активность, VIP — раздел H13)",
+        "Не включать фрибеты для существующих игроков"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 14,
+      "heading": "Как отыграть фрибет и вывести выигрыш: условия вейджера",
+      "level": "H2",
+      "gsc_axis_ref": "wagering_withdrawal_howto",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "next_step",
+      "content_brief": "Детальное объяснение вейджера (множитель отыгрыша) и сроков действия фрибета у разных БК — что значит «отыграть» и как это влияет на возможность вывести выигрыш.",
+      "must_use_facts": [
+        "БЕТСИТИ — Условия отыгрыша бонуса: Фрибет действителен 7 суток, коэффициент ставки до 3.00",
+        "Zenit — Условие отыгрыша бонуса: Срок действия/отыгрыша фрибета Zenit — 14 дней",
+        "Марафон — Условие отыгрыша бонуса (вейджер, коэффициент, срок): Вейджер x5, минимальный коэффициент от 1.5, срок отыгрыша 14 дней",
+        "PARI — Условие отыгрыша бонуса: Вейджер x15 для бонуса за регистрацию и первый депозит",
+        "Балтбет — Срок использования фрибета от депозита: 7 дней"
+      ],
+      "key_theses": [
+        "БЕТСИТИ: вейджер 7 суток, коэффициент ставки до 3.00",
+        "Zenit: срок отыгрыша 14 дней",
+        "Марафон: вейджер x5, минимум КФ 1.5, срок 14 дней",
+        "PARI: вейджер x15 для регистрации и депозита"
+      ],
+      "constraints": [
+        "Не раскрывать формулу расчёта прибыли (H1)",
+        "Не описывать процесс активации (H3)",
+        "Не приводить полный каталог всех БК (только примеры)"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 15,
+      "heading": "Сравнение фрибет с другими вариантами",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "product_comparison",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 16,
+      "heading": "Преимущества и недостатки фрибет",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "pros_cons",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 17,
+      "heading": "Служба поддержки и контакты",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "support_contacts",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 18,
+      "heading": "Почему букмекер не начисляет фрибет",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "failure_diagnosis",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 19,
+      "heading": "Когда не стоит брать",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "decision_when_not",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 20,
+      "heading": "Часто задаваемые вопросы",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 21,
+      "heading": "Методология проверки фрибет",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 22,
+      "heading": "Ответственная игра",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 23,
+      "heading": "Источники",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    }
+  ],
+  "validation": {
+    "v1_results": [
+      {
+        "heading": "Где дают фрибет: полный список букмекерских контор с актуальными предложениями",
+        "axis_class": "MANDATORY_H2",
+        "is_valid": true
+      },
+      {
+        "heading": "Актуальные фрибеты сейчас: какие предложения действуют",
+        "axis_class": "KEEP_CONVERSION",
+        "is_valid": true
+      },
+      {
+        "heading": "Фрибеты без депозита: условия получения и использования",
+        "axis_class": "KEEP_CONVERSION",
+        "is_valid": true
+      },
+      {
+        "heading": "Как использовать фрибет в ставке: на что можно поставить и какие ограничения",
+        "axis_class": "MANDATORY_MID",
+        "is_valid": true
+      },
+      {
+        "heading": "Фрибеты для новых игроков: особенности и отдельные условия бонуса",
+        "axis_class": "KEEP_CONVERSION",
+        "is_valid": true
+      },
+      {
+        "heading": "Фрибет за регистрацию: какие букмекеры дают и на каких условиях",
+        "axis_class": "MANDATORY_H2",
+        "is_valid": true
+      }
+    ],
+    "v2_axis_coverage": [
+      {
+        "axis_name": "за регистрацию",
+        "impr_pct": 8.35,
+        "covered_by": "Фрибет за регистрацию: какие букмекеры дают и на каких условиях"
+      },
+      {
+        "axis_name": "список БК с фрибетом",
+        "impr_pct": 6.23,
+        "covered_by": "Где дают фрибет: полный список букмекерских контор с актуальными предложениями"
+      }
+    ],
+    "v3_keep_conversion_coverage": [
+      {
+        "axis_name": "актуальность",
+        "covered_by": "Актуальные фрибеты сейчас: какие предложения действуют"
+      },
+      {
+        "axis_name": "новым игрокам",
+        "covered_by": "Фрибеты для новых игроков: особенности и отдельные условия бонуса"
+      },
+      {
+        "axis_name": "без депозита",
+        "covered_by": "Фрибеты без депозита: условия получения и использования"
+      },
+      {
+        "axis_name": "как получить",
+        "covered_by": null
+      }
+    ],
+    "v4_structural_balance": {
+      "definitional_count": 1,
+      "catalog_with_f7_table_count": 1,
+      "procedural_count": 1,
+      "conditional_count": 1,
+      "keep_conversion_count": 1,
+      "niche_differentiator_count": 0
+    }
+  },
+  "faq_outline": [],
+  "subintent_coverage": {
+    "core_total": 14,
+    "core_closed": 8,
+    "peripheral_total": 10,
+    "peripheral_closed": 2,
+    "uncovered_core_phrasings": [
+      "Покажите полный список БК с фрибетом, чтобы сравнить условия в одном месте",
+      "Есть ли фрибет без депозита — чтобы ничего не вносить?",
+      "Что дают за первое пополнение и какой минимальный депозит нужен?",
+      "Нужно ли вводить промокод и когда именно?",
+      "Эти предложения ещё работают или страница старая?",
+      "Какой из фрибетов выгоднее именно мне?"
+    ]
+  },
+  "baseline_sections": [
+    {
+      "section_type": "FAQ",
+      "heading": "Часто задаваемые вопросы",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Методология проверки",
+      "heading": "Методология проверки фрибет",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Ответственная игра / Дисклеймер",
+      "heading": "Ответственная игра",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Источники",
+      "heading": "Источники",
+      "is_present": true,
+      "required": true
+    }
+  ],
+  "product_ymyl_5_1f": {},
+  "decision_support_5_1h": {
+    "when_not_to_take": null,
+    "scenario_table": null
+  },
+  "table_headings": []
+}

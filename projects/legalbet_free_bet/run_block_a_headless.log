@@ -1,0 +1,5 @@
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+[Block A] A.17 intent coverage: 11/17 intent(s) triggered: ['diagnostic', 'definitional', 'activation_howto', 'wagering_withdrawal_howto', 'selection_guide', 'comparison', 'types_classification', 'where_to_find_catalog', 'conditional_yes_no', 'quantitative_limits', 'rating_methodology']
+StateMachine: status=paused, final_block=A, revisions={'A': 1}
+Остановлено по --stop-after-block=A — чекпойнт на диске, /bonus/sets/free-bet/ готов к продолжению.

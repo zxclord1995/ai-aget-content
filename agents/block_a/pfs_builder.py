@@ -69,16 +69,22 @@ def extract_promo_codes(text: str, *, exclude_words: set[str] | None = None) -> 
 
 
 def build_official_promo_code_rows(
-    *, serp_rows: list, official_domain: str, brand_words: set[str] | None = None, source_url: str | None = None,
+    *, serp_rows: list, official_domain: str, brand_words: set[str] | None = None,
+    other_brand_words: set[str] | None = None, source_url: str | None = None,
 ) -> list["A.PfsRow"]:
     """
     OSL-кандидаты промокодов: коды, встреченные в text_bold строк SERP-выгрузки
     с доменом, совпадающим с official_domain (или его поддоменом). duplicates_in_serp
     — сколько раз код встретился на official-домене (не общий SERP-объём).
+
+    other_brand_words — см. докстринг build_serp_consensus_promo_code_rows ниже;
+    здесь риск ниже (текст уже отфильтрован по official_domain), но эффект от
+    добавления симметричный и без цены, поэтому применяется тем же способом.
     """
     if not official_domain:
         return []
     official_domain_l = official_domain.lower().lstrip(".")
+    exclude_words = (brand_words or set()) | (other_brand_words or set())
     code_counts: Counter[str] = Counter()
     for row in serp_rows:
         domain = (getattr(row, "domain", "") or "").lower()
@@ -87,7 +93,7 @@ def build_official_promo_code_rows(
                 or base_domain == official_domain_l or base_domain.endswith("." + official_domain_l)):
             continue
         text_bold = getattr(row, "text_bold", None) or ""
-        for code in extract_promo_codes(text_bold, exclude_words=brand_words):
+        for code in extract_promo_codes(text_bold, exclude_words=exclude_words):
             code_counts[code] += 1
 
     return [
@@ -102,7 +108,7 @@ def build_official_promo_code_rows(
 
 def build_serp_consensus_promo_code_rows(
     *, competitor_body_texts_by_domain: dict[str, str], exclude_codes: set[str] | None = None,
-    brand_words: set[str] | None = None,
+    brand_words: set[str] | None = None, other_brand_words: set[str] | None = None,
 ) -> list["A.PfsRow"]:
     """
     Fallback-слой, когда official-домена нет в SERP-выгрузке вообще (не путать с
@@ -110,16 +116,34 @@ def build_serp_consensus_promo_code_rows(
     встреченный в >=3 независимых body_text конкурентов, тот же порог SERP-3+,
     что hallucination_audit.compute_verified_source. exclude_codes — коды, уже
     закрытые OSL-слоем (не дублировать с меньшей confidence).
+
+    other_brand_words (2026-09-28, реальный прогон legalbet_promokod_baltbet):
+    этот слой не проверяет, что найденный код относится к ЦЕЛЕВОМУ бренду —
+    просто самый частый ALL-CAPS токен по конкурентам. Реальный найденный
+    случай: 5 конкурентов упомянули "BETBOOM" (не Балтбет, другой букмекер) в
+    своих текстах — код прошёл порог консенсуса и подставился в PFS Балтбет как
+    "его" промокод. Тот же класс бага, что докстринг модуля уже описывает для
+    инцидента на проекте BetBoom (там подставился код Pari) — оба раза это
+    ЧУЖОЕ ИМЯ БРЕНДА, форматом похожее на промокод. other_brand_words —
+    отображаемые имена ВСЕХ остальных брендов ниши (library/<vertical>/
+    brand_names.yaml, без бренда текущей страницы) — не гарантия (у бренда
+    может быть и реальный код, похожий на чьё-то имя, редкий случай), но
+    убирает самый частый и самый опасный источник подмены почти бесплатно.
     """
     exclude_codes = exclude_codes or set()
+    exclude_words = brand_words
+    other_brand_words = other_brand_words or set()
     code_domains: dict[str, set[str]] = {}
     for domain, body_text in competitor_body_texts_by_domain.items():
-        for code in set(extract_promo_codes(body_text, exclude_words=brand_words)):
+        for code in set(extract_promo_codes(body_text, exclude_words=exclude_words)):
             code_domains.setdefault(code, set()).add(domain)
 
+    other_brand_words_upper = {w.upper() for w in other_brand_words}
     rows: list["A.PfsRow"] = []
     for code, domains in code_domains.items():
         if code in exclude_codes or len(domains) < _MIN_CONSENSUS_FOR_FALLBACK:
+            continue
+        if code.upper() in other_brand_words_upper:
             continue
         rows.append(
             A.PfsRow(
@@ -135,7 +159,7 @@ def build_serp_consensus_promo_code_rows(
 def build_pfs_rows(
     *, serp_rows: list, official_domain: str | None,
     competitor_body_texts_by_domain: dict[str, str] | None = None,
-    brand_words: set[str] | None = None,
+    brand_words: set[str] | None = None, other_brand_words: set[str] | None = None,
 ) -> list["A.PfsRow"]:
     """
     Собирает A.5 PFS: OSL-слой (official_domain в SERP) как основной источник,
@@ -143,13 +167,16 @@ def build_pfs_rows(
     подряд — иначе низкоconfidence-фон конкурентов забивал бы уже верифицированный
     официальный код). brand_words — слова главной сущности/бренда (main_entity),
     исключаемые из кандидатов в промокоды (см. докстринг extract_promo_codes).
+    other_brand_words — имена ВСЕХ ОСТАЛЬНЫХ брендов ниши, см. докстринг
+    build_serp_consensus_promo_code_rows про реальный найденный случай подмены.
     """
     osl_rows = build_official_promo_code_rows(
-        serp_rows=serp_rows, official_domain=official_domain or "", brand_words=brand_words,
+        serp_rows=serp_rows, official_domain=official_domain or "",
+        brand_words=brand_words, other_brand_words=other_brand_words,
     )
     osl_codes = {r.value for r in osl_rows}
     fallback_rows = build_serp_consensus_promo_code_rows(
         competitor_body_texts_by_domain=competitor_body_texts_by_domain or {},
-        exclude_codes=osl_codes, brand_words=brand_words,
+        exclude_codes=osl_codes, brand_words=brand_words, other_brand_words=other_brand_words,
     )
     return osl_rows + fallback_rows

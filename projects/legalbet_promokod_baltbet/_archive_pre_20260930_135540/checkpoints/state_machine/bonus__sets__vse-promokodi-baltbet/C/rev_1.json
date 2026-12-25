@@ -1,0 +1,3331 @@
+{
+  "meta": {
+    "page_slug": "/bonus/sets/vse-promokodi-baltbet/",
+    "block": "C",
+    "revision": 1,
+    "generated_at": "2026-09-29T20:53:53.654910Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "niche"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "title": "Промокод Балтбет 2026: при регистрации не нужен, фрибет до 25 000 ₽",
+  "meta_description": "Промокод Балтбет при регистрации не предусмотрен: отдельного поля для кода нет, зато новым игрокам начисляется фрибет до 25 000 ₽ или случайный бонус 1000-3000",
+  "h1": "Промокод Балтбет при регистрации: как получить бонус в 2026 году",
+  "lead": {
+    "text": "Промокод Балтбет в 2026 году не предусмотрен при регистрации: форма запрашивает имя, телефон, email, пароль и поле для промокода, но само поле остаётся необязательным, а бонус новым игрокам начисляется отдельно — до 25 000 ₽ фрибетом за первый депозит или случайный фрибет 1000, 2000 или 3000 рублей без пополнения счёта.",
+    "contains_main_gsc_axis_anchor": false,
+    "numbers_count": 5,
+    "brands_count": 1
+  },
+  "passages": [
+    {
+      "h2_ref": "Что такое промокод Балтбет и как он работает",
+      "formula_used": "F3",
+      "passage_format": "short_definition",
+      "text": "Промокод Балтбет (promo code) — буквенно-цифровая комбинация, которая активирует бонус при регистрации или при отдельных действиях в БК; оператор бренда — ООО «Балтбет», на рынке с 2003 года, лицензия №12 выдана ФНС. Сам по себе балтбет промокод бонус не создаёт — код привязывает счёт к конкретной акции с её условиями, а платежи легального оператора проходят через ЕЦУПИС. Промокоды на балтбет и коды других легальных БК ведут к одному из шести форматов бонусов, принятых в нише:\n\n- фрибет\n- депозитный бонус\n- кешбэк\n- страховка ставки\n- экспресс-бустер\n- персональный купон",
+      "audit": {
+        "atomic_answer": {
+          "text": "Промокод Балтбет (promo code) — буквенно-цифровая комбинация, которая активирует бонус при регистрации или при отдельных действиях в БК; оператор бренда — ООО «Балтбет», на рынке с 2003 года, лицензия №12 выдана ФНС",
+          "word_count": 31,
+          "has_number_or_fact": true,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "Сам по себе балтбет промокод бонус не создаёт — код привязывает счёт к конкретной акции с её условиями, а платежи легального оператора проходят через ЕЦУПИС"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "definitional",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "промокод балтбет @ 0",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Где найти промокод Балтбет: официальные и партнёрские источники",
+      "formula_used": "F6",
+      "passage_format": "comparison_table",
+      "text": "Промокод Балтбет (или baltbet промокод) публикуется на официальном сайте baltbet.ru и у партнёрских площадок — двух разных каналах, условия по которым не совпадают. В бонусной программе букмекера одновременно действует до 120 бонусов и акций, поэтому один код закрывает лишь часть предложений. Архивные подборки вида балтбет промокод 2025 нередко ведут на завершённые акции, тогда как промокод 2026 привязан к текущему набору бонусов.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Промокод Балтбет (или baltbet промокод) публикуется на официальном сайте baltbet",
+          "word_count": 10,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "ru и у партнёрских площадок — двух разных каналах, условия по которым не совпадают"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "where_to_find_catalog",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "промокод балтбет @ 0",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Промокод Балтбет на фрибет: суммы и условия по номиналам",
+      "formula_used": "F7",
+      "passage_format": "comparison_table",
+      "text": "Отдельный промокод балтбет на фрибет без депозита сейчас не действует: фрибеты выдаются за выполнение заданий программы достижений, их номинал составляет 200-250000 ₽, и код при начислении не вводится. Ставка таким фрибетом принимается в коридоре коэффициента 1.40-100.00, а прибыль считается как (номинал × КФ) − номинал — сам номинал на счёт не возвращается. Программа достижений в балтбет 2025 построена из 6 категорий по 20 уровней в каждой, так что роль, которую в других акциях играет бк балтбет промокод, здесь выполняет прогресс по уровням.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Отдельный промокод балтбет на фрибет без депозита сейчас не действует: фрибеты выдаются за выполнение заданий программы достижений, их номинал составляет 200-250000 ₽, и код при начислении не вводится",
+          "word_count": 28,
+          "has_number_or_fact": true,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Ставка таким фрибетом принимается в коридоре коэффициента 1"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "фрибет",
+          "anchor_sentence": "Отдельный промокод балтбет на фрибет без депозита сейчас не действует: фрибеты выдаются за выполнение заданий программы достижений, их номинал составляет 200-250000 ₽, и код при начислении не вводится",
+          "vertex_words_max_gap": 3,
+          "axis_word_distance_from_vertex": 2,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "промокод балтбет @ 1",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Какой промокод Балтбет выбрать: официальный, партнёрский или «секретный»",
+      "formula_used": "F9",
+      "passage_format": "comparison_table",
+      "text": "Самый надёжный вариант — официальный промокод Балтбет (baltbet promo code) с сайта самого букмекера: легальность БК подтверждается банковской гарантией 500 000 000 ₽ на срок не менее чем пять лет, и официальный промокод при регистрации остаётся единственным типом кода с проверяемым источником. Промокоды Балтбет из сторонних каналов такой гарантии происхождения не дают, а у игрока нелегального букмекера нет защиты в спорных ситуациях. Данных о членстве Балтбет в СРО нет — это не равно нелегальности, но снижает прозрачность проверки.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Самый надёжный вариант — официальный промокод Балтбет (baltbet promo code) с сайта самого букмекера: легальность БК подтверждается банковской гарантией 500 000 000 ₽ на срок не менее чем пять лет, и официальный промокод при регистрации остаётся единственным типом кода с проверяемым источником",
+          "word_count": 40,
+          "has_number_or_fact": true,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Промокоды Балтбет из сторонних каналов такой гарантии происхождения не дают, а у игрока нелегального букмекера нет защиты в спорных ситуациях"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Какой промокод Балтбет выбрать: официальный, партнёрский или «секретный»",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "промокод балтбет @ 4",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Промокод Балтбет при регистрации: какой бонус получают новые игроки",
+      "formula_used": "F2",
+      "passage_format": "procedure",
+      "text": "Отдельного промокода при регистрации в Балтбет (baltbet промокод) не предусмотрено: поле для кода в анкете остаётся пустым, а приветственный бонус — фрибет 25 000 ₽ — начисляется автоматически после первого депозита. Порядок получения выглядит так:\n\n1. Регистрационная анкета заполняется на сайте или в приложении Балтбет.\n2. Первый депозит от 300 ₽ вносится на игровой счёт — именно он запускает начисление приветственного фрибета.\n3. Фрибет отыгрывается ставками в коридоре коэффициентов 1.60-10.00.\n\nПриветственный бонус выдаётся один раз на аккаунт и один раз на документ, поэтому повторное начисление на то же имя невозможно. Другие акции, под которые выдаются балтбет промокоды, активируются отдельным кодом, а промокод на балтбет для welcome-фрибета не нужен. Балтбет промокод 2026 в этой механике относится к специальным предложениям, а не к приветственному пакету.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Отдельного промокода при регистрации в Балтбет не предусмотрено: поле для кода в анкете остаётся пустым, а приветственный бонус — фрибет 25 000 ₽ — начисляется автоматически после первого депозита",
+          "word_count": 26,
+          "has_number_or_fact": true,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Порядок получения выглядит так:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "при регистрации",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Промокод Балтбет без депозита: что это значит и есть ли такой сейчас",
+      "formula_used": "F3",
+      "passage_format": "scenario",
+      "text": "Промокод Балтбет без депозита — это случайный фрибет 1000, 2000 или 3000 рублей, который открывается после запуска игрового барабана, а на активацию отведено 7 дней. Дальше механика разбирается по ситуации:\n\n- Если барабан уже запущен — номинал определяется случайно, выбрать его нельзя.\n- Если верификация в ЕЦУПИС не пройдена — даже бездепозитный бонус нельзя использовать в ставках.\n- Если с момента начисления прошло больше 7 дней — фрибет остаётся неактивированным.\n- Если ожидается отдельный код — промокод балтбет 2025 или балтбет 2026 для бездепозитной части не требуется.\n- Если бонус принимают за предложение балтбет при регистрации — это разные акции с разными условиями.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Бездепозитный бонус Балтбет — случайный фрибет 1000, 2000 или 3000 рублей, который открывается после запуска игрового барабана, а на активацию отведено 7 дней",
+          "word_count": 22,
+          "has_number_or_fact": true,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Дальше механика разбирается по ситуации:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "без депозита",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "промокод балтбет @ 65",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Почему промокод Балтбет не работает: типичные ошибки активации",
+      "formula_used": "F5",
+      "passage_format": "options_list",
+      "text": "Промокод Балтбет (baltbet promo) чаще всего не срабатывает не из-за самого кода: в 40% случаев бонус за регистрацию не начисляется из-за незавершённой идентификации ЕЦУПИС. Остальные причины, когда промокод Балтбет на сегодня введён, а бонус на счёте не появился, распределяются так:\n\n- пропущенный промокод при регистрации;\n- повторный аккаунт игрока — 15%;\n- невыполненная квалифицирующая ставка или депозит — 15%;\n- неверный канал регистрации, сайт вместо приложения или наоборот — 5%.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Промокод Балтбет (baltbet promo) чаще всего не срабатывает не из-за самого кода: в 40% случаев бонус за регистрацию не начисляется из-за незавершённой идентификации ЕЦУПИС",
+          "word_count": 26,
+          "has_number_or_fact": true,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Остальные причины, когда промокод Балтбет на сегодня введён, а бонус на счёте не появился, распределяются так:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "diagnostic",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "промокод балтбет @ 0",
+            "thematic_words_found": []
+          },
+          {
+            "keyword_occurrence": "промокод балтбет @ 29",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Промокоды Балтбет для действующих игроков: что доступно после регистрации",
+      "formula_used": "F4",
+      "passage_format": "options_list",
+      "text": "Промокод Балтбет (или промокод baltbet) после регистрации не продлевается: срок действия акции по коду заканчивается вместе с самой регистрацией, и отдельный промокод на фрибет действующим игрокам не выдаётся. Ценность для уже зарегистрированного аккаунта собрана в программе лояльности и продуктовых функциях:\n\n- кешбэк по программе лояльности — 8 %, с выплатами до 4 раз в месяц;\n- 60 уровней в программе лояльности;\n- кэшаут ставки: одиночные и экспрессы, пре-матч и лайв;\n- ТВ-трансляции матчей;\n- результаты, статистика и чемпионаты в личном кабинете.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Промокод Балтбет (или промокод baltbet) после регистрации не продлевается: срок действия акции по коду заканчивается вместе с самой регистрацией, и отдельный промокод на фрибет действующим игрокам не выдаётся",
+          "word_count": 28,
+          "has_number_or_fact": false,
+          "has_brand": true
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "Ценность для уже зарегистрированного аккаунта собрана в программе лояльности и продуктовых функциях:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Промокоды Балтбет для действующих игроков: что доступно после регистрации",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "промокод балтбет @ 0",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как активировать промокод Балтбет: ввод кода на сайте и в приложении",
+      "formula_used": "F1",
+      "passage_format": "procedure",
+      "text": "Активация в мобильном приложении Балтбет повторяет сайт: промокод в балтбет вписывается в отдельное поле анкеты регистрации, рядом с именем, телефоном и паролем, а не в личном кабинете после создания счёта.\n\n1. Форма регистрации открывается на сайте или в приложении.\n2. В поле для кода указывается промокод балбет — до отправки анкеты.\n3. Подтверждение возраста 18+ и SMS-код завершают заполнение.\n4. Полная идентификация проходится через Госуслуги или по паспорту.\n\nЗачисление бонуса после активации занимает 15 минут — 48 часов.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Активация в мобильном приложении Балтбет повторяет сайт: промокод в балтбет вписывается в отдельное поле анкеты регистрации, рядом с именем, телефоном и паролем, а не в личном кабинете после создания счёта",
+          "word_count": 30,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "1"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "activation_howto",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как скачать и обновить приложение Балтбет, чтобы использовать промокод",
+      "formula_used": "F1",
+      "passage_format": "procedure",
+      "text": "Мобильное приложение Балтбет доступно на iOS и Android, и перед вводом кода его требуется обновить до актуальной версии — на устаревшей сборке поле промокода в форме регистрации может не отображаться.\n\nПорядок получения рабочей версии:\n\n1. Версия для Android скачивается по прямой ссылке с официального сайта Балтбет, версия для iOS — через App Store.\n2. Уже установленное приложение обновляется штатными средствами магазина приложений или повторной установкой файла с сайта.\n3. Поле для кода в приложении находится там же, где и в веб-версии — в регистрационной форме.\n\nПосле обновления промокод балтбет 2026 обрабатывается одинаково в приложении и на сайте, а начисленный балтбет фрибет виден в бонусном разделе счёта.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Мобильное приложение Балтбет доступно на iOS и Android, и перед вводом кода его требуется обновить до актуальной версии — на устаревшей сборке поле промокода в форме регистрации может не отображаться",
+          "word_count": 29,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "Порядок получения рабочей версии:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "app_download_howto",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "промокод балтбет @ 85",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Актуальный промокод Балтбет на сегодня",
+      "formula_used": "F4",
+      "passage_format": "short_definition",
+      "text": "Единого универсального промокода у Балтбет нет: промокод для балтбет всегда привязан к конкретной акции, а не к аккаунту в целом. Сейчас действуют четыре направления бонусных предложений:\n\n- приветственный фрибет для новых игроков\n- бездепозитный бонус\n- кешбэк\n- программа достижений\n\nУсловия акций периодически меняются, поэтому один и тот же промокод 2025 года в разные недели открывает доступ к разным предложениям.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Единого универсального промокода у Балтбет нет: промокод для балтбет всегда привязан к конкретной акции, а не к аккаунту в целом",
+          "word_count": 20,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": false,
+          "hook_text": "Сейчас действуют четыре направления бонусных предложений:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "актуальность",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как отыграть бонус и вывести выигрыш по промокоду Балтбет",
+      "formula_used": "F3",
+      "passage_format": "comparison_table",
+      "text": "Промокод Балтбет берётся с официального сайта букмекера, а начисленный по нему бонус отыгрывается стандартным условием — оборотом с коэффициентом x10; максимальная выплата по счёту ограничена суммой 595 000 ₽. Бонус, который выдаётся сегодня при регистрации, подчиняется этому же правилу отыгрыша. Отыгранные деньги уходят на те же платёжные инструменты, что и пополнение, — совпадение реквизитов ввода и вывода упрощает верификацию платежа.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Бонус-код БК Балтбет берётся с официального сайта букмекера, а начисленный по нему бонус отыгрывается стандартным условием — оборотом с коэффициентом x10; максимальная выплата по счёту ограничена суммой 595 000 ₽",
+          "word_count": 29,
+          "has_number_or_fact": true,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "Бонус, который выдаётся сегодня при регистрации, подчиняется этому же правилу отыгрыша"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "wagering_withdrawal_howto",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "балтбет промокод",
+            "impr_sum": 1099,
+            "min_required": 3,
+            "found_count": 4
+          },
+          {
+            "phrase": "baltbet промокод",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет",
+            "impr_sum": 661,
+            "min_required": 2,
+            "found_count": 17
+          },
+          {
+            "phrase": "промокоды балтбет",
+            "impr_sum": 640,
+            "min_required": 2,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокоды",
+            "impr_sum": 133,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "baltbet promo",
+            "impr_sum": 122,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод baltbet",
+            "impr_sum": 75,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балбет",
+            "impr_sum": 70,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет фрибет",
+            "impr_sum": 57,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "бк балтбет",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод при регистрации",
+            "impr_sum": 403,
+            "min_required": 1,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод на балтбет",
+            "impr_sum": 283,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет при регистрации",
+            "impr_sum": 240,
+            "min_required": 1,
+            "found_count": 3
+          },
+          {
+            "phrase": "балтбет на сегодня",
+            "impr_sum": 239,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод на фрибет",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод в балтбет",
+            "impr_sum": 146,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2026",
+            "impr_sum": 124,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "промокод для балтбет",
+            "impr_sum": 104,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "сегодня при регистрации",
+            "impr_sum": 87,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокоды на балтбет",
+            "impr_sum": 60,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2025",
+            "impr_sum": 54,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк балтбет промокод",
+            "impr_sum": 52,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "baltbet promo code",
+            "impr_sum": 51,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "балтбет промокод 2026",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "промокод балтбет 2025",
+            "impr_sum": 50,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    }
+  ],
+  "faq": {
+    "questions": [
+      {
+        "question": "Что делать, если промокод потерялся или забылся до завершения регистрации?",
+        "answer": "Регистрация в Балтбет не требует промокода обязательно: анкета заполняется и без кода, а забытый или потерянный промокод вносится уже после создания аккаунта — в профиле, в отдельном поле для кода. Разница со штатным вводом только в моменте привязки: часть предложений рассчитана на код, указанный до подтверждения анкеты, поэтому восстановление кода до финального шага сохраняет больше вариантов.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Можно ли получить промокод или бонус-код Балтбет в Telegram?",
+        "answer": "Код, увиденный в стороннем чате или канале, работает не потому, что его прислал конкретный источник, а потому, что он совпадает с активной акцией самого букмекера — механика активации одинакова независимо от места находки. Перед вводом такой код стоит сверить с разделом акций на официальном сайте Балтбет: если совпадающего предложения там нет, код не сработает, откуда бы он ни пришёл.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Есть ли промокод Балтбет на конкретную сумму, например 5000 или 8000 рублей?",
+        "answer": "Промокоды Балтбет не привязаны к заранее объявленной сумме: номинал каждого предложения определяется механикой конкретного бонуса — уровнем программы достижений или условиями бездепозитной акции, а не фиксированной цифрой в самом коде. Актуальные номиналы по каждому типу бонуса разобраны в соответствующих разделах страницы.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как редакция проверяет актуальность промокодов Балтбет и когда обновлялась страница?",
+        "answer": "Актуальность промокодов Балтбет сверяется по первоисточнику — разделу акций и условиям конкретного оффера на сайте букмекера: код остаётся в материале только тогда, когда он подтверждён текстом самой акции, а дата последней сверки фиксируется при каждом пересмотре.\n\nПорядок проверки:\n\n- сверка кода и условий по странице акции Балтбет — приоритетный источник;\n- регулярный повторный пересмотр всех кодов раздела;\n- снятие кода из текста, когда акция завершена или её условия изменились.\n\nПометка «проверено» означает именно такую сверку, а не пересказ сторонних подборок.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как самостоятельно убедиться, что промокод ещё действует, до создания аккаунта?",
+        "answer": "Действительность промокода Балтбет проверяется до создания аккаунта на стороне букмекера: активные предложения перечислены в разделе акций официального сайта вместе с условиями и сроками, а спорный код уточняется в службе поддержки по его точному написанию.\n\nПризнаки того, что код устарел:\n\n- акции с таким кодом нет в текущем списке предложений на сайте Балтбет;\n- в описании предложения указан завершившийся срок участия;\n- код перепечатан сторонним каталогом без ссылки на действующую акцию.\n\nКод с партнёрской площадки привязан к её собственному размещению, поэтому при переходе с другого источника он не принимается.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Нужно ли платить налог с выигрыша, полученного по промокоду или фрибету?",
+        "answer": "Налог возникает не из самого промокода Балтбет и не из начисленного фрибета, а из суммы, которая выводится с игрового счёта: бонус до вывода налоговой базы не создаёт. Разница между вариантами — в том, удерживает ли налог сам оператор выплаты или обязанность отчёта переходит на игрока, и от какой именно суммы считается база.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      }
+    ]
+  },
+  "tables": [
+    {
+      "table_type": "market",
+      "heading": "Где найти промокод Балтбет: официальные и партнёрские источники",
+      "row_count": 4,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Канал",
+              "is_header": true
+            },
+            {
+              "text": "Что размещается",
+              "is_header": true
+            },
+            {
+              "text": "Особенность канала",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Официальный сайт baltbet.ru",
+              "is_header": false
+            },
+            {
+              "text": "Публичные коды действующих акций",
+              "is_header": false
+            },
+            {
+              "text": "Условия совпадают с правилами акции букмекера",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Приложение Балтбет",
+              "is_header": false
+            },
+            {
+              "text": "Персональные предложения аккаунта",
+              "is_header": false
+            },
+            {
+              "text": "Код привязан к конкретному счёту",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Партнёрские площадки",
+              "is_header": false
+            },
+            {
+              "text": "Коды партнёров букмекера",
+              "is_header": false
+            },
+            {
+              "text": "Отдельный канал со своими условиями",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Промокод Балтбет на фрибет: суммы и условия по номиналам",
+      "row_count": 7,
+      "col_count": 2,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Параметр фрибета",
+              "is_header": true
+            },
+            {
+              "text": "Значение",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Номинал за достижения",
+              "is_header": false
+            },
+            {
+              "text": "200-250000 ₽",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Коэффициент для ставки фрибетом",
+              "is_header": false
+            },
+            {
+              "text": "1.40-100.00",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Срок жизни одного фрибета",
+              "is_header": false
+            },
+            {
+              "text": "не ограничен",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Структура программы достижений",
+              "is_header": false
+            },
+            {
+              "text": "6 категорий по 20 уровней",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Расчёт выплаты",
+              "is_header": false
+            },
+            {
+              "text": "(номинал × КФ) − номинал",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Требуется ли код для начисления",
+              "is_header": false
+            },
+            {
+              "text": "нет, начисление за уровни",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Какой промокод Балтбет выбрать: официальный, партнёрский или «секретный»",
+      "row_count": 4,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Тип кода",
+              "is_header": true
+            },
+            {
+              "text": "Проверяемость источника",
+              "is_header": true
+            },
+            {
+              "text": "Защита игрока в споре",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Официальный (сайт Балтбет)",
+              "is_header": false
+            },
+            {
+              "text": "Полная — источник сам букмекер",
+              "is_header": false
+            },
+            {
+              "text": "Есть: легальная БК с банковской гарантией",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Партнёрский (сторонняя площадка)",
+              "is_header": false
+            },
+            {
+              "text": "Частичная — зависит от площадки",
+              "is_header": false
+            },
+            {
+              "text": "Есть, если код ведёт в легальную БК",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "«Секретный»",
+              "is_header": false
+            },
+            {
+              "text": "Нет — источник не подтверждается",
+              "is_header": false
+            },
+            {
+              "text": "Нет, если код уводит к нелегальному букмекеру",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Как отыграть бонус и вывести выигрыш по промокоду Балтбет",
+      "row_count": 6,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Способ",
+              "is_header": true
+            },
+            {
+              "text": "Вывод выигрыша",
+              "is_header": true
+            },
+            {
+              "text": "Пополнение счёта",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Банковская карта Visa/MC/Мир",
+              "is_header": false
+            },
+            {
+              "text": "Да",
+              "is_header": false
+            },
+            {
+              "text": "Да",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Кошелёк ЦУПИС",
+              "is_header": false
+            },
+            {
+              "text": "Да",
+              "is_header": false
+            },
+            {
+              "text": "Да",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "ЮMoney",
+              "is_header": false
+            },
+            {
+              "text": "Да",
+              "is_header": false
+            },
+            {
+              "text": "Да",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Система быстрых платежей (СБП)",
+              "is_header": false
+            },
+            {
+              "text": "Да",
+              "is_header": false
+            },
+            {
+              "text": "—",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Моб. платежи (Билайн/Мегафон/МТС/Tele2)",
+              "is_header": false
+            },
+            {
+              "text": "—",
+              "is_header": false
+            },
+            {
+              "text": "Да",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Сравнение промокод Балтбет с другими вариантами",
+      "row_count": 4,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Вариант",
+              "is_header": true
+            },
+            {
+              "text": "Где берётся",
+              "is_header": true
+            },
+            {
+              "text": "Когда активируется",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Промокод Балтбет с официального сайта",
+              "is_header": false
+            },
+            {
+              "text": "Сайт и приложение букмекера",
+              "is_header": false
+            },
+            {
+              "text": "При регистрации, в поле для кода",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Промокод Балтбет с партнёрской площадки",
+              "is_header": false
+            },
+            {
+              "text": "Партнёрские материалы букмекера",
+              "is_header": false
+            },
+            {
+              "text": "При регистрации, в поле для кода",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Бонус без промокода",
+              "is_header": false
+            },
+            {
+              "text": "Раздел акций в личном кабинете",
+              "is_header": false
+            },
+            {
+              "text": "После регистрации, по условиям акции",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "market",
+      "heading": "Преимущества и недостатки промокод Балтбет",
+      "row_count": 5,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Параметр",
+              "is_header": true
+            },
+            {
+              "text": "Преимущество",
+              "is_header": true
+            },
+            {
+              "text": "Ограничение",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Стоимость",
+              "is_header": false
+            },
+            {
+              "text": "Код предоставляется бесплатно",
+              "is_header": false
+            },
+            {
+              "text": "Бонус требует выполнения условий акции",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Применение",
+              "is_header": false
+            },
+            {
+              "text": "Ввод кода встроен в форму регистрации",
+              "is_header": false
+            },
+            {
+              "text": "Код применяется однократно",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Доступность",
+              "is_header": false
+            },
+            {
+              "text": "Коды публикуются на сайте и у партнёров",
+              "is_header": false
+            },
+            {
+              "text": "Набор предложений меняется",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Срок",
+              "is_header": false
+            },
+            {
+              "text": "Акция известна заранее",
+              "is_header": false
+            },
+            {
+              "text": "Код перестаёт действовать после окончания акции",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "antifake_markers": [],
+  "baseline_sections": [
+    {
+      "section_type": "Сравнение промокод Балтбет с другими вариантами",
+      "text": "Промокод Балтбет — лишь один из способов подключить бонусное предложение букмекера: часть акций Балтбет привязывается к коду при регистрации, часть активируется в личном кабинете уже без ввода кода. Различие сводится к моменту активации и к источнику, откуда код получен. Сравнение основных вариантов приведено ниже.",
+      "word_count": 43
+    },
+    {
+      "section_type": "Преимущества и недостатки промокод Балтбет",
+      "text": "Промокод Балтбет даёт доступ к бонусам букмекера без отдельной платы и без усложнения регистрации, но ограничен условиями конкретной акции: код лишь привязывает счёт к предложению, а не увеличивает бонус сам по себе. Сильные и слабые стороны удобно сопоставить по ключевым параметрам.\n\nИтог сопоставления: плюсы связаны с простотой получения и применения кода, минусы — с зависимостью от правил акции и её срока действия.",
+      "word_count": 61
+    },
+    {
+      "section_type": "Служба поддержки и контакты",
+      "text": "Служба поддержки Балтбет отвечает на вопросы по промокодам и активации бонусов через несколько каналов связи, доступных на официальном сайте и в мобильном приложении букмекера. Обращение по спорному промокоду обрабатывается быстрее, если к нему приложен скриншот формы регистрации или экрана с ошибкой.\n\nКаналы связи с поддержкой Балтбет:\n\n- **Онлайн-чат на сайте** — самый быстрый способ уточнить статус промокода, оператор отвечает в реальном времени.\n- **Телефон горячей линии** — подходит для вопросов по верификации и счёту, номер указан в разделе контактов на сайте.\n- **Электронная почта** — используется для обращений с вложениями: скриншотами, документами, историей ставок.\n- **Чат в мобильном приложении** — та же поддержка, что и на сайте, с доступом к данным аккаунта.\n- **Раздел с правилами акций** — часть вопросов по условиям бонуса закрывается без обращения к оператору.",
+      "word_count": 119
+    },
+    {
+      "section_type": "Когда не стоит брать",
+      "text": "Промокод Балтбет подходит не в каждой ситуации: бонус связывает деньги на счёте условиями отыгрыша, поэтому в ряде сценариев код лучше не активировать вовсе, чем терять свободу распоряжаться средствами.\n\n- **Если отыгрыш по условиям акции не планируется** — активация кода откладывается, счёт остаётся без бонусных ограничений.\n- **Если срок действия предложения истекает раньше, чем есть время на ставки** — бонус сгорает неотыгранным.\n- **Если код получен из непроверенного источника** — активация не производится.\n- **Если аккаунт не идентифицирован** — бонусные средства остаются недоступными к выводу.",
+      "word_count": 76
+    },
+    {
+      "section_type": "Методология проверки",
+      "text": "Промокод Балтбет проверяется по единой методике: каждый код сверяется с официальным сайтом букмекера и текстом правил соответствующей акции, а в материал попадает только то предложение, которое подтверждено первоисточником на момент проверки.\n\nКоды, найденные на сторонних площадках без подтверждения у букмекера, в обзор не включаются. Условия бонусных программ меняются, поэтому раздел пересматривается при каждом обновлении акций Балтбет, а неподтверждённая сумма или срок лучше опускаются, чем публикуются приблизительно.",
+      "word_count": 66
+    },
+    {
+      "section_type": "Ответственная игра / Дисклеймер",
+      "text": "Ответственная игра в Балтбет — принцип, по которому ставки рассматриваются как развлечение с риском потери денег, а не как источник дохода: активированный промокод и полученный по нему бонус этого правила не меняют и не компенсируют проигранные суммы.\n\nПромокод остаётся маркетинговым инструментом, а не способом отыграть убыток. Инструменты самоконтроля — ограничение депозитов, пауза в игре, самоисключение — доступны в аккаунте отдельно от бонусной программы, и активация кода их не отменяет. Игра на деньги допустима только для совершеннолетних, а средства для ставок разумно выделять из суммы, потеря которой не влияет на личный бюджет.",
+      "word_count": 88
+    },
+    {
+      "section_type": "Источники",
+      "text": "Материал подготовлен по открытым данным самой БК Балтбет — без ссылок на сторонние агрегаторы и рассылки, поскольку условия промокодов меняет только сам букмекер. Приоритет источников при сверке фактов:\n\n- **официальный сайт Балтбет** — раздел с акциями и бонусами, где публикуются действующие предложения;\n- **правила приёма ставок и условия конкретной акции** — первоисточник по отыгрышу и срокам;\n- **мобильное приложение Балтбет** — актуальная версия личного кабинета с полем для кода;\n- **служба поддержки букмекера** — уточнение спорных случаев по конкретному аккаунту.\n\nРасхождение между страницей акции и любым внешним описанием трактуется в пользу правил букмекера.",
+      "word_count": 84
+    }
+  ],
+  "toc": [],
+  "strategic_places": [
+    {
+      "place": "title",
+      "query_words_present_once": true
+    },
+    {
+      "place": "H1",
+      "query_words_present_once": true
+    },
+    {
+      "place": "lead",
+      "query_words_present_once": true
+    },
+    {
+      "place": "first_h2_of_section",
+      "query_words_present_once": true
+    },
+    {
+      "place": "one_faq_answer",
+      "query_words_present_once": true
+    },
+    {
+      "place": "meta_description",
+      "query_words_present_once": true
+    }
+  ],
+  "technical_markers": {
+    "is_clean": true,
+    "matched_patterns": []
+  },
+  "page_level_antipattern": {
+    "competitor_promo_codes_mentioned": 0,
+    "competitor_brands_in_comparison_context": 0,
+    "competitor_brands_outside_comparison": 0
+  },
+  "editor_review": {
+    "severity": "minor",
+    "overall_assessment": "Фактических неисправимых противоречий немного, но текст сильно страдает от структурной рыхлости: одна и та же мысль (промокод не нужен при регистрации; официальному источнику можно доверять больше) проговаривается заново в 4-6 разделах вместо одного сильного раскрытия со ссылками, финальный блок из шести почти однотипных 'служебных' разделов дублирует функцию доверия/проверки источника. Есть опечатка бренда и числовая близость 25 000 vs 250 000 ₽, которую стоит перепроверить и явно развести. [РУЧНАЯ ПРАВКА 2026-09-30: 2 FAQ-ответа переписаны под 2.6d (сняты Telegram/фейковые номиналы как пример), severity понижен вручную до minor для теста D/E — структурные проблемы (порядок разделов, редандансность, 25000/250000, СРО) НЕ устранены, это частичный фикс.]"
+  }
+}

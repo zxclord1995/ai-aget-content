@@ -1,0 +1,4094 @@
+[
+ {
+  "q": "где дают фрибет за регистрацию",
+  "freq": 2600,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/sets/freebet-za-registraciu/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/sets/freebet-za-registraciu/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "букмекеры с фрибетом",
+  "freq": 2200,
+  "fb": 6,
+  "above": [],
+  "others": [
+   [
+    14,
+    "/bonus/sets/mobile/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    18,
+    "/bonus/sets/bonusi-za-registraciu-bk/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "ставки на спорт с фрибетом",
+  "freq": 1300,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-sportbet/"
+   ],
+   [
+    26,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    27,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    28,
+    "/bonus/sets/bonusi-za-registraciu-bk/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-sportbet/"
+   ],
+   [
+    26,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    27,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    28,
+    "/bonus/sets/bonusi-za-registraciu-bk/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "бк с фрибетом",
+  "freq": 1100,
+  "fb": 6,
+  "above": [],
+  "others": [
+   [
+    25,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "фрибеты за регистрацию без депозита",
+  "freq": 900,
+  "fb": null,
+  "above": [
+   [
+    4,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ]
+  ],
+  "others": [
+   [
+    4,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 100.0
+  },
+  "cluster": "без депозита"
+ },
+ {
+  "q": "где дают фрибеты",
+  "freq": 900,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/shkola-bettinga/gde-dayut-fribeti-novim-i-dejstvuyushim-igrokam/"
+   ],
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    24,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/shkola-bettinga/gde-dayut-fribeti-novim-i-dejstvuyushim-igrokam/"
+   ],
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    24,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 42.9
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где дают фрибет",
+  "freq": 800,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    10,
+    "/shkola-bettinga/chto-takoe-fribet-v-fonbete/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    18,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    25,
+    "/shkola-bettinga/kak-poluchit-i-ispolzovat-fribet-melbet-pri-registratcii/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    10,
+    "/shkola-bettinga/chto-takoe-fribet-v-fonbete/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    18,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    25,
+    "/shkola-bettinga/kak-poluchit-i-ispolzovat-fribet-melbet-pri-registratcii/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где дают фрибеты за регистрацию",
+  "freq": 800,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    25,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    25,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "букмекерские конторы с фрибетом за регистрацию",
+  "freq": 700,
+  "fb": null,
+  "above": [
+   [
+    3,
+    "/bonus/sets/freebet-za-deposit/"
+   ],
+   [
+    12,
+    "/bonus/sets/depozit-bonus/"
+   ],
+   [
+    13,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    17,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    3,
+    "/bonus/sets/freebet-za-deposit/"
+   ],
+   [
+    12,
+    "/bonus/sets/depozit-bonus/"
+   ],
+   [
+    13,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    17,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "фрибет бк",
+  "freq": 700,
+  "fb": 3,
+  "above": [],
+  "others": [
+   [
+    10,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    16,
+    "/bonus/sets/free-bet-bk-bettery/"
+   ],
+   [
+    20,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    24,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    27,
+    "/shkola-bettinga/kak-poluchit-fribet-v-betboom/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "фрибеты в букмекерских конторах",
+  "freq": 600,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    18,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    25,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    18,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    25,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 42.9
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "фрибеты при регистрации",
+  "freq": 600,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    10,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    19,
+    "/bonus/fonbet-fribet-2000-rublej-novim-igrokam/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    10,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    19,
+    "/bonus/fonbet-fribet-2000-rublej-novim-igrokam/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "бк конторы с фрибетом",
+  "freq": 500,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/sets/vse-promokodi/"
+   ],
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/sets/vse-promokodi/"
+   ],
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "бесплатный фрибет",
+  "freq": 500,
+  "fb": 6,
+  "above": [],
+  "others": [
+   [
+    11,
+    "/bonus/sets/free-bet-bk-olimp/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    27,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "ставки с фрибетом",
+  "freq": 500,
+  "fb": 6,
+  "above": [],
+  "others": [
+   [
+    23,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    26,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "ставки с фрибетом за регистрацию",
+  "freq": 450,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/sets/freebet-za-deposit/"
+   ],
+   [
+    13,
+    "/bonus/sets/vse-promokodi/"
+   ],
+   [
+    24,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/sets/freebet-za-deposit/"
+   ],
+   [
+    13,
+    "/bonus/sets/vse-promokodi/"
+   ],
+   [
+    24,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 100.0
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "в каких бк дают фрибет за регистрацию",
+  "freq": 450,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    26,
+    "/bonus/sets/free-bet-bk-marathon/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    26,
+    "/bonus/sets/free-bet-bk-marathon/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где дают фрибет при регистрации",
+  "freq": 450,
+  "fb": null,
+  "above": [
+   [
+    8,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    16,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "others": [
+   [
+    8,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    16,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "букмекер с фрибетом",
+  "freq": 450,
+  "fb": 3,
+  "above": [],
+  "others": [
+   [
+    16,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "фрибет регистрация",
+  "freq": 450,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    12,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    22,
+    "/bonus/fonbet-fribet-2000-rublej-novim-igrokam/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    12,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    22,
+    "/bonus/fonbet-fribet-2000-rublej-novim-igrokam/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "бк конторы с фрибетом при регистрации",
+  "freq": 400,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "где дают бесплатные фрибеты",
+  "freq": 400,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    11,
+    "/bonus/sets/free-bet-bk-bettery/"
+   ],
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    11,
+    "/bonus/sets/free-bet-bk-bettery/"
+   ],
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где есть фрибеты",
+  "freq": 400,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/shkola-bettinga/gde-dayut-fribeti-novim-i-dejstvuyushim-igrokam/"
+   ],
+   [
+    13,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/shkola-bettinga/gde-dayut-fribeti-novim-i-dejstvuyushim-igrokam/"
+   ],
+   [
+    13,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где можно получить фрибет",
+  "freq": 400,
+  "fb": null,
+  "above": [
+   [
+    8,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    11,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    28,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    8,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    11,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    28,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "сайты с фрибетами",
+  "freq": 400,
+  "fb": 5,
+  "above": [],
+  "others": [
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    26,
+    "/bonus/sets/free-bet-bk-marathon/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "бк с приветственным фрибетом",
+  "freq": 350,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/rating-bonus/"
+   ],
+   [
+    16,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    26,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/rating-bonus/"
+   ],
+   [
+    16,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    26,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 100.0
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "фрибеты 2026",
+  "freq": 350,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 100.0
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "лучшие фрибеты за регистрацию",
+  "freq": 350,
+  "fb": null,
+  "above": [
+   [
+    3,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    16,
+    "/bonus/sets/mobile/"
+   ],
+   [
+    18,
+    "/bonus/sets/bonus-bez-depozita/"
+   ],
+   [
+    22,
+    "/bonus/sets/depozit-bonus/"
+   ]
+  ],
+  "others": [
+   [
+    3,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    16,
+    "/bonus/sets/mobile/"
+   ],
+   [
+    18,
+    "/bonus/sets/bonus-bez-depozita/"
+   ],
+   [
+    22,
+    "/bonus/sets/depozit-bonus/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 71.4
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "какие букмекеры дают фрибет при регистрации",
+  "freq": 350,
+  "fb": 11,
+  "above": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    18,
+    "/bonus/sets/freebet-za-deposit/"
+   ]
+  ],
+  "st": "другая выше free-bet",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "актуальные фрибеты",
+  "freq": 350,
+  "fb": 3,
+  "above": [],
+  "others": [
+   [
+    13,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    22,
+    "/bonus/sets/depozit-bonus/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "бк где дают фрибет",
+  "freq": 350,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    10,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    23,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    25,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    27,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    29,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    10,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    23,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    25,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    27,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    29,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "букмекерская контора с фрибетом за регистрацию",
+  "freq": 350,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    12,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    12,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "в каких букмекерских конторах дают фрибет",
+  "freq": 350,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    22,
+    "/bonus/sets/bonusy-fonbet-na-den-rozhdeniya/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    22,
+    "/bonus/sets/bonusy-fonbet-na-den-rozhdeniya/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где дают бесплатный фрибет",
+  "freq": 350,
+  "fb": null,
+  "above": [
+   [
+    4,
+    "/rating-bonus/"
+   ],
+   [
+    12,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-1xstavka/"
+   ]
+  ],
+  "others": [
+   [
+    4,
+    "/rating-bonus/"
+   ],
+   [
+    12,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-1xstavka/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "конторы с фрибетом за регистрацию",
+  "freq": 350,
+  "fb": 7,
+  "above": [],
+  "others": [
+   [
+    10,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    12,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    26,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "фрибет новым пользователям",
+  "freq": 350,
+  "fb": 5,
+  "above": [],
+  "others": [
+   [
+    12,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    14,
+    "/bonus/sets/bonus-bez-depozita/"
+   ],
+   [
+    20,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "фрибеты акции бк",
+  "freq": 300,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/"
+   ],
+   [
+    11,
+    "/shkola-bettinga/kak-poluchit-fribet-v-betboom/"
+   ],
+   [
+    17,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    18,
+    "/bonus/sets/freebet-za-registraciu/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/"
+   ],
+   [
+    11,
+    "/shkola-bettinga/kak-poluchit-fribet-v-betboom/"
+   ],
+   [
+    17,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    18,
+    "/bonus/sets/freebet-za-registraciu/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 100.0
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "где дают бесплатные фрибеты при регистрации",
+  "freq": 300,
+  "fb": null,
+  "above": [],
+  "others": [],
+  "st": "legalbet нет в топ-30",
+  "rep": {
+   "status": "overtake",
+   "share": 85.7
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "какие фрибеты дают букмекеры сейчас",
+  "freq": 300,
+  "fb": 8,
+  "above": [
+   [
+    2,
+    "/bonus/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/"
+   ],
+   [
+    16,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "другая выше free-bet",
+  "rep": {
+   "status": "overtake",
+   "share": 57.1
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "топ бк с фрибетом",
+  "freq": 300,
+  "fb": null,
+  "above": [
+   [
+    14,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "others": [
+   [
+    14,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 42.9
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "бк где дают фрибет за регистрацию",
+  "freq": 300,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где можно получить фрибеты",
+  "freq": 300,
+  "fb": null,
+  "above": [
+   [
+    8,
+    "/shkola-bettinga/gde-dayut-fribeti-novim-i-dejstvuyushim-igrokam/"
+   ],
+   [
+    11,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "others": [
+   [
+    8,
+    "/shkola-bettinga/gde-dayut-fribeti-novim-i-dejstvuyushim-igrokam/"
+   ],
+   [
+    11,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где сейчас дают фрибеты за регистрацию",
+  "freq": 300,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/sets/freebet-za-registraciu/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/sets/freebet-za-registraciu/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "фрибет за регистрацию в букмекерских",
+  "freq": 300,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "букмекерская контора фрибет",
+  "freq": 300,
+  "fb": 5,
+  "above": [],
+  "others": [
+   [
+    10,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "в каких конторах дают фрибет за регистрацию",
+  "freq": 300,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "новые букмекерские конторы с фрибетом",
+  "freq": 300,
+  "fb": 15,
+  "above": [],
+  "others": [],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "фрибет букмекерских контор",
+  "freq": 300,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    10,
+    "/shkola-bettinga/chto-takoe-fribet-v-fonbete/"
+   ],
+   [
+    14,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    10,
+    "/shkola-bettinga/chto-takoe-fribet-v-fonbete/"
+   ],
+   [
+    14,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "фрибет ставки на спорт",
+  "freq": 300,
+  "fb": 6,
+  "above": [],
+  "others": [
+   [
+    11,
+    "/shkola-bettinga/chto-takoe-fribet-v-fonbete/"
+   ],
+   [
+    13,
+    "/bonus/sets/free-bet-bk-sportbet/"
+   ],
+   [
+    17,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-bettery/"
+   ],
+   [
+    24,
+    "/bonus/fonbet-fribeti-za-stavki-na-sport/"
+   ],
+   [
+    27,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "фрибеты где дают",
+  "freq": 300,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    26,
+    "/bonus/sets/bonusy-fonbet-na-den-rozhdeniya/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    26,
+    "/bonus/sets/bonusy-fonbet-na-den-rozhdeniya/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "бесплатные ставки на спорт",
+  "freq": 250,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 100.0
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "бесплатный фрибет при регистрации",
+  "freq": 250,
+  "fb": null,
+  "above": [
+   [
+    5,
+    "/shkola-bettinga/chto-takoe-fribet-v-stavkah-na-sport/"
+   ],
+   [
+    12,
+    "/bonus/sets/fribet-starym-igrokam/"
+   ],
+   [
+    13,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-bettery/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-leon/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    26,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    5,
+    "/shkola-bettinga/chto-takoe-fribet-v-stavkah-na-sport/"
+   ],
+   [
+    12,
+    "/bonus/sets/fribet-starym-igrokam/"
+   ],
+   [
+    13,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-bettery/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-leon/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    26,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 100.0
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "топ букмекерских контор с фрибетом",
+  "freq": 250,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bukmekerskye-kontory/sets/bk-s-fribetom/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bukmekerskye-kontory/sets/bk-s-fribetom/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 71.4
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "лучшие букмекерские конторы с фрибетом",
+  "freq": 250,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 57.1
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "где получить фрибет",
+  "freq": 250,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/"
+   ],
+   [
+    22,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ],
+   [
+    23,
+    "/bonus/sets/free-bet-bet-m/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/"
+   ],
+   [
+    22,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ],
+   [
+    23,
+    "/bonus/sets/free-bet-bet-m/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 50.0
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "какие букмекеры дают фрибет",
+  "freq": 250,
+  "fb": null,
+  "above": [
+   [
+    8,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    15,
+    "/bonus/sets/free-bet-bk-sportbet/"
+   ],
+   [
+    16,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    25,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    26,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "others": [
+   [
+    8,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    15,
+    "/bonus/sets/free-bet-bk-sportbet/"
+   ],
+   [
+    16,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    25,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    26,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 42.9
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "ставки на спорт фрибеты за регистрацию",
+  "freq": 250,
+  "fb": 8,
+  "above": [
+   [
+    3,
+    "/bonus/sets/freebet-za-deposit/"
+   ]
+  ],
+  "others": [
+   [
+    3,
+    "/bonus/sets/freebet-za-deposit/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "другая выше free-bet",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "бк которые дают фрибеты",
+  "freq": 250,
+  "fb": 6,
+  "above": [],
+  "others": [
+   [
+    22,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    25,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ],
+   [
+    27,
+    "/bonus/sets/free-bet-bk-888/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "где дают фрибеты при регистрации",
+  "freq": 250,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    12,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    23,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    12,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    23,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где фрибеты",
+  "freq": 250,
+  "fb": null,
+  "above": [
+   [
+    8,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    10,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    11,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    14,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    23,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    28,
+    "/bonus/sets/free-bet-bk-marathon/"
+   ]
+  ],
+  "others": [
+   [
+    8,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    10,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    11,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    14,
+    "/shkola-bettinga/kak-vivesti-fribet/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    23,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    28,
+    "/bonus/sets/free-bet-bk-marathon/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "новые конторы с фрибетом",
+  "freq": 250,
+  "fb": 5,
+  "above": [],
+  "others": [
+   [
+    13,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "фрибеты сейчас",
+  "freq": 250,
+  "fb": 2,
+  "above": [],
+  "others": [
+   [
+    12,
+    "/bukmekerskye-kontory/sets/bk-s-fribetom/"
+   ],
+   [
+    19,
+    "/best-posts/fribety-na-noviy-god/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    23,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    24,
+    "/bonus/sets/depozit-bonus/"
+   ],
+   [
+    29,
+    "/bonus/sets/bonusy-fonbet-na-den-rozhdeniya/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "лучшие бк с фрибетом",
+  "freq": 200,
+  "fb": 9,
+  "above": [],
+  "others": [],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "overtake",
+   "share": 85.7
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "конторы где дают фрибет за регистрацию",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    13,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    15,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    13,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    15,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 50.0
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "бк где есть фрибет",
+  "freq": 200,
+  "fb": 13,
+  "above": [
+   [
+    9,
+    "/bonus/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "st": "другая выше free-bet",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "бк с бесплатным фрибетом",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    19,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    19,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "букмекеры где дают фрибет за регистрацию",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    27,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    27,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "в каких букмекерах дают фрибет",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    24,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    26,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    24,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    26,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где можно получить фрибет за регистрацию",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    8,
+    "/shkola-bettinga/chto-takoe-fribet-v-fonbete/"
+   ],
+   [
+    18,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    19,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    8,
+    "/shkola-bettinga/chto-takoe-fribet-v-fonbete/"
+   ],
+   [
+    18,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ],
+   [
+    19,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где самый большой фрибет",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "самый большой фрибет",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "список букмекерских контор с фрибетом",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    5,
+    "/bonus/"
+   ],
+   [
+    13,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "others": [
+   [
+    5,
+    "/bonus/"
+   ],
+   [
+    13,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "букмекерские конторы с фрибетами за регистрацию",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    8,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    11,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "others": [
+   [
+    8,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    11,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    14,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "какие букмекеры дают фрибеты",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    20,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    20,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "конторы где дают фрибет",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    5,
+    "/bonus/"
+   ],
+   [
+    10,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-marathon/"
+   ]
+  ],
+  "others": [
+   [
+    5,
+    "/bonus/"
+   ],
+   [
+    10,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bk-marathon/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "лучшие фрибеты букмекерских контор",
+  "freq": 200,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bukmekerskye-kontory/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bukmekerskye-kontory/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "бк где дают фрибет за регистрацию без депозита",
+  "freq": 150,
+  "fb": null,
+  "above": [
+   [
+    4,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    25,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    4,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    25,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 100.0
+  },
+  "cluster": "без депозита"
+ },
+ {
+  "q": "фрибет 2026",
+  "freq": 150,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 100.0
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "где есть фрибет",
+  "freq": 150,
+  "fb": null,
+  "above": [
+   [
+    8,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    12,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "others": [
+   [
+    8,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    12,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где сейчас дают фрибеты",
+  "freq": 150,
+  "fb": null,
+  "above": [
+   [
+    5,
+    "/shkola-bettinga/gde-dayut-fribeti-novim-i-dejstvuyushim-igrokam/"
+   ],
+   [
+    16,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "others": [
+   [
+    5,
+    "/shkola-bettinga/gde-dayut-fribeti-novim-i-dejstvuyushim-igrokam/"
+   ],
+   [
+    16,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "топ букмекеров с фрибетом",
+  "freq": 150,
+  "fb": null,
+  "above": [],
+  "others": [],
+  "st": "legalbet нет в топ-30",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "букмекеры где дают фрибет",
+  "freq": 150,
+  "fb": 7,
+  "above": [],
+  "others": [],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 16.7
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где самый большой фрибет при регистрации",
+  "freq": 150,
+  "fb": null,
+  "above": [
+   [
+    13,
+    "/bukmekerskye-kontory/"
+   ],
+   [
+    15,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "others": [
+   [
+    13,
+    "/bukmekerskye-kontory/"
+   ],
+   [
+    15,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "какие бк дают фрибет при регистрации",
+  "freq": 150,
+  "fb": null,
+  "above": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    24,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    6,
+    "/bonus/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    24,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "какой букмекер дает фрибет за регистрацию",
+  "freq": 150,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    12,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    26,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    12,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    26,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "фрибеты бк 2026",
+  "freq": 100,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 100.0
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "где бесплатные фрибеты",
+  "freq": 100,
+  "fb": 9,
+  "above": [
+   [
+    5,
+    "/shkola-bettinga/gde-dayut-fribeti-novim-i-dejstvuyushim-igrokam/"
+   ]
+  ],
+  "others": [
+   [
+    5,
+    "/shkola-bettinga/gde-dayut-fribeti-novim-i-dejstvuyushim-igrokam/"
+   ]
+  ],
+  "st": "другая выше free-bet",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где можно забрать фрибеты",
+  "freq": 100,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/rating-bonus/"
+   ],
+   [
+    3,
+    "/bonus/sets/freebet-za-deposit/"
+   ],
+   [
+    13,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/rating-bonus/"
+   ],
+   [
+    3,
+    "/bonus/sets/freebet-za-deposit/"
+   ],
+   [
+    13,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    17,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "самые большие фрибеты",
+  "freq": 100,
+  "fb": null,
+  "above": [
+   [
+    8,
+    "/bukmekerskye-kontory/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    24,
+    "/bonus/sets/bonus-bez-depozita/"
+   ]
+  ],
+  "others": [
+   [
+    8,
+    "/bukmekerskye-kontory/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    24,
+    "/bonus/sets/bonus-bez-depozita/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "ставки с бесплатным фрибетом",
+  "freq": 100,
+  "fb": null,
+  "above": [
+   [
+    5,
+    "/rating-bonus/"
+   ],
+   [
+    13,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    16,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    5,
+    "/rating-bonus/"
+   ],
+   [
+    13,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    16,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "ставки на спорт без вложений",
+  "freq": 90,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    8,
+    "/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    8,
+    "/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 100.0
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "где можно забрать фрибет",
+  "freq": 90,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "новые бк с фрибетами",
+  "freq": 90,
+  "fb": 5,
+  "above": [],
+  "others": [
+   [
+    13,
+    "/bonus/sets/free-bet-bk-sportbet/"
+   ],
+   [
+    23,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    26,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "конторы которые дают фрибет за регистрацию",
+  "freq": 80,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    10,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    15,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    10,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    15,
+    "/bukmekerskye-kontory/sets/bukmekery-s-fribetom-novye/"
+   ],
+   [
+    21,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 57.1
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "какие бк дают фрибеты",
+  "freq": 80,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/"
+   ],
+   [
+    11,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/"
+   ],
+   [
+    11,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "фрибет акции",
+  "freq": 70,
+  "fb": null,
+  "above": [
+   [
+    4,
+    "/bonus/"
+   ],
+   [
+    12,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    20,
+    "/bonus/sets/depozit-bonus/"
+   ]
+  ],
+  "others": [
+   [
+    4,
+    "/bonus/"
+   ],
+   [
+    12,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    14,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    20,
+    "/bonus/sets/depozit-bonus/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "где можно получить бесплатные фрибеты",
+  "freq": 60,
+  "fb": null,
+  "above": [
+   [
+    14,
+    "/bonus/sets/free-bet-bk-bettery/"
+   ],
+   [
+    16,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    14,
+    "/bonus/sets/free-bet-bk-bettery/"
+   ],
+   [
+    16,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "какие конторы дают фрибет за регистрацию",
+  "freq": 60,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "ставки на спорт с фрибетами",
+  "freq": 60,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    5,
+    "/"
+   ],
+   [
+    9,
+    "/shkola-bettinga/chto-takoe-fribet-v-stavkah-na-sport/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    18,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    5,
+    "/"
+   ],
+   [
+    9,
+    "/shkola-bettinga/chto-takoe-fribet-v-stavkah-na-sport/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    18,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "букмекерские конторы список лучших с фрибетом",
+  "freq": 50,
+  "fb": null,
+  "above": [],
+  "others": [],
+  "st": "legalbet нет в топ-30",
+  "rep": {
+   "status": "overtake",
+   "share": 71.4
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "у каких букмекеров есть фрибеты за регистрацию",
+  "freq": 50,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/"
+   ],
+   [
+    15,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/"
+   ],
+   [
+    15,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "в каких ставках дают фрибет при регистрации",
+  "freq": 50,
+  "fb": null,
+  "above": [],
+  "others": [],
+  "st": "legalbet нет в топ-30",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "ставки на спорт без денег",
+  "freq": 40,
+  "fb": null,
+  "above": [
+   [
+    1,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ]
+  ],
+  "others": [
+   [
+    1,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 100.0
+  },
+  "cluster": "общие: фрибеты бк / ставки / бесплатные"
+ },
+ {
+  "q": "фрибет за регистрацию 2026",
+  "freq": 40,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 100.0
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "лучшие букмекерские конторы в россии с фрибетом",
+  "freq": 40,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bukmekerskye-kontory/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bukmekerskye-kontory/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 71.4
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "какие букмекерская дают фрибет за регистрацию",
+  "freq": 40,
+  "fb": null,
+  "above": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    15,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    27,
+    "/bonus/sets/free-bet-bk-marathon/"
+   ]
+  ],
+  "others": [
+   [
+    7,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    15,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bet-m/"
+   ],
+   [
+    27,
+    "/bonus/sets/free-bet-bk-marathon/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 57.1
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где лучшие фрибеты при регистрации",
+  "freq": 40,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    14,
+    "/bonus/sets/bonus-bez-depozita/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    14,
+    "/bonus/sets/bonus-bez-depozita/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где фрибеты за регистрацию",
+  "freq": 40,
+  "fb": 7,
+  "above": [],
+  "others": [
+   [
+    13,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ],
+   [
+    18,
+    "/bonus/sets/free-bet-bk-betcity/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "где самые большие фрибеты",
+  "freq": 40,
+  "fb": null,
+  "above": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    10,
+    "/bukmekerskye-kontory/sets/samye-populyarnye-bukmekerskie-kontory/"
+   ]
+  ],
+  "others": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    10,
+    "/bukmekerskye-kontory/sets/samye-populyarnye-bukmekerskie-kontory/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "кто даёт фрибет за регистрацию",
+  "freq": 30,
+  "fb": null,
+  "above": [
+   [
+    8,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    16,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    8,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    16,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 14.3
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "ставки на спорт онлайн с фрибетом",
+  "freq": 30,
+  "fb": null,
+  "above": [
+   [
+    5,
+    "/"
+   ],
+   [
+    19,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ]
+  ],
+  "others": [
+   [
+    5,
+    "/"
+   ],
+   [
+    19,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 14.3
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "где больше всего фрибет",
+  "freq": 20,
+  "fb": null,
+  "above": [
+   [
+    18,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    18,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 28.6
+  },
+  "cluster": "где дают / где есть"
+ },
+ {
+  "q": "ставки с фрибетами за регистрацию",
+  "freq": 20,
+  "fb": null,
+  "above": [
+   [
+    3,
+    "/bonus/sets/freebet-za-deposit/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "others": [
+   [
+    3,
+    "/bonus/sets/freebet-za-deposit/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    19,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "interception",
+   "share": 28.6
+  },
+  "cluster": "за регистрацию / при регистрации"
+ },
+ {
+  "q": "букмекерские конторы с фрибетом 2026",
+  "freq": 10,
+  "fb": null,
+  "above": [
+   [
+    2,
+    "/bonus/"
+   ],
+   [
+    11,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    2,
+    "/bonus/"
+   ],
+   [
+    11,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": {
+   "status": "overtake",
+   "share": 100.0
+  },
+  "cluster": "конторы/бк/букмекеры с фрибетом"
+ },
+ {
+  "q": "фрибеты",
+  "freq": 0,
+  "fb": 2,
+  "above": [],
+  "others": [
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    28,
+    "/bonus/sets/bonusy-fonbet-na-den-rozhdeniya/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": null
+ },
+ {
+  "q": "фрибет",
+  "freq": 0,
+  "fb": null,
+  "above": [
+   [
+    1,
+    "/shkola-bettinga/fribety-v-bk/"
+   ],
+   [
+    2,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    5,
+    "/bonus/"
+   ],
+   [
+    6,
+    "/shkola-bettinga/chto-takoe-fribet-v-stavkah-na-sport/"
+   ],
+   [
+    9,
+    "/bonus/sets/fribet-starym-igrokam/"
+   ],
+   [
+    14,
+    "/bonus/sets/bonusy-fonbet-na-den-rozhdeniya/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "others": [
+   [
+    1,
+    "/shkola-bettinga/fribety-v-bk/"
+   ],
+   [
+    2,
+    "/bonus/sets/freebet-za-registraciu-bez-deposita/"
+   ],
+   [
+    5,
+    "/bonus/"
+   ],
+   [
+    6,
+    "/shkola-bettinga/chto-takoe-fribet-v-stavkah-na-sport/"
+   ],
+   [
+    9,
+    "/bonus/sets/fribet-starym-igrokam/"
+   ],
+   [
+    14,
+    "/bonus/sets/bonusy-fonbet-na-den-rozhdeniya/"
+   ],
+   [
+    15,
+    "/bonus/sets/privedi-druga/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": null
+ },
+ {
+  "q": "фрибет за регистрацию",
+  "freq": 0,
+  "fb": 3,
+  "above": [],
+  "others": [
+   [
+    10,
+    "/bonus/fonbet-bezuslovnij-fribet-do-15000-rublej-dlya-novih-igrokov/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": null
+ },
+ {
+  "q": "фрибеты за регистрацию",
+  "freq": 0,
+  "fb": 3,
+  "above": [],
+  "others": [
+   [
+    9,
+    "/bonus/sets/freebet-za-registraciu/"
+   ],
+   [
+    20,
+    "/bonus/sets/free-bet-bk-24bet/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-bingoboom/"
+   ],
+   [
+    23,
+    "/bonus/sets/free-bet-bk-leon/"
+   ],
+   [
+    26,
+    "/bonus/sets/fribet-na-den-rozhdeniya/"
+   ]
+  ],
+  "st": "free-bet лучшая",
+  "rep": null
+ },
+ {
+  "q": "фрибеты бк",
+  "freq": 0,
+  "fb": 3,
+  "above": [],
+  "others": [],
+  "st": "free-bet лучшая",
+  "rep": null
+ },
+ {
+  "q": "букмекерские конторы с фрибетом",
+  "freq": 0,
+  "fb": null,
+  "above": [
+   [
+    11,
+    "/bonus/sets/depozit-bonus/"
+   ],
+   [
+    13,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "others": [
+   [
+    11,
+    "/bonus/sets/depozit-bonus/"
+   ],
+   [
+    13,
+    "/bonus/sets/privedi-druga/"
+   ],
+   [
+    22,
+    "/bonus/sets/free-bet-bk-fonbet/"
+   ]
+  ],
+  "st": "free-bet нет, есть другая",
+  "rep": null
+ }
+]

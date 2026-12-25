@@ -1,0 +1,37 @@
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+[Block A] live SERP warning: Живой SERP (XMLRIVER): 1 из 20 запросов не ответили после ретраев: ['baltbet промокод']
+Traceback (most recent call last):
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_a/classifier_agent.py", line 526, in _parse
+    response.raise_for_status()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/requests/models.py", line 1028, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 402 Client Error: Payment Required for url: https://openrouter.ai/api/v1/chat/completions
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/vasilijpotanihin/AI agent content/scripts/run_pipeline.py", line 428, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/scripts/run_pipeline.py", line 388, in main
+    result = sm.run(args.page_slug, niche_config, stop_after_block=stop_after)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/orchestrator/state_machine.py", line 133, in run
+    artifact = self._run_block(
+               ^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/orchestrator/state_machine.py", line 242, in _run_block
+    return runner(page_slug, niche_config, revision, **extra_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/orchestrator/production_agents.py", line 302, in block_a_runner
+    artifact, pivot_warnings = block_a_pipeline.build_block_a_artifact(
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_a/pipeline.py", line 181, in build_block_a_artifact
+    axes_batch = classifier.classify_axes(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_a/classifier_agent.py", line 566, in classify_axes
+    result = self._parse(system=rules, user_content=user_content, output_format=AxisGroupingBatch)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_a/classifier_agent.py", line 536, in _parse
+    raise RuntimeError(f"OpenRouter не ответил после {self._MAX_ATTEMPTS} попыток: {last_exc}") from last_exc
+RuntimeError: OpenRouter не ответил после 4 попыток: 402 Client Error: Payment Required for url: https://openrouter.ai/api/v1/chat/completions

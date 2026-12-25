@@ -19,10 +19,34 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
+from fact_library import generator_feed as fl_generator_feed_mod
+from fact_library import normalize as fl_normalize_mod
+from fact_library import store as fl_store_mod
 from schemas import block_a as A
 from schemas import block_b as B
 
 _GAMBLING_VERTICALS = {"беттинг", "гэмблинг", "казино", "ставки"}
+
+# pivot -> склонение для маски правила 5.1j ("Почему {бренд} не начисляет {pivot}")
+_FAILURE_DIAGNOSIS_PIVOTS = {A.ProductPivot.BONUS, A.ProductPivot.FREEBET, A.ProductPivot.PROMOKOD}
+
+
+def _resolve_brand_name(niche_config: "A.NicheConfig") -> str | None:
+    """
+    Тот же подход, что agents/block_a/pipeline.py::_resolve_fact_library_entity —
+    сопоставляем сущность из entity_frame.main_entity со слагами реальных брендов
+    в fact_library (library/<vertical>/<slug>/), не дублируем брендовое имя как
+    отдельное поле NicheConfig, которого в схеме нет. None -> страница без
+    привязки к конкретному бренду (используется generic "букмекер" в маске 5.1j).
+    """
+    vertical, raw_entity = fl_generator_feed_mod.derive_target(niche_config)
+    if not raw_entity:
+        return None
+    raw_slug = fl_normalize_mod.entity_slug(raw_entity)
+    for candidate in fl_store_mod.list_entities(vertical):
+        if candidate is not None and fl_normalize_mod.entity_slug(candidate) in raw_slug:
+            return candidate
+    return None
 
 
 def build_baseline_rows(niche_config: "A.NicheConfig", start_number: int) -> list["B.SkeletonRow"]:
@@ -96,20 +120,47 @@ def build_decision_support_rows(niche_config: "A.NicheConfig", start_number: int
     return [B.SkeletonRow(number=start_number, heading="Когда не стоит брать", role=B.SkeletonSectionRole.DECISION_WHEN_NOT)]
 
 
+def build_failure_diagnosis_rows(niche_config: "A.NicheConfig", start_number: int) -> list["B.SkeletonRow"]:
+    """
+    Правило 5.1j (rules/block_b_rules.md, добавлено 2026-09-30 по прямому запросу
+    оператора): один обязательный H2 "Почему {бренд/букмекер} не начисляет
+    {pivot}" для pivot ∈ {бонус, фрибет, промокод}. Содержание берётся из
+    niche_generic фактов DISPUTE_RESOLUTION/LICENSE/REGULATION (agents/block_c/
+    pipeline.py фильтрует key_facts по ним для этой роли) — у секции есть
+    реальный источник данных, в отличие от DECISION_SCENARIOS (см. докстринг
+    build_decision_support_rows выше), поэтому решение code-guarantee, не
+    просьба к LLM попробовать написать такой раздел самому.
+    """
+    if niche_config.niche.product_pivot not in _FAILURE_DIAGNOSIS_PIVOTS:
+        return []
+
+    pivot = niche_config.niche.product_pivot.value
+    brand = _resolve_brand_name(niche_config)
+    subject = brand if brand else "букмекер"
+    return [
+        B.SkeletonRow(
+            number=start_number, heading=f"Почему {subject} не начисляет {pivot}",
+            role=B.SkeletonSectionRole.FAILURE_DIAGNOSIS,
+        )
+    ]
+
+
 def assemble_full_skeleton(
     content_rows: list["B.SkeletonRow"], niche_config: "A.NicheConfig"
 ) -> list["B.SkeletonRow"]:
     """
     Порядок по правилу 5.1f: content-H2 (уже упорядочены LLM) -> 5.1f (3 шт.) ->
-    5.1h (2 шт.) -> baseline (5.1d). Все строки перенумеровываются сквозно.
+    5.1j (1 шт., failure_diagnosis) -> 5.1h (2 шт.) -> baseline (5.1d). Все
+    строки перенумеровываются сквозно.
     """
     # start_number=1 — placeholder, все номера ниже перезаписываются сквозной
     # нумерацией; реальный номер каждой строки не имеет значения до финального прохода.
     ymyl_rows = build_product_ymyl_rows(niche_config, start_number=1)
+    failure_diagnosis_rows = build_failure_diagnosis_rows(niche_config, start_number=1)
     decision_rows = build_decision_support_rows(niche_config, start_number=1)
     baseline_rows = build_baseline_rows(niche_config, start_number=1)
 
-    ordered = list(content_rows) + ymyl_rows + decision_rows + baseline_rows
+    ordered = list(content_rows) + ymyl_rows + failure_diagnosis_rows + decision_rows + baseline_rows
     return [row.model_copy(update={"number": i + 1}) for i, row in enumerate(ordered)]
 
 

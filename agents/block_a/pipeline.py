@@ -434,12 +434,24 @@ def build_block_a_artifact(
         if official_source_domain:
             domain_parts = official_source_domain.lower().split(".")
             domain_words = {p for p in domain_parts if p and p not in ("ru", "com", "net", "org")}
+        # other_brand_words (2026-09-28, реальный прогон legalbet_promokod_baltbet,
+        # см. докстринг pfs_builder.build_serp_consensus_promo_code_rows) — имена
+        # ВСЕХ ОСТАЛЬНЫХ брендов ниши, кроме текущего, из уже существующего
+        # library/<vertical>/brand_names.yaml — чтобы SERP-consensus fallback не
+        # подставил чужой бренд ("BETBOOM") как "промокод" целевого бренда.
+        fl_vertical_for_brands = _fact_library_vertical_slug(niche_config.niche.vertical)
+        own_fl_entity = _resolve_fact_library_entity(fl_vertical_for_brands, niche_config)
+        other_brand_words = {
+            name for slug, name in fl_store_mod.load_brand_names(fl_vertical_for_brands).items()
+            if slug != own_fl_entity
+        }
         pfs_rows = pfs_builder_mod.build_pfs_rows(
             serp_rows=serp_rows, official_domain=official_source_domain,
             competitor_body_texts_by_domain={
                 (page.domain or page.source_path): page.body_text for page in pages
             },
             brand_words=entity_words | domain_words,
+            other_brand_words=other_brand_words,
         )
         if pfs_rows:
             a5_section = A.FlexibleSection(
@@ -457,6 +469,7 @@ def build_block_a_artifact(
         foreign_codes_cluster = catalog_builder_mod.build_competitor_promo_codes_cluster(
             serp_rows=serp_rows, competitor_domains=competitor_domains,
             own_codes=own_codes, brand_words=entity_words | domain_words,
+            local_page_texts=[page.body_text for page in pages if page.body_text],
         )
         if foreign_codes_cluster is not None:
             a2_section = A.FlexibleSection(
@@ -727,7 +740,13 @@ def build_block_a_artifact(
                 fl_generator_feed_mod.merge_into_pfs_section(a5_section, fl_vertical, None)
         else:
             fl_entity = _resolve_fact_library_entity(fl_vertical, niche_config)
-            fl_generator_feed_mod.merge_into_pfs_section(a5_section, fl_vertical, fl_entity)
+            # limit=80, не дефолтные 25 (2026-09-29, реальный кейс — страница промокода
+            # Балтбет: с дефолтом половина entity-фактов бренда не помещалась в топ-N
+            # уже после того, как generator_feed.pfs_rows стал приоритизировать entity
+            # перед niche_generic — простое увеличение потолка вместо второго знака
+            # приоритета внутри entity-фактов). _key_facts_from_block_a (Block C) всё
+            # равно берёт не больше 60 строк дальше по цепочке.
+            fl_generator_feed_mod.merge_into_pfs_section(a5_section, fl_vertical, fl_entity, limit=80)
 
     artifact = A.BlockAArtifact(
         meta=A.ArtifactMeta(

@@ -1,0 +1,2449 @@
+{
+  "meta": {
+    "page_slug": "/bukmekerskye-kontory/sets/bukmekeri-dlya-vip-klientov/",
+    "block": "C",
+    "revision": 1,
+    "generated_at": "2026-10-15T15:44:57.090100Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "hub"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "title": "Вип ставки у букмекеров 2026: лимиты до 60 млн рублей в 3 БК",
+  "meta_description": "Вип ставки в 2026 году: у каких букмекерских контор есть VIP-пари, лимиты до 60 млн рублей у PARI и Fonbet, 50 млн у BETBOOM, кто эту опцию не предоставляет.",
+  "h1": "Вип-ставки в букмекерских конторах: лимиты и бренды без этой опции",
+  "lead": {
+    "text": "В 2026 году вип-ставки на повышенную сумму предлагают не все российские букмекерские конторы: PARI и Fonbet устанавливают лимит VIP-пари до 60 млн рублей, BETBOOM — до 50 млн рублей, а Олимпбет, Tennisi и Мелбет эту опцию в перечень услуг не включают.",
+    "contains_main_gsc_axis_anchor": false,
+    "numbers_count": 3,
+    "brands_count": 6
+  },
+  "passages": [
+    {
+      "h2_ref": "Что такое VIP-ставки в букмекерских конторах",
+      "formula_used": null,
+      "passage_format": "short_definition",
+      "text": "VIP-ставка — не отдельный продукт букмекера, а опция превышения стандартного лимита по индивидуальному запросу, которая позволяет поставить на событие сумму крупнее обычного максимума. Доступна она не во всех легальных БК и не на все события, при этом сами ставки на спорт остаются прежними по типу — меняется только допустимая сумма пари. Крупные ставки в таком формате оформляются по обращению к букмекеру, а не выбираются в линии как отдельный вид пари.",
+      "audit": {
+        "atomic_answer": {
+          "text": "VIP-ставка — не отдельный продукт букмекера, а опция превышения стандартного лимита по индивидуальному запросу, которая позволяет поставить на событие сумму крупнее обычного максимума",
+          "word_count": 23,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Доступна она не во всех легальных БК и не на все события, при этом сами ставки на спорт остаются прежними по типу — меняется только допустимая сумма пари"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Что такое VIP-ставки в букмекерских конторах",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Механика функции «VIP-пари» (запрос повышенного лимита)",
+      "formula_used": null,
+      "passage_format": "procedure",
+      "text": "Механика «VIP-пари» — это заявка на согласование: ставки в букмекерских конторах с суммой выше стандартного лимита аккаунта не подтверждаются автоматически, а уходят букмекеру на индивидуальное рассмотрение по каждому обращению.\n\nПорядок прохождения заявки:\n\n1. В купоне (корзине ставки в интерфейсе БК) указывается сумма, превышающая стандартный лимит аккаунта.\n2. Пари отправляется не в приём, а на согласование — заявка фиксируется и передаётся букмекеру.\n3. Букмекер рассматривает обращение индивидуально: одобрение не автоматическое, решение принимается по каждой заявке отдельно.\n4. После одобрения пари регистрируется на заявленную сумму, при отказе ставка не принимается.\n\nТак работают вип ставки: повышенный лимит здесь не переключатель в настройках, а результат отдельного решения букмекера по конкретной заявке.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Механика «VIP-пари» — это заявка на согласование: ставки в букмекерских конторах с суммой выше стандартного лимита аккаунта не подтверждаются автоматически, а уходят букмекеру на индивидуальное рассмотрение по каждому обращению",
+          "word_count": 29,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": false,
+          "hook_text": "Порядок прохождения заявки:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Механика функции «VIP-пари» (запрос повышенного лимита)",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "вип ставки @ 89",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Отличие VIP-ставки от стандартного пари с максимальным лимитом",
+      "formula_used": null,
+      "passage_format": "narrative",
+      "text": "VIP-ставка (или vip ставки) — это точечное превышение стандартного максимального лимита по индивидуальному запросу и одобрению букмекера, тогда как сам стандартный лимит действует для всех игроков по умолчанию и никакого запроса не требует. Разница не в сумме как таковой, а в том, кто принимает решение по конкретному пари.\n\nОбычное пари в пределах лимита оформляется автоматически: сумма выше порога в купоне как корзине ставки просто не принимается, и на этом взаимодействие заканчивается. VIP-ставка остаётся разовым или периодическим превышением лимита по решению БК — это не статус «навсегда» и не постоянная надбавка к лимиту аккаунта. Одобренное повышение распространяется на конкретную заявку, а не переводит профиль в отдельную категорию с другими порогами.\n\nОтсюда и практическое следствие: легальные букмекерские конторы крупные суммы сверх стандартного порога пропускают только после отдельного рассмотрения, поэтому предсказуемость здесь ниже, чем у ставки в рамках лимита, где результат приёма известен сразу.",
+      "audit": {
+        "atomic_answer": {
+          "text": "VIP-ставка (или vip ставки) — это точечное превышение стандартного максимального лимита по индивидуальному запросу и одобрению букмекера, тогда как сам стандартный лимит действует для всех игроков по умолчанию и никакого запроса не требует",
+          "word_count": 33,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Разница не в сумме как таковой, а в том, кто принимает решение по конкретному пари"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Отличие VIP-ставки от стандартного пари с максимальным лимитом",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Рейтинг лучших легальных букмекеров для VIP-игроков",
+      "formula_used": "F7",
+      "passage_format": "comparison_table",
+      "text": "Рейтинг вип бк по заявленному максимальному лимиту одной ставки возглавляют Fonbet, PARI и Bettery — максимальный лимит VIP-ставки 60 млн рублей, у BETBOOM и Лиги Ставок — 50 млн рублей. При этом не все конторы крупные ставки такого объёма принимают: Олимпбет, Tennisi и Мелбет опцию VIP-ставки не предоставляют. Для части брендов таблицы указан именно заявленный максимум суммы пари, а не подтверждённая формальная опция.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Рейтинг вип бк по заявленному максимальному лимиту одной ставки возглавляют Fonbet, PARI и Bettery — максимальный лимит VIP-ставки 60 млн рублей, у BETBOOM и Лиги Ставок — 50 млн рублей",
+          "word_count": 29,
+          "has_number_or_fact": true,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "При этом не все конторы крупные ставки такого объёма принимают: Олимпбет, Tennisi и Мелбет опцию VIP-ставки не предоставляют"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Рейтинг лучших легальных букмекеров для VIP-игроков",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 3,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Топ-5 БК с лучшими условиями для хайроллеров (детальные карточки БК)",
+      "formula_used": null,
+      "passage_format": "narrative",
+      "text": "Пять легальных БК из рейтинга для хайроллеров — Fonbet, PARI, BETBOOM, Лига Ставок и Bettery — различаются не только лимитом: в этих букмекерских конторах у каждого бренда своя отличительная деталь, от видеотрансляций матчей до кешбэка до 30% за ставки.\n\nКогда букмекерская контора крупные ставки принимает по индивидуальной заявке, вес приобретают сопутствующие сервисы:\n\n- Fonbet — видеотрансляции многих популярных матчей;\n- PARI — бонус для VIP-игроков до 50000 рублей за верные прогнозы, коэффициент до 3, срок отыгрыша бонуса — 3 дня;\n- BETBOOM — кешбэк до 30% за ставки с коэффициентом от 1.3 до 3.5;\n- Лига Ставок — звание «Лучший VIP-сервис спортивной индустрии 2022 года» и ставки в лайве;\n- Bettery — «продажа пари», доступная не на все события.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Пять легальных БК из рейтинга для хайроллеров — Fonbet, PARI, BETBOOM, Лига Ставок и Bettery — различаются не только лимитом: в этих букмекерских конторах у каждого бренда своя отличительная деталь, от видеотрансляций матчей до кешбэка до 30% за ставки",
+          "word_count": 37,
+          "has_number_or_fact": true,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "Когда букмекерская контора крупные ставки принимает по индивидуальной заявке, вес приобретают сопутствующие сервисы:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Топ-5 БК с лучшими условиями для хайроллеров (детальные карточки БК)",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 0.5
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 6,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как формируется рейтинг VIP-букмекеров: критерии Legalbet",
+      "formula_used": null,
+      "passage_format": "narrative",
+      "text": "Рейтинг VIP-букмекеров на Legalbet строится на трёх критериях: легальный статус — букмекерские конторы работают по 244-ФЗ и подключены к системе ЕЦУПИС, затем размер принимаемого лимита VIP-ставки и наличие кэшаута как инструмента. Первый критерий отсекающий: без легального статуса и подключения к ЕЦУПИС место в рейтинге не рассматривается.\n\nДальше решает лимит — чем выше сумма, которую контора крупные ставки принимает по индивидуальной заявке, тем выше позиция. Кэшаут учитывается принципиально, без привязки к отдельным брендам: критерием служит сама возможность закрыть пари до конца события, а не её конкретная реализация.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Рейтинг VIP-букмекеров на Legalbet строится на трёх критериях: легальный статус — букмекерские конторы работают по 244-ФЗ и подключены к системе ЕЦУПИС, затем размер принимаемого лимита VIP-ставки и наличие кэшаута как инструмента",
+          "word_count": 33,
+          "has_number_or_fact": true,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Первый критерий отсекающий: без легального статуса и подключения к ЕЦУПИС место в рейтинге не рассматривается"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Как формируется рейтинг VIP-букмекеров: критерии Legalbet",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как сделать VIP-ставку: пошаговый алгоритм",
+      "formula_used": null,
+      "passage_format": "procedure",
+      "text": "VIP-ставка оформляется в три шага: сумма выше стандартного лимита, индивидуальное рассмотрение заявки букмекером и его решение по ней.\n\n1. В пари указывается сумма выше стандартного лимита игрока.\n2. Заявка уходит на индивидуальное рассмотрение букмекеру — в легальные конторы крупные запросы поступают вне автоматической обработки купона.\n3. Решение принимает букмекер: заявка одобряется полностью, одобряется частично либо отклоняется.\n\nИменно так проходят самые крупные ставки, и одобрение не гарантировано. VIP-ставка доступна абсолютно любому игроку, если он не уличён в мультиаккаунтинге, бонусхантинге и других нарушениях правил БК, но итоговое решение согласовывается с БК.",
+      "audit": {
+        "atomic_answer": {
+          "text": "VIP-ставка оформляется в три шага: сумма выше стандартного лимита, индивидуальное рассмотрение заявки букмекером и его решение по ней",
+          "word_count": 19,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "1"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Как сделать VIP-ставку: пошаговый алгоритм",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Кто может подать заявку на VIP-пари",
+      "formula_used": null,
+      "passage_format": "options_list",
+      "text": "Заявку на VIP-пари вправе подать любой зарегистрированный игрок легальной БК: опция доступна абсолютно любому игроку, если он не уличён в мультиаккаунтинге, бонусхантинге и других нарушениях правил БК, а итоговое решение согласовывается с БК. Отдельный VIP-уровень аккаунта букмекерская контора при этом не присваивает.\n\n- **Идентифицированный игрок без нарушений правил** — основной и фактически единственный обязательный критерий допуска к запросу.\n- **Клиент без премиум-статуса в другой конторе** — подтверждение стороннего VIP-уровня для обращения не обязательно.\n- **Игрок с любым стажем на площадке** — право на вип ставки спорт не копится и не закрепляется навсегда: запрос оформляется разово или периодически, под каждое крупное пари.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Заявку на VIP-пари вправе подать любой зарегистрированный игрок легальной БК: опция доступна абсолютно любому игроку, если он не уличён в мультиаккаунтинге, бонусхантинге и других нарушениях правил БК, а итоговое решение согласовывается с БК",
+          "word_count": 34,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "Отдельный VIP-уровень аккаунта букмекерская контора при этом не присваивает"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Кто может подать заявку на VIP-пари",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "вип ставки @ 81",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": [
+          "Повтор одной мысли два раза подряд в первом предложении («вправе подать любой... опция доступна абсолютно любому игроку») — избыточность, спамный повтор"
+        ]
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Регламент и время подтверждения ставки букмекером",
+      "formula_used": null,
+      "passage_format": "options_list",
+      "text": "Заявка на VIP-пари рассматривается, как правило, в течение 5 минут, и финальное решение всегда остаётся за букмекером: даже полное формальное соответствие условиям не обязывает контору принять запрошенную сумму.\n\n- **Срок ответа** — как правило, 5 минут с момента отправки запроса; результат виден в купоне, ставка принимается только после одобрения.\n- **Кто решает** — сторона букмекера, а не автоматический лимит аккаунта; согласование суммы возможно частично.\n- **От чего зависит время** — сумма и конкретный исход: ставки на теннис и другие рынки идут по одному регламенту, а контора крупные запросы сверяет с собственным лимитом на событие.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Заявка на VIP-пари рассматривается, как правило, в течение 5 минут, и финальное решение всегда остаётся за букмекером: даже полное формальное соответствие условиям не обязывает контору принять запрошенную сумму",
+          "word_count": 29,
+          "has_number_or_fact": true,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "- **Срок ответа** — как правило, 5 минут с момента отправки запроса; результат виден в купоне, ставка принимается только после одобрения"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Регламент и время подтверждения ставки букмекером",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Причины возможного отклонения ставки",
+      "formula_used": null,
+      "passage_format": "narrative",
+      "text": "Отклонение заявки на VIP-ставку возможно по двум группам причин: нарушения правил букмекера со стороны игрока — мультиаккаунтинг, бонусхантинг и другие — либо риск-профиль самого события, из-за которого сумма выше стандартного лимита не согласовывается.\n\nПервая группа связана с самим аккаунтом: при подтверждённом мультиаккаунтинге, бонусхантинге или ином нарушении правил БК запрос не рассматривается по существу. Вторая группа — рыночная. На решение влияют ликвидность рынка и маржа конкретного события, а также время, оставшееся до его начала: чем тоньше рынок, тем реже проходят самые крупные заявки. Решение не всегда бинарное: встречается и частичное одобрение — букмекер принимает часть заявленной суммы в пределах доступного на событие лимита, отклоняя остаток, а не всю заявку целиком.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Отклонение заявки на VIP-ставку возможно по двум группам причин: нарушения правил букмекера со стороны игрока — мультиаккаунтинг, бонусхантинг и другие — либо риск-профиль самого события, из-за которого сумма выше стандартного лимита не согласовывается",
+          "word_count": 34,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "Первая группа связана с самим аккаунтом: при подтверждённом мультиаккаунтинге, бонусхантинге или ином нарушении правил БК запрос не рассматривается по существу"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Причины возможного отклонения ставки",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Плюсы и риски VIP-ставок",
+      "formula_used": null,
+      "passage_format": "options_list",
+      "text": "VIP-ставки открывают доступ к сумме выше стандартного лимита, но одобрение заявки остаётся решением букмекера — поэтому выгода и риск такого формата оцениваются только вместе. Ставки на спорт вип-уровня удобнее разложить по двум спискам.\n\nПлюсы:\n- повышенный лимит проходит одной заявкой, без дробления суммы на серию мелких пари;\n- на крупной сумме остаются доступны инструменты управления риском;\n- часть брендов добавляет точечные VIP-бонусы для игроков с такими оборотами.\n\nРиски:\n- одобрение не гарантировано, заявка может быть отклонена;\n- опция доступна не у всех легальных БК;\n- нагрузка на банкролл выше, чем при игре в пределах обычного лимита.",
+      "audit": {
+        "atomic_answer": {
+          "text": "VIP-ставки открывают доступ к сумме выше стандартного лимита, но одобрение заявки остаётся решением букмекера — поэтому выгода и риск такого формата оцениваются только вместе",
+          "word_count": 24,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Ставки на спорт вип-уровня удобнее разложить по двум спискам"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Плюсы и риски VIP-ставок",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Преимущества игры на высоких лимитах",
+      "formula_used": null,
+      "passage_format": "narrative",
+      "text": "Кэшаут доступен у всех пяти брендов, реально предоставляющих VIP-ставку, — Fonbet, PARI, Bettery, BETBOOM и Лига Ставок: это инструмент управления риском именно на крупном пари, позволяющий частично зафиксировать прибыль до исхода события.\n\nРеализация различается. У Fonbet это «Отказ от прогноза» для типов Одинар и Экспресс, у PARI и Bettery — продажа пари, причём у Bettery опция открыта не на все события; у BETBOOM выкуп вызывается значком монеты у события, а у Лига Ставок кэшаут соседствует со ставками в лайве. Поэтому выкуп покрывает ставки спорт не целиком, а в пределах разметки событий конкретной конторы.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Кэшаут доступен у всех пяти брендов, реально предоставляющих VIP-ставку, — Fonbet, PARI, Bettery, BETBOOM и Лига Ставок: это инструмент управления риском именно на крупном пари, позволяющий частично зафиксировать прибыль до исхода события",
+          "word_count": 32,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Реализация различается"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Преимущества игры на высоких лимитах",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 7,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Ответственная игра и банкролл-менеджмент для хайроллеров",
+      "formula_used": null,
+      "passage_format": "short_definition",
+      "text": "Банкролл-менеджмент для хайроллеров — набор правил, ограничивающих размер одного крупного пари на спорт (спорт vip) заранее заданной долей общего банка, а не доступным лимитом букмекера. Практика строится на трёх ограничителях:\n\n- фиксированная доля банка на одно пари, одинаковая независимо от уверенности в прогнозе;\n- лимит депозита (пополнения счёта) на период и стоп-лосс на серию ставок;\n- частичная фиксация прибыли кэшаутом до расчёта события.\n\nПовышенный максимум ориентиром суммы не служит: чем выше доступный лимит, тем сильнее соблазн наращивать ставку вне расчёта.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Банкролл-менеджмент для хайроллеров — набор правил, ограничивающих размер одного крупного пари на спорт (спорт vip) заранее заданной долей общего банка, а не доступным лимитом букмекера",
+          "word_count": 25,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "Практика строится на трёх ограничителях:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Ответственная игра и банкролл-менеджмент для хайроллеров",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "крупные ставки",
+            "impr_sum": 223,
+            "min_required": 1,
+            "found_count": 5
+          },
+          {
+            "phrase": "вип ставки",
+            "impr_sum": 188,
+            "min_required": 0,
+            "found_count": 4
+          },
+          {
+            "phrase": "vip ставки",
+            "impr_sum": 123,
+            "min_required": 0,
+            "found_count": 8
+          },
+          {
+            "phrase": "вип бк",
+            "impr_sum": 46,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерских конторах",
+            "impr_sum": 36,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерские конторы",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 3
+          },
+          {
+            "phrase": "самые крупные",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт вип",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "спорт vip",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 116,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "ставки в букмекерских",
+            "impr_sum": 67,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "букмекерские конторы крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "конторы крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора крупные",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "контора крупные ставки",
+            "impr_sum": 32,
+            "min_required": 0,
+            "found_count": 2
+          },
+          {
+            "phrase": "самые крупные ставки",
+            "impr_sum": 18,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "вип ставки спорт",
+            "impr_sum": 9,
+            "min_required": 0,
+            "found_count": 1
+          },
+          {
+            "phrase": "ставки на теннис",
+            "impr_sum": 3,
+            "min_required": 0,
+            "found_count": 1
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    }
+  ],
+  "faq": {
+    "questions": [
+      {
+        "question": "С какой суммы ставка считается VIP?",
+        "answer": "VIP-ставкой считается любая сумма выше персонального стандартного лимита конкретного игрока у конкретного букмекера — единого порога в рублях у легальных БК РФ нет. Стандартный лимит у каждого аккаунта свой, поэтому точка входа в VIP у двух игроков отличается. Сумма сверх этого предела принимается не автоматически: заявка на неё уходит на индивидуальное согласование с букмекером.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Что делать, если букмекер порезал лимиты или отклонил VIP-пари?",
+        "answer": "Отклонение заявки на VIP-пари или урезание лимита — право букмекера, и оспорить такое решение напрямую нельзя: остаётся выяснить причину в поддержке, повторить запрос на меньшую сумму или перейти к другому легальному букмекеру с более высоким опубликованным лимитом. Решение по каждой заявке согласовывается с конторой, поэтому успех повторной попытки не гарантирован. Порядок вариантов ниже — от наименее затратного по времени к наиболее.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Нужно ли платить налог с крупных выигрышей в ЦУПИС?",
+        "answer": "Налог с выигрышей, проведённых через ЦУПИС, платится независимо от их размера: базовая ставка НДФЛ — 13%, а для крупных сумм действует прогрессивная шкала. Повышенные ставки привязаны к годовому доходу от ставок:\n\n- 15% свыше 2,4 млн ₽/год\n- 18% свыше 5 млн\n- 20% свыше 20 млн\n- 22% свыше 50 млн\n\nДля хайроллера это означает, что итоговая ставка налога определяется суммой выигрышей за весь год, а не размером одного удачного пари. Налоговая база считается с чистого выигрыша — суммы сверх размера самой ставки, а не со всей выплаты целиком. Вывод крупной суммы идёт через ЕЦУПИС: до 15 000 ₽ — от 15 минут до 4 часов, от 15 000 до 600 000 ₽ — до 24 часов, а свыше 600 000 ₽ предусмотрена дополнительная проверка со сроком до 72 часов.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      }
+    ]
+  },
+  "tables": [
+    {
+      "table_type": "comparison",
+      "heading": "Рейтинг лучших легальных букмекеров для VIP-игроков",
+      "row_count": 7,
+      "col_count": 2,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Букмекер",
+              "is_header": true
+            },
+            {
+              "text": "Заявленный максимальный лимит VIP-ставки",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Fonbet",
+              "is_header": false
+            },
+            {
+              "text": "60 млн рублей",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "PARI",
+              "is_header": false
+            },
+            {
+              "text": "60 млн рублей",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Bettery",
+              "is_header": false
+            },
+            {
+              "text": "60 млн рублей",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "BETBOOM",
+              "is_header": false
+            },
+            {
+              "text": "50 млн рублей",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Лига Ставок",
+              "is_header": false
+            },
+            {
+              "text": "50 млн рублей",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Олимпбет, Tennisi, Мелбет",
+              "is_header": false
+            },
+            {
+              "text": "опция VIP-ставки не предоставляется",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "antifake_markers": [],
+  "baseline_sections": [
+    {
+      "section_type": "Методология проверки",
+      "text": "Проверка VIP-ставки у букмекеров строится на открытых регламентах приёма пари и на том, что видно в интерфейсе самой конторы: по каждому бренду, включая Лига Ставок и БЕТСИТИ, фиксируются только подтверждаемые параметры, а не заявления из рекламных материалов.\n\nРежим приёма заявки проверяется отдельно для прематча и лайва. У Лига Ставок ставки в лайве доступны, поэтому запрос повышенного лимита рассматривается в обоих режимах. Бонусная часть считается отдельным блоком и с лимитами не смешивается: у БЕТСИТИ учтено 6 бонусов, и это не параметр VIP-пари.",
+      "word_count": 83
+    },
+    {
+      "section_type": "Ответственная игра / Дисклеймер",
+      "text": "Ответственная игра при ставках крупными суммами строится на ограничениях, заданных заранее: предельная сумма одного пари, допустимый убыток за игровую сессию и перерыв, который соблюдается независимо от результата последних ставок. Такие рамки фиксируются до обращения за повышенным лимитом, а не по ходу игры.\n\nКрупный оборот усиливает любую ошибку дисциплины: попытка вернуть проигранное увеличением суммы следующей ставки — самый частый сценарий срыва лимитов. Ограничение сохраняет смысл, только пока оно не пересматривается после неудачной серии. Инструменты самоограничения и самоисключения на стороне легальных букмекеров работают как страховка от таких решений.",
+      "word_count": 85
+    },
+    {
+      "section_type": "Источники",
+      "text": "Данные о VIP-ставках и повышенных лимитах собраны из открытых материалов самих легальных букмекеров и уточнений их поддержки — страница опирается на эти источники, а не на пересказы со сторонних площадок.\n\n- **Официальные правила приёма ставок на сайтах легальных БК** — разделы о максимальной сумме пари и о праве оператора рассматривать заявку индивидуально.\n- **Служба поддержки оператора** — сведения о лимите по конкретному счёту, которых нет в публичных правилах.\n- **Разделы акций и бонусов** — например, у БЕТСИТИ в них перечислено 6 бонусов.\n- **Лайв-разделы сайтов и приложений** — у букмекера Лига Ставок ставки в лайве доступны, и действующие ограничения видны прямо в купоне.",
+      "word_count": 96
+    }
+  ],
+  "toc": [],
+  "strategic_places": [
+    {
+      "place": "title",
+      "query_words_present_once": true
+    },
+    {
+      "place": "H1",
+      "query_words_present_once": false
+    },
+    {
+      "place": "lead",
+      "query_words_present_once": false
+    },
+    {
+      "place": "first_h2_of_section",
+      "query_words_present_once": false
+    },
+    {
+      "place": "one_faq_answer",
+      "query_words_present_once": false
+    },
+    {
+      "place": "meta_description",
+      "query_words_present_once": true
+    }
+  ],
+  "technical_markers": {
+    "is_clean": true,
+    "matched_patterns": []
+  },
+  "page_level_antipattern": {
+    "competitor_promo_codes_mentioned": 20,
+    "competitor_brands_in_comparison_context": 0,
+    "competitor_brands_outside_comparison": 0
+  },
+  "editor_review": {
+    "severity": "minor",
+    "overall_assessment": "Текст содержит заметный рассинхрон охвата брендов между lead/title и телом статьи (Bettery и Лига Ставок выпадают из lead), а также многократное повторение одного и того же тезиса о механике одобрения VIP-заявки в 4-5 разных разделах без явной дифференциации ракурса — это ослабляет уникальность каждого H2 и требует либо перестройки lead под полный список брендов, либо явного разведения смысловых акцентов разделов. [Оператор 2026-10-15: known issues приняты осознанно, черновик отправлен на ручную вычитку в docx; understanding блокировку этим не обходим втихую, просто фиксируем решение продолжить.]"
+  }
+}

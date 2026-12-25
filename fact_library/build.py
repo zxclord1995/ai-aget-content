@@ -63,6 +63,7 @@ def build_library(
 
     report = FL.BuildReport(vertical=vertical, entity=entity, docs_ingested=len(docs))
     extracted: list[FL.ExtractedFact] = []
+    normalize_warnings: list[str] = []
 
     for doc in docs:
         batch = extractor.extract(entity=entity or "", vertical=vertical, taxonomy=taxonomy, doc=doc)
@@ -78,7 +79,8 @@ def build_library(
             )
             extracted.append(
                 normalize.normalize_fact(
-                    raw=raw, vertical=vertical, entity=entity, taxonomy=taxonomy, source_doc=src
+                    raw=raw, vertical=vertical, entity=entity, taxonomy=taxonomy, source_doc=src,
+                    warnings=normalize_warnings,
                 )
             )
             kept += 1
@@ -97,7 +99,7 @@ def build_library(
     merged, w1 = merge.merge_facts(existing, facts)
     corrections = store.load_corrections(vertical, entity)
     final, w2 = merge.apply_corrections(merged, corrections, vertical=vertical)
-    report.warnings = w1 + w2
+    report.warnings = normalize_warnings + w1 + w2
 
     active = [f for f in final if f.status == FL.FactStatus.ACTIVE]
     report.merged_active = len(active)

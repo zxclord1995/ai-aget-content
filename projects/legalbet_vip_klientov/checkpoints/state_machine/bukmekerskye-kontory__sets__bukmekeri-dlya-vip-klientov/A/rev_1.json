@@ -1,0 +1,3256 @@
+{
+  "meta": {
+    "page_slug": "/bukmekerskye-kontory/sets/bukmekeri-dlya-vip-klientov/",
+    "block": "A",
+    "revision": 1,
+    "generated_at": "2026-10-15T13:52:38.396969Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "hub"
+  },
+  "niche_config": {
+    "entity_frame": {
+      "main_entity": "VIP-ставки у букмекеров",
+      "entity_type": "категория",
+      "trigger": "поиск букмекерских контор с условиями для VIP-ставок (повышенные лимиты, кэшбэк, персональный менеджер) перед крупной ставкой на спорт",
+      "context": "YMYL-ниша беттинга: hub-страница-рейтинг букмекерских контор по условиям для VIP-клиентов/хайроллеров (не одного бренда), сравнивает лимиты, кэшбэк и привилегии разных БК"
+    },
+    "niche": {
+      "vertical": "беттинг",
+      "is_ymyl": true,
+      "is_geo_page": false,
+      "geo_frame": null,
+      "optimize_for_aio": false,
+      "use_bold_anchor_overlay": false,
+      "page_type": "hub",
+      "product_pivot": "none",
+      "excluded_topics": [],
+      "long_dash_max": 10,
+      "yo_letter_max": 0
+    },
+    "target": {
+      "target_query": "вип ставки",
+      "url_slug": "/bukmekerskye-kontory/sets/bukmekeri-dlya-vip-klientov/",
+      "language": "ru",
+      "search_engines": [
+        "google",
+        "yandex"
+      ]
+    },
+    "inputs_available": {
+      "gsc_export": false,
+      "serp_highlights": false,
+      "competitors_list": false,
+      "wordstat_export": true
+    }
+  },
+  "pivot_decision": {
+    "needs_own_page": false,
+    "fanout_axes": [
+      {
+        "axis_type": "definitional",
+        "reformulation": "что такое VIP-ставки у букмекеров"
+      }
+    ],
+    "unique_entities_pct_vs_cluster": null
+  },
+  "a1_gsc_axes": {
+    "available": true,
+    "source": "gsc_ui_export+classifier_agent",
+    "schema_hint": "BlockA1GscAxes",
+    "data": {
+      "core_vertex_query": "крупные ставки",
+      "gsc_period_days": 28,
+      "total_impr": 9316,
+      "query_count": 17,
+      "axes": [
+        {
+          "axis_name": "крупные ставки (лимиты)",
+          "axis_keywords": [
+            "крупные",
+            "ставки"
+          ],
+          "impr_sum": 159,
+          "impr_pct": 1.71,
+          "morph_groups": [
+            "крупные",
+            "ставки"
+          ],
+          "second_pass_reclassified": false,
+          "competitor_coverage_n": 2,
+          "class_1_4h": "MANDATORY_MID"
+        },
+        {
+          "axis_name": "букмекерские конторы / БК",
+          "axis_keywords": [
+            "букмекерские",
+            "конторы"
+          ],
+          "impr_sum": 177,
+          "impr_pct": 1.9,
+          "morph_groups": [
+            "букмекерские",
+            "конторы"
+          ],
+          "second_pass_reclassified": false,
+          "competitor_coverage_n": 1,
+          "class_1_4h": "OPTIONAL"
+        },
+        {
+          "axis_name": "вид спорта: теннис",
+          "axis_keywords": [
+            "теннис"
+          ],
+          "impr_sum": 3,
+          "impr_pct": 0.03,
+          "morph_groups": [
+            "теннис"
+          ],
+          "second_pass_reclassified": true,
+          "competitor_coverage_n": 0,
+          "class_1_4h": "FAQ_ONLY"
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a2_catalog": {
+    "available": true,
+    "source": "bbbold_serp_tool+a5_pfs",
+    "schema_hint": "BlockA2Catalog",
+    "data": {
+      "source_query": "вип ставки",
+      "clusters": [
+        {
+          "cluster_id": "T20",
+          "cluster_name": "Чужие промокоды (конкурентные БК/агрегаторы)",
+          "frequency_tier": "НЕ упоминать",
+          "main_words": [
+            "BETBOOM",
+            "BETTERY",
+            "DAILY",
+            "FONBET",
+            "MELBET",
+            "PREDICTION",
+            "RBGO1",
+            "RBMAX",
+            "RBMAX25",
+            "STRAHOVKA",
+            "WIN200",
+            "WINLINE"
+          ]
+        }
+      ],
+      "official_source_domain": null
+    },
+    "notes": null
+  },
+  "a3_citation_groups": {
+    "available": true,
+    "source": "gsc_ui_export+citation_group_builder",
+    "schema_hint": "BlockA3CitationGroups",
+    "data": {
+      "top_bigrams": [
+        {
+          "phrase": "крупные ставки",
+          "n_words": 2,
+          "impr_sum": 223
+        },
+        {
+          "phrase": "вип ставки",
+          "n_words": 2,
+          "impr_sum": 188
+        },
+        {
+          "phrase": "vip ставки",
+          "n_words": 2,
+          "impr_sum": 123
+        },
+        {
+          "phrase": "вип бк",
+          "n_words": 2,
+          "impr_sum": 46
+        },
+        {
+          "phrase": "букмекерских конторах",
+          "n_words": 2,
+          "impr_sum": 36
+        },
+        {
+          "phrase": "букмекерские конторы",
+          "n_words": 2,
+          "impr_sum": 32
+        },
+        {
+          "phrase": "конторы крупные",
+          "n_words": 2,
+          "impr_sum": 32
+        },
+        {
+          "phrase": "букмекерская контора",
+          "n_words": 2,
+          "impr_sum": 32
+        },
+        {
+          "phrase": "контора крупные",
+          "n_words": 2,
+          "impr_sum": 32
+        },
+        {
+          "phrase": "самые крупные",
+          "n_words": 2,
+          "impr_sum": 18
+        },
+        {
+          "phrase": "спорт вип",
+          "n_words": 2,
+          "impr_sum": 9
+        },
+        {
+          "phrase": "ставки спорт",
+          "n_words": 2,
+          "impr_sum": 9
+        },
+        {
+          "phrase": "спорт vip",
+          "n_words": 2,
+          "impr_sum": 3
+        }
+      ],
+      "top_trigrams": [
+        {
+          "phrase": "ставки на спорт",
+          "n_words": 3,
+          "impr_sum": 116
+        },
+        {
+          "phrase": "ставки в букмекерских",
+          "n_words": 3,
+          "impr_sum": 67
+        },
+        {
+          "phrase": "букмекерские конторы крупные",
+          "n_words": 3,
+          "impr_sum": 32
+        },
+        {
+          "phrase": "конторы крупные ставки",
+          "n_words": 3,
+          "impr_sum": 32
+        },
+        {
+          "phrase": "букмекерская контора крупные",
+          "n_words": 3,
+          "impr_sum": 32
+        },
+        {
+          "phrase": "контора крупные ставки",
+          "n_words": 3,
+          "impr_sum": 32
+        },
+        {
+          "phrase": "самые крупные ставки",
+          "n_words": 3,
+          "impr_sum": 18
+        },
+        {
+          "phrase": "вип ставки спорт",
+          "n_words": 3,
+          "impr_sum": 9
+        },
+        {
+          "phrase": "ставки на теннис",
+          "n_words": 3,
+          "impr_sum": 3
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a4_paa_map": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a5_pfs": {
+    "available": true,
+    "source": "fact_library/betting(multi:16)",
+    "schema_hint": null,
+    "data": {
+      "rows": [
+        {
+          "parameter": "Число форматов бонусов в нише",
+          "value": "фрибет, депозитный бонус, кешбэк, страховка ставки, экспресс-бустер, персональный купон",
+          "source_url": "https://sport.vbr.ru/bonuses/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "niche_generic"
+        },
+        {
+          "parameter": "Доля неотыгранных бонусов",
+          "value": "70-80 %",
+          "source_url": "https://sport.vbr.ru/bonuses/za-depozit/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "niche_generic"
+        },
+        {
+          "parameter": "Определение кеш-бонуса",
+          "value": "5-15 %",
+          "source_url": "https://sport.vbr.ru/bonuses/za-depozit/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "niche_generic"
+        },
+        {
+          "parameter": "Виды депозитных бонусов",
+          "value": "фрибет за депозит, процентный бонус, кеш-бонус",
+          "source_url": "https://sport.vbr.ru/bonuses/za-depozit/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "niche_generic"
+        },
+        {
+          "parameter": "Окно для первого депозита",
+          "value": "7-30 дней",
+          "source_url": "https://sport.vbr.ru/bonuses/za-depozit/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "niche_generic"
+        },
+        {
+          "parameter": "Число БК, разрешающих фрибет на экспресс",
+          "value": "8 из 15",
+          "source_url": "https://sport.vbr.ru/bonuses/freebet/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "niche_generic"
+        },
+        {
+          "parameter": "Формула прибыли по фрибету",
+          "value": "(номинал × КФ) − номинал",
+          "source_url": "https://sport.vbr.ru/bonuses/za-depozit/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "niche_generic"
+        },
+        {
+          "parameter": "Ограничение фрибета по видам спорта",
+          "value": "только футбол/хоккей/теннис",
+          "source_url": "https://sport.vbr.ru/bonuses/freebet/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "niche_generic"
+        },
+        {
+          "parameter": "Ограничение приветственного бонуса одной выдачей на документ",
+          "value": "один раз",
+          "source_url": "https://sport.vbr.ru/bonuses/bezdepozitnye/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "niche_generic"
+        },
+        {
+          "parameter": "Определение процентного бонуса",
+          "value": "50-200 %",
+          "source_url": "https://sport.vbr.ru/bonuses/za-depozit/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "niche_generic"
+        },
+        {
+          "parameter": "Балтбет — Число категорий заданий в системе достижений",
+          "value": "6 категорий заданий, в каждой по 20 уровней",
+          "source_url": "legalbet_source_vse-promokodi-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Год основания",
+          "value": "2025",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Размер фрибета за установку при/регистрацию в приложении",
+          "value": "фрибет до 10 000 рублей новым игрокам по промокоду LEGALBET, коэффициент от 1.3 до 3.5",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Условия отыгрыша бонуса",
+          "value": "Фрибет действителен 7 суток, коэффициент ставки до 3.00",
+          "source_url": "Скачать Бетсити_ приложение БК BetCity для мобильных устройств.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Год основания",
+          "value": "2020",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Наличие фрибетов",
+          "value": "Фрибет — бесплатный прогноз для типов Одинар или Экспресс",
+          "source_url": "PRAVILA_AZARTNIH_IGR__FONKOR__07.09.2026.pdf#1/4",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Где активируется промокод на бонус",
+          "value": "Активировать промокоды на фрибеты можно в личном кабинете в разделе «Бонус-центр»",
+          "source_url": "leon-fribeti-za-uchastie-v-igre.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Условие отыгрыша бонуса",
+          "value": "Важно внимательно читать условия каждой акции, включая требования по отыгрышу бонусов",
+          "source_url": "https://www.ligastavok.ru/help-center/articles/mobilnoe-prilozhenie-liga-stavok-6282",
+          "confidence": 1.0,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Условие отыгрыша бонуса (вейджер, коэффициент, срок)",
+          "value": "Вейджер x5, минимальный коэффициент от 1.5, срок отыгрыша 14 дней",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Размер бонуса/фрибета для VIP-игроков",
+          "value": "Фрибет до 100 000 рублей на день рождения VIP-игрокам",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Год основания",
+          "value": "2012",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Условие отыгрыша бонуса",
+          "value": "Вейджер x15 для бонуса за регистрацию и первый депозит",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Год основания",
+          "value": "2022",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Год основания",
+          "value": "1999",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Условие отыгрыша бонуса (вейджер, коэффициент, срок)",
+          "value": "Срок действия/отыгрыша ежемесячного кешбэка по программе лояльности Winline — 30 дней",
+          "source_url": "https://sport.vbr.ru/bonuses/bezdepozitnye/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Условие отыгрыша бонуса",
+          "value": "Срок действия/отыгрыша фрибета Zenit — 14 дней",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Диапазон коэффициентов для использования фрибета",
+          "value": "от 1.40 до 100.00",
+          "source_url": "legalbet_source_vse-promokodi-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Кэшаут (выкуп ставки)",
+          "value": "да, без указанной комиссии",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Промокод для активации бонуса в приложении",
+          "value": "Промокод LEGALBET для получения фрибета до 10 000 рублей",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Количество бонусов",
+          "value": "6",
+          "source_url": "Скачать мобильное приложение Бетсити на Андроид и Айфон _ Выберу Спорт.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Кэшаут (выкуп ставки)",
+          "value": "да, «продажа пари», доступна не на все события",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Истёкшая акция — фрибет за подписку на Telegram",
+          "value": "фрибет 50 000 рублей и техника за подписку на Telegram к ЧМ-2026",
+          "source_url": "https://sport.vbr.ru/bonuses/bezdepozitnye/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Срок, за который должна быть рассчитана ставка по бонусу",
+          "value": "14 дней",
+          "source_url": "leon-fribet-1500-rublej-za-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Размер приложения для Android",
+          "value": "129.6 МБ",
+          "source_url": "library:liga_stavok/APP_TECH/android_apk_size",
+          "confidence": 1.0,
+          "duplicates_in_serp": 0,
+          "source_consensus_count": 0,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Размер бонуса за установку приложения",
+          "value": "Бонус 100% от первого депозита, максимум до 40 000 рублей",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Размер фрибета за первый депозит",
+          "value": "Эксклюзивный фрибет до 30000 рублей за первый депозит",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Кэшаут (выкуп ставки)",
+          "value": "да, «продажа ставки» из истории ставок, пре-матч и лайв",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Кешбэк по программе лояльности",
+          "value": "Кешбэк по программе лояльности, без указания фиксированного срока",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Кэшаут (выкуп ставки)",
+          "value": "да, без указанной комиссии",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Статус работы",
+          "value": "прекратила приём ставок с 01.09.2026",
+          "source_url": "https://legalbet.ru/bukmekerskye-kontory/tennisi-bet/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Число бонусов/акций",
+          "value": "6",
+          "source_url": "https://sport.vbr.ru/bonuses/freebet/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Размер фрибета за установку/регистрацию в приложении",
+          "value": "Фрибет до 20000 рублей для новых пользователей",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Размер фрибета на день рождения по VIP-уровню",
+          "value": "Золото 5000₽, Изумруд 10000₽, Рубин 25000₽, Алмаз 50000₽",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Видеотрансляции",
+          "value": "отсутствие ТВ-трансляций (указано как минус); частично есть по киберспорту",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Год основания",
+          "value": "2011",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Бонус за установку",
+          "value": "Бонусы за установку отсутствуют",
+          "source_url": "Скачать Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 3,
+          "source_consensus_count": 3,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Видеотрансляции",
+          "value": "мало трансляций (отзывы пользователей)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Год основания/выхода на рынок",
+          "value": "1994",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Совместимость бонуса с другими акциями",
+          "value": "Эксклюзивный фрибет не суммируется с другими приветственными бонусами, новый игрок может выбрать только одно приветственное предложение",
+          "source_url": "leon-eksklyuzivnij-fribet-2200-rublej-v-mobilnom-prilozhenii.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Дата последнего обновления",
+          "value": "28 августа 2026",
+          "source_url": "library:liga_stavok/APP_TECH/app_update_date",
+          "confidence": 1.0,
+          "duplicates_in_serp": 0,
+          "source_consensus_count": 0,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Промокод для активации бонуса в приложении",
+          "value": "LEGALBET40",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Промокод для активации бонуса",
+          "value": "Промокод LEGALBET для фрибета за первый депозит",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Видеотрансляции",
+          "value": "да, обычно 10-100+ событий в зависимости от времени",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Промокод для активации бонуса в приложении",
+          "value": "Промокод LEGAL21K для активации бонуса за регистрацию и первый депозит",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Видеотрансляции",
+          "value": "нет видеотрансляций (есть интерактивная анимация матча для части событий)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Кэшаут (выкуп ставки)",
+          "value": "не указано в обзоре",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Возможность отменить начисленный фрибет",
+          "value": "Отказаться от уже начисленного фрибета можно в личном кабинете в разделе «Мои бонусы» → «Отменить акцию»",
+          "source_url": "https://sport.vbr.ru/bonuses/freebet/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Промокод для активации бонуса в приложении",
+          "value": "LB20K",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Срок действия фрибета на день рождения",
+          "value": "14 дней",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Статистика/матч-центр",
+          "value": "нет отдельного матч-центра — статистика по карточке события",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Кэшаут (выкуп ставки)",
+          "value": "да, значок монеты у события, Twitch-плеер для трансляций (PiP в приложении)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Кэшбэк по программе лояльности",
+          "value": "до 25% фрибетами",
+          "source_url": "Бетсити скачать на Андроид бесплатно_ приложение Betcity APK.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Статистика/матч-центр",
+          "value": "да, «очень хорошая статистика» по отзывам",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Официальный сайт бренда",
+          "value": "https://fon.bet",
+          "source_url": "PRAVILA_AZARTNIH_IGR__FONKOR__07.09.2026.pdf#1/4",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Время зачисления бонуса",
+          "value": "24 часов",
+          "source_url": "competitor_vbr_sport.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Актуальная версия приложения",
+          "value": "200.23.0",
+          "source_url": "library:liga_stavok/APP_TECH/app_version_current",
+          "confidence": 1.0,
+          "duplicates_in_serp": 0,
+          "source_consensus_count": 0,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Бонус для VIP-игроков в виде программы лояльности",
+          "value": "Бонус для VIP-игроков Марафон — программа лояльности, конкретный размер не указан («Нет»)",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Год основания",
+          "value": "2012-2018",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Статистика/матч-центр",
+          "value": "да, интегрирована в платформу",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Бонус за регистрацию и первый депозит",
+          "value": "Промокод на бонус до 21000 рублей за регистрацию и первый депозит от 1000 рублей, вейджер x15, коэффициент от 2, срок отыгрыша 60 дней",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Статистика/матч-центр",
+          "value": "да, «беттинг-центр», объём зависит от вида спорта",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Видеотрансляции",
+          "value": "да, требуют авторизации и активации",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Промокод для активации бонуса",
+          "value": "VBRSPORT",
+          "source_url": "https://sport.vbr.ru/bonuses/bezdepozitnye/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Год основания",
+          "value": "2005 (по 1 источнику: 1998)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Срок активации бонуса",
+          "value": "7 дней",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Юридическое лицо",
+          "value": "ООО «БЕТ-М»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Видеотрансляции",
+          "value": "да, esports включая ESL Pro League/DPC/BLAST",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Промокод в приложении",
+          "value": "SAVE3",
+          "source_url": "Скачать мобильное приложение Бетсити на Андроид и Айфон _ Выберу Спорт.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Юридическое лицо",
+          "value": "ООО «Атлантик-М»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Продажа/выкуп ставки (cash out)",
+          "value": "Опция «Отказ от прогноза» для типов Одинар и Экспресс",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Кому доступен бонус",
+          "value": "Акция доступна только для новых игроков",
+          "source_url": "leon-fribet-500-rublej-za-pervoe-popolnenie-scheta.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Минимальная версия Android",
+          "value": "7",
+          "source_url": "library:liga_stavok/APP_TECH/min_android_version",
+          "confidence": 1.0,
+          "duplicates_in_serp": 0,
+          "source_consensus_count": 0,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Год основания",
+          "value": "1997-1998",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Кэшаут (выкуп ставки)",
+          "value": "да, включая «страховку ставки» (частичный возврат) — комиссия до 30% в отдельных случаях",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — VIP-пари (ставки на повышенную сумму)",
+          "value": "нет",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Бонус для VIP-игроков по экспрессу",
+          "value": "5% от суммы экспресса на спорт, коэффициент экспресса до 5, срок отыгрыша 3 дня",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Юридическое лицо",
+          "value": "АО «Спортбет»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Статистика/матч-центр",
+          "value": "да",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Размер кешбэка для VIP-игроков по программе лояльности",
+          "value": "ежемесячный кешбэк до 100% по программе лояльности",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Кэшаут (выкуп ставки)",
+          "value": "не упоминается в обзоре — возможно отсутствует",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Случайное определение суммы бонуса",
+          "value": "Сумма фрибета определяется случайным образом: 1000, 2000 или 3000 рублей",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Номер лицензии",
+          "value": "Л027-00108-77/00396463",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Статистика/матч-центр",
+          "value": "да, детальная (атака/защита/голы по 15-мин интервалам)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Размер установочного файла для Android",
+          "value": "44.7 МБ",
+          "source_url": "БЕТСИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Номер лицензии",
+          "value": "Л027-00108-77/00396457",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Определение дубля",
+          "value": "2 или более гола",
+          "source_url": "PRAVILA_AZARTNIH_IGR__FONKOR__07.09.2026.pdf#2/4",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Акция только для новых игроков",
+          "value": "да",
+          "source_url": "leon-fribet-3000-rublej-za-depozit-i-pervuyu-stavku.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Поддерживаемые платформы",
+          "value": "Приложение доступно как для пользователей iOS, так и для владельцев устройств на Android",
+          "source_url": "https://www.ligastavok.ru/help-center/articles/mobilnoe-prilozhenie-liga-stavok-6282",
+          "confidence": 1.0,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Кэшаут (выкуп ставки)",
+          "value": "да, «досрочная выплата»: ручной / авто по порогу / частичный",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Видеотрансляции",
+          "value": "да, кибер- и традиционный спорт",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Юридическое лицо",
+          "value": "ООО «БК Олимп»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Бонус за верные прогнозы на матчи",
+          "value": "До 50000 рублей за верные прогнозы на матчи, коэффициент до 3, срок отыгрыша 3 дня",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Номер лицензии",
+          "value": "Л027-00108-77/00395478",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — VIP-пари (ставки на повышенную сумму)",
+          "value": "Опцию VIP-ставки не предоставляет",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Год основания",
+          "value": "2009",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Видеотрансляции",
+          "value": "мало ТВ-трансляций (указано как минус); есть видео+инфографика для части live",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Совместимость бонуса с другими акциями",
+          "value": "Бонус не суммируется с эксклюзивным предложением Legalbet, доступна только одна приветственная акция",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Членство в СРО",
+          "value": "нет данных о членстве в СРО",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — VIP-пари (ставки на повышенную сумму)",
+          "value": "VIP-ставка до 50 млн рублей",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Размер приложения",
+          "value": "42.38 МБ",
+          "source_url": "Скачать Бетсити на Андроид — бесплатное приложение БК Betcity (APK) 2025.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Членство в СРО",
+          "value": "нет данных о членстве в СРО",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Определение хет-трика",
+          "value": "3 или более гола",
+          "source_url": "PRAVILA_AZARTNIH_IGR__FONKOR__07.09.2026.pdf#2/4",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Срок возврата бонуса для повторного использования при отмене/коэффициенте 1.00",
+          "value": "7 дней",
+          "source_url": "leon-fribet-1500-rublej-za-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Как обновляется приложение на Android",
+          "value": "автоматически, если приложение установлено из стора (RuStore/AppGallery/Galaxy Store); вручную — только для пути через APK с официального сайта",
+          "source_url": "library:liga_stavok/APP_TECH/update_mechanism",
+          "confidence": 1.0,
+          "duplicates_in_serp": 0,
+          "source_consensus_count": 0,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Видеотрансляции",
+          "value": "да, при положительном балансе",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Статистика/матч-центр",
+          "value": "да, история ставок + «Беттинг-центр»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Номер лицензии",
+          "value": "Л027-00108-77/00395492",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Год основания",
+          "value": "2002 (текущий бренд Pari — с 2022)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Членство в СРО",
+          "value": "Первая СРО",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Юридическое лицо",
+          "value": "ООО «РУС-ТЕЛЕТОТ»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Официальный сайт бренда",
+          "value": "winline.ru",
+          "source_url": "https://sport.vbr.ru/bonuses/bezdepozitnye/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Статистика/матч-центр",
+          "value": "да, данные по чемпионатам + новости-аналитика",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Максимальное число событий в ставке для отыгрыша",
+          "value": "10 событий",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Максимальная выплата",
+          "value": "595 000 ₽ (полная идентификация)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Юридическое лицо",
+          "value": "ООО «Фирма СТОМ»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Размер установленного приложения Android",
+          "value": "42.38 МБ",
+          "source_url": "Скачать Бетсити на Андроид — бесплатное приложение БК Betcity (APK) 2025.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Максимальная выплата",
+          "value": "14 998–450 000 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Ставки в лайве",
+          "value": "Live-ставки принимаются во время проведения события в режиме реального времени",
+          "source_url": "PRAVILA_AZARTNIH_IGR__FONKOR__07.09.2026.pdf#1/4",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Суммирование приветственных бонусов",
+          "value": "нет",
+          "source_url": "leon-fribet-3000-rublej-za-depozit-i-pervuyu-stavku.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Год начала работы",
+          "value": "2008",
+          "source_url": "library:liga_stavok/COMPANY/founded_year",
+          "confidence": 1.0,
+          "duplicates_in_serp": 0,
+          "source_consensus_count": 0,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Статистика/матч-центр",
+          "value": "да, включая опасные атаки/владение мячом",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Наличие VIP-пари",
+          "value": "Мелбет не входит в список БК с опцией VIP-ставки",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Членство в СРО",
+          "value": "Ассоциация букмекерских контор (как «Олимп»)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Кэшаут (выкуп ставки)",
+          "value": "да, продажа пари (ординар/экспресс), комиссия не указана",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Максимальная выплата",
+          "value": "595 000 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Номер лицензии",
+          "value": "Л027-00108-77/00396458",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Кэшаут (выкуп ставки)",
+          "value": "да, активируется сразу после заключения пари, без комиссии",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Юридическое лицо",
+          "value": "ООО «Инвест Гарант»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Минимальный баланс баллов для использования фрибета",
+          "value": "На счету должно оставаться не менее 20000 баллов для оформления бесплатной ставки",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Минимальный депозит",
+          "value": "100 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Номер лицензии",
+          "value": "Л027-00108-77/00395486",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Текущая версия приложения",
+          "value": "1.2.281.3",
+          "source_url": "БЕТСИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Минимальный депозит",
+          "value": "100 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Видеотрансляции",
+          "value": "да, многие популярные матчи",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Срок на отыгрыш бонуса",
+          "value": "7 дней",
+          "source_url": "leon-fribet-3000-rublej-za-depozit-i-pervuyu-stavku.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Ставки в лайве",
+          "value": "да",
+          "source_url": "https://www.ligastavok.ru/help-center/articles/mobilnoe-prilozhenie-liga-stavok-6282",
+          "confidence": 1.0,
+          "duplicates_in_serp": 3,
+          "source_consensus_count": 3,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Юридическое лицо",
+          "value": "ООО «БК Марафон»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Юридическое лицо",
+          "value": "ООО «Мелофон»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Максимальная выплата",
+          "value": "100 000 ₽ (упрощ.идент.) / 595 000 ₽ (полная)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Видеотрансляции",
+          "value": "да, много событий с трансляцией",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Минимальная сумма вывода",
+          "value": "1000 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Членство в СРО",
+          "value": "Первая СРО",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Видеотрансляции",
+          "value": "да, много событий + live-трекер",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Номер лицензии",
+          "value": "Л027-00108-77/00396461",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Диапазон коэффициентов для отыгрыша бонуса",
+          "value": "Коэффициент каждого события от 1.60 до 10.00",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Минимальная сумма вывода",
+          "value": "100 ₽ (ЦУПИС), 1000 ₽ (остальное)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Членство в СРО",
+          "value": "Ассоциация букмекерских контор",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Размер приложения для iOS",
+          "value": "105.40 МБ",
+          "source_url": "Скачать Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Минимальная сумма вывода",
+          "value": "100 ₽ (боль-во способов), 1000 ₽ (карта)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Быстрая ставка в один клик",
+          "value": "Опция «Прогноз в один клик»",
+          "source_url": "PRAVILA_AZARTNIH_IGR__FONKOR__07.09.2026.pdf#1/4",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Условие отыгрыша бонуса",
+          "value": "Ставка типа «ординар» или «экспресс» с коэффициентом одного из исходов от 1.50 на события, начало которых запланировано в течение 30 дней с момента зачисления",
+          "source_url": "leon-do-18000-rublej-fribetami-za-priglashennogo-druga.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 3,
+          "source_consensus_count": 3,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Видеотрансляции матчей",
+          "value": "Live-трансляции доступны для многих спортивных событий, но не для всех матчей",
+          "source_url": "https://www.ligastavok.ru/help-center/articles/mobilnoe-prilozhenie-liga-stavok-6282",
+          "confidence": 1.0,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Номер лицензии",
+          "value": "Л027-00108-77/00395485",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Номер лицензии",
+          "value": "Л027-00108-77/00395491",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Минимальный депозит",
+          "value": "100 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Статистика/матч-центр",
+          "value": "да, коэффициенты + внутриигровая статистика",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Срок вывода средств",
+          "value": "минуты — 3 раб. дня (банк.перевод); упрощ.идент. лимит 100 000 ₽/мес",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Максимальная выплата",
+          "value": "595 000 ₽ (до закрытия)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Статистика/матч-центр",
+          "value": "да, включая xG (ожидаемые голы) в футболе",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Членство в СРО",
+          "value": "Ассоциация букмекерских контор",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Курс конвертации бонусных баллов в рубли",
+          "value": "1000 бонусных баллов эквивалентны 1 рублю фрибета",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Срок вывода средств",
+          "value": "минуты — 3 раб. дня; упрощ.идент. лимит 200 000 ₽/мес",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Максимальная выплата",
+          "value": "595 000 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Языки интерфейса приложения",
+          "value": "Русский",
+          "source_url": "Скачать Бетсити_ приложение БК BetCity для мобильных устройств.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 3,
+          "source_consensus_count": 3,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Срок вывода средств",
+          "value": "до 3ч (эл.кошелёк) — 7 дней (карта)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Инструменты самоограничения",
+          "value": "да (сумма депозита и время)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Кеш-бонус к выигрышу за экспресс",
+          "value": "Кеш-бонус: 20% к выигрышу за экспресс на спорт",
+          "source_url": "leon-bezdepozitnij-fribet-1000-rublej-novim-igrokam.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Пуш-уведомления",
+          "value": "Push-уведомления о начале матчей, голах, итоговых результатах и расчете ставок",
+          "source_url": "https://www.ligastavok.ru/help-center/articles/mobilnoe-prilozhenie-liga-stavok-6282",
+          "confidence": 1.0,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Членство в СРО",
+          "value": "Ассоциация букмекерских контор",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Членство в СРО",
+          "value": "Первая СРО",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Минимальная сумма вывода",
+          "value": "1500 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — VIP-пари (ставки на повышенную сумму)",
+          "value": "Функция VIP-ставки у Pari — до 60 миллионов рублей",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Виды спорта в линии",
+          "value": "~10-12 основных видов, ограниченный киберспорт",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Минимальный депозит",
+          "value": "10-300 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Способы идентификации",
+          "value": "Идентификация через ЕЦУПИС, вариант через Госуслуги занимает до 15 минут",
+          "source_url": "https://sport.vbr.ru/bonuses/bezdepozitnye/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Максимальная выплата",
+          "value": "100 000 ₽ (упрощ.идент.) / выше при полной",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Срок действия бонуса",
+          "value": "2 дней",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Виды спорта в линии",
+          "value": "более 30 видов спорта + 17 киберспортивных дисциплин",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Минимальный депозит",
+          "value": "1000 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Минимальная версия iOS",
+          "value": "11.0",
+          "source_url": "Скачать Бетсити на Айфон_ приложение Betcity для iOS бесплатно (2024).html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Виды спорта в линии",
+          "value": "~30 видов спорта, включая региональные/любительские турниры",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Статистика/матч-центр",
+          "value": "да, полная статистика без ухода со страницы события",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Ограничение максимальной суммы кешбэка",
+          "value": "Максимальных ограничений по сумме кешбэка нет",
+          "source_url": "leon-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Встроенная статистика",
+          "value": "Раздел статистики и аналитики предоставляет данные о форме команд, результатах личных встреч, травмах игроков",
+          "source_url": "https://www.ligastavok.ru/help-center/articles/mobilnoe-prilozhenie-liga-stavok-6282",
+          "confidence": 1.0,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Максимальная выплата",
+          "value": "595 000 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Максимальный выигрыш/выплата (VIP-ставка)",
+          "value": "В таблице максимальных сумм VIP-ставки для Мелбет значение не указано (ячейка пустая)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Срок вывода средств",
+          "value": "15 мин — 3ч, максимум заявлено 24ч",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Юридическое лицо",
+          "value": "ООО «БК ПАРИ»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Способы пополнения",
+          "value": "карта, моб.операторы (МТС/Билайн/Мегафон/Tele2)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Минимальная сумма вывода",
+          "value": "1000 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Юридическое лицо оператора",
+          "value": "ООО «Управляющая компания НКС»",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Минимальный депозит",
+          "value": "10 ₽ (СБП), 100 ₽ (остальное)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Минимальный размер фрибета от депозита",
+          "value": "20 ₽",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Способы пополнения",
+          "value": "карты Visa/MC/Мир, ЦУПИС, ЮMoney, SberPay, T-Pay",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Минимальная сумма вывода",
+          "value": "100 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Требование к оперативной памяти",
+          "value": "2 ГБ",
+          "source_url": "Скачать Бетсити на Андроид — бесплатное приложение БК Betcity (APK) 2025.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Способы пополнения",
+          "value": "карты, кошельки, SberPay/иные Pay, моб.коммерция",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — VIP-пари (ставки на повышенную сумму)",
+          "value": "60 млн рублей",
+          "source_url": "legalbet_vip_klientov_current.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Период расчёта кешбэка",
+          "value": "с 12:00 среды до 11:59 следующей среды",
+          "source_url": "leon-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Способы идентификации",
+          "value": "Верификация через ЦУПИС, самый быстрый способ — через портал Госуслуги, альтернативный вариант — личное посещение пункта верификации с паспортом",
+          "source_url": "https://www.ligastavok.ru/help-center/articles/mobilnoe-prilozhenie-liga-stavok-6282",
+          "confidence": 1.0,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Минимальный депозит",
+          "value": "100 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Минимальный депозит",
+          "value": "1000 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Виды спорта в линии",
+          "value": "более 30 видов спорта",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Номер лицензии",
+          "value": "Л027-00108-77/00395483",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Способы вывода",
+          "value": "карты, ЦУПИС, ЮMoney",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Срок вывода средств",
+          "value": "минуты (эл.кошельки) — 3 раб. дня (карта); нельзя выводить <24ч после депозита",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Номер лицензии",
+          "value": "Л027-00108-77/00395482",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Минимальная сумма вывода",
+          "value": "100 ₽ (большинство), 1000 ₽ (карта)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Ставка кешбэка от депозита по VIP-уровню",
+          "value": "Алмаз 1-9: 7%, Алмаз 10: 10%",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Способы вывода",
+          "value": "карты, СБП, ЦУПИС, ЮMoney, банк.перевод",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Срок вывода средств",
+          "value": "15 мин — 3-5 раб. дней; упрощ.идент.: ≤60 000 ₽/раз, оборот ≤200 000 ₽/мес",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Владелец бренда",
+          "value": "FORTUNA, OOO",
+          "source_url": "Скачать Бетсити на Айфон - бесплатное приложение для iOS (2026).html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Способы вывода",
+          "value": "карта, ЮMoney, баланс моб.телефона",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — Минимальный возраст игрока",
+          "value": "18 лет",
+          "source_url": "PRAVILA_AZARTNIH_IGR__FONKOR__07.09.2026.pdf#1/4",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Максимальная ставка кэшбэка",
+          "value": "15 %",
+          "source_url": "competitor_betonmobile.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Откуда ставится Android-версия",
+          "value": "официальный сайт (APK) и сторонние сторы RuStore, AppGallery, Galaxy Store",
+          "source_url": "https://www.ligastavok.ru/help-center/articles/mobilnoe-prilozhenie-liga-stavok-6282",
+          "confidence": 1.0,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Минимальная сумма вывода",
+          "value": "100 ₽ (ЦУПИС), 500 ₽ (СБП/ЮMoney/перевод), 1000 ₽ (карта)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Минимальная сумма вывода",
+          "value": "1000 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Способы пополнения",
+          "value": "карты Visa/MC/Мир, ЮMoney, ЦУПИС, моб.переводы, СБП, SberPay, T-Pay",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Членство в СРО",
+          "value": "Ассоциация букмекерских контор (правопредшественник)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Средняя маржа по футболу",
+          "value": "6.55% %",
+          "source_url": "https://legalbet.ru/ratings/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Виды спорта в линии",
+          "value": "футбол, хоккей, теннис, баскетбол, волейбол, киберспорт и др.",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Членство в СРО",
+          "value": "Первая СРО",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Срок вывода средств",
+          "value": "до 3 раб. дней; нужно отыграть депозит перед выводом",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Балтбет — Срок использования фрибета от депозита",
+          "value": "7 дней",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Бет-М — Место в рейтинге надёжности",
+          "value": "16 место",
+          "source_url": "https://legalbet.ru/ratings/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "BETBOOM — Виды спорта в линии",
+          "value": "широкий, сильный киберспорт",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "БЕТСИТИ — Год основания",
+          "value": "2003 год",
+          "source_url": "БЕТСИТИ – Ставки на спорт! — скачать для Android 3,8★ бесплатно 📱 в RuStore.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Bettery — Средняя маржа по футболу",
+          "value": "4.81% %",
+          "source_url": "https://legalbet.ru/ratings/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Fonbet — ЕЦУПИС / тип ЦУПИС",
+          "value": "ЕЦУПИС",
+          "source_url": "https://sport.vbr.ru/bonuses/freebet/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Leon — Диапазон кэшбэка по уровням лояльности",
+          "value": "От 1% до 15% от проигрышей в зависимости от уровня",
+          "source_url": "competitor_betonmobile.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Лига Ставок — Откуда ставится iOS-версия",
+          "value": "Приложение доступно для скачивания непосредственно из официального магазина приложений App Store",
+          "source_url": "https://www.ligastavok.ru/help-center/articles/mobilnoe-prilozhenie-liga-stavok-6282",
+          "confidence": 1.0,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Марафон — Срок вывода средств",
+          "value": "минуты — 48ч (карта до 3 дней)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Мелбет — Срок вывода средств",
+          "value": "до 15 мин обработка + до 5 раб. дней; упрощ.идент. лимит 100 000 ₽/операция",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Олимпбет — Способы вывода",
+          "value": "карты, ЦУПИС, банк.счёт, СБП",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "PARI — Максимальная выплата",
+          "value": "595 000 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "СпортБет — Место в рейтинге по марже",
+          "value": "17 место",
+          "source_url": "https://legalbet.ru/ratings/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Tennisi — Способы пополнения",
+          "value": "карты, ЮMoney, ЦУПИС, моб.телефон, SberPay/Mir Pay/T-Bank Pay, СБП",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Winline — Минимальная сумма вывода",
+          "value": "500 ₽ (ЦУПИС), 1000 ₽ (остальное)",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Zenit — Виды спорта в линии",
+          "value": "футбол, хоккей, теннис, баскетбол, волейбол, киберспорт, ММА, бокс + 14 быстрых игр",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a6_csm": {
+    "available": true,
+    "source": "local_saved_pages+classifier_agent",
+    "schema_hint": "BlockA6Csm",
+    "data": {
+      "competitors": [
+        {
+          "competitor_name": "bookmaker-ratings.ru",
+          "main_url": "https://bookmaker-ratings.ru/bonusy-bukmekerov/optsiya-vip-stavka-ot-bk-favbet/",
+          "semantic_count": 3,
+          "structural_count": 5,
+          "body_text": "Главная.\nБонусы.\nFavbet.\nАкции.\nОпция «VIP-ставка» от БК Favbet.\nНелегальный букмекер в РФ Искать БК с бонусами.\nОтыгрыш.\nМинимальный кэф.\nСрок отыгрыша.\nКомментарии.\nПолучили бонус.\nИстекает через.\nЭтот бонус недоступен в вашей стране. Посмотрите все доступные бонусы.\nЭксклюзив.\nУсловия.\nПриветственные бонусы 38 000 ₽ Промокод Марафонбет: до 38 000 рублей на первый депозит – RBMAX25.\nСкопировать промокод.\nRBMAX25.\nАктивировать\n192\nактивации.\nОцените.\nФрибеты 10 000 ₽ Промокод Винлайн: до 10 000 ₽ фрибетами за депозиты для новых игроков – RBGO1.\nRBGO1\nактивация.\nФрибеты 200 000 ₽ Фрибет Бетсити: до 200 000 рублей за первый депозит и ставки.\nWIN200\nактиваций\n0 Смотреть все.\nЛюбите играть по-крупному, но мешают лимиты? Закажите VIP-ставку в букмекерской компании Favbet с получайте увеличенные выигрыши.\nКак это работает?\nЗарегистрируйтесь или авторизуйтесь в БК Favbet.\nДобавьте ставку в купон.\nУкажите сумму ставки, превышающую максимальный лимит не менее, чем на 10%.\nНажмите кнопку «Сделать ставку».\nДождитесь одобрения заявки.\nВ приложении удобнее.\nДоступ к прогнозам и бонусам букмекеров в режиме 24/7.\nСкачать.\nЗа и против.\nПростые и понятные условия.\nМожно поставить больше установленных лимитов.\nНе обнаружено.\nЗаключение «РБ».\nХорошее предложение для тех, кто играет по-крупному. Вы можете самостоятельно предложить букмекеру свою ставку и получить больший выигрыш в случае ее одобрения.\nУсловия и положения.\nПодробнее с условиями предложения можно ознакомиться на официальном сайте БК Favbet.\nЧитать далее.\nАвтор.\nАлександр Петраш.\nПодписаться.\nПоддержка.\nЕсли у вас возникнут вопросы, Служба поддержки «Рейтинга Букмекеров» будет рада помочь вам разобраться. Рабочее время с 10 до 22 ежедневно:\nТелефон\n8 800 777 76 76.\nВремя ответа 1 мин.\nE-mail\nsupport@bookmaker-ratings.ru.\nЖивой чат.\nНаписать в чат.\nВам может быть интересно.\nКакие бывают.\nБонусы?\nПервые шаги в ставках.\nБонусы букмекеров.\nКак обыграть букмекера и можно ли на этом зарабатывать.\nКак начать делать ставки на спорт? Пошаговая инструкция для начинающих.\nСмотреть все.\nБудь в курсе бонусов от любимых БК.\nЛучшие бонусы от РБ.\nСм. все.\nПроверил лично.\nДенис Шкуренко . Руководитель раздела бонусов.\nПроверен редакцией.\nФрибеты 3000 ₽ Промокод Леон: приветственная страховка ставки до 3000 рублей – STRAHOVKA.\nSTRAHOVKA.\nБез депозита.\nФрибеты 15 000 ₽ Фонбет: Промокод при регистрации на фрибет до 15 000 р – RBMAX.\nRBMAX.\nКомментарии 0.\nПопулярные темы.\nКонкурс прогнозов АПЛ 26/27 с Леон.\nКонкурсы РБ\n13 Окт, 15:19.\nДобрый день! Букмекер отметил что Вы не выполнили условие ставки. Если Вы выполнили условие, можете .\nБитва прогнозистов РПЛ 2026/27.\nДенис Попов.\nВчера, 14:24.\nКаких нытиков 🤡 форс мажор из-за атак на дата центры. Три дня или больше ничего не проставляется. В.\nНе возвращают средства.\nМодератор Н.\nДаниил, здравствуйте! Уточните, пожалуйста, на каком сайте делали вывод?\nВопрос по дополнительной верификации.\nМодератор А.\nВладислав, здравствуйте! Понимаем ваше беспокойство - истории о проблемах с выводом действительно мо.",
+          "headings": [
+            {
+              "heading_text": "Опция «VIP-ставка» от БК Favbet",
+              "level": 1,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "букмекерские конторы / БК"
+            },
+            {
+              "heading_text": "Как это работает?",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "крупные ставки (лимиты)"
+            },
+            {
+              "heading_text": "За и против",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "крупные ставки (лимиты)"
+            },
+            {
+              "heading_text": "Заключение «РБ»",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Условия и положения",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Поддержка",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Лучшие бонусы от РБ",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Популярные темы",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            }
+          ],
+          "structural_completeness": "full"
+        },
+        {
+          "competitor_name": "vip.ligastavok.ru",
+          "main_url": "https://vip.ligastavok.ru/vip-stavki/",
+          "semantic_count": 3,
+          "structural_count": 0,
+          "body_text": "- Общие положения\n1.1. Программа лояльности ООО «ПМБК» разработана ООО «ПМБК» и регулирует основные положения и принципы функционирования Программы лояльности «ВИП» (ранее – Программа лояльности «Привилегия» и Программа лояльности «Клуб Серьёзных Игроков») ООО «ПМБК» (далее – «Программа»).\nОрганизатор акции – Общество с ограниченной ответственностью «Первая международная букмекерская компания», местонахождение: 125196, г. Москва, ул. Лесная, д. 3, этаж 3, пом. II, ком. 29, ОГРН: 1087746968759, ИНН: 7729607406, Сайт: www.ligastavok.ru.\nФрибет — предоставляемый организатором Акции бонус, которым участник Акции может воспользоваться для заключения пари с организатором Акции. В случае если пари закончилось победой участника Акции, из суммы, получаемой в результате пари («выигрыш»), вычитается сумма фрибета.\nСтавка — денежные средства, передаваемые участником азартной игры организатору азартной игры в наличной форме или с использованием платёжных карт (за исключением денежных средств, передаваемых организатору азартных игр как интерактивная ставка) и служащие условием участия в азартной игре в соответствии с настоящими Правилами.\nИнтерактивная ставка – денежные средства, в том числе электронные денежные средства, передаваемые с использованием электронных средств платежа, в том числе посредством информационно-телекоммуникационных сетей, включая сеть Интернет, а также средств связи, включая средства подвижной связи, Центром учёта переводов интерактивных ставок букмекерских контор организатору азартных игр в букмекерской конторе по поручениям участников азартных игр и служащие условием участия в азартной игре в соответствии с Правилами приёма ставок и выплаты выигрышей.\nКлиент – физическое лицо, достигшее 18 лет, зарегистрированное на сайте www.ligastavok.ru, прошедшее идентификацию или получившее клубную карту в клубе БК «Лига Ставок».\nКешбэк – вознаграждение, предоставляемое Участнику Программы, исчисляемое в условных единицах. Является одним из видов бонусных начислений за активную игру. Кешбэк может быть использован для заключения пари с ООО «ПМБК» или для получения в виде выигрыша в соответствии с Правилами приема ставок и выплаты выигрышей ООО «ПМБК».\nОтрицательный результат – это сумма проигрыша.\n1.2. Программа распространяет своё действие на всех Участников* Программы. Участие в Программе является подтверждением ознакомления и согласия Участника Программы со всеми положениями настоящей Программы.\n1.3. Участие в Программе позволяет её Участникам получать фрибеты** и кешбэк***, дополнительные привилегии, а также подарки на усмотрение ООО «ПМБК» (далее также – БК «Лига Ставок»).\n1.4. Действие программы лояльности прекращается в отношении лиц, включенных в Перечень физических лиц, отказавшихся от участия в азартных играх  в соответствии со ст.5.2 Федерального закона от 29.12.2006 N 244-ФЗ (далее «Перечень»), с даты включения таких лиц в указанный Перечень.\nС момента включения в Перечень в отношении физического лица не применяются условия о начислении и выплате бонусов, кешбеков, фрибетов и иных поощрений (далее любые такие поощрения именуются «бонус», подразумевая любой вид поощрительного вознаграждения в денежной, электронной или натуральной формах). Ранее накопленные бонусы выплате или передаче такому физическому лицу любым другим способом не подлежат и не сохраняются на будущее время.\nВ случае исключения указанных физических лиц из Перечня действие программы лояльности в отношении таких лиц возобновляется с начального (стартового) уровня на общих основаниях.\n1.5. Настоящая редакция Условий Программы вступает в силу с 16.09.2026.\n-  Тебе зелёный диктовать условия\n2.1. Предложение «Тебе зелёный диктовать условия» (далее, Предложение по переносу условий) действует для всех клиентов БК «Лига Ставок», прошедших регистрацию на сайте www.ligastavok.ru и идентификацию или получивших в клубе БК «Лига Ставок» Клубную карту при прохождении идентификации и имеющих VIP/Premium-статус в любой букмекерской компании, работающей на территории Российской Федерации на основании официально выданной лицензии, а также за последний календарный месяц, предшествующий началу участия в Предложении по переносу условий клиентом совершены ставки в общем размере не менее 450 000 рублей в любой букмекерской компании, работающей на территории Российской Федерации на основании официально выданной лицензии.\n2.2. Предложение по переносу условий действует с «16» сентября 2026 года (14:00 МСК) по «31» октября 2026 года (23:59 МСК).\n2.3. Чтобы воспользоваться Предложением по переносу условий, необходимо заполнить форму в разделе «VIP» на сайте https://vip.ligastavok.ru/, в личном кабинете на сайте https://ligastavok.ru/ или в мобильном приложении, или направить электронное письмо на адрес электронной почты status@ligastavok.ru со следующей информацией:\n2.3.1. Скриншот личного кабинета, в котором указаны VIP/Premium-статус и ФИО или Фото клубной карты;\n2.3.2. Скриншот (несколько скриншотов) или видео, подтверждающие уровень совершаемых пари из раздела «История пари» за текущий/предыдущий месяц (историю пари за месяц).\n2.4. Заявка рассматривается в течение 72 часов с момента отправки.\n2.5. В случае положительного рассмотрения заявки клиенту в течение 7 календарных дней с момента положительного рассмотрения заявки необходимо заключить пари на сумму, составляющие % от суммы пари, необходимых для подтверждения статуса в букмекерской компании, из которой клиент переносит условия, в соответствии с таблицей ниже:. Сумма пари. Требование по % от заявленного оборота для получения Персонального статуса. . 450 000 – 749 999. 30. . 750 000 – 1 999 999. 25. . 2 000 000 – 4 999 999. 25. . 15 000 000 +. 15. 2.6. В случае выполнения пункта 2.5. настоящей Программы клиенту будет присвоен Персональный VIP-статус со следующим перечнем привилегий:\n2.6.1. Возврат (кешбэк) от фактического отрицательного результата на условиях, изложенных в пункте 2.7. настоящей Программы;\n2.6.2. Механика «Фрибет за оборот» по условиям, изложенным в пункте 7 настоящей Программы;\n2.6.3. Дополнительные преимущества, изложенные в пункте 2.8. настоящей Программы.\n2.6.4. До 3 фрибетов за интерактивную ставку по условиям, изложенным в пункте 2.9. настоящей программы.\n2.7. Процент кешбэка, периодичность начисления, единица исчисления (денежный эквивалент или фрибеты) и любые другие дополнительные условия начисления кешбэка определяются индивидуально для каждого клиента на усмотрение ООО «ПМБК» аналогично букмекерской компании, из которой клиент переносит условия. Кешбэк, начисленный в виде фрибета, может быть использован для заключения пари вида «одинар» или «экспресс» с коэффициентом до 3,0.\n2.8. На усмотрение ООО «ПМБК» клиенту определяется уровень доступа к дополнительным преимуществам (аналогично статусам Club, Silver, Gold, Platinum), изложенным в пункте 8 настоящей Программы.\n2.9. Для получения фрибетов за ставку или интерактивную ставку необходимо выполнить 3 шага:\n1 шаг. Сразу после присвоения Персонального VIP-статуса клиент получает фрибет от первой интерактивной ставки в соответствии с размером, указанном в настоящем пункте в таблице в зависимости от суммы пари, необходимых для подтверждения статуса в букмекерской компании, из которой клиент переносит условия;\n2 шаг. В случае подтверждения Персонального VIP-статуса в первые 30 дней после присвоения Персонального VIP-статуса клиент получает фрибет от первой интерактивной ставки, совершенной сразу после подтверждения Персонального VIP-статуса в соответствии с размером, указанном в таблице в зависимости от суммы пари, необходимых для подтверждения статуса в букмекерской компании, из которой клиент переносит условия;\n3 шаг. В случае подтверждения Персонального VIP-статуса 2 календарных месяца подряд после присвоения Персонального VIP-статуса клиент получает фрибет от первой интерактивной ставки, совершенной сразу после подтверждения Персонального VIP-статуса в соответствии с размером, указанном в таблице в зависимости от суммы пари, необходимых для подтверждения статуса в букмекерской компании, из которой клиент переносит условия:. Сумма пари. Размер максимального фрибета от депозита. . 1 шаг. После получения Персонального статуса. 2 шаг. После подтверждения Персонального статуса. 3 шаг. После подтверждения Персонального статуса 2 месяц подряд. . 450 000 – 749 999. 1 500. 2 500. 5 000. . 750 000 – 1 999 999. 7 500. 10 000. 20 000. . 2 000 000 – 4 999 999. 20 000. 30 000. 60 000. . 15 000 000 +. 150 000. 270 000. 580 000. - Фрибет зачисляется в течение 24 часов с момента выполнения условия 1, 2 или 3 шага. Фрибет может быть использован для заключения пари вида «одинар» или «экспресс» с коэффициентом до 4,0.\n- Срок действия фрибета – 7 дней со дня зачисления.\n- Участник Предложения по переносу условий может использовать фрибет только один раз. Участник Предложение по переносу условий может заключить пари только на всю сумму фрибета.\n2.10. Персональный VIP-статус присваивается на текущий и следующий календарные месяцы или на другой период на усмотрение ООО «ПМБК» аналогично букмекерской компании, из которой клиент переносит условия.\n2.11. Персональный VIP-статус продлевается в случае выполнения условий по подтверждению Персонального VIP-статуса. Условия подтверждения Персонального VIP-статуса определяются индивидуально для каждого клиента на усмотрение ООО «ПМБК» аналогично букмекерской компании, из которой клиент переносит условия.\n2.12. В случае не подтверждения Персонального VIP-статуса клиент переводится в один из статусов, указанных в пункте 5 настоящей Программы на усмотрение ООО «ПМБК» или исключается из участников Программы.\n2.13. ООО «ПМБК» имеет право изменить/отменить Персональный VIP-статус по своему усмотрению.\n2.14. Клиент, воспользовавшийся Предложением по переносу условий исключается из участия в Предложении «Welcome» для новых участников, изложенным в п.3 настоящей Программы.\n- Предложение «Welcome» для новых участников\n3.1. Для того чтобы воспользоваться Предложением «Welcome» на сайте или в мобильном приложении БК «Лига Ставок» сумма всех пари Участника Акции, исход событий по которым наступил и результат пари был рассчитан в первые 30 дней после идентификации (включая день идентификации), должна быть не менее 1 000 000 руб. или должна составить от 150 000 руб. за отрицательный результат игры.\n3.2. Для того чтобы воспользоваться Предложением «Welcome» в клубе БК «Лига Ставок», сумма всех пари Участника Акции, исход событий по которым наступил и результат пари был рассчитан в первые 30 дней после получения Клубной карты (включая день получения Клубной карты), должна быть не менее 1 000 000 руб. или должна составить от 150 000 руб. за отрицательный результат игры.\n3.3. Участники Акции, у которых сумма всех пари по итогам первых 30 дней после идентификации и/или получения Клубной карты составит от 1 000 000 руб. или у которых отрицательный результат игры составит от 150 000 руб., получат фрибет в размере 30 000 руб. независимо от исходов пари.\n3.4. Срок действия фрибета – 30 дней со дня зачисления.\n3.5. Пари со статусом «Возврат», «Отмена» и «Выкуп» не участвуют в предложении.\n3.6. Пари, заключённые с использованием фрибета(-ов), в Акции не участвуют.\n3.8. Клиент, воспользовавшийся Предложением «Welcome» для новых участников исключается из участия в Предложении по переносу условий, изложенным в п.2 настоящей Программы.\n-  Участие в Программе\n4.1. Участие в Программе является бесплатным.\n4.2. Участие в Программе индивидуально. Участником Программы может стать любой клиент «БК «Лига Ставок», прошедший регистрацию на сайте www.ligastavok.ru и идентификацию или получивший в клубе БК «Лига Ставок» Клубную карту также при прохождении идентификации (далее – «Участник Программы»).\n4.3. Участник Программы может обратиться в службу поддержки по адресу электронной почты info@ligastavok.ru в случае нежелания участвовать в Программе.\n-  Уровни участия в Программе\n5.1. В Программе предусмотрено четыре статуса:\n— Club\n— Silver\n— Gold\n— Platinum\n5.2. Статус Участника Программы может присваиваться, сохраняться, повышаться или понижаться в зависимости от суммы пари за отчётный календарный месяц, как это указано в п. 5.3, или отрицательного результата**** за отчётный календарный месяц:\nСумма пари в календарный месяц.\nClub. 1 000 000 ₽ – 4 999 999 ₽.\nSilver. 5 000 000 ₽. – 9 999 999 ₽.\nGold. 10 000 000 ₽ – 24 999 999 ₽.\nPlatinum. 25 000 000 ₽ +.\nОтрицательный результат в календарный месяц.\nClub. 150 000 ₽ – 499 999 ₽.\nSilver. . 500 000 ₽ – 899 999 ₽.\nGold. 900 000 ₽ – 2 499 999 ₽.\nPlatinum. от 2 500 000 ₽ +.\n5.3. Для приобретения или изменения статуса участия в Программе от суммы пари за отчётный календарный месяц учитывается сумма всех пари, заключённых в данный период. Для расчёта кешбэка и приобретения или изменения статуса участия в Программе от отрицательного результата за отчетный календарный месяц учитывается результат таких пари, которые были рассчитаны в данный период.\n5.4. Повышение статуса происходит на следующий день после выполнения условий для перехода на более высокий статус, при этом в течение текущего и следующего календарных месяцев статус не может быть понижен для статусов Club и Silver, для статуса Gold статус не может быть понижен в течение текущего и последующих двух календарных месяцев, для статуса Platinum статус не может быть понижен в течение текущего и последующих трёх календарных месяцев.\n5.5. Понижение или сохранение статуса происходит каждое 1-е число нового месяца, следующего за месяцем, в котором статус не повышался.\n5.6. Если Участник со статусом Club не подтверждает свой статус, то он выбывает из участия в Программе.\n5.7. Если Участник со статусом Silver не подтверждает свой статус, то ему присваивается статус Club.\n5.8. Если Участник со статусом Gold хотя бы в один из двух последовательных месяцев, следующих за месяцем присвоения статуса Gold, подтверждает свой статус, то статус сохраняется ещё на два месяца. Если Участник со статусом Gold не подтверждает свой статус хотя бы в один из двух последовательных месяцев, то ему присваивается статус Silver.\n5.9. Если Участник со статусом Platinum хотя бы в один из трёх последовательных месяцев, следующих за месяцем присвоения статуса Platinum, подтверждает свой статус, то статус сохраняется ещё на три месяца. Если Участник со статусом Platinum не подтверждает свой статус хотя бы в один из трёх последовательных месяцев, то ему присваивается статус Gold.\n5.10. ООО «ПМБК» имеет право изменить статус по своему усмотрению.\n-  Правила начисления кешбэка\n6.1. Участник Программы, получивший один из статусов, получает возможность запросить возврат (кешбэк) от фактического отрицательного результата за расчетный период действия соответствующего статуса в соответствии с информацией ниже:\nСтатус Club. Минимальный кешбэк 3%.\nСтатус Silver. Минимальный кешбэк 7,5%.\nСтатус Gold. Минимальный кешбэк 10,0%.\nСтатус Platinum. Минимальный кешбэк 12,5%\n6.2. Начисление происходит по запросу клиента одним из способов:\n6.2.1. В личном кабинете в разделе Программы лояльности ВИП в мобильном приложении нажатием на соответствующую кнопку.\n6.2.2. В личном кабинете в разделе Программы лояльности ВИП на сайте нажатием на соответствующую кнопку.\n6.2.3. В личном кабинете в разделе Программы лояльности ВИП на терминале в клубе БК «Лига Ставок» нажатием на соответствующую кнопку;\n6.2.4. По запросу через персонального менеджера или VIP-поддержку.\n6.2.5. По запросу у консультанта или управляющего клуба.\n6.3. Запрос на начисление кешбэка можно осуществлять не чаще, чем раз в астрономические сутки (c 00:00 по 23:59 по московскому времени).\n6.4. Кешбэк рассчитывается от фактического отрицательного результата за расчетный период за вычетом последнего начисленного денежного кешбэка. Расчетным периодом является период с момента начисления последнего денежного кешбэка до момента расчета текущего кэшбека к начислению. Начисленные вознаграждения зачисляются на игровой счёт в течение 1 часа после определения ООО «ПМБК» выполнения Участником Программы условий Программы. Начисленные вознаграждения зачисляются на игровой счёт в течение 1 часа после определения ООО «ПМБК» выполнения Участником Программы условий Программы.\n6.5. Участник Программы имеет возможность увеличить % кешбэка путём накопления отрицательного результата с момента последнего начисления кешбэка в соответствии с информацией ниже:\nОтрицательный результат c момента последнего начисления кешбэка\nдо 200 000 – 3,0% кешбэка\n200 000 – 7,5% кешбэка\n1 000 000 – 12,5% кешбэка\n6.6. Если Участник Программы заключает пари на сайте www.ligastavok.ru и в клубах БК «Лига Ставок», то пари, заключённые на сайте www.ligastavok.ru, и пари, заключённые в клубах БК «Лига Ставок», суммируются, при этом % кешбэка начисляется либо на Клубную карту Участника, либо на сайте www.ligastavok.ru, в зависимости от того, с какого игрового счёта был оформлен запрос на вывод кешбэка.\n6.7. Кешбэк зачисляется только в случае, если у Участника фактический отрицательный результат за последние 12 месяцев игры за вычетом начисленных денежных кешбэков, зачисленных за последние 12 месяцев игры.\n6.8. Кешбэк зачисляется только в случае, если его размер по итогам отчётного периода составил не менее 100 руб.\n6.9. ООО «ПМБК» имеет право приостановить/изменить/отменить начисление % кешбэка по своему усмотрению.\n-  Механика «Фрибет за оборот»\n7.1. Участник Программы, получивший один из статусов, получает фрибет за оборот (от суммы пари, рассчитанных на прошлой неделе с 00:00 понедельника до 23:59 воскресенья по московскому времени,) согласно таблице:. Оборот за прошлую неделю, ₽. Фиксированный фрибет за прошлую неделю. . 50 000. 500. . 1 000 000. 10 000. . 100 000 000. 1 000 000. 7.2. При расчете Оборота (суммы пари) не учитываются следующие пари:\n7.2.1. Заключённые с коэффициентом ниже 1,25;\n7.2.2. Совершенные с использованием фрибетов;\n7.2.3. По которым произошел возврат, аннулирование или отмена;\n7.2.4. Экспрессы и системы, в которых все события заключены с коэффициентом ниже 1,25;\n7.2.5. Рассчитанные с коэффициентом 1,00 по любым иным основаниям в соответствии с Правилами приема ставок и выплаты выигрышей ООО «ПМБК».\n7.3. Фрибет зачисляется на игровой счёт по понедельникам после определения ООО «ПМБК» выполнения Участником Программы условий Программы, а также при условии наличия одного из статусов Программы у Участника Программы на момент начисления.\n7.4. Если Участник Программы заключает пари на сайте www.ligastavok.ru и в клубах БК «Лига Ставок», то пари, заключённые на сайте www.ligastavok.ru, и пари, заключённые в клубах БК «Лига Ставок», суммируются, при этом фрибет начисляется либо на Клубную карту Участника, либо на сайте www.ligastavok.ru, в зависимости от того, где за отчётный период сумма рассчитанных пари была больше.\n7.5. Сумма фрибета округляется до единицы в меньшую сторону.\n7.7. ООО «ПМБК» имеет право изменить (отменить) начисление фрибета по своему усмотрению.\n-  Дополнительные преимущества для участников Программы.\nПривилегия Club\n1. Особые условия в сервисе премиум-класса SimplePrivé\n2. Подписка на еврокубки\n3. VIP-поддержка 24/7.\nПривилегия Silver\n4. Индивидуальный трансфер.\nПривилегия Gold\n5. Премиум-обслуживание в клубах БК «Лига Ставок» и Private Betting\n6. Персональный менеджер\n7. Заморозка статуса\n8. Билеты на спортивные и культурные мероприятия\n9. Ужин в премиальном ресторане\n10. Доступ на закрытые мероприятия\n11. Эксклюзивные условия на посещение Спа-комплекса Н2О Лужники.\nПривилегия Platinum\n11. Консультации экспертов по ставкам\n- Эксклюзивные условия на посещение Спа-комплекса Н2О Лужники\n________________________________________________________________________________\n8.1. Преимущества Программы (в зависимости от статуса, действуют при обороте от 100 000 рублей в текущем месяце):\n8.1.1. Особые условия в сервисе премиум-класса SimplePrivé. Участник Программы в личном кабинете на сайте / в мобильном приложении или при обращении в поддержку / к Персональному менеджеру может получить партнёрский статус Программы Лояльности SimplePrivé. В соответствии со статусами настоящей Программы предоставляется соответствующий партнёрский статус: Club и Silver — статус Silver SimplePrivé, Gold и Platinum – Gold SimplePrivé, членам закрытого клуба Империон – Platinum SimplePrivé. Срок действия партнёрского статуса — один год, продление статуса возможно при условии соблюдения правил Программы Лояльности SimplePrivé.»\n8.1.2. Подписка на еврокубки. Участники Программы при обращении в поддержку или через персонального менеджера могут получить подписку на ОККО. Привилегия доступна: для статуса Club — подписка на 3 месяца, для статуса Silver — подписка на 3 месяца, Gold — подписка на 6 месяцев, для статуса Platinum — подписка на 12 месяцев. Привилегией можно воспользоваться 1 раз в календарном году.\n8.1.3. VIP-поддержка 24/7. Участник программы может позвонить на выделенный номер, указанный на Клубной карте, на сайте и в мобильном приложении, в любое время суток для оперативного решения вопроса в приоритетном режиме.\n8.1.4. Индивидуальный трансфер. Участники Программы при обращении в поддержку или через персонального менеджера могут получить промокод для компенсации поездок в такси через компанию — партнёра БК «Лига Ставок». Привилегия доступна: для статуса Silver — промокод на 2500 руб., Gold — промокод на 5000 руб., для статуса Platinum — промокод на 10 000 руб. Привилегией можно воспользоваться 1 раз в календарном году.\n8.1.5. Премиум-обслуживание в клубах БК «Лига Ставок» и Private Betting. Бронирование столиков в VIP-залах клубов БК «Лига Ставок» и Private Betting для клиентов со статусами Gold и Platinum.\n8.1.6. Персональный менеджер. Личный ассистент Участника Программы лояльности по вопросам игры. Персональные менеджеры назначаются Участникам Программы со статусами Gold и Platinum на усмотрение БК «Лига Ставок».\n8.1.7. Заморозка статуса. Участники Программы со статусом Gold или Platinum при обращении в VIP-поддержку или через персонального менеджера могут заморозить текущий статус на 1 месяц. После заморозки срок действия статуса автоматически продлевается на 1 месяц. На оставшийся по заморозке период месяца не начисляется кешбэк, недоступны привилегии п.п. 8.1.9, 8.1.10 и статус не пересматривается. Заморозку можно сделать не позднее 20-го числа каждого месяца. Привилегия доступна: для статуса Gold — 1 раз в календарный год, для статуса Platinum — 2 раза в календарный год. Заморозка статуса недоступна для участников программы, получивших статус в подарок (в рамках предложения, указанного в п. 2 настоящей Программы или любых других акций, организованных ООО «ПМБК») и станет доступна только после подтверждения полученного статуса.\n8.1.8. Билеты на спортивные и культурные мероприятия. Участники Программы со статусом Gold или Platinum при обращении в VIP-поддержку или через персонального менеджера могут запросить билеты на спортивные и культурные мероприятия, проходящие на территории Российской Федерации. В случае наличия билетов на запрашиваемое мероприятие представитель ООО «ПМБК» предоставляет их Участнику Программы. Привилегия доступна: для статуса Gold — 2 раза в календарный год, для статуса Platinum — 4 раза в календарный год.\n8.1.9. Ужин в премиальном ресторане. Участники Программы со статусом Gold или Platinum при обращении в VIP-поддержку или через персонального менеджера могут запросить сертификат с депозитом на ужин в ресторане-партнёре ООО «ПМБК». Перечень ресторанов-партнёров определяется по усмотрению ООО «ПМБК». Привилегия доступна для статусов Gold и Platinum 1 раз в календарный год.\n8.1.10. Доступ на закрытые мероприятия. Участники Программы со статусом Gold или Platinum могут быть приглашены на закрытые мероприятия, организуемые БК «Лига Ставок» или партнёрами БК «Лига Ставок».\n8.1.11. Консультация эксперта по ставкам. Участники Программы со статусом Platinum при обращении в VIP-поддержку или через персонального менеджера могут запросить консультацию эксперта по ставкам. Привилегия доступна 1 раз в календарный год.\n8.1.12. «Эксклюзивные условия на посещение Спа-комплекса Н2О Лужники». Участники Программы при обращении в поддержку или через персонального менеджера могут получить индвидуальные условия на посещение спа-комплекса Н2О Лужники — партнёра ООО «ПМБК».\n8.2. Преимущества Программы, указанные в пп. 8.1.8, 8.1.9  настоящей Программы, доступны только Участникам Программы, минимум 2 раза подряд (для Gold – учитываются текущий и один из двух предыдущих месяцев, для Platinum – учитываются текущий и один из трёх предыдущих месяцев) подтвердившим свой статус на момент осуществления запроса на предоставление преимущества (привилегии).\n8.3. В рамках 1 календарного месяца Участник Программы может воспользоваться только одной из Привилегий, перечисленных в пп. 8.1.2, 8.1.4, 8.1.8 и 8.1.9 настоящих Правил.\n-  Закрытый клуб «Империон»\n9.1. Членом Закрытого клуба «Империон» (далее – «Клуб») можно стать при выполнении одного из следующих условий:\n9.1.1. Участник Программы в течение недели пополнил свой счёт в БК «Лига Ставок» на сумму 50 000 000 руб.;\n9.1.2. Участник Программы получил приглашение от БК «Лига Ставок»;\n9.1.3. Участник Программы получил приглашение от действующего члена Клуба. По приглашению от одного действующего члена Клуба стать новыми членами Клуба могут не более двух Участников Программы.\n9.2. Член Клуба исключается из списка членов Клуба при осуществлении одного из следующих условий:\n9.2.1. Участник Программы снизил свой статус в рамках Программы до статуса Silver;\n9.2.2. По решению БК «Лига Ставок».\n9.3. Члену Клуба доступны дополнительные привилегии:\n9.3.1. Индивидуальный повышенный кешбэк. Дополнительная опция по начислению кешбэка, отраженная в п. 6 настоящих Правил. Правила и условия начисления кешбэка определяются на усмотрение БК «Лига Ставок».\n9.3.2. Приглашения на закрытые встречи Клуба. Член Клуба может быть приглашён на закрытые мероприятия, организуемые БК «Лига Ставок» или партнёрами БК «Лига Ставок».\n9.3.3. Приглашения на топовые спортивные мероприятия. Член Клуба может быть приглашён в VIP-ложи на спортивные мероприятия, проводимые как на территории Российской Федерации, так и в других странах.\n9.3.4. Приглашения на закрытые предпоказы, премьеры, театральные постановки, выставки. Член Клуба может быть приглашён на закрытые предпоказы, премьеры, театральные постановки, выставки, проводимые как на территории Российской Федерации, так и в других странах.\n9.3.5. Встречи с амбассадорами, спортсменами, медийными личностями, легендами в мире спорта. Член Клуба может быть приглашён на закрытые встречи с амбассадорами, спортсменами, медийными личностями, легендами в мире спорта, организуемые БК «Лига Ставок» или партнёрами БК «Лига Ставок».\n9.3.6. Выгодные предложения на частные перелёты. По запросу члена Клуба БК «Лига Ставок» может предложить выгодные варианты перелёта частной авиацией в необходимую локацию от партнёра БК «Лига Ставок».\n9.3.7. Доступ в ВИП-залы. По запросу члена Клуба БК «Лига Ставок» может оформить доступ в ВИП-зал. Привилегия доступна не более двух раз в календарный год, на клиента и одного сопровождающего, в аэропортах/железнодорожных вокзалах на территории Российской Федерации, где услуга предусмотрена инфраструктурой аэропорта/ железнодорожного вокзала.\n-  Заключительные положения\n10.1. Программа лояльности является комплексом маркетинговых мероприятий, направленных на продвижение корпоративных идей и ценностей, привлечение внимания, формирование и поддержание интереса к бренду БК «Лига Ставок», под которым на основании лицензионного договора с правообладателем осуществляет деятельность Общество с ограниченной ответственностью «Первая международная букмекерская компания» (ООО «ПМБК»).\n10.2. Настоящая Программа может быть изменена и дополнена ООО «ПМБК» в любое время. Надлежащим уведомлением Участников Программы о её изменении или дополнении является размещение информации об этом на сайте www.ligastavok.ru.\n10.3. Участие в Программе лиц, не достигших 18 лет, не допускается.\n10.4. Участие в Программе является добровольным.\n10.5. Программа может быть прекращена с предварительным уведомлением Участников Программы путём публикации информации на сайте www.ligastavok.ru за месяц до планируемой даты отмены.\n10.6. Не могут принимать участие в Программе сотрудники ООО «ПМБК» и (или) аффилированных компаний либо компаний, иным образом имеющих отношение к подготовке и осуществлению Программы, а также члены их семей.\n10.7. Приняв участие в Программе, Участники соглашаются с тем, что добровольно предоставленная ими в данных целях информация (в том числе их персональные данные) может обрабатываться как ООО «ПМБК», так и уполномоченными им лицами с применением автоматизированных средств обработки данных в целях, указанных в Федеральном законе № 152-ФЗ «О защите персональных данных».\n10.8. Совершая действия по участию в Программе, Участник тем самым подтверждает ознакомление и согласие с условиями настоящей Программы, в том числе подтверждает своё согласие на бесплатное использование предоставленной информации и фотографий ООО «ПМБК» с маркетинговой и/или какой-либо другой целью, методами, которые не нарушают действующее законодательство Российской Федерации (в том числе путём передачи третьим лицам), в частности на бесплатное использование его имени, фамилии, фотографии, интервью или других материалов о нём с рекламной/маркетинговой целью, в том числе право публикации (в том числе его фамилии, имени, отчества, города проживания и фотографии) в средствах массовой информации, каких-либо печатных, аудио- и видеоматериалах, интервью со СМИ, в случае получения приза, а также для отправки информации, сообщений (в том числе рекламного характера), без каких-либо ограничений по территории, времени и способу использования, и такое использование никоим образом не возмещается ООО «ПМБК» и/или каким-либо третьим лицом.\n10.9. При технических сбоях в деятельности ООО «ПМБК» последнее оставляет за собой право пересчитать результат Участника в целях Программы.\n10.10. ООО «ПМБК» не несёт ответственности за технические сбои операторов связи (телефонной и интернет), непосредственно обслуживающих Участника Программы и ООО «ПМБК».\n10.11. В случае обнаружения факта нарушения Участником Программы настоящих условий, а также Правил приёма ставок ООО «ПМБК» такой Участник исключается из участия в Программе, а заключённые им пари для целей Программы не учитываются.\n10.12. При выявлении расхождений Программы и рекламных материалов, распространяемых в рамках данной Программы, применяется Программа.\n10.13. В случае неправомерных действий Участника Программы ООО «ПМБК» оставляет за собой право отказать в зачислении кешбэка, фрибета и других подарков без объяснения причин.\n10.14. «Злоупотребление правами» – любые недобросовестные действия Участника Программы, в том числе направленные на накопление Фрибета за оборот Участником без фактического участия в азартных играх или использование, или попытки использования Фрибета способами, противоречащими Правилам приема ставок и выплаты выигрышей ООО «ПМБК».\n10.15. В Программе лояльности может участвовать только один Участник на одну семью, одну локальную сеть, один IP-адрес, один компьютер или мобильное устройство. Все привилегии, начисленные за совершение действий с нарушением указанных в настоящем пункте условий (в том числе совершение Интерактивных ставок с одного и того же IP-адреса, компьютера или мобильного устройства разными Участниками), аннулируются во всех Учетных записях, с использованием которых осуществляется участие в Программе лояльности с нарушением указанных условий.\n10.16. На свое собственное усмотрение, уведомив об этом Участника любым доступным способом, отказать Участнику в участии в Программе или отстранить Участника от участия в Программе и аннулировать все ранее начисленные такому Участнику фрибеты и/или кешбэки, признать недействительными любые действия Участника в рамках Программы, а также запретить дальнейшее участие в Программе Участнику, отказать Участнику в предоставлении любых фрибетов и/или кешбэков, вознаграждения, Компенсаций, Привилегий, в отношении которого у ООО «ПМБК» возникли обоснованные подозрения в том, что он заведомо недобросовестно осуществляет права на участие в Программе (злоупотребляет правами), подделывает данные или извлекает выгоду из любой подделки данных, необходимых для участия в Программе, нарушает условия участия в Программе, в том числе, но не ограничиваясь следующими действиями:\nа) совершение действий, которые повлекли или могут повлечь за собой неблагоприятные последствия различного типа и степени как для ООО «ПМБК», иных Участников, так и для третьих лиц;\nб) предоставление Участником недостоверных сведений;\nв) регистрация нескольких Учетных записей одним и тем же Участником, в том числе нарушение Участником требований, указанных в пункте выше;\nг) нарушение Участником Правил приема ставок и выплаты выигрышей ООО «ПМБК»;\nд) нарушение Участником условий настоящей Программы.\n10.17. ООО «ПМБК» в случае возникновения у него подозрений в том, что Участник недобросовестно осуществляет права на участие в Программе, вправе в любое время потребовать прохождения Участником процедуры подтверждения личности Участника (владельца Учетной записи) любым способом, в том числе посредством видеоконференции.\n10.18. В случае нарушения Участником Правил Программы лояльности ООО «ПМБК» вправе на свое усмотрение принять решение не отстранять такого Участника от участия в Программе лояльности и не лишать его возможности получения фрибетов и/или кешбэков, если посчитает, что такое нарушение не является серьезным и/или допущено Участником непреднамеренно и/или без злого умысла и не повлекло за собой неблагоприятных последствий.\n10.19. В спорных ситуациях решение уполномоченных лиц ООО «ПМБК» является окончательным и обжалованию не подлежит.\n10.20. Выплаченные Фрибеты и Кешбэки, и иные Привилегии, предоставляемые ООО «ПМБК» в рамках маркетинговой активности и настоящей Программы, непосредственно связаны с личностью игрока, не подлежат передаче третьим лицам и не наследуются.\n10.21. Для упрощения восприятия участниками акции настоящей Программы и исключительно в игровой механике кешбэк приравнивается к рублю в конвертации 1:1.",
+          "headings": [
+            {
+              "heading_text": "VIP-ставки",
+              "level": 1,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "крупные ставки (лимиты)"
+            },
+            {
+              "heading_text": "+915 000 ₽ за один вечер",
+              "level": 4,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "крупные ставки (лимиты)"
+            },
+            {
+              "heading_text": "Твой пропуск в мир эксклюзивных возможностей",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            }
+          ],
+          "structural_completeness": "full"
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a7_vertices": {
+    "available": true,
+    "source": "gsc_ui_export+vertex_extractor",
+    "schema_hint": "BlockA7Vertices",
+    "data": {
+      "vertices": [
+        {
+          "vertex": "крупные ставки",
+          "impr_sum": 8855,
+          "n_queries": 6,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "вип ставки",
+          "impr_sum": 179,
+          "n_queries": 3,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "vip ставки",
+          "impr_sum": 120,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "ставки на спорт",
+          "impr_sum": 116,
+          "n_queries": 6,
+          "primary_h2": ""
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a9_predicate_map": {
+    "available": true,
+    "source": "bbbold_serp_tool+predicate_extractor",
+    "schema_hint": "BlockA9PredicateMap",
+    "data": {
+      "entries": [
+        {
+          "vertex": "крупные ставки",
+          "competitor_tf": 0,
+          "top_predicates": [],
+          "top_predicate_groups": [],
+          "top_objects": [],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "INPUT_PROCESS",
+            "IS_DEFINITION",
+            "OBTAIN",
+            "POSSIBILITY",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        },
+        {
+          "vertex": "вип ставки",
+          "competitor_tf": 0,
+          "top_predicates": [],
+          "top_predicate_groups": [],
+          "top_objects": [],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "INPUT_PROCESS",
+            "IS_DEFINITION",
+            "OBTAIN",
+            "POSSIBILITY",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        },
+        {
+          "vertex": "vip ставки",
+          "competitor_tf": 2,
+          "top_predicates": [
+            {
+              "predicate": "это",
+              "count": 4
+            },
+            {
+              "predicate": "возможность",
+              "count": 3
+            }
+          ],
+          "top_predicate_groups": [
+            {
+              "group": "IS_DEFINITION",
+              "weight": 4
+            },
+            {
+              "group": "POSSIBILITY",
+              "weight": 3
+            }
+          ],
+          "top_objects": [
+            "возможность поставить любую сумму т",
+            "поставить любую сумму т",
+            "телеграмм канал с премиальными прогнозами на"
+          ],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "INPUT_PROCESS",
+            "OBTAIN",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        },
+        {
+          "vertex": "ставки на спорт",
+          "competitor_tf": 0,
+          "top_predicates": [],
+          "top_predicate_groups": [],
+          "top_objects": [],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "INPUT_PROCESS",
+            "IS_DEFINITION",
+            "OBTAIN",
+            "POSSIBILITY",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a10_bold_families": {
+    "available": true,
+    "source": "bbbold_serp_tool+gsc_ui_export",
+    "schema_hint": "BlockA10BoldFamilies",
+    "data": {
+      "families": [],
+      "highlight_magnitudes": [
+        {
+          "term": "VIP-ставки – это возможность поставить любую сумму, т.е. выше максимальной ставк",
+          "magnitude": "fact",
+          "target_section_hint": "определение VIP-ставки в лиде"
+        },
+        {
+          "term": "Vip-ставка – это особенный вид прогноза",
+          "magnitude": "fact",
+          "target_section_hint": "определение/разведение значений термина"
+        },
+        {
+          "term": "VIP Ставки – это телеграмм-канал с премиальными прогнозами на спорт",
+          "magnitude": "intent",
+          "target_section_hint": "разведение сценариев: лимиты vs прогнозы в Telegram"
+        },
+        {
+          "term": "1xBet – одна из крупнейших международных контор, предлагающая лимиты до 1 000 00",
+          "magnitude": "fact",
+          "target_section_hint": "таблица лимитов по БК"
+        },
+        {
+          "term": "Bet365 – крупнейшая букмекерская контора мира",
+          "magnitude": "fact",
+          "target_section_hint": "таблица лимитов по БК"
+        },
+        {
+          "term": "Leon – популярная в России контора с лимитами на крупные ставки",
+          "magnitude": "fact",
+          "target_section_hint": "таблица лимитов по БК"
+        },
+        {
+          "term": "VIP-программы букмекерских контор",
+          "magnitude": "tech_link",
+          "target_section_hint": "как работает VIP-статус и повышение лимитов"
+        },
+        {
+          "term": "VIP-ставки на спорт в Лиге Ставок",
+          "magnitude": "fact",
+          "target_section_hint": "обзор условий по конкретным БК"
+        },
+        {
+          "term": "VIP-ставки на киберспорт",
+          "magnitude": "intent",
+          "target_section_hint": "раздел по видам спорта/киберспорту"
+        },
+        {
+          "term": "ВИП ставки сегодня выйдут тут",
+          "magnitude": "freshness",
+          "target_section_hint": "блок актуальности прогнозов"
+        },
+        {
+          "term": "Betting TIPS VIP: DAILY PREDICTION",
+          "magnitude": "freshness",
+          "target_section_hint": "ежедневные VIP-прогнозы"
+        },
+        {
+          "term": "Бесплатные прогнозы на спорт",
+          "magnitude": "intent",
+          "target_section_hint": "платные vs бесплатные прогнозы"
+        },
+        {
+          "term": "«Линчепинг» – «Ферьестад», ставка – Х, кэф – 2,75, итог – 3:3",
+          "magnitude": "fact",
+          "target_section_hint": "пример расчёта ставки"
+        },
+        {
+          "term": "Билли Уолтерс, 2009 год",
+          "magnitude": "fact",
+          "target_section_hint": "известные крупные ставки в истории"
+        },
+        {
+          "term": "Букмекерская контора Уильям Хил",
+          "magnitude": "fact",
+          "target_section_hint": "известные крупные ставки в истории"
+        },
+        {
+          "term": "1. Фонбет. 97,8",
+          "magnitude": "fact",
+          "target_section_hint": "рейтинг БК с оценкой"
+        },
+        {
+          "term": "FONBET, Winline, BETBOOM, PARI и Лига Ставок",
+          "magnitude": "fact",
+          "target_section_hint": "перечень легальных БК с высокими лимитами"
+        },
+        {
+          "term": "Sbobet и Pinnacle Sports",
+          "magnitude": "fact",
+          "target_section_hint": "зарубежные БК с высокими лимитами"
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a11_gap_map": {
+    "available": true,
+    "source": "bbbold_serp_tool+local_saved_pages+classifier_agent(detect_gaps+detect_consensus_topics)",
+    "schema_hint": "BlockA11GapMap",
+    "data": {
+      "h2_proposals": [
+        {
+          "heading": "Что происходит после заявки на VIP-ставку: одобрение, частичное принятие и отказ",
+          "rationale": "Все страницы топа обрывают сценарий на «дождитесь одобрения заявки» и описывают только успешный путь. Реальная механика — букмекер может принять сумму частично (урезать до приемлемого риска), изменить коэффициент на момент акцепта или отказать без объяснений, а купон до решения висит незаключённым. Это главный практический риск именно VIP-ставки, а не общая тема лимитов.",
+          "evidence": "Проверены все 10 страниц топа (включая полные тексты Favbet/РБ и правил программы «ВИП» Лиги Ставок): формулировка «дождитесь одобрения» встречается, но ни одна страница не описывает частичное принятие, пересчёт кэфа при акцепте или причины отказа.",
+          "status": "PENDING"
+        },
+        {
+          "heading": "Налоги и вывод крупного выигрыша с VIP-ставки",
+          "rationale": "VIP-ставка по определению выше максимума, то есть выигрыш почти всегда попадает в зону, где у легального РФ-букмекера возникает удержание НДФЛ и усиленная проверка при выводе (доп. верификация, источник средств). Тема стоит ровно на стыке «сверхлимитная сумма» и «что реально придёт на счёт», но в топе её нет ни в одном виде.",
+          "evidence": "10 из 10 страниц топа: ни налогообложения, ни порядка вывода крупных сумм; ближайшее упоминание — целевые отчисления букмекеров 1,5%→2% (налог бизнеса, не игрока) и жалобы на доп. верификацию в комментариях РБ, без разбора темы.",
+          "status": "PENDING"
+        },
+        {
+          "heading": "Что такое VIP-ставка и как она работает",
+          "rationale": "Оба источника отдельными блоками объясняют саму суть опции VIP-ставки — механику подачи/согласования индивидуальной ставки и доступ к эксклюзивным условиям, а не лимиты как таковые. Это не дублирует уже покрытые 'крупные ставки (лимиты)', 'БК' и 'теннис': там речь о размере ставки и площадках, здесь — о самом формате продукта и порядке его работы.",
+          "evidence": "detect_consensus_topics: coverage=2; bookmaker-ratings.ru — 'Опция «VIP-ставка» от БК Favbet' + 'Как это работает?' (прямое описание механики опции); vip.ligastavok.ru — 'VIP-ставки' + 'Твой пропуск в мир эксклюзивных возможностей' (описание сути формата и того, какой доступ он даёт).",
+          "status": "ACCEPTED"
+        }
+      ],
+      "fact_proposal": {
+        "fact": "Расчёт «эффективной» суммы VIP-ставки: при превышении максимума минимум на 10% (условие Favbet) ставка 110 000 ₽ при лимите 100 000 ₽ и кэфе 2,0 даёт выигрыш 220 000 ₽, из которого налоговая база — 110 000 ₽ (выигрыш минус сумма ставки), а не вся выплата. Ни один конкурент не показывает, что чистый результат VIP-ставки считается от разницы, а не от суммы выплаты.",
+        "rationale": "Это не изобретённая цифра: 10% — буквальное условие со страницы Favbet в топе, кэф и сумма — иллюстративный расчёт по этой же механике. Ценность в самом расчётном шаге «база = выплата − ставка», которого нет ни у кого, при том что речь о заведомо сверхлимитных суммах.",
+        "evidence": "Проверены все 10 страниц топа. Условие «не менее 10% выше максимума» есть только у Favbet и без арифметики; ни одной страницы с числовым расчётом результата VIP-ставки или с базой «выигрыш минус ставка» не найдено. Конкретную ставку НДФЛ и пороги удержания в факт не вношу — в проверенных источниках топа подтверждающих цифр нет, выдумывать их не стал.",
+        "status": "PENDING"
+      }
+    },
+    "notes": null
+  },
+  "a12_attribute_map": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a13_question_map": {
+    "available": true,
+    "source": "gsc_ui_export+local_saved_pages",
+    "schema_hint": "BlockA13QuestionMap",
+    "data": {
+      "questions": [
+        {
+          "question_id": "Q1",
+          "question_normalized": "Как это работает?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a16_featured_snippets": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a17_intent_coverage": {
+    "available": true,
+    "source": "gsc_ui_export+csm+intent_library(betting)",
+    "schema_hint": "BlockA17IntentCoverage",
+    "data": {
+      "matrix": [
+        {
+          "intent_id": "diagnostic",
+          "description": "почему не работает / не начислили / отказали — диагностика проблемы с бонусом, промокодом, сервисом БК",
+          "default_formula": "F5",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "definitional",
+          "description": "что такое / определение сущности",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "activation_howto",
+          "description": "как получить/использовать/ввести бонус, фрибет или промокод — пошаговая активация",
+          "default_formula": "F1",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "wagering_withdrawal_howto",
+          "description": "как отыграть бонус/фрибет и как вывести выигрыш с него",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "bonus_terms_conditions",
+          "description": "условия, правила и ограничения использования/получения бонуса или промокода",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "selection_guide",
+          "description": "как читателю выбрать бонус/фрибет/букмекера — критерии выбора",
+          "default_formula": "F8",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "comparison",
+          "description": "сравнение продукта (промокод/бонус/букмекер) с другими вариантами",
+          "default_formula": "F7",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "types_classification",
+          "description": "какие виды/типы бонусов, фрибетов или букмекеров существуют",
+          "default_formula": "F8",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "pros_and_cons",
+          "description": "плюсы и минусы / преимущества и недостатки продукта или БК",
+          "default_formula": "F8",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "where_to_find_catalog",
+          "description": "где/в каких БК дают X, локативный каталог — самая сильная формула по 9.1 (F6)",
+          "default_formula": "F6",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "conditional_yes_no",
+          "description": "можно ли... — бинарный условный вопрос (да/нет + оговорки)",
+          "default_formula": "F5",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "quantitative_limits",
+          "description": "сколько раз можно / срок действия / максимальная сумма — числовые лимиты",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "dispute_resolution",
+          "description": "куда обращаться в случае спора/конфликта/невыплаты",
+          "default_formula": "F5",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "rating_methodology",
+          "description": "как редакция формирует/проверяет рейтинг — методология, не гайд для читателя по выбору",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "license_verification",
+          "description": "проверка легальности и лицензии букмекера, роль ЦУПИС",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "legal_regulation",
+          "description": "закон/налоговое регулирование беттинга в РФ — не про конкретную лицензию",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "app_download_howto",
+          "description": "как скачать/установить/обновить мобильное приложение БК",
+          "default_formula": "F1",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        }
+      ],
+      "page_intent_set": {}
+    },
+    "notes": null
+  }
+}

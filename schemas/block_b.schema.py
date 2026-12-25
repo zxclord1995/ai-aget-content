@@ -58,6 +58,7 @@ class SkeletonSectionRole(str, Enum):
     SUPPORT_CONTACTS = "support_contacts"  # правило 5.1f
     DECISION_WHEN_NOT = "decision_when_not"  # правило 5.1h, H2 #1
     DECISION_SCENARIOS = "decision_scenarios"  # правило 5.1h, H2 #2
+    FAILURE_DIAGNOSIS = "failure_diagnosis"  # правило 5.1j (rules/block_b_rules.md)
 
 
 class SkeletonRow(BaseModel):
@@ -96,6 +97,24 @@ class SkeletonRow(BaseModel):
     must_use_facts: list[str] = Field(
         default_factory=list,
         description="Подмножество key_facts, назначенное ИМЕННО этому H2 — не дублируется в других строках",
+    )
+    # 2026-09-30, по прямому запросу оператора: content_brief — одна рыхлая
+    # прозаическая строка, пытающаяся быть одновременно и целью, и содержанием,
+    # и границами раздела. Разведено на два явных поля, назначает outline_builder
+    # (видит всю страницу разом, лучшее место для решения границ между H2, чем
+    # passage_writer в Block C, который реконструирует их из чужих content_brief
+    # через _sibling_block — реальный прогон 2026-09-30 показал, что раздел всё
+    # равно раскрыл детали, зарезервированные за соседним H2, несмотря на
+    # предложение-оговорку внутри content_brief).
+    key_theses: list[str] = Field(
+        default_factory=list,
+        description="2-4 коротких тезиса/пункта, которые ОБЯЗАНЫ попасть в текст этого H2 — конкретные "
+        "утверждения, не общая тема (напр. 'фрибет активируется первым депозитом', не 'про фрибет')",
+    )
+    constraints: list[str] = Field(
+        default_factory=list,
+        description="Темы/аспекты, которые этот H2 НЕ должен раскрывать — закреплены за другими разделами "
+        "страницы (напр. 'не суммы фрибета — это в разделе про суммы и условия')",
     )
 
     # --- overlay v7.3/v8.2: B.5 Bold-anchor map, слитая построчно со Skeleton ---

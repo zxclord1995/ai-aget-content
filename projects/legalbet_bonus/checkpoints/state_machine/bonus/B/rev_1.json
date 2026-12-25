@@ -1,0 +1,666 @@
+{
+  "meta": {
+    "page_slug": "/bonus/",
+    "block": "B",
+    "revision": 1,
+    "generated_at": "2026-09-28T15:14:13.870797Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "pillar"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "skeleton": [
+    {
+      "number": 1,
+      "heading": "Что такое бонус букмекера и как он работает",
+      "level": "H2",
+      "gsc_axis_ref": "definitional",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "definitional",
+      "content_brief": "Общее определение: бонус — это поощрение от БК (не деньги на вывод сразу), краткая механика 'начисление -> отыгрыш -> вывод' на уровне идеи, без перечисления видов (это отдельный H2 ниже) и без шагов активации (тоже отдельный H2). Не приводить проценты/суммы — они закреплены за конкретными H2 ниже.",
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 2,
+      "heading": "Какие бонусы положены новым игрокам БК помимо регистрации",
+      "level": "H3",
+      "gsc_axis_ref": "новым игрокам",
+      "paa_cluster_ref": null,
+      "formula": "F2",
+      "impr_pct": 0.72,
+      "role": "content",
+      "axis_class": "KEEP_CONVERSION",
+      "fanout_axis_type": "trust",
+      "content_brief": "Указывает, что помимо регистрационного бонуса новый игрок может получить депозитный бонус/фрибет за первые действия — без повторения конкретных чисел уже раскрытых в H2 про регистрацию и депозит, только связь между этапами.",
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 3,
+      "heading": "Бонусы легальных букмекеров: чем отличаются от офшорных БК",
+      "level": "H3",
+      "gsc_axis_ref": "легальные букмекеры",
+      "paa_cluster_ref": null,
+      "formula": "F5",
+      "impr_pct": 0.0,
+      "role": "content",
+      "axis_class": "KEEP_CONVERSION",
+      "fanout_axis_type": "trust",
+      "content_brief": "Единственное место с признаками легальности (лицензия, банковская гарантия, требование к юрлицу, риски офшора) — правовой ракурс, не пересекается с механикой самих бонусов.",
+      "must_use_facts": [
+        "Риски игрока у нелегального букмекера: нет защиты",
+        "Кто выдал лицензию: Легальные букмекеры России лицензируются ФНС, реестр позволяет проверить лицензию по номеру",
+        "Легальность работы в РФ: работают по 244-ФЗ и подключены к ЕЦУПИС",
+        "Требование к регистрации юрлица: Исключительно юридические лица, зарегистрированные на территории Российской Федерации",
+        "Размер банковской гарантии БК: 500 000 000 ₽",
+        "Срок действия банковской гарантии: не менее чем пять лет"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 4,
+      "heading": "Где букмекеры дают бонусы: каталог предложений по видам поощрений",
+      "level": "H2",
+      "gsc_axis_ref": "where_to_find_catalog",
+      "paa_cluster_ref": null,
+      "formula": "F6",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "quantitative",
+      "content_brief": "Каталог-инстанций: по каким каналам/форматам БК раздают бонусы (сайт, приложение и т.д.) с реальной цифрой охвата рынка по одному конкретному каналу. Не пересказывать классификацию видов бонусов (отдельный H2) и не давать инструкцию активации.",
+      "must_use_facts": [
+        "Число БК с фрибетом за установку приложения: 7 из 15"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 5,
+      "heading": "Как выбрать бонус букмекера и оценить его реальную выгоду",
+      "level": "H2",
+      "gsc_axis_ref": "selection_guide",
+      "paa_cluster_ref": null,
+      "formula": "F8",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "comparative",
+      "content_brief": "Критерии выбора и оценки выгоды: как соотнести тип бонуса (бездепозитный/депозитный/кешбэк/лояльность) с профилем игрока (риск, частота ставок, размер банкролла) и на что смотреть при отсеве невыгодных офферов (несоразмерный вейджер, заниженный коэффициент, ограничения по спорту/рынкам). Не пересказывать формулу прибыли фрибета или проценты бонусов — только логика выбора.",
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 6,
+      "heading": "Виды бонусов букмекеров: полная классификация поощрений",
+      "level": "H2",
+      "gsc_axis_ref": "types_classification",
+      "paa_cluster_ref": null,
+      "formula": "F8",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "comparative",
+      "content_brief": "Единственное место с полным перечнем форматов бонусов в нише и диапазонами процентов по типу — конкретные проценты кеш-бонуса и процентного бонуса раскрываются только здесь, в остальных H2 упоминаются без чисел.",
+      "must_use_facts": [
+        "Число форматов бонусов в нише: фрибет, депозитный бонус, кешбэк, страховка ставки, экспресс-бустер, персональный купон",
+        "Определение кеш-бонуса: 5-15 %"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 7,
+      "heading": "Бонус за депозит: сколько дают и как он начисляется",
+      "level": "H2",
+      "gsc_axis_ref": "за депозит / пополнение",
+      "paa_cluster_ref": null,
+      "formula": "F2",
+      "impr_pct": 1.14,
+      "role": "content",
+      "axis_class": "MANDATORY_MID",
+      "fanout_axis_type": "quantitative",
+      "content_brief": "Единственное место с подтипами депозитного бонуса, диапазоном процентного бонуса и окном на первый депозит — эти числа не повторяются в других H2.",
+      "must_use_facts": [
+        "Виды депозитных бонусов: фрибет за депозит, процентный бонус, кеш-бонус",
+        "Определение процентного бонуса: 50-200 %",
+        "Окно для первого депозита: 7-30 дней"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 8,
+      "heading": "Топ-5 букмекеров с лучшими бонусами в 2026 году",
+      "level": "H2",
+      "gsc_axis_ref": "подборка (лучшие/все)",
+      "paa_cluster_ref": null,
+      "formula": "F7",
+      "impr_pct": 0.68,
+      "role": "content",
+      "axis_class": "KEEP_CONVERSION",
+      "fanout_axis_type": "comparative",
+      "content_brief": "Подборка БК с бонусами — только на уже раскрытых в других H2 фактах (без новых цифр), фокус на актуальности набора на 2026 год. Таблица по брендам не строится — недостаточно верифицированных числовых данных по каждому БК для полноценного сравнения.",
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 9,
+      "heading": "Как проверить, что бонус букмекера ещё действует в 2026 году",
+      "level": "H3",
+      "gsc_axis_ref": "актуальность (год/действующие)",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": 0.6,
+      "role": "content",
+      "axis_class": "KEEP_CONVERSION",
+      "fanout_axis_type": "quantitative",
+      "content_brief": "Практический способ проверки актуальности оффера (дата проверки, сверка условий на актуальность), не пересказ каталога и не пересказ правил отыгрыша.",
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 10,
+      "heading": "Почему букмекер не начислил бонус: причины отказа и что делать",
+      "level": "H2",
+      "gsc_axis_ref": "diagnostic",
+      "paa_cluster_ref": null,
+      "formula": "F5",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "conditional",
+      "content_brief": "Диагностика причин отказа и цепочка обжалования (ЕЦУПИС -> СРО -> Арбитраж Legalbet -> суд) с конкретными сроками/стоимостью каждой инстанции — единственное место на странице с этой цепочкой. Не про условия отыгрыша самого бонуса (там отдельный H2).",
+      "must_use_facts": [
+        "Доля неотыгранных бонусов: 70-80 %",
+        "Срок ответа ЕЦУПИС на жалобу: 10 рабочих дней",
+        "Срок ответа СРО на жалобу: 30 дней",
+        "Условия рассмотрения споров Арбитражем Legalbet: бесплатно, решает 60-70% безосновательных отказов",
+        "Условия рассмотрения спора в суде: госпошлина от 400 ₽, срок рассмотрения 2-6 месяцев"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 11,
+      "heading": "Условия и ограничения бонусов: верификация, сроки, лимиты",
+      "level": "H2",
+      "gsc_axis_ref": "bonus_terms_conditions",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Табличные лимиты, общие для всех типов бонусов: сколько раз можно получить приветственный бонус и на что это ограничение распространяется. Не про то, что происходит при отказе (это диагностика выше) и не про верификацию бездепозитного бонуса конкретно (см. H2 про бездепозитный).",
+      "must_use_facts": [
+        "Ограничение приветственного бонуса одной выдачей на документ: один раз",
+        "Лимит приветственных бонусов на аккаунт: 1"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 12,
+      "heading": "Фрибет как вид бонуса: как получить и на что потратить",
+      "level": "H2",
+      "gsc_axis_ref": "фрибет",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": 2.43,
+      "role": "content",
+      "axis_class": "MANDATORY_MID",
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Фрибет-специфичная механика: как считается прибыль по фрибету (единственное место с формулой) и на какие виды спорта он ограничен. Не про общий отыгрыш всех типов бонусов (тот H2 — про процесс вывода вообще).",
+      "must_use_facts": [
+        "Формула прибыли по фрибету: (номинал × КФ) − номинал"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 13,
+      "heading": "Бездепозитный бонус букмекера: что это и как получить без пополнения счёта",
+      "level": "H3",
+      "gsc_axis_ref": "без депозита",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": 0.14,
+      "role": "content",
+      "axis_class": "KEEP_CONVERSION",
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Единственное место, где объясняется, что даже бездепозитный бонус требует верификации по 244-ФЗ — это ключевое отличие от депозитных бонусов, нигде больше эта связка не повторяется.",
+      "must_use_facts": [
+        "Требование идентификации по 244-ФЗ: Без верификации любой бонус, даже бездепозитный, не может быть использован в ставках"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 14,
+      "heading": "Как получить и активировать бонус букмекера: пошаговая инструкция",
+      "level": "H2",
+      "gsc_axis_ref": "activation_howto",
+      "paa_cluster_ref": null,
+      "formula": "F1",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "procedural",
+      "content_brief": "Сквозной процесс от регистрации до зачисления бонуса на конкретных примерах промокодов — единственное место на странице с этими двумя промокодами. Не про отыгрыш (это H2 'Как отыграть') и не про виды бонусов.",
+      "must_use_facts": [
+        "Общий порядок регистрации в легальной БК: сайт БК -> форма (имя/телефон/email/пароль/промокод) -> 18+ -> SMS-код -> отдельно идентификация в ЦУПИС",
+        "Минимальный возраст для ставок в РФ: 18",
+        "Промокод (консенсус конкурентов, official-домен недоступен): BETBOOM"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 15,
+      "heading": "Как отыграть бонус и вывести бонусные средства",
+      "level": "H2",
+      "gsc_axis_ref": "wagering_withdrawal_howto",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "next_step",
+      "content_brief": "Общая механика отыгрыша ЛЮБОГО типа бонуса (не только фрибета) и вывода средств: ограничение по видам спорта и по экспрессам. Формула прибыли по фрибету — не здесь, а в H2 про фрибет.",
+      "must_use_facts": [
+        "Число БК, разрешающих фрибет на экспресс: 8 из 15",
+        "Ограничение фрибета по видам спорта: только футбол/хоккей/теннис"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 16,
+      "heading": "Бонус за регистрацию в букмекерской конторе: что дают новым клиентам",
+      "level": "H2",
+      "gsc_axis_ref": "за регистрацию",
+      "paa_cluster_ref": null,
+      "formula": "F1",
+      "impr_pct": 0.44,
+      "role": "content",
+      "axis_class": "KEEP_CONVERSION",
+      "fanout_axis_type": "next_step",
+      "content_brief": "Что именно получает новый клиент сразу при регистрации (не за депозит) — второй и последний промокод на странице, отличный от того что в разделе активации, чтобы не дублировать пример.",
+      "must_use_facts": [
+        "Промокод (консенсус конкурентов, official-домен недоступен): BETTERY"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 17,
+      "heading": "Часто задаваемые вопросы",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 18,
+      "heading": "Методология проверки бонусы букмекеров",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 19,
+      "heading": "Ответственная игра",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 20,
+      "heading": "Источники",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    }
+  ],
+  "validation": {
+    "v1_results": [
+      {
+        "heading": "Какие бонусы положены новым игрокам БК помимо регистрации",
+        "axis_class": "KEEP_CONVERSION",
+        "is_valid": true
+      },
+      {
+        "heading": "Бонусы легальных букмекеров: чем отличаются от офшорных БК",
+        "axis_class": "KEEP_CONVERSION",
+        "is_valid": true
+      },
+      {
+        "heading": "Бонус за депозит: сколько дают и как он начисляется",
+        "axis_class": "MANDATORY_MID",
+        "is_valid": true
+      },
+      {
+        "heading": "Топ-5 букмекеров с лучшими бонусами в 2026 году",
+        "axis_class": "KEEP_CONVERSION",
+        "is_valid": true
+      },
+      {
+        "heading": "Как проверить, что бонус букмекера ещё действует в 2026 году",
+        "axis_class": "KEEP_CONVERSION",
+        "is_valid": true
+      },
+      {
+        "heading": "Фрибет как вид бонуса: как получить и на что потратить",
+        "axis_class": "MANDATORY_MID",
+        "is_valid": true
+      },
+      {
+        "heading": "Бездепозитный бонус букмекера: что это и как получить без пополнения счёта",
+        "axis_class": "KEEP_CONVERSION",
+        "is_valid": true
+      },
+      {
+        "heading": "Бонус за регистрацию в букмекерской конторе: что дают новым клиентам",
+        "axis_class": "KEEP_CONVERSION",
+        "is_valid": true
+      }
+    ],
+    "v2_axis_coverage": [
+      {
+        "axis_name": "фрибет",
+        "impr_pct": 2.43,
+        "covered_by": "Фрибет как вид бонуса: как получить и на что потратить"
+      }
+    ],
+    "v3_keep_conversion_coverage": [
+      {
+        "axis_name": "актуальность (год/действующие)",
+        "covered_by": "Как проверить, что бонус букмекера ещё действует в 2026 году"
+      },
+      {
+        "axis_name": "за регистрацию",
+        "covered_by": "Бонус за регистрацию в букмекерской конторе: что дают новым клиентам"
+      },
+      {
+        "axis_name": "без депозита",
+        "covered_by": "Бездепозитный бонус букмекера: что это и как получить без пополнения счёта"
+      },
+      {
+        "axis_name": "новым игрокам",
+        "covered_by": "Какие бонусы положены новым игрокам БК помимо регистрации"
+      },
+      {
+        "axis_name": "подборка (лучшие/все)",
+        "covered_by": "Топ-5 букмекеров с лучшими бонусами в 2026 году"
+      },
+      {
+        "axis_name": "легальные букмекеры",
+        "covered_by": "Бонусы легальных букмекеров: чем отличаются от офшорных БК"
+      }
+    ],
+    "v4_structural_balance": {
+      "definitional_count": 1,
+      "catalog_with_f7_table_count": 1,
+      "procedural_count": 1,
+      "conditional_count": 1,
+      "keep_conversion_count": 2,
+      "niche_differentiator_count": 0
+    }
+  },
+  "faq_outline": [
+    {
+      "question": "Дают ли букмекеры отдельный бонус или фрибет на день рождения игрока?",
+      "content_brief": "Узкий краевой кластер, которого нет ни у конкурентов, ни в основных H2 страницы: механика привязки бонуса к дате рождения в анкете (нужен заполненный и верифицированный профиль), окно активации вокруг даты, канал уведомления, что делать если бонус не пришёл в срок. Строго 300-500 символов, без разворота в общую механику отыгрыша (она уже в других H2). Конкретные БК и суммы — только если есть в проверенной базе с датой проверки, иначе не называть бренды.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Можно ли сравнить условия отыгрыша бонусов у разных букмекеров в одной таблице?",
+      "content_brief": "Узкий краевой кластер: краткий табличный срез 2-3 параметров (депозит/множитель отыгрыша/срок) по нескольким БК из проверенной базы с датой актуальности — не общий пересказ правил отыгрыша (это уже в H2 про условия и ограничения). Строго 300-500 символов, компактная мини-таблица или сжатый список, не разворачивать в полноценный H2.",
+      "must_use_facts": []
+    }
+  ],
+  "subintent_coverage": {
+    "core_total": 13,
+    "core_closed": 4,
+    "peripheral_total": 12,
+    "peripheral_closed": 5,
+    "uncovered_core_phrasings": [
+      "Какие именно букмекерские конторы дают бонусы?",
+      "Где сейчас дают фрибеты и какой самый большой?",
+      "Это только новичкам или мне, я уже играю?",
+      "Что мне сделать по шагам, чтобы бонус упал на счёт?",
+      "Что такое отыгрыш и сколько придётся прокрутить, чтобы вывести",
+      "Какой бонус лучше взять именно мне?",
+      "Хочу сравнить условия разных БК в одном месте, а не открывать каждую карточку",
+      "Нужно ли проходить идентификацию, чтобы получить и вывести бонус?",
+      "Нужен ли промокод и куда его вводить?"
+    ]
+  },
+  "baseline_sections": [
+    {
+      "section_type": "FAQ",
+      "heading": "Часто задаваемые вопросы",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Методология проверки",
+      "heading": "Методология проверки бонусы букмекеров",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Ответственная игра / Дисклеймер",
+      "heading": "Ответственная игра",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Источники",
+      "heading": "Источники",
+      "is_present": true,
+      "required": true
+    }
+  ],
+  "product_ymyl_5_1f": {},
+  "decision_support_5_1h": {
+    "when_not_to_take": null,
+    "scenario_table": null
+  },
+  "table_headings": [
+    "Виды бонусов букмекеров: полная классификация поощрений",
+    "Почему букмекер не начислил бонус: причины отказа и что делать",
+    "Условия и ограничения бонусов: верификация, сроки, лимиты"
+  ]
+}

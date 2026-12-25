@@ -47,10 +47,14 @@ class PublicationOutcome(str, Enum):
 _BULLET_LINE_RE = re.compile(r"^\s*[-*]\s+(.*)$")
 _NUMBERED_LINE_RE = re.compile(r"^\s*\d+[.)]\s+(.*)$")
 _BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
+_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 
 
 def _inline_markdown_to_html(text: str) -> str:
     escaped = html.escape(text)
+    # Ссылки раньше **bold** (тот же порядок, что в docx_export.py._strip_markdown) —
+    # иначе **[текст](url)** ломается: bold-regex режет по первому "**" внутри скобок.
+    escaped = _LINK_RE.sub(lambda m: f'<a href="{html.escape(m.group(2), quote=True)}">{m.group(1)}</a>', escaped)
     return _BOLD_RE.sub(lambda m: f"<strong>{m.group(1)}</strong>", escaped)
 
 
@@ -95,12 +99,18 @@ def _markdown_text_to_html(text: str) -> str:
     return "\n".join(html_parts)
 
 
-def _table_block_to_html(table: "C.TableBlock") -> str:
-    """Без rows рендерить нечего — таблица известна только по спецификации Block B (row_count/col_count)."""
+def _table_block_to_html(table: "C.TableBlock", *, print_heading: bool = True) -> str:
+    """Без rows рендерить нечего — таблица известна только по спецификации Block B (row_count/col_count).
+
+    print_heading=False — когда таблица уже стоит сразу под своим <h2> (её
+    table.heading конструируется В pipeline.py РОВНО как heading родительского
+    H2/baseline-раздела, см. draft_tables_to_table_blocks вызовы) — иначе
+    заголовок дублируется дважды подряд (<h2>X</h2>...<h3>X</h3>), тот же
+    баг, что раньше был в integrations/docx_export.py (см. print_heading там)."""
     if not table.rows:
         return ""
     parts = []
-    if table.heading:
+    if table.heading and print_heading:
         parts.append(f"<h3>{html.escape(table.heading)}</h3>")
     parts.append(f'<table class="table-{table.table_type.value}">')
     for row in table.rows:
@@ -127,11 +137,20 @@ def _assemble_html_body(block_c: "C.BlockCArtifact") -> str:
     anchor_by_heading = {entry.heading: entry.anchor_id for entry in block_c.toc}
     # Таблицы, сгенерированные passage_writer_agent на конкретный H2 (heading ==
     # тот самый row.heading, см. draft_tables_to_table_blocks в pipeline.py),
-    # вставляются сразу под этим H2, а не отдельным безадресным блоком в конце.
+    # вставляются сразу под этим H2/baseline-разделом, а не отдельным
+    # безадресным блоком в конце. Структурные роли (Сравнение/Плюсы-минусы/
+    # Диагностика отказов и т.п.) живут в block_c.baseline_sections, не в
+    # block_c.passages (см. agents/block_c/pipeline.py) — раньше их таблицы
+    # не матчились сюда вовсе и всегда уходили в unmatched_tables, печатаясь
+    # оторванно от своего текста ПОСЛЕ FAQ (тот же баг, что раньше был в
+    # integrations/docx_export.py, см. структурные правки там).
+    passage_headings = {p.h2_ref for p in block_c.passages}
+    structural_headings = {s.section_type for s in block_c.baseline_sections}
+    known_headings = passage_headings | structural_headings
     tables_by_heading: dict[str, list["C.TableBlock"]] = {}
     unmatched_tables: list["C.TableBlock"] = []
     for table in block_c.tables:
-        if table.heading and table.heading in {p.h2_ref for p in block_c.passages}:
+        if table.heading and table.heading in known_headings:
             tables_by_heading.setdefault(table.heading, []).append(table)
         else:
             unmatched_tables.append(table)
@@ -147,15 +166,19 @@ def _assemble_html_body(block_c: "C.BlockCArtifact") -> str:
         h2_tag = f'<h2 id="{anchor}">{p.h2_ref}</h2>' if anchor else f"<h2>{p.h2_ref}</h2>"
         parts.append(f"{h2_tag}\n{_markdown_text_to_html(p.text)}")
         for table in tables_by_heading.get(p.h2_ref, []):
-            table_html = _table_block_to_html(table)
+            table_html = _table_block_to_html(table, print_heading=False)
+            if table_html:
+                parts.append(table_html)
+    for section in block_c.baseline_sections:
+        parts.append(f"<h2>{section.section_type}</h2>\n{_markdown_text_to_html(section.text)}")
+        for table in tables_by_heading.get(section.section_type, []):
+            table_html = _table_block_to_html(table, print_heading=False)
             if table_html:
                 parts.append(table_html)
     for table in unmatched_tables:
         table_html = _table_block_to_html(table)
         if table_html:
             parts.append(table_html)
-    for section in block_c.baseline_sections:
-        parts.append(f"<h2>{section.section_type}</h2>\n{_markdown_text_to_html(section.text)}")
     if block_c.faq.questions:
         faq_html = "\n".join(
             f"<h3>{html.escape(q.question)}</h3>\n{_markdown_text_to_html(q.answer)}" for q in block_c.faq.questions

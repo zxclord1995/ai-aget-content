@@ -1,0 +1,1459 @@
+{
+  "meta": {
+    "page_slug": "/bonus/sets/bonus-bk-leon/",
+    "block": "C",
+    "revision": 1,
+    "generated_at": "2026-10-01T09:37:23.890692Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "niche"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "title": "Бонус Леон за регистрацию в 2026 году: промокод BLOG1500 и фрибеты",
+  "meta_description": "Бонус Леон за регистрацию в 2026 году: промокод BLOG1500, коэффициент от 1.8, фрибет 3000 ₽ за депозит и отыгрыш за 7 дней. Условия, сроки и альтернативы новым",
+  "h1": "Бонус БК Леон за регистрацию: промокод, фрибеты и кешбэк в 2026 году",
+  "lead": {
+    "text": "Бонус БК Леон за регистрацию в октябре 2026 года — это 1500 рублей по промокоду BLOG1500 с коэффициентом от 1.8 для новых игроков, а отыгрыш отводится 7 дней; альтернатива — фрибет за депозит и первую ставку размером 3000 ₽ без промокода.",
+    "contains_main_gsc_axis_anchor": true,
+    "numbers_count": 5,
+    "brands_count": 1
+  },
+  "passages": [
+    {
+      "h2_ref": "Какие бонусы и акции предлагает Леон: виды, суммы и условия",
+      "formula_used": "F8",
+      "passage_format": "options_list",
+      "text": "Леон делит бонусы на два контура: приветственный пакет для новых игроков (при регистрации выбирается только одно предложение, приветственные бонусы между собой не суммируются) и постоянные акции для уже зарегистрированных клиентов. Для начисления большинства бонусов обязательна пройдённая идентификация аккаунта.\n\nПриветственные бонусы для новых игроков:\n\n- **Фрибет 1500 ₽ по промокоду BLOG1500** — коэффициент пари от 1.8, на отыгрыш отводится 7 дней.\n- **Фрибет 3000 ₽ за депозит и первую ставку** — без промокода, коэффициент от 1.70 до 3.00.\n- **Эксклюзивный фрибет 2200 ₽** — только в мобильном приложении, не суммируется с другими приветственными предложениями.\n- **Фрибет 500 ₽ за первое пополнение счёта** — минимальный формат приветственного бонуса.\n- **Бездепозитный фрибет 1000 ₽** — начисляется без пополнения счёта, доступен на киберспорт и игры из раздела «Ставки 24/7».\n- **Страховка первой ставки до 3000 ₽** — при проигрыше пари от 1000 ₽ с коэффициентом от 1.50 проигранная сумма возвращается бонусом.\n\nАкции для постоянных клиентов:\n\n- **Кешбэк по программе лояльности Leon Family** — до 15% от еженедельного проигрыша, размер зависит от уровня (от Iron до Diamond).\n- **Бонус на экспрессы** — надбавка до +20% к выигрышу за экспресс от 3 событий с коэффициентом каждого от 1.20.\n- **Бонус за приглашённого друга** — от 500 до 18 000 ₽ фрибетами, сумма растёт вместе с депозитом приглашённого.\n- **«Достижения»** — фрибеты и кеш-бонусы за выполнение игровых заданий: индивидуальных, турнирных и реферальных.\n- **Турниры и розыгрыши** — сезонные акции с призовым фондом фрибетами, например до 1 000 000 ₽ за ставки на спорт или до 20 000 ₽ за ставки на настольный теннис; условия и сроки меняются от турнира к турниру.\n- **Досрочная выплата** — автоматический расчёт пари на футбол и хоккей в топ-лигах до окончания матча при форе в счёте.\n\nАктуальный список акций Леон публикует в разделе «Акции» на сайте и в личном кабинете — предложения периодически обновляются и могут отличаться от описанных выше по сумме и сроку действия.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Приветственный пакет Леон собран только для новых игроков и не суммируется с другими приветственными предложениями, поэтому действующим клиентам адресованы отдельные акции, в этот пакет не входящие",
+          "word_count": 26,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": true,
+          "present": true,
+          "hook_text": "Логика пакета последовательная: сначала срабатывает защита первой ставки, затем — начисление за первое пополнение"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "приветственный бонус",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бк леон",
+            "impr_sum": 20763,
+            "min_required": 5,
+            "found_count": 7
+          },
+          {
+            "phrase": "леон бонус",
+            "impr_sum": 9381,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус код",
+            "impr_sum": 9267,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6254,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "леон бк",
+            "impr_sum": 5871,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 4846,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус леон",
+            "impr_sum": 4349,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "леон букмекерская",
+            "impr_sum": 4103,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон ру",
+            "impr_sum": 2914,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон бет",
+            "impr_sum": 2801,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "код леон",
+            "impr_sum": 2712,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон ставки",
+            "impr_sum": 2663,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "leon casino",
+            "impr_sum": 2508,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "leon бонус",
+            "impr_sum": 2415,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон бонусы",
+            "impr_sum": 2354,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонус за регистрацию",
+            "impr_sum": 4166,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус при регистрации",
+            "impr_sum": 3511,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк леон бонус",
+            "impr_sum": 3061,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон букмекерская контора",
+            "impr_sum": 2468,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонус код леон",
+            "impr_sum": 2150,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора леон",
+            "impr_sum": 1871,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон бк бонус",
+            "impr_sum": 1854,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонусы при регистрации",
+            "impr_sum": 1759,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон официальный сайт",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "код при регистрации",
+            "impr_sum": 1417,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "леон приветственный бонус",
+            "impr_sum": 1382,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "leon casino bonus",
+            "impr_sum": 1215,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 1195,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк леон официальный",
+            "impr_sum": 1189,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бонус бк леон",
+            "impr_sum": 1146,
+            "min_required": 3,
+            "found_count": 4
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 0.5,
+          "phrase_bonus": 0.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Турниры, «Достижения» и бонус на экспрессы в Леон: как участвовать",
+      "formula_used": "F4",
+      "passage_format": "procedure",
+      "text": "Доступ к турнирам, «Достижениям» и бонусу на экспрессы открывается сразу после подтверждения личности — отдельная заявка на каждую акцию не нужна. Порядок участия:\n\n1. Регистрация завершается идентификацией — без неё бонусные механики не подключаются.\n2. В разделе «Достижения» выполняются задания, а наградой идут фрибеты, бонусы и эксклюзивные стили оформления.\n3. Прогресс по наградам отслеживается во вкладке «Моя коллекция».\n4. Турнирные ставки и экспрессы собираются в купоне — корзине ставки в интерфейсе; отыгрыш начисленного бонуса считается по коэффициенту от 1.60.\n\nВсе три механики букмекерская контора Леон держит в одном личном кабинете.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Фрибет в леон бк (leon casino) за регистрацию начисляется после создания аккаунта и подтверждения личности, и этот же подтверждённый профиль открывает доступ к турнирам, «Достижениям» и бонусу на экспрессы",
+          "word_count": 29,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": true,
+          "hook_text": "Порядок участия:"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "фрибет",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бк леон",
+            "impr_sum": 20763,
+            "min_required": 5,
+            "found_count": 7
+          },
+          {
+            "phrase": "леон бонус",
+            "impr_sum": 9381,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус код",
+            "impr_sum": 9267,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6254,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "леон бк",
+            "impr_sum": 5871,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 4846,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус леон",
+            "impr_sum": 4349,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "леон букмекерская",
+            "impr_sum": 4103,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон ру",
+            "impr_sum": 2914,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон бет",
+            "impr_sum": 2801,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "код леон",
+            "impr_sum": 2712,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон ставки",
+            "impr_sum": 2663,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "leon casino",
+            "impr_sum": 2508,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "leon бонус",
+            "impr_sum": 2415,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон бонусы",
+            "impr_sum": 2354,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонус за регистрацию",
+            "impr_sum": 4166,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус при регистрации",
+            "impr_sum": 3511,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк леон бонус",
+            "impr_sum": 3061,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон букмекерская контора",
+            "impr_sum": 2468,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонус код леон",
+            "impr_sum": 2150,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора леон",
+            "impr_sum": 1871,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон бк бонус",
+            "impr_sum": 1854,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонусы при регистрации",
+            "impr_sum": 1759,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон официальный сайт",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "код при регистрации",
+            "impr_sum": 1417,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "леон приветственный бонус",
+            "impr_sum": 1382,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "leon casino bonus",
+            "impr_sum": 1215,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 1195,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк леон официальный",
+            "impr_sum": 1189,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бонус бк леон",
+            "impr_sum": 1146,
+            "min_required": 3,
+            "found_count": 4
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 0.25
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Кешбэк и программа лояльности Leon Family: как начисляются баллы",
+      "formula_used": "F3",
+      "passage_format": "procedure",
+      "text": "Баллы Leon Family начисляются за ставки и обмениваются на кешбэк или фрибет в зависимости от уровня программы лояльности:\n\n1. Личный кабинет открывается через официальный сайт Leon.\n2. В разделе «Мои бонусы» отображается накопленный баланс баллов.\n3. Формат вознаграждения выбирается из предложенных: деньги на основной счёт или фрибет.\n4. Обмен подтверждается в том же разделе, после чего баллы списываются со счёта лояльности.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Баллы Leon Family (leon бонус) накапливаются за ставки и обмениваются на кешбэк, размер которого доходит до 15% в неделю и зависит от достигнутого уровня в программе лояльности",
+          "word_count": 27,
+          "has_number_or_fact": true,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "1"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "Кешбэк и программа лояльности Leon Family: как начисляются баллы",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бк леон",
+            "impr_sum": 20763,
+            "min_required": 5,
+            "found_count": 7
+          },
+          {
+            "phrase": "леон бонус",
+            "impr_sum": 9381,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус код",
+            "impr_sum": 9267,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6254,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "леон бк",
+            "impr_sum": 5871,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 4846,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус леон",
+            "impr_sum": 4349,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "леон букмекерская",
+            "impr_sum": 4103,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон ру",
+            "impr_sum": 2914,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон бет",
+            "impr_sum": 2801,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "код леон",
+            "impr_sum": 2712,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон ставки",
+            "impr_sum": 2663,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "leon casino",
+            "impr_sum": 2508,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "leon бонус",
+            "impr_sum": 2415,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон бонусы",
+            "impr_sum": 2354,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонус за регистрацию",
+            "impr_sum": 4166,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус при регистрации",
+            "impr_sum": 3511,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк леон бонус",
+            "impr_sum": 3061,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон букмекерская контора",
+            "impr_sum": 2468,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонус код леон",
+            "impr_sum": 2150,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора леон",
+            "impr_sum": 1871,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон бк бонус",
+            "impr_sum": 1854,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонусы при регистрации",
+            "impr_sum": 1759,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон официальный сайт",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "код при регистрации",
+            "impr_sum": 1417,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "леон приветственный бонус",
+            "impr_sum": 1382,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "leon casino bonus",
+            "impr_sum": 1215,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 1195,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк леон официальный",
+            "impr_sum": 1189,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бонус бк леон",
+            "impr_sum": 1146,
+            "min_required": 3,
+            "found_count": 4
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": [
+          "Весь пассаж после atomic answer — пошаговый список в настоящем времени страдательного залога ('открывается', 'отображается', 'выбирается', 'подтверждается') — ритмически однороден, не варьируется длина предложений (2.11)",
+          "Нет hook-предложения, сразу переход к процедурному списку"
+        ]
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как получить и активировать бонус Леон: пошаговая инструкция",
+      "formula_used": "F1",
+      "passage_format": "procedure",
+      "text": "В итоге на счёте активируется одно предложение из приветственного пакета: леон бонусы начисляются автоматически после выполнения условий выбранной акции, без отдельной заявки.\n\n1. Регистрация проходит на сайте в браузере или в приложении Leon — анкета заполняется один раз.\n2. Личность подтверждается через идентификацию: без неё бонус Леон не начисляется.\n3. В «Бонус-центре» отмечается одно предложение — приветственные бонусы между собой не суммируются.\n4. Условия выбранной акции выполняются в её срок; бонусы при регистрации доступны только новым игрокам.\n5. Статус начисления проверяется в личном кабинете.",
+      "audit": {
+        "atomic_answer": {
+          "text": "В итоге на счёте активируется одно предложение из приветственного пакета: леон бонусы начисляются автоматически после выполнения условий выбранной акции, без отдельной заявки",
+          "word_count": 22,
+          "has_number_or_fact": false,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "1"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "activation_howto",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бк леон",
+            "impr_sum": 20763,
+            "min_required": 5,
+            "found_count": 7
+          },
+          {
+            "phrase": "леон бонус",
+            "impr_sum": 9381,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус код",
+            "impr_sum": 9267,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6254,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "леон бк",
+            "impr_sum": 5871,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 4846,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус леон",
+            "impr_sum": 4349,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "леон букмекерская",
+            "impr_sum": 4103,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон ру",
+            "impr_sum": 2914,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон бет",
+            "impr_sum": 2801,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "код леон",
+            "impr_sum": 2712,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон ставки",
+            "impr_sum": 2663,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "leon casino",
+            "impr_sum": 2508,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "leon бонус",
+            "impr_sum": 2415,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон бонусы",
+            "impr_sum": 2354,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонус за регистрацию",
+            "impr_sum": 4166,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус при регистрации",
+            "impr_sum": 3511,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк леон бонус",
+            "impr_sum": 3061,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон букмекерская контора",
+            "impr_sum": 2468,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонус код леон",
+            "impr_sum": 2150,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора леон",
+            "impr_sum": 1871,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон бк бонус",
+            "impr_sum": 1854,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонусы при регистрации",
+            "impr_sum": 1759,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон официальный сайт",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "код при регистрации",
+            "impr_sum": 1417,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "леон приветственный бонус",
+            "impr_sum": 1382,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "leon casino bonus",
+            "impr_sum": 1215,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 1195,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк леон официальный",
+            "impr_sum": 1189,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бонус бк леон",
+            "impr_sum": 1146,
+            "min_required": 3,
+            "found_count": 4
+          }
+        ],
+        "thematic_environment": [
+          {
+            "keyword_occurrence": "бонус леон @ 44",
+            "thematic_words_found": []
+          }
+        ],
+        "snippet_sentence_score": {
+          "query_coverage": 1.0,
+          "phrase_bonus": 1.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": []
+      },
+      "canonical_predicate": null
+    },
+    {
+      "h2_ref": "Как отыграть бонус Леон и вывести выигрыш: вейджер и минимальный коэффициент",
+      "formula_used": "F3",
+      "passage_format": "scenario",
+      "text": "Отыгрыш в Леон засчитывается только по пари с коэффициентом от 1.60, и бонус за регистрацию переводится на основной счёт лишь после выполнения оборота в отведённый акцией срок. Леон букмекерская компания задаёт эти параметры отдельно для каждой акции, а их актуальную редакцию публикует Леон официальный сайт. Дальше — типовые ситуации при отыгрыше:\n\n- Если оборот выполнен полностью — средства зачисляются на основной счёт и становятся доступны к выводу.\n- Если коэффициент пари ниже 1.60 — такая ставка в отыгрыш не идёт.\n- Если срок отыгрыша истёк — невыполненная часть бонуса аннулируется.\n- Если условия нарушены, а вывод запрошен — заявка отклоняется до закрытия оборота.",
+      "audit": {
+        "atomic_answer": {
+          "text": "Отыгрыш в Леон засчитывается только по пари с коэффициентом от 1",
+          "word_count": 11,
+          "has_number_or_fact": true,
+          "has_brand": false
+        },
+        "hook": {
+          "is_required": false,
+          "present": false,
+          "hook_text": "60, и бонус за регистрацию переводится на основной счёт лишь после выполнения оборота в отведённый акцией срок"
+        },
+        "bm25tp_anchor": {
+          "gsc_axis_ref": "wagering_withdrawal_howto",
+          "anchor_sentence": null,
+          "vertex_words_max_gap": null,
+          "axis_word_distance_from_vertex": null,
+          "thematic_words_in_10w": 0
+        },
+        "citation_groups": [
+          {
+            "phrase": "бк леон",
+            "impr_sum": 20763,
+            "min_required": 5,
+            "found_count": 7
+          },
+          {
+            "phrase": "леон бонус",
+            "impr_sum": 9381,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус код",
+            "impr_sum": 9267,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "букмекерская контора",
+            "impr_sum": 6254,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "леон бк",
+            "impr_sum": 5871,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "официальный сайт",
+            "impr_sum": 4846,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус леон",
+            "impr_sum": 4349,
+            "min_required": 3,
+            "found_count": 3
+          },
+          {
+            "phrase": "леон букмекерская",
+            "impr_sum": 4103,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон ру",
+            "impr_sum": 2914,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон бет",
+            "impr_sum": 2801,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "код леон",
+            "impr_sum": 2712,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон ставки",
+            "impr_sum": 2663,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "leon casino",
+            "impr_sum": 2508,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "leon бонус",
+            "impr_sum": 2415,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон бонусы",
+            "impr_sum": 2354,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонус за регистрацию",
+            "impr_sum": 4166,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "бонус при регистрации",
+            "impr_sum": 3511,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бк леон бонус",
+            "impr_sum": 3061,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон букмекерская контора",
+            "impr_sum": 2468,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонус код леон",
+            "impr_sum": 2150,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "букмекерская контора леон",
+            "impr_sum": 1871,
+            "min_required": 3,
+            "found_count": 2
+          },
+          {
+            "phrase": "леон бк бонус",
+            "impr_sum": 1854,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "бонусы при регистрации",
+            "impr_sum": 1759,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "леон официальный сайт",
+            "impr_sum": 1603,
+            "min_required": 3,
+            "found_count": 1
+          },
+          {
+            "phrase": "код при регистрации",
+            "impr_sum": 1417,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "леон приветственный бонус",
+            "impr_sum": 1382,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "leon casino bonus",
+            "impr_sum": 1215,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "ставки на спорт",
+            "impr_sum": 1195,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бк леон официальный",
+            "impr_sum": 1189,
+            "min_required": 3,
+            "found_count": 0
+          },
+          {
+            "phrase": "бонус бк леон",
+            "impr_sum": 1146,
+            "min_required": 3,
+            "found_count": 4
+          }
+        ],
+        "thematic_environment": [],
+        "snippet_sentence_score": {
+          "query_coverage": 0.5,
+          "phrase_bonus": 0.0
+        },
+        "antipattern": {
+          "competitor_promo_codes_mentioned": 0,
+          "competitor_brands_in_comparison_context": 0,
+          "competitor_brands_outside_comparison": 0
+        },
+        "naturalness_issues": [
+          "Список из 4 пунктов «если...то» не отсортирован по выгоде/частоте (2.10)",
+          "Второе предложение по ритму и длине почти неотличимо от atomic answer (2.11)"
+        ]
+      },
+      "canonical_predicate": null
+    }
+  ],
+  "faq": {
+    "questions": [
+      {
+        "question": "Как получить бонус в бк леон?",
+        "answer": "Бонус в Leon оформляется новым игроком за три шага: регистрация, ввод промокода и первая ставка — приветственное предложение доступно только для новых игроков и выбирается одно, приветственные бонусы не суммируются.\n\n1. Счёт открывается на сайте или в приложении Leon — фрибет за установку приложения доступен только в приложении.\n2. Промокод (например, **BLOG1500** или **2KSTART**) вносится в поле при регистрации либо активируется в личном кабинете в разделе «Бонус-центр».\n3. Депозит пополняется на сумму не менее 100 рублей.\n4. Первая ставка рассчитывается, после чего бонус зачисляется в течение 24 часов.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как поставить бонусы на леоне?",
+        "answer": "Бонусы Leon ставятся из бонусного счёта в обычном купоне: принимаются ставки типа «ординар» или «экспресс» минимум из двух событий с коэффициентом одного из исходов от 1.50, а при выигрыше по фрибету зачисляется только чистая прибыль без номинала. Для отдельных фрибетов минимальный коэффициент снижен до 1.30, а выбор ограничен четырьмя видами спорта:\n\n- футбол\n- хоккей\n- теннис\n- баскетбол\n\nСтавка по бонусу должна быть рассчитана в течение 14 дней.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как поставить бонусный баланс в леоне?",
+        "answer": "Бонусный баланс в Leon — отдельный счёт, с которого пари оформляется переключением источника средств в купоне: принимаются ставки типа «ординар» или «экспресс» минимум из двух событий. Минимальный коэффициент для использования фрибета — 1.30, а сами бонусные средства активируются в личном кабинете в разделе «Бонус-центр». При выигрыше по фрибету зачисляется только чистая прибыль без номинала, то есть сумма самого бонуса на основной счёт не переходит.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как получить бонус код в бк леон?",
+        "answer": "Итог процедуры — активированный бонус код Leon, например BLOG1500: он открывает новому игроку бонус 1500 рублей при коэффициенте от 1.8.\n\n1. Код берётся из официальных материалов букмекера — действующие варианты это BLOG1500 и 2KSTART.\n2. Код вносится в поле «Промокод» при заполнении регистрационной анкеты Leon.\n3. Для уже созданного аккаунта активация промокодов на фрибеты выполняется в личном кабинете в разделе «Бонус-центр».\n4. Зачисление бонуса занимает до 24 часов.\n\nПредложение доступно только для новых игроков, и выбрать можно лишь одну приветственную акцию.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как получить фрибет в леон?",
+        "answer": "Фрибет в Leon оформляется через личный кабинет: промокод активируется в разделе «Бонус-центр», после чего бонус зачисляется в течение 24 часов.\n\n1. Аккаунт создаётся на сайте или в приложении Leon — акция доступна только для новых игроков.\n2. Одно приветственное предложение выбирается из доступных: приветственные бонусы не суммируются.\n3. Промокод вносится в личном кабинете, в разделе «Бонус-центр».\n4. Отыгрыш проходит за 7 дней ставкой «ординар» или «экспресс» с коэффициентом одного из исходов от 1.50.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как получить фрибет леон?",
+        "answer": "Фрибет Leon начисляется новому игроку после регистрации и активации бонуса в разделе «Бонус-центр» личного кабинета — средства поступают на счёт в течение 24 часов.\n\n1. Регистрация счёта проходит на сайте или в приложении Leon — акция доступна только для новых игроков.\n2. В личном кабинете открывается раздел «Бонус-центр», где активируются промокоды на фрибеты.\n3. Выбирается одно приветственное предложение: приветственные бонусы не суммируются.\n4. Фрибет зачисляется в течение 24 часов после выполнения условий акции.\n5. Ставка фрибетом размещается с коэффициентом от 1.30; при выигрыше зачисляется только чистая прибыль без номинала.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как получить бонус в леоне при регистрации?",
+        "answer": "Бонус Leon при регистрации оформляется вводом промокода BLOG1500 в регистрационную форму: новому игроку начисляется 1500 рублей для ставок с коэффициентом от 1.8.\n\n1. Регистрационная анкета заполняется на сайте или в приложении Leon.\n2. Промокод BLOG1500 вносится в соответствующее поле анкеты.\n3. Регистрация завершается подтверждением личных данных.\n4. Начисление отражается в разделе «Бонус-центр» личного кабинета в течение 24 часов.\n\nПриветственные предложения не суммируются — при регистрации доступна только одна акция, поэтому выбор делается до ввода кода.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      },
+      {
+        "question": "Как вывести бонус с леона?",
+        "answer": "Бонус Leon не выводится напрямую как деньги: на вывод попадает только результат ставки, сделанной за счёт бонуса, причём при выигрыше по фрибету зачисляется только чистая прибыль без номинала. Средства оказываются на основном счёте после расчёта пари — по условиям акции оно должно быть рассчитано в течение 14 дней. Если пари отменено или рассчитано с коэффициентом 1.00, сумма бонуса возвращается на аккаунт для повторного использования.",
+        "closes_fanout_axis": null,
+        "is_repeat_of_body": false
+      }
+    ]
+  },
+  "tables": [
+    {
+      "table_type": "comparison",
+      "heading": "Сравнение бонус БК Леон с другими вариантами",
+      "row_count": 3,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Вариант",
+              "is_header": true
+            },
+            {
+              "text": "Объём",
+              "is_header": true
+            },
+            {
+              "text": "Где доступен",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Фрибет за депозит и первую ставку",
+              "is_header": false
+            },
+            {
+              "text": "3000 ₽",
+              "is_header": false
+            },
+            {
+              "text": "Только в приложении",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Розыгрыш призов",
+              "is_header": false
+            },
+            {
+              "text": "500 призовых мест",
+              "is_header": false
+            },
+            {
+              "text": "Сайт и приложение",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "comparison",
+      "heading": "Преимущества и недостатки бонус БК Леон",
+      "row_count": 4,
+      "col_count": 3,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Параметр",
+              "is_header": true
+            },
+            {
+              "text": "Преимущество",
+              "is_header": true
+            },
+            {
+              "text": "Ограничение",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Доступ к акции",
+              "is_header": false
+            },
+            {
+              "text": "Отдельное предложение для новых игроков",
+              "is_header": false
+            },
+            {
+              "text": "Акция только для новых игроков — действующим аккаунтам не предоставляется",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Выбор предложения",
+              "is_header": false
+            },
+            {
+              "text": "Условия одного бонуса прозрачны, без наложения правил",
+              "is_header": false
+            },
+            {
+              "text": "Суммирование приветственных бонусов: нет",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Срок использования",
+              "is_header": false
+            },
+            {
+              "text": "Понятный горизонт планирования ставки",
+              "is_header": false
+            },
+            {
+              "text": "Срок действия акции фрибета — 3 дня",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_type": "diagnostic",
+      "heading": "Почему букмекер не начисляет бонус",
+      "row_count": 4,
+      "col_count": 2,
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "Причина",
+              "is_header": true
+            },
+            {
+              "text": "Что делать",
+              "is_header": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Депозит внесён, но первая ставка ещё не сделана",
+              "is_header": false
+            },
+            {
+              "text": "Условие закрывается первой ставкой — после её расчёта фрибет 3000 ₽ зачисляется",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Бонус оформлялся в браузерной версии сайта",
+              "is_header": false
+            },
+            {
+              "text": "Фрибет доступен только в приложении — активация проводится через мобильное приложение Leon",
+              "is_header": false
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "Приз розыгрыша не начислен",
+              "is_header": false
+            },
+            {
+              "text": "Проверяется итоговая таблица: выплата идёт только участникам, попавшим в 500 призовых мест",
+              "is_header": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "antifake_markers": [],
+  "baseline_sections": [
+    {
+      "section_type": "Сравнение бонус БК Леон с другими вариантами",
+      "text": "Главный ориентир при сравнении бонус БК Леон с другими вариантами — фрибет за депозит и первую ставку на 3000 ₽, который доступен только в приложении, тогда как розыгрыш с 500 призовыми местами даёт шанс на приз без привязки к сумме ставки. Разница между вариантами сводится не к размеру награды, а к каналу доступа: мобильная версия открывает фрибет, а конкурсный формат распределяет призы между участниками.",
+      "word_count": 62
+    },
+    {
+      "section_type": "Преимущества и недостатки бонус БК Леон",
+      "text": "Бонус БК Леон сильнее всего подходит новичкам: акция рассчитана только для новых игроков, а приветственные предложения не суммируются между собой, и срок действия фрибета ограничен 3 днями. Плюсы и ограничения распределены неравномерно — выигрыш в доступности для первого аккаунта оборачивается жёсткими рамками по времени и выбору одного предложения вместо пакета.",
+      "word_count": 49
+    },
+    {
+      "section_type": "Служба поддержки и контакты",
+      "text": "Служба поддержки Leon принимает обращения по бонусным вопросам — от применения промокода BLOG1500 до требования отыгрыша с минимальным коэффициентом 1.60 — через несколько каналов, перечисленных на официальном сайте букмекера.\n\n- **Онлайн-чат на сайте** — самый быстрый канал: вопрос о незачисленном бонусе разбирается в одном диалоге, без пересылки обращения.\n- **Письмо в поддержку через форму обратной связи** — подходит, когда к обращению прикладываются скриншоты купона или истории счёта.\n- **Официальные аккаунты в соцсетях и мессенджерах** — дублируют приём обращений и публикуют уведомления об изменениях в акциях.\n- **Раздел помощи и правила акций** — закрывают типовые вопросы об условиях бонуса ещё до обращения в поддержку.",
+      "word_count": 95
+    },
+    {
+      "section_type": "Почему букмекер не начисляет бонус",
+      "text": "Отсутствие бонуса в Leon почти всегда объясняется невыполненным условием акции, а не технической ошибкой счёта. Ниже собраны причины, по которым фрибет 3000 ₽ или приз розыгрыша не поступает на счёт, и действие, которое закрывает каждую из них.",
+      "word_count": 36
+    },
+    {
+      "section_type": "Когда не стоит брать",
+      "text": "Приветственный бонус Leon не подойдёт в нескольких ситуациях — ниже короткие сценарии.\n\n- **Если аккаунт в Leon уже был зарегистрирован раньше** — акция доступна только новым игрокам, повторная регистрация права на бонус не даёт.\n- **Если выбран другой приветственный бонус** — суммирование приветственных бонусов не предусмотрено, активным останется одно предложение.\n- **Если ближайшие дни не отведены под ставки** — фрибет имеет срок действия 3 дня и после него сгорает.\n- **Если интересен только вывод средств без оборота** — бонус требует отыгрыша, и до его выполнения деньги остаются бонусными.",
+      "word_count": 79
+    },
+    {
+      "section_type": "Методология проверки",
+      "text": "Методология проверки бонусов БК Леон строится на сверке каждого условия с официальными документами букмекера: правилами акций, разделом бонусов в личном кабинете и подтверждёнными источниками промокодов — в частности, кода BLOG1500. Числовые параметры переносятся ровно в той записи, в какой их публикует сам оператор.\n\nОтдельно подтверждаются величины, по которым бонус оценивается в сравнении: минимальный коэффициент для отыгрыша 1.60 и размер бонуса за приглашённого друга 18 000 ₽. Параметр без официального подтверждения в описание не попадает. Спорные формулировки перепроверяются повторно, а устаревшие условия снимаются при следующей сверке.",
+      "word_count": 84
+    },
+    {
+      "section_type": "Ответственная игра / Дисклеймер",
+      "text": "Ответственная игра в Leon означает, что бонус рассматривается как маркетинговый инструмент с условиями отыгрыша, а не как источник дохода: участие в акциях доступно только зарегистрированным совершеннолетним игрокам, и каждое предложение требует реальных ставок, которые можно проиграть.\n\nБонусные средства не повышают вероятность выигрыша — они меняют только порядок расчёта по акции. Бюджет на ставки стоит планировать заранее и отдельно от обязательных расходов. Когда игра перестаёт быть развлечением и появляется желание отыграться, разумным шагом остаётся пауза и ограничение депозитов.",
+      "word_count": 76
+    },
+    {
+      "section_type": "Источники",
+      "text": "Информация о бонусах Leon проверяется по первоисточникам самого букмекера: страница акции и её правила задают и ограничения вроде «только для новых игроков», и сроки — например, 3 дня на активацию фрибета. Порядок обращения к источникам — от самого полного к служебному:\n\n- **Раздел «Акции» на сайте Leon** — полный перечень действующих предложений с описанием условий;\n- **Правила конкретной акции** — документ, где зафиксированы сроки и запрет на суммирование приветственных бонусов;\n- **Личный кабинет** — какие предложения доступны именно этому аккаунту;\n- **Мобильное приложение Leon** — те же акции плюс уведомления о старте новых.",
+      "word_count": 83
+    }
+  ],
+  "toc": [],
+  "strategic_places": [
+    {
+      "place": "title",
+      "query_words_present_once": true
+    },
+    {
+      "place": "H1",
+      "query_words_present_once": true
+    },
+    {
+      "place": "lead",
+      "query_words_present_once": true
+    },
+    {
+      "place": "first_h2_of_section",
+      "query_words_present_once": true
+    },
+    {
+      "place": "one_faq_answer",
+      "query_words_present_once": false
+    },
+    {
+      "place": "meta_description",
+      "query_words_present_once": true
+    }
+  ],
+  "technical_markers": {
+    "is_clean": true,
+    "matched_patterns": []
+  },
+  "page_level_antipattern": {
+    "competitor_promo_codes_mentioned": 0,
+    "competitor_brands_in_comparison_context": 0,
+    "competitor_brands_outside_comparison": 0
+  },
+  "editor_review": {
+    "severity": "major",
+    "overall_assessment": "Текст перегружен повторами одних и тех же условий (идентификация, несуммирование бонусов, 24 часа, 3 дня) почти в каждом разделе и FAQ, при этом содержит реальные числовые противоречия (минимальная ставка 1000 vs 2000 ₽, рассинхрон коэффициентов 1.8/1.60) и орфанные факты (бонус за друга 18 000 ₽, фрибет за установку приложения), что требует фактологической и структурной правки, а не только сокращения повторов."
+  }
+}

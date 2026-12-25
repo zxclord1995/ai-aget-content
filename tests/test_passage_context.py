@@ -140,16 +140,34 @@ def test_target_len_band_scales_with_impr_and_role():
     assert PC.target_len_band(role="baseline", impr_pct=None, is_top3=False) == PC._LEN_BAND_MINOR
 
 
+def test_format_len_cap_shrinks_high_impr_short_definition():
+    # 2026-09-30, по прямому запросу оператора: реальный прогон дал
+    # short_definition (максимум 3 предложения по _FORMAT_INSTRUCTION) с
+    # ориентиром 110-180 слов, посчитанным только по impr/top-3 — 35-60 слов на
+    # предложение, прямое противоречие 2.11. Высокий impr не должен раздувать
+    # текст с жёстким структурным потолком.
+    major = PC.target_len_band(role="content", impr_pct=30.0, is_top3=True)
+    assert major == PC._LEN_BAND_MAJOR
+    assert PC._apply_format_len_cap(major, PassageFormat.SHORT_DEFINITION) == PC._LEN_BAND_MINOR
+    assert PC._apply_format_len_cap(major, PassageFormat.COMPARISON_TABLE) == PC._LEN_BAND_MINOR
+    assert PC._apply_format_len_cap(major, PassageFormat.PROCEDURE) == PC._LEN_BAND_MID
+    # narrative — без потолка, impr-диапазон применяется как есть
+    assert PC._apply_format_len_cap(major, PassageFormat.NARRATIVE) == PC._LEN_BAND_MAJOR
+    # низкий impr уже даёт band меньше потолка формата — потолок не должен его раздувать
+    minor = PC.target_len_band(role="content", impr_pct=1.0, is_top3=False)
+    assert PC._apply_format_len_cap(minor, PassageFormat.PROCEDURE) == minor
+
+
 # --- Сборка целиком -------------------------------------------------------------
 
 
-def test_coverage_brief_overrides_format_and_replaces_excerpts():
+def test_coverage_brief_overrides_heuristic_format():
     block_a = _block_a_with_competitors()
     # эвристика по заголовку дала бы SHORT_DEFINITION ("что такое"), но бриф говорит procedure
     ctx = PC.build_passage_context(
-        block_a=block_a, heading="Что такое промокод БетБум", gsc_axis_ref="где взять промокод",
+        block_a=block_a, heading="Что такое промокод БетБум",
         axis_keywords=[], formula=None, role="content", impr_pct=10.0, is_top3=False,
-        position_index=0, total_sections=3, prior_headings=[], sibling_headings=[],
+        position_index=0, total_sections=3, prior_headings=[],
         attribute_rows=None, competitor_codes=[],
         coverage_brief_text="покрывают 3 конкурента; доминирующий формат: procedure.",
         coverage_format="procedure",
@@ -157,21 +175,19 @@ def test_coverage_brief_overrides_format_and_replaces_excerpts():
     assert ctx.passage_format == PassageFormat.PROCEDURE
     assert ctx.format_source == "coverage_llm"
     assert ctx.coverage_brief_text.startswith("покрывают 3")
-    assert ctx.competitor_excerpts == []  # бриф заменил строковый срез
 
 
-def test_no_coverage_brief_keeps_heuristic_and_excerpts():
+def test_no_coverage_brief_keeps_heuristic_format():
     block_a = _block_a_with_competitors()
     ctx = PC.build_passage_context(
-        block_a=block_a, heading="Что такое промокод БетБум", gsc_axis_ref="где взять промокод",
+        block_a=block_a, heading="Что такое промокод БетБум",
         axis_keywords=[], formula=None, role="content", impr_pct=10.0, is_top3=False,
-        position_index=0, total_sections=3, prior_headings=[], sibling_headings=[],
+        position_index=0, total_sections=3, prior_headings=[],
         attribute_rows=None, competitor_codes=[],
     )
     assert ctx.passage_format == PassageFormat.SHORT_DEFINITION
     assert ctx.format_source == "heuristic"
     assert ctx.coverage_brief_text == ""
-    assert ctx.competitor_excerpts  # строковый срез на месте
 
 
 def test_table_headings_overrides_coverage_format_and_heuristic():
@@ -182,9 +198,9 @@ def test_table_headings_overrides_coverage_format_and_heuristic():
     """
     block_a = _block_a_with_competitors()
     ctx = PC.build_passage_context(
-        block_a=block_a, heading="Что такое промокод БетБум", gsc_axis_ref="где взять промокод",
+        block_a=block_a, heading="Что такое промокод БетБум",
         axis_keywords=[], formula=None, role="content", impr_pct=10.0, is_top3=False,
-        position_index=0, total_sections=3, prior_headings=[], sibling_headings=[],
+        position_index=0, total_sections=3, prior_headings=[],
         attribute_rows=None, competitor_codes=[],
         coverage_format="procedure",  # без table_headings выиграл бы этот формат
         table_headings=["Что такое промокод БетБум"],
@@ -196,9 +212,9 @@ def test_table_headings_overrides_coverage_format_and_heuristic():
 def test_table_headings_no_match_falls_back_to_heuristic():
     block_a = _block_a_with_competitors()
     ctx = PC.build_passage_context(
-        block_a=block_a, heading="Что такое промокод БетБум", gsc_axis_ref="где взять промокод",
+        block_a=block_a, heading="Что такое промокод БетБум",
         axis_keywords=[], formula=None, role="content", impr_pct=10.0, is_top3=False,
-        position_index=0, total_sections=3, prior_headings=[], sibling_headings=[],
+        position_index=0, total_sections=3, prior_headings=[],
         attribute_rows=None, competitor_codes=[],
         table_headings=["Другой заголовок, не этот"],
     )
@@ -209,9 +225,9 @@ def test_table_headings_no_match_falls_back_to_heuristic():
 def test_invalid_coverage_format_falls_back_to_heuristic():
     block_a = _block_a_with_competitors()
     ctx = PC.build_passage_context(
-        block_a=block_a, heading="Как получить промокод", gsc_axis_ref=None, axis_keywords=[],
+        block_a=block_a, heading="Как получить промокод", axis_keywords=[],
         formula=None, role="content", impr_pct=1.0, is_top3=False, position_index=0,
-        total_sections=3, prior_headings=[], sibling_headings=[], attribute_rows=None,
+        total_sections=3, prior_headings=[], attribute_rows=None,
         competitor_codes=[], coverage_brief_text="что-то", coverage_format="мусор",
     )
     assert ctx.passage_format == PassageFormat.PROCEDURE  # эвристика по "как получить"
@@ -223,7 +239,6 @@ def test_build_passage_context_full():
     ctx = PC.build_passage_context(
         block_a=block_a,
         heading="Как получить промокод БетБум",
-        gsc_axis_ref="где взять промокод",
         axis_keywords=["взять", "промокод"],
         formula=None,
         role="content",
@@ -232,17 +247,22 @@ def test_build_passage_context_full():
         position_index=3,
         total_sections=4,
         prior_headings=["Что такое промокод", "Актуальные коды", "Как ввести код"],
-        sibling_headings=["Что такое промокод", "Вывод средств"],
         attribute_rows=[{"attribute_class": 4, "value": "15 000 ₽", "source": "PFS"}],
         competitor_codes=["META10", "RBMAX"],
     )
     assert ctx.passage_format == PassageFormat.PROCEDURE
     assert ctx.reader_position == "late"
-    assert ctx.len_band == PC._LEN_BAND_MAJOR
-    assert "META10" in ctx.do_not_say and "Вывод средств" in ctx.do_not_say
+    # PROCEDURE — формат со структурным потолком (нумерованные шаги, не проза),
+    # 2026-09-30: len_band по impr/top-3 дал бы MAJOR (110-180), но формат
+    # клипует его до MID — импортанс темы должен давать больше шагов, не более
+    # длинные предложения на шаг (см. _apply_format_len_cap).
+    assert ctx.len_band == PC._LEN_BAND_MID
+    # sibling-заголовки больше НЕ подмешиваются в do_not_say (2026-09-29) — это
+    # дублировало _sibling_block в passage_writer_agent.py; do_not_say теперь
+    # только про чужие коды/бренды и мёртвые сущности.
+    assert ctx.do_not_say == ["META10", "RBMAX"]
     assert ctx.already_covered_headings == ["Что такое промокод", "Актуальные коды", "Как ввести код"]
     assert any("15 000 ₽" in ln for ln in ctx.attribute_lines)
-    assert ctx.competitor_excerpts
 
 
 if __name__ == "__main__":

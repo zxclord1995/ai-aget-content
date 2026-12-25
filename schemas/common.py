@@ -183,6 +183,8 @@ class PassageFormat(str, Enum):
     PROCEDURE = "procedure"  # цель одной строкой + нумерованные императивные шаги; hook не нужен
     OPTIONS_LIST = "options_list"  # ответ одной строкой + маркированный список вариантов/источников, от лучшего к худшему
     COMPARISON_TABLE = "comparison_table"  # ответ одной строкой + tables (<=5 колонок, <=7 строк), минимум прозы
+    MARKET_TABLE = "market_table"  # ответ одной строкой + tables (2 колонки: Показатель|Значение) — один субъект, не набор вариантов (2026-09-30, разнообразие форм таблиц)
+    DIAGNOSTIC_TABLE = "diagnostic_table"  # intro + tables (2 колонки: Причина|Что делать), без процентов (2.4c) — не только структурная роль 5.1j, любой content-H2 "почему не работает/не начислили"
     SHORT_DEFINITION = "short_definition"  # 1 плотный абзац (<=3 предложений), без hook
     SCENARIO = "scenario"  # «если X — то Y» списком коротких пар условие→итог
     NARRATIVE = "narrative"  # обычная проза: atomic answer + (опц.) hook + развитие — дефолт/fallback

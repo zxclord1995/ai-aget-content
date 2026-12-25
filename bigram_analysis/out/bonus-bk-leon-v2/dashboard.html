@@ -1,0 +1,1448 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bigram Analysis</title>
+<style>
+  :root {
+    --bg-base: #0d1117;
+    --bg-panel: #161b22;
+    --bg-panel-2: #1c2128;
+    --bg-hover: #21262d;
+    --border: #30363d;
+    --border-soft: #21262d;
+    --text: #e6edf3;
+    --text-soft: #8b949e;
+    --text-faint: #6e7681;
+    --text-mute: #4d5760;
+    --accent: #58a6ff;
+    --accent-soft: #1f6feb;
+    --our: #3fb950;
+    --our-soft: rgba(63, 185, 80, 0.18);
+    --comp: #f78166;
+    --comp-soft: rgba(247, 129, 102, 0.16);
+    --gap: #d2a8ff;
+    --gap-soft: rgba(210, 168, 255, 0.15);
+    --warn: #d29922;
+    --danger: #f85149;
+    --mono: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg-base); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+  }
+  .mono { font-family: var(--mono); }
+  .num  { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--text-soft); }
+  .faint { color: var(--text-faint); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--border); padding: 20px 0 18px;
+    background: linear-gradient(180deg, #11161d 0%, var(--bg-base) 100%); }
+  .h-top { display: flex; justify-content: flex-end; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .h-tag { display: inline-block; padding: 2px 8px; background: var(--accent-soft); color: #fff;
+    border-radius: 3px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; }
+  h1 { margin-top: 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  h1 .em { color: var(--accent); }
+  .h-sub { margin-top: 4px; color: var(--text-soft); font-size: 13px; }
+  .h-meta { margin-top: 12px; display: flex; gap: 18px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11px; color: var(--text-faint); }
+  .h-meta span b { color: var(--text); font-weight: 500; }
+  .diag { background: var(--bg-panel); border-bottom: 1px solid var(--border); padding: 18px 0; }
+  .diag-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 900px) { .diag-grid { grid-template-columns: repeat(3, 1fr) 1.4fr; } }
+  .diag-cell { background: var(--bg-panel-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .diag-cell.green  { border-left: 3px solid var(--our); }
+  .diag-cell.yellow { border-left: 3px solid var(--warn); }
+  .diag-cell.red    { border-left: 3px solid var(--danger); }
+  .diag-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
+  .diag-val { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; margin-top: 4px; }
+  .diag-val.green  { color: var(--our); }
+  .diag-val.yellow { color: var(--warn); }
+  .diag-val.red    { color: var(--danger); }
+  .diag-sub { font-size: 11px; color: var(--text-soft); font-family: var(--mono); margin-top: 2px; }
+  .diag-summary {
+    background: linear-gradient(135deg, rgba(210,168,255,0.08), rgba(247,129,102,0.08));
+    border: 1px solid rgba(210,168,255,0.35); border-radius: 6px; padding: 14px 16px;
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  }
+  .diag-verdict { font-size: 14px; font-weight: 600; color: var(--text); }
+  .diag-detail { font-size: 12px; color: var(--text-soft); line-height: 1.45; }
+  nav.tabs { background: var(--bg-base); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 30; }
+  .tabs-inner { display: flex; overflow-x: auto; gap: 0; }
+  .tab-btn { background: transparent; color: var(--text-soft); border: none;
+    padding: 12px 16px; font-size: 13px; font-family: inherit; cursor: pointer;
+    border-bottom: 2px solid transparent; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px; transition: color .12s, border-color .12s; }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn .count { font-family: var(--mono); font-size: 10px; color: var(--text-faint);
+    background: var(--bg-panel-2); padding: 2px 6px; border-radius: 8px; }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+  .tab-btn.active .count { background: var(--accent-soft); color: #fff; }
+  .tab-btn.primary.active { border-bottom-color: var(--gap); }
+  .tab-btn.primary.active .count { background: var(--gap); color: var(--bg-base); }
+  main { padding: 24px 0 48px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .panel { background: var(--bg-panel); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden; }
+  .panel + .panel { margin-top: 20px; }
+  .panel-head { padding: 12px 16px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; background: var(--bg-panel-2); }
+  .panel-title { font-size: 13px; font-weight: 600; }
+  .panel-sub { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+  .panel-body { padding: 16px; }
+  .panel-body.flush { padding: 0; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px; background: var(--border); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden; }
+  .stat-cell { background: var(--bg-panel); padding: 14px 16px; }
+  .stat-label { font-size: 10px; color: var(--text-faint); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 6px; }
+  .stat-val { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat-val.accent { color: var(--accent); }
+  .stat-val.gap-color { color: var(--gap); }
+  .stat-sub { font-size: 11px; color: var(--text-soft); margin-top: 2px; font-family: var(--mono); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .scroll-x { overflow-x: auto; }
+  thead th { color: var(--text-faint); text-align: left; padding: 10px 12px;
+    font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+    background: var(--bg-panel-2); border-bottom: 1px solid var(--border); }
+  thead th.sortable { cursor: pointer; user-select: none; }
+  thead th.sortable:hover { color: var(--text); }
+  thead th.sortable::after { content: ' ↕'; color: var(--text-mute); font-size: 10px; }
+  thead th.sort-asc::after  { content: ' ↑'; color: var(--accent); }
+  thead th.sort-desc::after { content: ' ↓'; color: var(--accent); }
+  thead th.right { text-align: right; }
+  thead th.center { text-align: center; }
+  tbody td { padding: 8px 12px; border-bottom: 1px solid var(--border-soft); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-hover); }
+  td.right { text-align: right; }
+  td.center { text-align: center; }
+  td.mono, .td-mono { font-family: var(--mono); font-size: 12px; }
+  .tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px;
+    border-radius: 10px; font-size: 10px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.04em; }
+  .tag-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .tag.our  { background: var(--our-soft);  color: var(--our);  }
+  .tag.our  .tag-dot { background: var(--our); }
+  .tag.comp { background: var(--comp-soft); color: var(--comp); }
+  .tag.comp .tag-dot { background: var(--comp); }
+  .tag.rank { background: var(--bg-panel-2); color: var(--text-soft); }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; width: 100%; }
+  .filter-input { background: var(--bg-base); border: 1px solid var(--border);
+    color: var(--text); padding: 6px 10px; border-radius: 4px;
+    font-size: 12px; font-family: inherit; min-width: 200px; }
+  .filter-input::placeholder { color: var(--text-mute); }
+  .filter-input:focus { outline: none; border-color: var(--accent); }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+    background: var(--bg-base); border: 1px solid var(--border); border-radius: 4px;
+    font-size: 11px; cursor: pointer; user-select: none; color: var(--text-soft); }
+  .toggle:hover { color: var(--text); }
+  .toggle input { accent-color: var(--accent); margin: 0; }
+  .toggle.on { background: rgba(88,166,255,0.10); border-color: var(--accent); color: var(--text); }
+  .btn { padding: 6px 12px; background: var(--accent-soft); color: #fff;
+    border: 1px solid var(--accent); border-radius: 4px; font-size: 12px;
+    font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .btn:hover { background: var(--accent); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; background: var(--bg-panel-2); border-color: var(--border); }
+  .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text-soft); }
+  .btn.ghost:hover { background: var(--bg-hover); color: var(--text); }
+  .cluster { border: 1px solid var(--border); border-radius: 6px;
+    margin-top: 12px; overflow: hidden; background: var(--bg-panel); }
+  .cluster:first-of-type { margin-top: 0; }
+  .cluster-head { padding: 12px 16px; background: var(--bg-panel-2);
+    border-bottom: 1px solid var(--border); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; user-select: none; }
+  .cluster-head:hover { background: var(--bg-hover); }
+  .cluster.collapsed .cluster-body { display: none; }
+  .cluster.collapsed .cluster-head { border-bottom: none; }
+  .cluster.collapsed .cluster-arrow { transform: rotate(-90deg); }
+  .cluster-arrow { display: inline-block; color: var(--text-faint);
+    transition: transform .15s; font-size: 10px; }
+  .cluster-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .cluster-meta { font-family: var(--mono); font-size: 11px; color: var(--text-soft);
+    display: flex; gap: 14px; }
+  .cluster-meta b { color: var(--gap); font-weight: 500; }
+  .cluster-body { overflow-x: auto; }
+  .cluster-body table thead th { background: var(--bg-panel); border-bottom: 1px solid var(--border-soft); }
+  .gap-row.checked td:first-child { box-shadow: inset 3px 0 0 var(--gap); }
+  td.check-cell { width: 32px; }
+  td.check-cell input { accent-color: var(--gap); cursor: pointer; }
+  .bg-label { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+  .stars { display: inline-block; margin-left: 6px; color: var(--warn);
+    font-size: 11px; letter-spacing: 1px; cursor: help; }
+  .ratio-bar { display: inline-flex; align-items: center; gap: 8px; width: 100%; min-width: 140px; }
+  .ratio-track { flex: 1; height: 6px; background: var(--bg-panel-2);
+    border-radius: 3px; overflow: hidden; display: flex; align-items: stretch; }
+  .ratio-fill { display: block; }
+  .ratio-fill.comp { background: var(--comp); }
+  .ratio-fill.our  { background: var(--our); }
+  /* Полоска распределения по конкурентам (заменяет aggregate-бар) */
+  .dist { position: relative; height: 18px; min-width: 150px; }
+  .dist-track { position: absolute; left: 0; right: 0; top: 50%;
+    height: 2px; background: var(--bg-panel-2); transform: translateY(-50%); border-radius: 2px; }
+  .dist-dot { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--comp); transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px var(--bg-panel); cursor: help; }
+  .dist-me { position: absolute; top: 50%; width: 3px; height: 14px; margin-top: -7px;
+    background: var(--our); transform: translateX(-50%); border-radius: 1px;
+    box-shadow: 0 0 0 1px var(--bg-panel); cursor: help; }
+  .skew-badge { margin-left: 6px; color: var(--warn); cursor: help; font-size: 12px; }
+  .cov-cell { display: inline-flex; align-items: center; gap: 6px; }
+  .cov-dots { display: inline-flex; gap: 2px; }
+  .cov-dot { width: 7px; height: 7px; border-radius: 50%;
+    background: var(--bg-panel-2); border: 1px solid var(--border); }
+  .cov-dot.on { background: var(--comp); border-color: var(--comp); }
+  .gap-score-cell { font-family: var(--mono); font-weight: 600; color: var(--gap);
+    font-variant-numeric: tabular-nums; }
+  .gap-score-bar { display: block; height: 3px; background: var(--gap);
+    border-radius: 2px; margin-top: 3px; opacity: 0.7; }
+  .heat { display: block; padding: 4px 8px; font-family: var(--mono);
+    font-size: 11px; font-variant-numeric: tabular-nums; text-align: right;
+    border-radius: 2px; color: var(--text); }
+  .heat-0 { background: transparent; color: var(--text-mute); }
+  .heat-1 { background: rgba(247,129,102,0.08); }
+  .heat-2 { background: rgba(247,129,102,0.18); }
+  .heat-3 { background: rgba(247,129,102,0.32); }
+  .heat-4 { background: rgba(247,129,102,0.52); }
+  .heat-5 { background: rgba(247,129,102,0.72); color: #fff; }
+  /* НАША колонка — красная шкала дефицита (инвертирована) */
+  .heat-our-0 { background: rgba(63,185,80,0.18); color: var(--our); }     /* нет дефицита — зелёная */
+  .heat-our-1 { background: rgba(248,81,73,0.10); }
+  .heat-our-2 { background: rgba(248,81,73,0.22); }
+  .heat-our-3 { background: rgba(248,81,73,0.40); color: #fff; }
+  .heat-our-4 { background: rgba(248,81,73,0.62); color: #fff; font-weight: 500; }
+  .heat-our-5 { background: rgba(248,81,73,0.82); color: #fff; font-weight: 600; }
+  .heat-delta { display: inline-block; margin-left: 4px; font-size: 10px;
+    opacity: 0.8; font-variant-numeric: tabular-nums; }
+  /* Legacy our-N (используются в легенде через .legend-sw.heat) */
+  .heat.our-0 { background: transparent; color: var(--text-mute); }
+  .heat.our-1 { background: rgba(248,81,73,0.10); }
+  .heat.our-2 { background: rgba(248,81,73,0.22); }
+  .heat.our-3 { background: rgba(248,81,73,0.40); color: #fff; }
+  .heat.our-4 { background: rgba(248,81,73,0.62); color: #fff; font-weight: 500; }
+  .heat.our-5 { background: rgba(248,81,73,0.82); color: #fff; font-weight: 600; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .mini-card { background: var(--bg-panel-2); border: 1px solid var(--border);
+    border-radius: 5px; overflow: hidden; }
+  .mini-head { padding: 10px 12px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mini-title { font-size: 12.5px; font-weight: 500; font-family: var(--mono); }
+  .mini-list { padding: 8px 12px; }
+  .mini-item { display: flex; justify-content: space-between; align-items: baseline;
+    padding: 4px 0; border-bottom: 1px dashed var(--border-soft); font-size: 12px; }
+  .mini-item:last-child { border-bottom: none; }
+  .mini-item .bg { font-family: var(--mono); }
+  .mini-item .score { font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); }
+  .toast { position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--bg-panel); border: 1px solid var(--our); color: var(--our);
+    padding: 10px 18px; border-radius: 6px; font-size: 12px; font-weight: 500;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4); opacity: 0;
+    transition: opacity .2s, transform .2s; z-index: 100; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer { border-top: 1px solid var(--border); padding: 18px 0; margin-top: 32px;
+    color: var(--text-faint); font-size: 11px; font-family: var(--mono); }
+  .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg-base); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--bg-hover); }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .spacer { flex: 1; }
+  .selected-count { font-family: var(--mono); font-size: 11px; color: var(--gap);
+    padding: 5px 10px; background: var(--gap-soft);
+    border: 1px solid rgba(210,168,255,0.3); border-radius: 4px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--text-soft); }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-sw { width: 12px; height: 8px; border-radius: 2px; }
+
+  /* CONTEXTS row */
+  tr.ctx-row > td { padding: 0 !important; background: var(--bg-base); }
+  .ctx-wrap { padding: 12px 16px 14px 50px; background: var(--bg-row-alt, #12161c); border-bottom: 1px solid var(--border-soft); }
+  .ctx-page { margin-bottom: 10px; }
+  .ctx-page:last-child { margin-bottom: 0; }
+  .ctx-page-head { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-faint); margin-bottom: 4px; font-family: var(--mono); }
+  .ctx-page-head.our { color: var(--our); }
+  .ctx-example { font-size: 12px; color: var(--text-soft); line-height: 1.5; margin: 2px 0 6px; padding-left: 10px; border-left: 2px solid var(--border); }
+  .ctx-example mark { background: rgba(210,168,255,0.25); color: var(--text); padding: 1px 3px; border-radius: 2px; }
+  .ctx-empty { color: var(--text-mute); font-size: 11px; font-style: italic; }
+  .ctx-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--text-soft);
+    padding: 2px 8px; border-radius: 3px; font-size: 11px; cursor: pointer;
+    font-family: var(--mono); transition: all .12s;
+  }
+  .ctx-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .ctx-btn.open { background: var(--gap-soft); border-color: var(--gap); color: var(--gap); }
+
+
+  /* Explainer block */
+  .explainer { background: var(--bg-panel); border-bottom: 1px solid var(--border); }
+  .explainer-box { padding: 0; }
+  .explainer-head {
+    padding: 12px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--text-soft);
+    font-size: 12px;
+    user-select: none;
+  }
+  .explainer-head::-webkit-details-marker { display: none; }
+  .explainer-head:hover { color: var(--text); }
+  .explainer-arrow { transition: transform .15s; font-size: 10px; color: var(--text-faint); }
+  details[open] .explainer-arrow { transform: rotate(180deg); }
+  .explainer-body { padding: 8px 0 18px; }
+  .explainer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 22px; }
+  .explainer-grid h4 { font-size: 12px; color: var(--gap); margin-bottom: 4px; }
+  .explainer-grid p { font-size: 12px; color: var(--text-soft); line-height: 1.55; margin-bottom: 4px; }
+  .explainer-grid p:last-child { margin-bottom: 0; }
+  .explainer-grid p b { color: var(--text); font-weight: 500; }
+  .explainer-formula {
+    font-family: var(--mono) !important;
+    font-size: 11px !important;
+    background: var(--bg-base);
+    padding: 6px 10px;
+    border-radius: 4px;
+    border-left: 2px solid var(--accent);
+    margin: 4px 0 !important;
+  }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="h-top">
+      <a href="analysis.xlsx" download
+  style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(63,185,80,0.15);border:1px solid var(--our);color:var(--our);border-radius:4px;font-size:12px;text-decoration:none;font-family:inherit;">
+  📊 Скачать xlsx (полные контексты, все 195 биграмм)
+</a>
+    </div>
+    <h1 id="page-title"></h1>
+    <div class="h-sub" id="page-subtitle"></div>
+    <div class="h-meta" id="h-meta"></div>
+  </div>
+</header>
+
+<section class="diag">
+  <div class="wrap">
+    <div class="diag-grid" id="diag-grid"></div>
+  </div>
+</section>
+
+
+<section class="explainer">
+  <div class="wrap">
+    <details class="explainer-box">
+      <summary class="explainer-head">
+        <span>📖 Как читать этот дашборд — объяснение терминов и формул</span>
+        <span class="explainer-arrow">▾</span>
+      </summary>
+      <div class="explainer-body">
+        <div class="explainer-grid" id="explainer-grid"></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<nav class="tabs">
+  <div class="wrap">
+    <div class="tabs-inner">
+      <button class="tab-btn" data-tab="summary">Сводка <span class="count" id="tab-count-summary"></span></button>
+      <button class="tab-btn primary active" data-tab="gap">Точки роста <span class="count" id="tab-count-gap"></span></button>
+      <button class="tab-btn" data-tab="heatmap">Карта плотности</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <section class="tab-panel" id="panel-summary">
+      <div class="stat-grid" style="margin-bottom: 20px;" id="stat-grid"></div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Страницы и объёмы</div>
+            <div class="panel-sub">кликните по домену для перехода</div>
+          </div>
+          <div class="legend"><span class="muted">зелёная подсветка — наша страница</span></div>
+        </div>
+        <div class="panel-body flush scroll-x">
+          <table id="t-summary">
+            <thead><tr>
+              <th>Страница</th>
+              <th class="right">Символов</th>
+              <th class="right">Слов</th>
+              <th class="right">Предложений</th>
+              <th class="right">Уникальных биграмм</th>
+              <th class="right">Биграмм с частотой ≥ 2</th>
+              <th class="right">Покрытие</th>
+              <th>Извлечение</th>
+            </tr></thead>
+            <tbody id="tb-summary"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel active" id="panel-gap">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Точки роста: где у нас разрыв со всем ТОП</div>
+            <div class="panel-sub">плоский топ-30 по разрыву — закрывает 41% всей дельты · можно переключить группировку по темам</div>
+          </div>
+          <div class="row">
+            <span class="selected-count" id="selected-count">Выбрано: 0</span>
+            <button class="btn ghost" id="btn-select-top30">Отметить все видимые</button>
+            <button class="btn ghost" id="btn-clear">Снять все</button>
+            <select id="tz-version" title="Версия ТЗ: полное самостоятельное или блок для встраивания в общее ТЗ"
+                    style="background:var(--bg-panel);color:var(--text);border:1px solid var(--border);padding:6px 10px;border-radius:6px;font-family:inherit;font-size:13px;cursor:pointer;">
+              <option value="full">📄 Полное ТЗ</option>
+              <option value="block">📑 Блок-вставка</option>
+            </select>
+            <button class="btn" id="btn-copy" title="Скопировать в буфер обмена как markdown">📋 Копировать</button>
+            <button class="btn ghost" id="btn-dl-md" title="Скачать как Markdown-файл (.md)">💾 .md</button>
+            <button class="btn ghost" id="btn-dl-doc" title="Скачать как Word-документ (.doc)">💾 .doc</button>
+          </div>
+        </div>
+        <div class="panel-head" style="background: var(--bg-panel);">
+          <div class="filters">
+            <input class="filter-input" id="gap-search" placeholder="Поиск по биграмме…">
+            <label class="toggle" id="tg-zero-only"><input type="checkbox"> Только где у нас 0</label>
+            <span class="spacer"></span>
+            <label class="toggle" id="tg-group"><input type="checkbox"> Группировать по темам</label>
+            <label class="toggle" id="tg-all"><input type="checkbox"> Показать все 195</label>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="clusters-container"></div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    
+
+    <section class="tab-panel" id="panel-heatmap">
+      <div class="panel">
+        <div class="panel-head" style="flex-direction:column;align-items:flex-start;gap:10px;">
+          <div>
+            <div class="panel-title">Карта плотности по страницам</div>
+            <div class="panel-sub" style="max-width:900px;line-height:1.6;">
+              Распределение топ-30 точек роста по всем страницам. В клетке — абсолютная частота биграммы на странице.
+              <br><b>У конкурентов</b> (оранжевая шкала): чем темнее, тем сильнее биграмма представлена относительно объёма текста на их странице.
+              <br><b style="color:var(--our);">У нашей</b> (красная шкала): красный = у нас дефицит относительно среднего конкурента; зелёный = у нас не хуже или лучше. Рядом с числом — «×N↓» сколько раз меньше, «×N↑» сколько раз больше.
+              <br><span style="color:var(--text-faint);">Шкалы нормируются на объём текста страницы (на 1000 слов), поэтому цвет сравним даже если у страниц разная длина.</span>
+            </div>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><div class="legend-sw heat heat-1" style="padding:0"></div>конкурент: низкая</div>
+            <div class="legend-item"><div class="legend-sw heat heat-3" style="padding:0"></div>средняя</div>
+            <div class="legend-item"><div class="legend-sw heat heat-5" style="padding:0"></div>высокая</div>
+            <div class="legend-item"><div class="legend-sw heat heat-our-0" style="padding:0"></div>наша: не хуже</div>
+            <div class="legend-item"><div class="legend-sw heat heat-our-3" style="padding:0"></div>дефицит</div>
+            <div class="legend-item"><div class="legend-sw heat heat-our-5" style="padding:0"></div>сильный</div>
+          </div>
+        </div>
+        <div class="panel-body flush scroll-x">
+          <table id="t-heat"><thead id="th-heat"></thead><tbody id="tb-heat"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+
+
+<div class="toast" id="toast">✓ Скопировано в буфер обмена</div>
+<script>
+const DASHBOARD_DATA = {"meta": {"topic": "Leon bonus v2", "subtitle": "Сравнение словаря с 3 страницами-конкурентами на ту же тему", "our_url_display": "legalbet", "our_full_url": null, "competitors_note": "3 конкурентов", "min_freq": 2, "top_n": 300, "date": "2026-10-06"}, "diag": {"coverage_pct": 32, "coverage_color": "red", "coverage_sub": "9 из 28 биграмм общего словаря — на уровне медианы или выше", "density_pct": 180, "density_color": "green", "density_sub": "2 103 слов · медиана конкурентов 1 166", "gap_count": 77, "gap_color": "red", "gap_sub": "биграмм с разрывом · топ-30 закрывает 64% дельты", "verdict": "Топ-3 пропуска: «бонус леон», «леон рубль», «первый ставка»", "verdict_detail": "Топ-30 биграмм по разрыву покрывают <b>64%</b> всей дельты (223 из 349). Объём текста — <b>180%</b> от медианы. Полные контексты и все биграммы — в xlsx-экспорте.", "top_n_pct": 64, "n_uniq_universe": 420}, "explainer": [{"title": "Биграмма", "paragraphs": ["Пара соседних слов после нормализации (лемматизации, удаления стоп-слов). Не пересекает границы предложений. Например: «букмекерская контора», «программа лояльности», «срок отыгрыша»."]}, {"title": "Universe (поле анализа)", "paragraphs": ["Все биграммы со всех страниц, у которых частота <b>≥ 2 хотя бы у одной страницы</b>. Одиночные исключаются — они часто опечатки или артефакты парсинга. На текущем кейсе — <b>420</b> биграмм."]}, {"title": "Общий словарь темы", "paragraphs": ["Биграммы, которые встречаются <b>у всех 3 конкурентов с частотой ≥ 2 у каждого</b>. Это то, что вся ниша считает обязательным."]}, {"title": "Покрытие словаря", "paragraphs": ["Доля биграмм общего словаря, которых у нас <b>не меньше медианы конкурентов</b>. 9 из 28 биграмм общего словаря — на уровне медианы или выше"]}, {"title": "Разрыв", "paragraphs": ["Во сколько раз меньше упоминаний биграммы у нас по сравнению со средним конкурентом, нормированно на 1000 слов текста.", "!ratio = avg_comp_norm / our_norm", "где our_norm = of × 1000 / (наши слова), avg_comp_norm — среднее по нормированным частотам конкурентов. Нормировка позволяет честно сравнивать страницы разной длины."]}, {"title": "Пример расчёта", "paragraphs": ["!У нас: 11 на 3337 слов = 3.3/1000<br>У конкурентов: 15/1075, 38/2890, 17/3507 = 13.95 + 13.15 + 4.85<br>Среднее на 1000 слов: 10.6<br><b>Разрыв: 10.6 / 3.3 = ×3.2↓</b>"]}, {"title": "Точка роста", "paragraphs": ["Биграмма с разрывом &gt; 1 — значимое отставание. На странице — <b>77</b> точек роста. Топ-30 закрывает <b>64%</b> всей дельты."]}]};
+const PAGES = [{"id": "legalbet", "label": "legalbet", "type": "our", "source": "legalbet", "full_url": null, "chars": 23638, "tokens": 2103, "sentences": 207, "uniq": 1481, "n2plus": 182, "method": "trafilatura", "coverage": 1.043, "encoding": "utf-8", "dump_file": "legalbet.txt"}, {"id": "betonmobile", "label": "betonmobile", "type": "comp", "source": "betonmobile.ru/mobile-freebets-bonuses/bonusyi-leon", "full_url": "https://betonmobile.ru/mobile-freebets-bonuses/bonusyi-leon", "chars": 12901, "tokens": 1166, "sentences": 162, "uniq": 912, "n2plus": 62, "method": "trafilatura", "coverage": 0.846, "encoding": "utf-8", "dump_file": "betonmobile.txt"}, {"id": "bookmaker-ratings", "label": "bookmaker-ratings", "type": "comp", "source": "bookmaker-ratings.ru/bonusy-bukmeker/leon/", "full_url": "https://bookmaker-ratings.ru/bonusy-bukmeker/leon/", "chars": 25880, "tokens": 2333, "sentences": 312, "uniq": 1388, "n2plus": 224, "method": "main_zone_walk", "coverage": 0.972, "encoding": "utf-8", "dump_file": "bookmaker-ratings.txt"}, {"id": "vbr", "label": "vbr", "type": "comp", "source": "sport.vbr.ru/bk/leon/bonus/", "full_url": "https://sport.vbr.ru/bk/leon/bonus/", "chars": 7094, "tokens": 620, "sentences": 108, "uniq": 435, "n2plus": 49, "method": "trafilatura", "coverage": 0.641, "encoding": "utf-8", "dump_file": "vbr.txt"}];
+
+const POS_WEIGHTS = {};  // не используются — позиции не задаём
+
+const CLUSTERS = [{"id": "c00", "title": "депозит", "size": 4}, {"id": "c01", "title": "рубль", "size": 2}, {"id": "c02", "title": "леон", "size": 3}, {"id": "c03", "title": "страховка", "size": 2}, {"id": "c04", "title": "акция", "size": 2}, {"id": "c05", "title": "первый", "size": 2}, {"id": "c06", "title": "промокод", "size": 3}, {"id": "c07", "title": "регистрация", "size": 2}, {"id": "c08", "title": "приветственный", "size": 2}, {"id": "c09", "title": "лояльность", "size": 2}, {"id": "c10", "title": "бонус", "size": 2}, {"id": "c11", "title": "использовать", "size": 2}, {"id": "c12", "title": "пополнение", "size": 2}, {"id": "other", "title": "одиночки и общие", "size": 57}];
+
+const BIGRAMS = [{"bg": "бонус леон", "of": 25, "cf": 43, "cov": 3, "gapScore": 15.66949152542373, "avg_comp_abs": 14.3, "our_norm": 11.89, "avg_comp_norm": 9.83, "ratio": 1.2, "direction": "up", "target_abs": 21, "delta_abs": 0, "betonmobile": 12, "bookmaker-ratings": 26, "vbr": 5, "cluster": "c02", "natural_form": "бонус леон", "pmiCount": 0, "pmiStars": 0}, {"bg": "леон рубль", "of": 0, "cf": 15, "cov": 2, "gapScore": 15.0, "avg_comp_abs": 5.0, "our_norm": 0.0, "avg_comp_norm": 2.29, "ratio": null, "direction": "absent", "target_abs": 5, "delta_abs": 5, "betonmobile": 1, "bookmaker-ratings": 14, "vbr": 0, "cluster": "c01", "natural_form": "леон рублей", "pmiCount": 0, "pmiStars": 0}, {"bg": "первый ставка", "of": 10, "cf": 27, "cov": 3, "gapScore": 12.789473684210527, "avg_comp_abs": 9.0, "our_norm": 4.76, "avg_comp_norm": 6.66, "ratio": 1.4, "direction": "down", "target_abs": 14, "delta_abs": 4, "betonmobile": 3, "bookmaker-ratings": 18, "vbr": 6, "cluster": "c05", "natural_form": "первой ставки", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонус акция", "of": 1, "cf": 14, "cov": 2, "gapScore": 11.529411764705882, "avg_comp_abs": 4.7, "our_norm": 0.48, "avg_comp_norm": 2.4, "ratio": 5.0, "direction": "down", "target_abs": 5, "delta_abs": 4, "betonmobile": 0, "bookmaker-ratings": 13, "vbr": 1, "cluster": "c04", "natural_form": "бонусы акции", "pmiCount": 0, "pmiStars": 0}, {"bg": "леон family", "of": 6, "cf": 20, "cov": 2, "gapScore": 10.526315789473685, "avg_comp_abs": 6.7, "our_norm": 2.85, "avg_comp_norm": 3.14, "ratio": 1.1, "direction": "down", "target_abs": 7, "delta_abs": 1, "betonmobile": 2, "bookmaker-ratings": 18, "vbr": 0, "cluster": "other", "natural_form": "leon family", "pmiCount": 0, "pmiStars": 0}, {"bg": "фрибет регистрация", "of": 0, "cf": 10, "cov": 3, "gapScore": 10.0, "avg_comp_abs": 3.3, "our_norm": 0.0, "avg_comp_norm": 2.9, "ratio": null, "direction": "absent", "target_abs": 6, "delta_abs": 6, "betonmobile": 2, "bookmaker-ratings": 5, "vbr": 3, "cluster": "c07", "natural_form": "фрибет регистрацию", "pmiCount": 0, "pmiStars": 0}, {"bg": "страховка ставка", "of": 0, "cf": 9, "cov": 2, "gapScore": 9.0, "avg_comp_abs": 3.0, "our_norm": 0.0, "avg_comp_norm": 1.57, "ratio": null, "direction": "absent", "target_abs": 3, "delta_abs": 3, "betonmobile": 2, "bookmaker-ratings": 7, "vbr": 0, "cluster": "c03", "natural_form": "страховка ставки", "pmiCount": 0, "pmiStars": 0}, {"bg": "раздел бонус", "of": 2, "cf": 13, "cov": 2, "gapScore": 8.894736842105262, "avg_comp_abs": 4.3, "our_norm": 0.95, "avg_comp_norm": 2.65, "ratio": 2.8, "direction": "down", "target_abs": 6, "delta_abs": 4, "betonmobile": 0, "bookmaker-ratings": 11, "vbr": 2, "cluster": "other", "natural_form": "разделе бонусы", "pmiCount": 0, "pmiStars": 0}, {"bg": "промокод леон", "of": 3, "cf": 14, "cov": 2, "gapScore": 8.521739130434783, "avg_comp_abs": 4.7, "our_norm": 1.43, "avg_comp_norm": 3.18, "ratio": 2.2, "direction": "down", "target_abs": 7, "delta_abs": 4, "betonmobile": 0, "bookmaker-ratings": 11, "vbr": 3, "cluster": "c06", "natural_form": "промокод леон", "pmiCount": 0, "pmiStars": 0}, {"bg": "регистрация депозит", "of": 0, "cf": 8, "cov": 3, "gapScore": 8.0, "avg_comp_abs": 2.7, "our_norm": 0.0, "avg_comp_norm": 1.82, "ratio": null, "direction": "absent", "target_abs": 4, "delta_abs": 4, "betonmobile": 2, "bookmaker-ratings": 5, "vbr": 1, "cluster": "c00", "natural_form": "регистрацию депозита", "pmiCount": 0, "pmiStars": 0}, {"bg": "приз фрибет", "of": 0, "cf": 8, "cov": 2, "gapScore": 8.0, "avg_comp_abs": 2.7, "our_norm": 0.0, "avg_comp_norm": 2.33, "ratio": null, "direction": "absent", "target_abs": 5, "delta_abs": 5, "betonmobile": 0, "bookmaker-ratings": 5, "vbr": 3, "cluster": "other", "natural_form": "призы фрибеты", "pmiCount": 0, "pmiStars": 0}, {"bg": "первый депозит", "of": 1, "cf": 10, "cov": 3, "gapScore": 7.6923076923076925, "avg_comp_abs": 3.3, "our_norm": 0.48, "avg_comp_norm": 2.9, "ratio": 6.1, "direction": "down", "target_abs": 6, "delta_abs": 5, "betonmobile": 2, "bookmaker-ratings": 5, "vbr": 3, "cluster": "c00", "natural_form": "первый депозит", "pmiCount": 1, "pmiStars": 0}, {"bg": "программа лояльность", "of": 4, "cf": 14, "cov": 3, "gapScore": 7.53846153846154, "avg_comp_abs": 4.7, "our_norm": 1.9, "avg_comp_norm": 3.22, "ratio": 1.7, "direction": "down", "target_abs": 7, "delta_abs": 3, "betonmobile": 3, "bookmaker-ratings": 9, "vbr": 2, "cluster": "c09", "natural_form": "программа лояльности", "pmiCount": 1, "pmiStars": 0}, {"bg": "делать ставка", "of": 0, "cf": 7, "cov": 3, "gapScore": 7.0, "avg_comp_abs": 2.3, "our_norm": 0.0, "avg_comp_norm": 1.54, "ratio": null, "direction": "absent", "target_abs": 3, "delta_abs": 3, "betonmobile": 1, "bookmaker-ratings": 5, "vbr": 1, "cluster": "other", "natural_form": "делаете ставку", "pmiCount": 0, "pmiStars": 0}, {"bg": "страховка первый", "of": 4, "cf": 13, "cov": 2, "gapScore": 6.759999999999999, "avg_comp_abs": 4.3, "our_norm": 1.9, "avg_comp_norm": 3.44, "ratio": 1.8, "direction": "down", "target_abs": 7, "delta_abs": 3, "betonmobile": 0, "bookmaker-ratings": 9, "vbr": 4, "cluster": "c03", "natural_form": "страховка первой", "pmiCount": 1, "pmiStars": 0}, {"bg": "ставка коэффициент", "of": 3, "cf": 11, "cov": 2, "gapScore": 6.049999999999999, "avg_comp_abs": 3.7, "our_norm": 1.43, "avg_comp_norm": 3.55, "ratio": 2.5, "direction": "down", "target_abs": 7, "delta_abs": 4, "betonmobile": 0, "bookmaker-ratings": 6, "vbr": 5, "cluster": "other", "natural_form": "ставку коэффициентом", "pmiCount": 0, "pmiStars": 0}, {"bg": "приветственный фрибет", "of": 3, "cf": 11, "cov": 2, "gapScore": 6.049999999999999, "avg_comp_abs": 3.7, "our_norm": 1.43, "avg_comp_norm": 1.71, "ratio": 1.2, "direction": "down", "target_abs": 4, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 10, "vbr": 0, "cluster": "c08", "natural_form": "приветственный фрибет", "pmiCount": 0, "pmiStars": 0}, {"bg": "хороший бонус", "of": 0, "cf": 6, "cov": 2, "gapScore": 6.0, "avg_comp_abs": 2.0, "our_norm": 0.0, "avg_comp_norm": 1.14, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 2, "bookmaker-ratings": 4, "vbr": 0, "cluster": "other", "natural_form": "лучшие бонусы", "pmiCount": 0, "pmiStars": 0}, {"bg": "фрибет рубль", "of": 1, "cf": 8, "cov": 2, "gapScore": 5.818181818181818, "avg_comp_abs": 2.7, "our_norm": 0.48, "avg_comp_norm": 1.43, "ratio": 3.0, "direction": "down", "target_abs": 3, "delta_abs": 2, "betonmobile": 2, "bookmaker-ratings": 6, "vbr": 0, "cluster": "c01", "natural_form": "фрибеты рублей", "pmiCount": 0, "pmiStars": 0}, {"bg": "фрибет бонус", "of": 1, "cf": 8, "cov": 2, "gapScore": 5.818181818181818, "avg_comp_abs": 2.7, "our_norm": 0.48, "avg_comp_norm": 1.93, "ratio": 4.1, "direction": "down", "target_abs": 4, "delta_abs": 3, "betonmobile": 0, "bookmaker-ratings": 6, "vbr": 2, "cluster": "c10", "natural_form": "фрибеты бонусы", "pmiCount": 0, "pmiStars": 0}, {"bg": "приветственный бонус", "of": 14, "cf": 18, "cov": 3, "gapScore": 5.4, "avg_comp_abs": 6.0, "our_norm": 6.66, "avg_comp_norm": 4.72, "ratio": 1.4, "direction": "up", "target_abs": 10, "delta_abs": 0, "betonmobile": 4, "bookmaker-ratings": 10, "vbr": 4, "cluster": "c08", "natural_form": "приветственный бонус", "pmiCount": 1, "pmiStars": 0}, {"bg": "бесплатный ставка", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.7, "our_norm": 0.0, "avg_comp_norm": 1.0, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 2, "bookmaker-ratings": 3, "vbr": 0, "cluster": "other", "natural_form": "бесплатная ставка", "pmiCount": 0, "pmiStars": 0}, {"bg": "фрибет ставка", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.7, "our_norm": 0.0, "avg_comp_norm": 1.11, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 0, "bookmaker-ratings": 4, "vbr": 1, "cluster": "other", "natural_form": "фрибетов ставки", "pmiCount": 0, "pmiStars": 0}, {"bg": "использовать бонус", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.7, "our_norm": 0.0, "avg_comp_norm": 1.14, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 3, "bookmaker-ratings": 2, "vbr": 0, "cluster": "c11", "natural_form": "использовать бонусы", "pmiCount": 0, "pmiStars": 0}, {"bg": "депозит ставка", "of": 0, "cf": 5, "cov": 2, "gapScore": 5.0, "avg_comp_abs": 1.7, "our_norm": 0.0, "avg_comp_norm": 0.86, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 1, "bookmaker-ratings": 4, "vbr": 0, "cluster": "c00", "natural_form": "депозит ставку", "pmiCount": 0, "pmiStars": 0}, {"bg": "ставка спорт", "of": 4, "cf": 10, "cov": 2, "gapScore": 4.545454545454546, "avg_comp_abs": 3.3, "our_norm": 1.9, "avg_comp_norm": 2.22, "ratio": 1.2, "direction": "down", "target_abs": 5, "delta_abs": 1, "betonmobile": 0, "bookmaker-ratings": 8, "vbr": 2, "cluster": "other", "natural_form": "ставки спорт", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонус фрибет", "of": 0, "cf": 4, "cov": 3, "gapScore": 4.0, "avg_comp_abs": 1.3, "our_norm": 0.0, "avg_comp_norm": 1.25, "ratio": null, "direction": "absent", "target_abs": 3, "delta_abs": 3, "betonmobile": 2, "bookmaker-ratings": 1, "vbr": 1, "cluster": "c10", "natural_form": "бонусов фрибеты", "pmiCount": 0, "pmiStars": 0}, {"bg": "регистрация пополнение", "of": 0, "cf": 4, "cov": 3, "gapScore": 4.0, "avg_comp_abs": 1.3, "our_norm": 0.0, "avg_comp_norm": 1.5, "ratio": null, "direction": "absent", "target_abs": 3, "delta_abs": 3, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 2, "cluster": "c12", "natural_form": "регистрации пополнении", "pmiCount": 0, "pmiStars": 0}, {"bg": "сделать первый", "of": 0, "cf": 4, "cov": 3, "gapScore": 4.0, "avg_comp_abs": 1.3, "our_norm": 0.0, "avg_comp_norm": 1.5, "ratio": null, "direction": "absent", "target_abs": 3, "delta_abs": 3, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 2, "cluster": "other", "natural_form": "сделать первую", "pmiCount": 0, "pmiStars": 0}, {"bg": "леон сегодня", "of": 0, "cf": 4, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 1.3, "our_norm": 0.0, "avg_comp_norm": 0.86, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 2, "bookmaker-ratings": 2, "vbr": 0, "cluster": "other", "natural_form": "леон сегодня", "pmiCount": 0, "pmiStars": 0}, {"bg": "получать фрибет", "of": 0, "cf": 4, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 1.3, "our_norm": 0.0, "avg_comp_norm": 1.36, "ratio": null, "direction": "absent", "target_abs": 3, "delta_abs": 3, "betonmobile": 0, "bookmaker-ratings": 2, "vbr": 2, "cluster": "other", "natural_form": "получаете фрибет", "pmiCount": 0, "pmiStars": 0}, {"bg": "приложение леон", "of": 5, "cf": 10, "cov": 2, "gapScore": 4.0, "avg_comp_abs": 3.3, "our_norm": 2.38, "avg_comp_norm": 3.01, "ratio": 1.3, "direction": "down", "target_abs": 6, "delta_abs": 1, "betonmobile": 0, "bookmaker-ratings": 6, "vbr": 4, "cluster": "other", "natural_form": "приложении leon", "pmiCount": 0, "pmiStars": 0}, {"bg": "личный кабинет", "of": 12, "cf": 14, "cov": 3, "gapScore": 3.9200000000000004, "avg_comp_abs": 4.7, "our_norm": 5.71, "avg_comp_norm": 3.5, "ratio": 1.6, "direction": "up", "target_abs": 7, "delta_abs": 0, "betonmobile": 5, "bookmaker-ratings": 7, "vbr": 2, "cluster": "other", "natural_form": "личном кабинете", "pmiCount": 2, "pmiStars": 1}, {"bg": "бонус экспресс", "of": 4, "cf": 9, "cov": 2, "gapScore": 3.8571428571428577, "avg_comp_abs": 3.0, "our_norm": 1.9, "avg_comp_norm": 1.43, "ratio": 1.3, "direction": "up", "target_abs": 3, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 8, "vbr": 0, "cluster": "other", "natural_form": "бонус экспрессы", "pmiCount": 0, "pmiStars": 0}, {"bg": "леон фрибет", "of": 2, "cf": 7, "cov": 2, "gapScore": 3.76923076923077, "avg_comp_abs": 2.3, "our_norm": 0.95, "avg_comp_norm": 1.14, "ratio": 1.2, "direction": "down", "target_abs": 2, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 6, "vbr": 0, "cluster": "c02", "natural_form": "леон фрибет", "pmiCount": 0, "pmiStars": 0}, {"bg": "минимальный коэффициент", "of": 4, "cf": 8, "cov": 2, "gapScore": 3.1999999999999993, "avg_comp_abs": 2.7, "our_norm": 1.9, "avg_comp_norm": 1.29, "ratio": 1.5, "direction": "up", "target_abs": 3, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 7, "vbr": 0, "cluster": "other", "natural_form": "минимальный коэффициент", "pmiCount": 0, "pmiStars": 0}, {"bg": "выполнение условие", "of": 1, "cf": 5, "cov": 3, "gapScore": 3.125, "avg_comp_abs": 1.7, "our_norm": 0.48, "avg_comp_norm": 1.54, "ratio": 3.2, "direction": "down", "target_abs": 3, "delta_abs": 2, "betonmobile": 3, "bookmaker-ratings": 1, "vbr": 1, "cluster": "other", "natural_form": "выполнения условий", "pmiCount": 1, "pmiStars": 0}, {"bg": "бездепозитный фрибет", "of": 6, "cf": 9, "cov": 2, "gapScore": 3.0000000000000004, "avg_comp_abs": 3.0, "our_norm": 2.85, "avg_comp_norm": 1.43, "ratio": 2.0, "direction": "up", "target_abs": 3, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 8, "vbr": 0, "cluster": "other", "natural_form": "бездепозитный фрибет", "pmiCount": 0, "pmiStars": 0}, {"bg": "нужно отыграть", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.57, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 0, "cluster": "other", "natural_form": "нужно отыграть", "pmiCount": 0, "pmiStars": 0}, {"bg": "проиграть первый", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.57, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 0, "cluster": "other", "natural_form": "проигранную первую", "pmiCount": 0, "pmiStars": 0}, {"bg": "программа леон", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.57, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 0, "cluster": "other", "natural_form": "программе леон", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонус букмекер", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.57, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 0, "cluster": "other", "natural_form": "бонусами букмекеров", "pmiCount": 0, "pmiStars": 0}, {"bg": "кешбэк страховка", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.71, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 2, "bookmaker-ratings": 1, "vbr": 0, "cluster": "other", "natural_form": "кешбэк страховка", "pmiCount": 0, "pmiStars": 0}, {"bg": "депозитный бонус", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 1.22, "ratio": null, "direction": "absent", "target_abs": 3, "delta_abs": 3, "betonmobile": 0, "bookmaker-ratings": 1, "vbr": 2, "cluster": "other", "natural_form": "депозитные бонусы", "pmiCount": 0, "pmiStars": 0}, {"bg": "открыть раздел", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 1.11, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 2, "bookmaker-ratings": 0, "vbr": 1, "cluster": "other", "natural_form": "открыть раздел", "pmiCount": 0, "pmiStars": 0}, {"bg": "действовать игрок", "of": 2, "cf": 6, "cov": 3, "gapScore": 3.0, "avg_comp_abs": 2.0, "our_norm": 0.95, "avg_comp_norm": 1.4, "ratio": 1.5, "direction": "down", "target_abs": 3, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 4, "vbr": 1, "cluster": "other", "natural_form": "действующих игроков", "pmiCount": 0, "pmiStars": 0}, {"bg": "условие акция", "of": 2, "cf": 6, "cov": 3, "gapScore": 3.0, "avg_comp_abs": 2.0, "our_norm": 0.95, "avg_comp_norm": 1.54, "ratio": 1.6, "direction": "down", "target_abs": 3, "delta_abs": 1, "betonmobile": 2, "bookmaker-ratings": 3, "vbr": 1, "cluster": "c04", "natural_form": "условиям акции", "pmiCount": 0, "pmiStars": 0}, {"bg": "единый цупис", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.57, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 0, "cluster": "other", "natural_form": "единому цупис", "pmiCount": 0, "pmiStars": 0}, {"bg": "депозит первый", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.57, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 0, "cluster": "c00", "natural_form": "депозит первую", "pmiCount": 0, "pmiStars": 0}, {"bg": "пополнить счёт", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 1.11, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 2, "bookmaker-ratings": 0, "vbr": 1, "cluster": "other", "natural_form": "пополнить счет", "pmiCount": 0, "pmiStars": 0}, {"bg": "выполнение задание", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.71, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 2, "bookmaker-ratings": 1, "vbr": 0, "cluster": "other", "natural_form": "выполнение заданий", "pmiCount": 0, "pmiStars": 0}, {"bg": "указать правило", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.57, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 0, "cluster": "other", "natural_form": "указаны правилах", "pmiCount": 0, "pmiStars": 0}, {"bg": "лояльность леон", "of": 2, "cf": 6, "cov": 3, "gapScore": 3.0, "avg_comp_abs": 2.0, "our_norm": 0.95, "avg_comp_norm": 1.4, "ratio": 1.5, "direction": "down", "target_abs": 3, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 4, "vbr": 1, "cluster": "c09", "natural_form": "лояльности leon", "pmiCount": 0, "pmiStars": 0}, {"bg": "улучшить коэффициент", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.57, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 0, "cluster": "other", "natural_form": "улучшенные коэффициенты", "pmiCount": 0, "pmiStars": 0}, {"bg": "условие активация", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.57, "ratio": null, "direction": "absent", "target_abs": 1, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 0, "cluster": "other", "natural_form": "условиях активации", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонусный программа", "of": 0, "cf": 3, "cov": 2, "gapScore": 3.0, "avg_comp_abs": 1.0, "our_norm": 0.0, "avg_comp_norm": 0.71, "ratio": null, "direction": "absent", "target_abs": 2, "delta_abs": 2, "betonmobile": 2, "bookmaker-ratings": 1, "vbr": 0, "cluster": "other", "natural_form": "бонусная программа", "pmiCount": 0, "pmiStars": 0}, {"bg": "срок действие", "of": 5, "cf": 8, "cov": 2, "gapScore": 2.782608695652174, "avg_comp_abs": 2.7, "our_norm": 2.38, "avg_comp_norm": 1.72, "ratio": 1.4, "direction": "up", "target_abs": 4, "delta_abs": 0, "betonmobile": 4, "bookmaker-ratings": 4, "vbr": 0, "cluster": "other", "natural_form": "срок действия", "pmiCount": 2, "pmiStars": 1}, {"bg": "фрибет промокод", "of": 3, "cf": 6, "cov": 3, "gapScore": 2.4000000000000004, "avg_comp_abs": 2.0, "our_norm": 1.43, "avg_comp_norm": 1.4, "ratio": 1.0, "direction": "up", "target_abs": 3, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 4, "vbr": 1, "cluster": "c06", "natural_form": "фрибет промокоду", "pmiCount": 0, "pmiStars": 0}, {"bg": "использовать фрибет", "of": 1, "cf": 4, "cov": 3, "gapScore": 2.2857142857142856, "avg_comp_abs": 1.3, "our_norm": 0.48, "avg_comp_norm": 1.5, "ratio": 3.2, "direction": "down", "target_abs": 3, "delta_abs": 2, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 2, "cluster": "c11", "natural_form": "использовать фрибет", "pmiCount": 0, "pmiStars": 0}, {"bg": "вывод средство", "of": 1, "cf": 4, "cov": 2, "gapScore": 2.2857142857142856, "avg_comp_abs": 1.3, "our_norm": 0.48, "avg_comp_norm": 1.65, "ratio": 3.5, "direction": "down", "target_abs": 3, "delta_abs": 2, "betonmobile": 2, "bookmaker-ratings": 0, "vbr": 2, "cluster": "other", "natural_form": "вывод средств", "pmiCount": 0, "pmiStars": 0}, {"bg": "мобильный приложение", "of": 2, "cf": 5, "cov": 2, "gapScore": 2.272727272727273, "avg_comp_abs": 1.7, "our_norm": 0.95, "avg_comp_norm": 2.18, "ratio": 2.3, "direction": "down", "target_abs": 5, "delta_abs": 3, "betonmobile": 2, "bookmaker-ratings": 0, "vbr": 3, "cluster": "other", "natural_form": "мобильном приложении", "pmiCount": 1, "pmiStars": 0}, {"bg": "пройти идентификация", "of": 2, "cf": 5, "cov": 2, "gapScore": 2.272727272727273, "avg_comp_abs": 1.7, "our_norm": 0.95, "avg_comp_norm": 0.86, "ratio": 1.1, "direction": "up", "target_abs": 2, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 4, "vbr": 0, "cluster": "other", "natural_form": "пройти идентификацию", "pmiCount": 1, "pmiStars": 0}, {"bg": "чистый прибыль", "of": 7, "cf": 8, "cov": 3, "gapScore": 2.206896551724138, "avg_comp_abs": 2.7, "our_norm": 3.33, "avg_comp_norm": 1.97, "ratio": 1.7, "direction": "up", "target_abs": 4, "delta_abs": 0, "betonmobile": 3, "bookmaker-ratings": 4, "vbr": 1, "cluster": "other", "natural_form": "чистая прибыль", "pmiCount": 2, "pmiStars": 1}, {"bg": "пополнение счёт", "of": 6, "cf": 7, "cov": 3, "gapScore": 1.9600000000000002, "avg_comp_abs": 2.3, "our_norm": 2.85, "avg_comp_norm": 2.33, "ratio": 1.2, "direction": "up", "target_abs": 5, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 3, "vbr": 3, "cluster": "c12", "natural_form": "пополнения счёта", "pmiCount": 1, "pmiStars": 0}, {"bg": "сайт приложение", "of": 3, "cf": 5, "cov": 2, "gapScore": 1.785714285714286, "avg_comp_abs": 1.7, "our_norm": 1.43, "avg_comp_norm": 1.93, "ratio": 1.4, "direction": "down", "target_abs": 4, "delta_abs": 1, "betonmobile": 3, "bookmaker-ratings": 0, "vbr": 2, "cluster": "other", "natural_form": "сайте приложении", "pmiCount": 1, "pmiStars": 0}, {"bg": "леон регистрация", "of": 3, "cf": 5, "cov": 2, "gapScore": 1.785714285714286, "avg_comp_abs": 1.7, "our_norm": 1.43, "avg_comp_norm": 0.86, "ratio": 1.7, "direction": "up", "target_abs": 2, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 4, "vbr": 0, "cluster": "c07", "natural_form": "леон регистрацию", "pmiCount": 0, "pmiStars": 0}, {"bg": "основной счёт", "of": 5, "cf": 6, "cov": 2, "gapScore": 1.7142857142857142, "avg_comp_abs": 2.0, "our_norm": 2.38, "avg_comp_norm": 1.65, "ratio": 1.4, "direction": "up", "target_abs": 3, "delta_abs": 0, "betonmobile": 0, "bookmaker-ratings": 4, "vbr": 2, "cluster": "other", "natural_form": "основной счёт", "pmiCount": 0, "pmiStars": 0}, {"bg": "фрибет первый", "of": 2, "cf": 4, "cov": 3, "gapScore": 1.5999999999999996, "avg_comp_abs": 1.3, "our_norm": 0.95, "avg_comp_norm": 1.11, "ratio": 1.2, "direction": "down", "target_abs": 2, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 1, "cluster": "c05", "natural_form": "фрибет первый", "pmiCount": 0, "pmiStars": 0}, {"bg": "условие отыгрыш", "of": 2, "cf": 4, "cov": 2, "gapScore": 1.5999999999999996, "avg_comp_abs": 1.3, "our_norm": 0.95, "avg_comp_norm": 0.97, "ratio": 1.0, "direction": "down", "target_abs": 2, "delta_abs": 0, "betonmobile": 0, "bookmaker-ratings": 3, "vbr": 1, "cluster": "other", "natural_form": "условия отыгрыша", "pmiCount": 0, "pmiStars": 0}, {"bg": "пригласить друг", "of": 2, "cf": 4, "cov": 3, "gapScore": 1.5999999999999996, "avg_comp_abs": 1.3, "our_norm": 0.95, "avg_comp_norm": 1.5, "ratio": 1.6, "direction": "down", "target_abs": 3, "delta_abs": 1, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 2, "cluster": "other", "natural_form": "приглашённого друга", "pmiCount": 0, "pmiStars": 0}, {"bg": "участие акция", "of": 1, "cf": 3, "cov": 2, "gapScore": 1.5, "avg_comp_abs": 1.0, "our_norm": 0.48, "avg_comp_norm": 0.82, "ratio": 1.7, "direction": "down", "target_abs": 2, "delta_abs": 1, "betonmobile": 0, "bookmaker-ratings": 2, "vbr": 1, "cluster": "other", "natural_form": "участие акции", "pmiCount": 0, "pmiStars": 0}, {"bg": "экспресс событие", "of": 1, "cf": 3, "cov": 2, "gapScore": 1.5, "avg_comp_abs": 1.0, "our_norm": 0.48, "avg_comp_norm": 0.57, "ratio": 1.2, "direction": "down", "target_abs": 1, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 0, "cluster": "other", "natural_form": "экспресс событий", "pmiCount": 0, "pmiStars": 0}, {"bg": "регистрация промокод", "of": 1, "cf": 3, "cov": 2, "gapScore": 1.5, "avg_comp_abs": 1.0, "our_norm": 0.48, "avg_comp_norm": 0.71, "ratio": 1.5, "direction": "down", "target_abs": 2, "delta_abs": 1, "betonmobile": 2, "bookmaker-ratings": 1, "vbr": 0, "cluster": "c06", "natural_form": "регистрации промокоду", "pmiCount": 0, "pmiStars": 0}, {"bg": "пошаговый инструкция", "of": 1, "cf": 3, "cov": 2, "gapScore": 1.5, "avg_comp_abs": 1.0, "our_norm": 0.48, "avg_comp_norm": 0.71, "ratio": 1.5, "direction": "down", "target_abs": 2, "delta_abs": 1, "betonmobile": 2, "bookmaker-ratings": 1, "vbr": 0, "cluster": "other", "natural_form": "пошаговая инструкция", "pmiCount": 0, "pmiStars": 0}, {"bg": "выше уровень", "of": 1, "cf": 3, "cov": 2, "gapScore": 1.5, "avg_comp_abs": 1.0, "our_norm": 0.48, "avg_comp_norm": 1.36, "ratio": 2.9, "direction": "down", "target_abs": 3, "delta_abs": 2, "betonmobile": 1, "bookmaker-ratings": 0, "vbr": 2, "cluster": "other", "natural_form": "выше уровень", "pmiCount": 0, "pmiStars": 0}, {"bg": "получить бонус", "of": 3, "cf": 4, "cov": 3, "gapScore": 1.2307692307692304, "avg_comp_abs": 1.3, "our_norm": 1.43, "avg_comp_norm": 1.11, "ratio": 1.3, "direction": "up", "target_abs": 2, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 2, "vbr": 1, "cluster": "other", "natural_form": "получить бонус", "pmiCount": 0, "pmiStars": 0}, {"bg": "новый игрок", "of": 15, "cf": 8, "cov": 3, "gapScore": 1.2075471698113214, "avg_comp_abs": 2.7, "our_norm": 7.13, "avg_comp_norm": 1.97, "ratio": 3.6, "direction": "up", "target_abs": 4, "delta_abs": 0, "betonmobile": 3, "bookmaker-ratings": 4, "vbr": 1, "cluster": "other", "natural_form": "новых игроков", "pmiCount": 0, "pmiStars": 0}, {"bg": "ординар экспресс", "of": 3, "cf": 3, "cov": 2, "gapScore": 0.75, "avg_comp_abs": 1.0, "our_norm": 1.43, "avg_comp_norm": 1.36, "ratio": 1.0, "direction": "up", "target_abs": 3, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 0, "vbr": 2, "cluster": "other", "natural_form": "ординар экспресс", "pmiCount": 0, "pmiStars": 0}, {"bg": "кабинет раздел", "of": 3, "cf": 3, "cov": 3, "gapScore": 0.75, "avg_comp_abs": 1.0, "our_norm": 1.43, "avg_comp_norm": 0.97, "ratio": 1.5, "direction": "up", "target_abs": 2, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 1, "cluster": "other", "natural_form": "кабинете разделе", "pmiCount": 0, "pmiStars": 0}, {"bg": "зачисляться чистый", "of": 4, "cf": 3, "cov": 2, "gapScore": 0.5999999999999999, "avg_comp_abs": 1.0, "our_norm": 1.9, "avg_comp_norm": 0.71, "ratio": 2.7, "direction": "up", "target_abs": 2, "delta_abs": 0, "betonmobile": 2, "bookmaker-ratings": 1, "vbr": 0, "cluster": "other", "natural_form": "зачисляется чистая", "pmiCount": 0, "pmiStars": 0}, {"bg": "ответственный игра", "of": 2, "cf": 2, "cov": 2, "gapScore": 0.5, "avg_comp_abs": 0.7, "our_norm": 0.95, "avg_comp_norm": 0.43, "ratio": 2.2, "direction": "up", "target_abs": 1, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 0, "cluster": "other", "natural_form": "ответственная игра", "pmiCount": 0, "pmiStars": 0}, {"bg": "номинал фрибет", "of": 2, "cf": 2, "cov": 2, "gapScore": 0.5, "avg_comp_abs": 0.7, "our_norm": 0.95, "avg_comp_norm": 0.43, "ratio": 2.2, "direction": "up", "target_abs": 1, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 0, "cluster": "other", "natural_form": "номинал фрибета", "pmiCount": 0, "pmiStars": 0}, {"bg": "коэффициент исход", "of": 2, "cf": 2, "cov": 2, "gapScore": 0.5, "avg_comp_abs": 0.7, "our_norm": 0.95, "avg_comp_norm": 0.43, "ratio": 2.2, "direction": "up", "target_abs": 1, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 0, "cluster": "other", "natural_form": "коэффициентом исходов", "pmiCount": 0, "pmiStars": 0}, {"bg": "служба поддержка", "of": 2, "cf": 2, "cov": 2, "gapScore": 0.5, "avg_comp_abs": 0.7, "our_norm": 0.95, "avg_comp_norm": 0.43, "ratio": 2.2, "direction": "up", "target_abs": 1, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 0, "cluster": "other", "natural_form": "служба поддержки", "pmiCount": 0, "pmiStars": 0}, {"bg": "бонус разный", "of": 2, "cf": 2, "cov": 2, "gapScore": 0.5, "avg_comp_abs": 0.7, "our_norm": 0.95, "avg_comp_norm": 0.43, "ratio": 2.2, "direction": "up", "target_abs": 1, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 0, "cluster": "other", "natural_form": "бонус разные", "pmiCount": 0, "pmiStars": 0}, {"bg": "раздел бонус-центр", "of": 6, "cf": 3, "cov": 2, "gapScore": 0.4285714285714287, "avg_comp_abs": 1.0, "our_norm": 2.85, "avg_comp_norm": 1.36, "ratio": 2.1, "direction": "up", "target_abs": 3, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 0, "vbr": 2, "cluster": "other", "natural_form": "разделе бонус-центр", "pmiCount": 0, "pmiStars": 0}, {"bg": "леон бонус", "of": 15, "cf": 2, "cov": 2, "gapScore": 0.0851063829787233, "avg_comp_abs": 0.7, "our_norm": 7.13, "avg_comp_norm": 0.43, "ratio": 16.6, "direction": "up", "target_abs": 1, "delta_abs": 0, "betonmobile": 1, "bookmaker-ratings": 1, "vbr": 0, "cluster": "c02", "natural_form": "леон бонус", "pmiCount": 0, "pmiStars": 0}];
+
+const TFIDF = {"legalbet": [["леон бонус", 0.18999282050468225], ["бонус регистрация", 0.17209788301397222], ["леон casino", 0.13890821807202974], ["бонус код", 0.13890821807202974], ["официальный сайт", 0.12516209673743434], ["леон официальный", 0.11906418691888265], ["приветственный пакет", 0.11906418691888265], ["код регистрация", 0.09922015576573555], ["приветственный предложение", 0.09922015576573555], ["код леон", 0.09922015576573555]], "betonmobile": [["промокод bm40k", 0.12782900268937622], ["вид спорт", 0.1007818539803094], ["выполнить требование", 0.09587175201703216], ["постоянный клиент", 0.09587175201703216], ["срок действие", 0.08159159657236456], ["использовать бонус", 0.07558639048523205], ["точный информация", 0.06391450134468811], ["конкретный предложение", 0.06391450134468811], ["повышенный коэффициент", 0.06391450134468811], ["сколько время", 0.06391450134468811]], "bookmaker-ratings": [["фрибет леон", 0.26224409033038454], ["фрибет фрибет", 0.21229283502935892], ["леон family", 0.1819793077254105], ["леон рубль", 0.17482939355358967], ["фрибет депозит", 0.1583920838929014], ["бонус акция", 0.13142950002390758], ["промокод strahovka", 0.12671366711432114], ["выигрышный ставка", 0.12671366711432114], ["кешбэк леон", 0.12487813825256405], ["раздел бонус", 0.11120957694330642]], "vbr": [["активировать фрибет", 0.17697602442243857], ["ставка коэффициент", 0.1412018798928702], ["день рождение", 0.13273201831682893], ["быстрый игра", 0.13273201831682893], ["страховка первый", 0.11296150391429616], ["приложение леон", 0.11296150391429616], ["квалифицировать ставка", 0.10464744781764738], ["приз фрибет", 0.10464744781764738], ["призовой фонд", 0.10464744781764738], ["перезагрузка илона", 0.08848801221121928]]};
+
+const PMI = {"legalbet": [["программа лояльность", 8.716305039844418], ["casino bonus", 8.230878212674174], ["букмекерский контора", 8.230878212674174], ["чистый прибыль", 8.230878212674174], ["течение час", 7.979339445678211], ["вид спорт", 7.453270634010623], ["турнир достижение", 7.453270634010623], ["ординар экспресс", 7.301267540565573], ["личный кабинет", 7.230878212674175], ["срок действие", 7.131342539123261]], "betonmobile": [["постоянный клиент", 8.187352073200497], ["чистый прибыль", 8.187352073200497], ["вид спорт", 7.865423978313134], ["программа лояльность", 7.602389572479341], ["личный кабинет", 7.60238957247934], ["промокод bm40k", 7.280461477591978], ["сайт приложение", 6.602389572479341], ["срок действие", 6.379997151142893], ["выполнить требование", 6.379997151142892], ["выполнение условие", 6.280461477591978]], "bookmaker-ratings": [["денис шкуренко", 9.603008091263042], ["возвращать проиграть", 8.866042497096835], ["чистый прибыль", 8.603008091263042], ["личный кабинет", 8.380615669926595], ["работать параллельно", 8.380615669926595], ["срок действие", 8.380615669926595], ["эксклюзивный стиль", 8.380615669926595], ["пройти идентификация", 8.018045590541886], ["идентификация ецупис", 7.755011184708094], ["приложение удобный", 7.728538973346901]], "vbr": [["быстрый игра", 7.691161904553082], ["призовой фонд", 6.8610869059953945], ["день рождение", 6.691161904553082], ["мобильный приложение", 6.276124405274238], ["пополнение счёт", 6.276124405274238], ["страховка первый", 5.52123690311077], ["первый депозит", 4.691161904553082], ["приветственный бонус", 4.691161904553082], ["квалифицировать ставка", 4.468769483216634], ["активировать фрибет", 4.047305714778358]]};
+
+const CONTEXTS = {"бонус леон": {"legalbet": ["Бонус БК Леон за регистрацию: промокод, фрибеты и кешбэк в 2026 году.", "Бонус БК Леон делится на два контура: приветственный пакет для новых игроков (при регистрации выбирается только одно предложение, приветственные бонусы между собой не суммируются) и постоянные акции для уже зарегистрированных клиентов.", "Приветственный бонус Леон: фрибет по промокоду BLOG1500 и альтернативы.", "Возвращённая по страховке сумма — это бонусные средства, а не деньги на вывод: на них распространяются те же правила отыгрыша, что и на другие бонусы Leon (коэффициент и срок использования указаны в условиях акции).", "Почему бонус Леон не начислился: разбор причин и что делать."], "betonmobile": ["Бонусы БК Леон: все фрибеты и акции на октябрь 2026.", "Актуальные бонусы Леон на сегодня.", "Приветственный бонус Leon при регистрации до 40 000 рублей по промокоду BM40K. Фрибеты за регистрацию, депозит и первую ставку.", "Приветственный бонус Леон до 30 000 рублей по коду BM30K. Серия фрибетов за регистрацию, депозит и ставку.", "⚡ Лучшие бонусы БК Леон на сегодня."], "bookmaker-ratings": ["Все бонусы Леон без депозита и за регистрацию на 2026 г — страховка до 3 000 ₽, бездеп 1 000 ₽.", "Лучшие бонусы Леон\n👉 Приветственный фрибет за депозит и ставку.", "Фрибеты 1000 ₽ Бонусы «Леон»: 10 фрибетов за депозит по 100 рублей в «Ставках 24/7».", "Экспресс бонусы 20 % Бонус «Леон»: до 20% к выигрышу на экспресс.", "Отзывы о бонусах БК Леон 453\n5 Надежный."], "vbr": ["Бонусы LEON.", "Приветственные бонусы Леон — это стартовый набор поощрений для новых игроков, включающий страховку первой ставки и фрибеты за регистрацию или первый депозит в приложении.", "Как получить приветственный бонус БК ЛЕОН.", "Приветственные бонусы Леон доступны исключительно при регистрации и пополнении через мобильное приложение.", "Условия депозитных бонусов Леон."]}, "леон рубль": {"betonmobile": ["Приветственный бонус Леон до 30 000 рублей по коду BM30K. Серия фрибетов за регистрацию, депозит и ставку."], "bookmaker-ratings": ["Фрибеты 50 000 ₽ Фрибеты «Леон»: до 50 000 рублей за выигрышные ставки на теннис.", "Фрибеты 30 000 ₽ Фрибет «Леон»: до 30 000 рублей за выигрышные ставки на киберспорт.", "Фрибеты 1 000 000 ₽ Фрибеты «Леон»: до 1 000 000 рублей за выигрышные ставки на спорт.", "Фрибеты 20 000 ₽ Фрибет «Леон»: до 20 000 рублей за выигрышные ставки в играх 24/7.", "Фрибеты 18 000 ₽ Фрибет БК «Леон»: до 18 000 рублей за каждого приглашенного друга."]}, "первый ставка": {"legalbet": ["Промокод Леон BLOG1500 даёт приветственный фрибет 1500 рублей с коэффициентом от 1.8 для новых игроков, а отыгрыш отводится 7 дней; альтернатива — страховка первой ставки до 3000 ₽, которая возвращается бонусом при проигрыше пари.", "Коротко по видам — подробности и «кому подходит» каждый формат ниже, в отдельных разделах:\n- Фрибет по промокоду — до 1500 ₽ за регистрацию и первую ставку.", "- Страховка первой ставки — до 3000 ₽ возврата при проигрыше.", "Страховка первой ставки в Леон: как работает и когда возвращают.", "Страховка первой ставки — до 3000 ₽: минимальная сумма пари для участия — 1000 ₽, коэффициент — от 1.50."], "betonmobile": ["Приветственный бонус Leon при регистрации до 40 000 рублей по промокоду BM40K. Фрибеты за регистрацию, депозит и первую ставку.", "Серия фрибетов за первые ставки в специальном разделе.", "Создать аккаунт в приложении, внести депозит и сделать первую ставку (например, на футбол или киберспорт."], "bookmaker-ratings": ["Главный из них для новичка: страховка первой ставки до 3 000 ₽ по промокоду STRAHOVKA, а за регистрацию без депозита вы получаете фрибет 1 000 ₽ на киберспорт.", "Фрибеты 3000 ₽ «Леон»: приветственный фрибет 3000 ₽ за депозит и первую ставку в лайве.", "Фрибеты 1000 ₽ Эксклюзивный промокод Леон на фрибет: 1000 рублей за первую ставку.", "Условие активации\n🥇 Страховка первой ставки\nдо 3 000 ₽\nновым клиентам\nрегистрация + промокод STRAHOVKA + ставка от 1 000 ₽.", "Приветственный фрибет за депозит\nдепозит от 1 000 ₽ + первая ставка по промокоду RBLIGA2."], "vbr": ["Приветственные бонусы Леон — это стартовый набор поощрений для новых игроков, включающий страховку первой ставки и фрибеты за регистрацию или первый депозит в приложении.", "Страховка первой ставки действует для купонов с коэффициентом от 1.60 до 3.00, а максимальный возврат достигает 25 000 ₽.", "Чтобы бонус начислился, достаточно сделать первую ставку от 2000 ₽ через мобильное приложение Леон.", "Сделайте первую ставку с коэффициентом от 1.60 до 3.00.", "Страховка первой ставки (ставка от 2 000 ₽, кэф 1.60–3.00)."]}, "бонус акция": {"legalbet": ["Какие бонусы и акции предлагает Леон: виды, суммы и условия."], "bookmaker-ratings": ["Бонусы и акции БК Леон в 2026 году — это 7 типов вознаграждений для новых и действующих игроков букмекера.", "Бк Леон даёт 7 типов бонусов и акций в 2026 году:\nбездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию;\nстраховку первой ставки до 3 000 ₽ по промокоду STRAHOVKA ;\nприветственный фрибет 3 000 ₽ за первый депозит;\nкешбэк по программе лояльности Leon Family до 15% в неделю;\nакцию « Достижения » с фрибетами и эксклюзивными стилями за задания;\nбонус на экспрессы +20% к выигрышу;\nтурнирные розыгрыши до 50 000 ₽.", "Это полный список действующих бонусов и акций Leon, который наша редакция проверяет по официальным правилам на leon.ru.", "Бонусы и акции Леон работают параллельно: новый игрок получает бездепозитный фрибет за регистрацию, активирует страховку первой ставки и одновременно может участвовать в розыгрышах и копить статус в Leon Family.", "Все активные бонусы Leon видны в личном кабинете в разделе «Бонусы и акции» сразу после завершения идентификации."], "vbr": ["Вводить код можно во время регистрации или в личном кабинете в разделе «Бонусы» / «Акции»."]}, "леон family": {"legalbet": ["- Кешбэк Leon Family — до 15% от еженедельного проигрыша по программе лояльности.", "Кешбэк и программа лояльности Leon Family: уровни и кому подходит.", "Программа лояльности Leon Family делит игроков на уровни — от Iron 1 до Diamond — по месячному обороту ставок: чем выше уровень, тем больше кешбэк и фрибет при повышении статуса.", "Кому подходит: постоянным игрокам с регулярным оборотом ставок — для разовых акций новичкам кешбэк Leon Family не так выгоден, как приветственный пакет.", "Баллы Leon Family начисляются за ставки и обмениваются на кешбэк или фрибет в зависимости от уровня программы лояльности:\n- Личный кабинет Leon Family открывается через официальный сайт Leon."], "betonmobile": ["Программа лояльности Leon Family.", "Его можно посмотреть в личном кабинете в разделе Leon Family."], "bookmaker-ratings": ["Для действующих клиентов Leon кешбэк по программе лояльности Leon Family до 15% в неделю, фрибеты за задания в акции «Достижения», бонус на экспрессы +20% и турнирные розыгрыши до 50 000 ₽.", "Программы лояльности 15 % Leon Family: кэшбэк до 15% и привилегии для игроков БК «Леон».", "Кешбэк Leon Family\nдо 15% от проигрыша в неделю\nпо статусу лояльности\nавтоматически\n«Достижения»\nфрибеты, бонусы и эксклюзивные стили\nвсем клиентам\nвыполнение игровых заданий.", "Бк Леон даёт 7 типов бонусов и акций в 2026 году:\nбездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию;\nстраховку первой ставки до 3 000 ₽ по промокоду STRAHOVKA ;\nприветственный фрибет 3 000 ₽ за первый депозит;\nкешбэк по программе лояльности Leon Family до 15% в неделю;\nакцию « Достижения » с фрибетами и эксклюзивными стилями за задания;\nбонус на экспрессы +20% к выигрышу;\nтурнирные розыгрыши до 50 000 ₽.", "Бонусы и акции Леон работают параллельно: новый игрок получает бездепозитный фрибет за регистрацию, активирует страховку первой ставки и одновременно может участвовать в розыгрышах и копить статус в Leon Family."]}, "фрибет регистрация": {"betonmobile": ["Приветственный бонус Leon при регистрации до 40 000 рублей по промокоду BM40K. Фрибеты за регистрацию, депозит и первую ставку.", "Приветственный бонус Леон до 30 000 рублей по коду BM30K. Серия фрибетов за регистрацию, депозит и ставку."], "bookmaker-ratings": ["Бонусы и акции Леон работают параллельно: новый игрок получает бездепозитный фрибет за регистрацию, активирует страховку первой ставки и одновременно может участвовать в розыгрышах и копить статус в Leon Family.", "Бездепозитный бонус Леон — фрибет 1 000 ₽ за регистрацию.", "Один новый клиент это один приветственный бонус по промокоду (страховка или фрибет за депозит) плюс бездепозитный фрибет за регистрацию.", "У Fonbet приветственный фрибет крупнее по максимуму (до 15 000 ₽), но это случайная сумма; у Winline фрибеты за регистрацию доходят до 10 000 ₽, но завязаны на депозит.", "Бездепозитный фрибет за регистрацию старым клиентам не выдаётся — он рассчитан только на новичков, и так устроено у всех легальных букмекеров РФ."], "vbr": ["Приветственные бонусы Леон — это стартовый набор поощрений для новых игроков, включающий страховку первой ставки и фрибеты за регистрацию или первый депозит в приложении.", "Второе предложение — фрибет за регистрацию и первый депозит.", "Фрибет за регистрацию и депозит в приложении (от 1 000 ₽)."]}, "страховка ставка": {"betonmobile": ["Кешбэк и страховка ставок.", "- Страховка ставок: работает как компенсация проигрыша."], "bookmaker-ratings": ["Активировать\n👉 Страховка ставки по промокоду.", "Фрибеты 3000 ₽ Промокод Леон: приветственная страховка ставки до 3000 рублей – STRAHOVKA.", "Бездепозитный фрибет 1 000 ₽, страховка ставки до 3 000 ₽ и приветственный фрибет 3 000 ₽ за депозит — это три разных продукта Leon, которые работают параллельно.", "По страховке ставки Леон возвращает проигранную первую ставку бонусом — на сумму до 3 000 ₽.", "Страховка всех ставок вплоть до первой неудачи."]}, "раздел бонус": {"legalbet": ["- В разделе «Мои бонусы» отображается накопленный баланс баллов.", "Методология проверки бонусов БК Леон строится на сверке каждого условия с официальными документами букмекера: правилами акций, разделом бонусов в личном кабинете и подтверждёнными источниками промокодов — в частности, кода BLOG1500."], "bookmaker-ratings": ["Руководитель раздела бонусов.", "Руководитель раздела бонусов.", "Все активные бонусы Leon видны в личном кабинете в разделе «Бонусы и акции» сразу после завершения идентификации.", "Точный минимальный коэффициент и срок действия купона указаны в правилах акции в разделе «Бонусы и акции» личного кабинета.", "Участие в акции «Достижения» идёт через раздел «Бонусы и акции» в личном кабинете на сайте leon.ru или в приложении Leon."], "vbr": ["Откройте раздел «Мои бонусы» в личном кабинете.", "Вводить код можно во время регистрации или в личном кабинете в разделе «Бонусы» / «Акции»."]}, "промокод леон": {"legalbet": ["Промокод Леон BLOG1500 даёт приветственный фрибет 1500 рублей с коэффициентом от 1.8 для новых игроков, а отыгрыш отводится 7 дней; альтернатива — страховка первой ставки до 3000 ₽, которая возвращается бонусом при проигрыше пари.", "Основной вариант — приветственный фрибет 1500 ₽ по промокоду Леон BLOG1500: код вводится при регистрации, для отыгрыша нужна ставка с коэффициентом от 1.8, на отыгрыш отводится 3 дня, депозит не требуется.", "Приветственный фрибет в Leon оформляется за три шага: регистрация, ввод промокода Леон и первая ставка — предложение доступно только новым игрокам и выбирается одно, приветственные бонусы не суммируются."], "bookmaker-ratings": ["Активировать промокод\n👉 До 20% к выигрышу на экспресс\n# Промокоды Леон # Все фрибеты Леон.", "Фрибеты 1000 ₽ Эксклюзивный промокод Леон на фрибет: 1000 рублей за первую ставку.", "Фрибеты 3000 ₽ Промокод Леон: приветственная страховка ставки до 3000 рублей – STRAHOVKA.", "Сравнение промокода Леон с другими БК.", "Полный разбор условий — на странице промокодов Леон ."], "vbr": ["Промокоды LEON.", "Промокоды Леон — это специальный бонусный ключ, который активирует фрибеты или страховку первой ставки при регистрации или пополнении счёта.", "Промокоды Леон открывают доступ к фрибетам и акциям, но условия могут меняться — проверяйте статус промо перед использованием."]}, "регистрация депозит": {"betonmobile": ["Приветственный бонус Leon при регистрации до 40 000 рублей по промокоду BM40K. Фрибеты за регистрацию, депозит и первую ставку.", "Приветственный бонус Леон до 30 000 рублей по коду BM30K. Серия фрибетов за регистрацию, депозит и ставку."], "bookmaker-ratings": ["Главный из них для новичка: страховка первой ставки до 3 000 ₽ по промокоду STRAHOVKA, а за регистрацию без депозита вы получаете фрибет 1 000 ₽ на киберспорт.", "Бездепозитный фрибет на киберспорт\n1 000 ₽\nрегистрация без депозита.", "За регистрацию без депозита Леон даёт фрибет 1 000 ₽ на киберспорт — это гарантированная сумма для каждого нового клиента, прошедшего идентификацию, без обязательного пополнения счёта.", "Какой бонус даёт Леон за регистрацию без депозита?", "Леон за регистрацию без депозита даёт фрибет 1 000 ₽ на киберспорт — его получает каждый новый клиент, прошедший идентификацию через ЕЦУПИС, без обязательного пополнения счёта."], "vbr": ["Фрибет за регистрацию и депозит в приложении (от 1 000 ₽)."]}, "приз фрибет": {"bookmaker-ratings": ["Фрибеты 15 000 000 ₽ Розыгрыш от БК Леон: путешествие на Мальдивы, ценные призы и фрибеты до 15 000 000 ₽ за ставки на спорт.", "Фрибеты 15 000 ₽ «Битва за трон»: розыгрыш призов и фрибетов до 15 000 ₽ за ставки на киберспорт и киберфутбол от БК «Леон».", "Фрибеты 3 200 000 ₽ «Золотая лихорадка» от БК Леон: розыгрыш призов и фрибетов до 3 000 000 ₽ за ставки на спорт.", "Фрибеты 50 000 ₽ Розыгрыш «Леон»: ценные призы и фрибеты до 50 000 рублей за ставки на спорт.", "Фрибеты 10 000 ₽ «Киберзона»: розыгрыш призов и фрибетов до 10 000 ₽ за ставки на киберспорт и киберфутбол от БК «Леон»"], "vbr": ["Чем активнее вы играете, тем выше уровень и кэшбэк — леоны превращаются в реальные призы и фрибеты без скрытых условий.", "Призы: фрибеты до 15 000 ₽ и дополнительные бонусы участникам топ-рейтинга.", "Общий призовой фонд — 2 000 000 ₽, главный приз — 20 фрибетов по 50 000 ₽."]}, "первый депозит": {"legalbet": ["Кому подходит: тем, кто хочет протестировать букмекера и механику ставок без финансового риска, прежде чем вносить первый депозит."], "betonmobile": ["Первый депозит от 5 000 ₽ и начисление 100% к сумме. .", "Беттор может проиграть свой первый депозит из-за неудачного исхода, а короткие сроки отыгрыша и высокий оборот повышают шанс на ошибку."], "bookmaker-ratings": ["Приветственные бонусы 38 000 ₽ Промокод Марафонбет: до 38 000 рублей на первый депозит – RBMAX25.", "Фрибеты 200 000 ₽ Фрибет Бетсити: до 200 000 рублей за первый депозит и ставки.", "Бк Леон даёт 7 типов бонусов и акций в 2026 году:\nбездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию;\nстраховку первой ставки до 3 000 ₽ по промокоду STRAHOVKA ;\nприветственный фрибет 3 000 ₽ за первый депозит;\nкешбэк по программе лояльности Leon Family до 15% в неделю;\nакцию « Достижения » с фрибетами и эксклюзивными стилями за задания;\nбонус на экспрессы +20% к выигрышу;\nтурнирные розыгрыши до 50 000 ₽.", "Приветственный бонус Леон дает страховку первой ставки до 3 000 ₽ и фрибета за первый депозит.", "Дополнительно по промокоду STRAHOVKA доступна страховка первой ставки до 3 000 ₽, а за первый депозит — приветственный фрибет 3 000 ₽."], "vbr": ["Приветственные бонусы Леон — это стартовый набор поощрений для новых игроков, включающий страховку первой ставки и фрибеты за регистрацию или первый депозит в приложении.", "Второе предложение — фрибет за регистрацию и первый депозит.", "В 2025 году страховка по промокоду временно не доступна, но фрибет 1000 ₽ за первый депозит остаётся активным примером базовой акции."]}, "программа лояльность": {"legalbet": ["- Кешбэк Leon Family — до 15% от еженедельного проигрыша по программе лояльности.", "Кешбэк и программа лояльности Leon Family: уровни и кому подходит.", "Программа лояльности Leon Family делит игроков на уровни — от Iron 1 до Diamond — по месячному обороту ставок: чем выше уровень, тем больше кешбэк и фрибет при повышении статуса.", "Баллы Leon Family начисляются за ставки и обмениваются на кешбэк или фрибет в зависимости от уровня программы лояльности:\n- Личный кабинет Leon Family открывается через официальный сайт Leon."], "betonmobile": ["Программа лояльности Leon Family.", "Участие в программе лояльности доступно после регистрации и идентификации. .", "Программа лояльности."], "bookmaker-ratings": ["Для действующих клиентов Leon кешбэк по программе лояльности Leon Family до 15% в неделю, фрибеты за задания в акции «Достижения», бонус на экспрессы +20% и турнирные розыгрыши до 50 000 ₽.", "Программы лояльности «Достижения» в БК «Леон»: фрибеты, бонусы и эксклюзивные стили профилей для игроков.", "Программы лояльности 15 % Leon Family: кэшбэк до 15% и привилегии для игроков БК «Леон».", "Бк Леон даёт 7 типов бонусов и акций в 2026 году:\nбездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию;\nстраховку первой ставки до 3 000 ₽ по промокоду STRAHOVKA ;\nприветственный фрибет 3 000 ₽ за первый депозит;\nкешбэк по программе лояльности Leon Family до 15% в неделю;\nакцию « Достижения » с фрибетами и эксклюзивными стилями за задания;\nбонус на экспрессы +20% к выигрышу;\nтурнирные розыгрыши до 50 000 ₽.", "Для сравнения, базовый кешбэк у Winline — около 5%, а накопительную программу лояльности с 10 уровнями статусов, как у Leon Family, поддерживают единицы операторов рынка."], "vbr": ["Программа лояльности и фрибеты для действующих игроков.", "Программа лояльности Леон — это система поощрений для активных пользователей."]}, "делать ставка": {"betonmobile": ["Делать ставки разрешено только совершеннолетним игрокам — с 18 лет."], "bookmaker-ratings": ["Как начать делать ставки на спорт?", "Страховка возвращает проигранную ставку бонусом: вы делаете ставку от 1 000 ₽ с коэффициентом от 1.50, и при проигрыше получаете возврат до 3 000 ₽ на бонусный счёт.", "Вы делаете ставку от 1 000 ₽ с коэффициентом от 1.50, и если она не заходит, букмекер возвращает сумму на бонусный счёт по промокоду STRAHOVKA.", "Кешбэк Leon Family подходит активным игрокам, которые делают ставки регулярно и имеют месячный оборот от 3 000 ₽ .", "Участие в турнирных розыгрышах Леон идёт автоматически — вы делаете ставку на оговорённое событие или серию событий, и система засчитывает её как участие в акции."], "vbr": ["Делайте ставки по условиям акции и следите за очками в рейтинге."]}, "страховка первый": {"legalbet": ["Промокод Леон BLOG1500 даёт приветственный фрибет 1500 рублей с коэффициентом от 1.8 для новых игроков, а отыгрыш отводится 7 дней; альтернатива — страховка первой ставки до 3000 ₽, которая возвращается бонусом при проигрыше пари.", "- Страховка первой ставки — до 3000 ₽ возврата при проигрыше.", "Страховка первой ставки в Леон: как работает и когда возвращают.", "Страховка первой ставки — до 3000 ₽: минимальная сумма пари для участия — 1000 ₽, коэффициент — от 1.50."], "bookmaker-ratings": ["Главный из них для новичка: страховка первой ставки до 3 000 ₽ по промокоду STRAHOVKA, а за регистрацию без депозита вы получаете фрибет 1 000 ₽ на киберспорт.", "Условие активации\n🥇 Страховка первой ставки\nдо 3 000 ₽\nновым клиентам\nрегистрация + промокод STRAHOVKA + ставка от 1 000 ₽.", "Бк Леон даёт 7 типов бонусов и акций в 2026 году:\nбездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию;\nстраховку первой ставки до 3 000 ₽ по промокоду STRAHOVKA ;\nприветственный фрибет 3 000 ₽ за первый депозит;\nкешбэк по программе лояльности Leon Family до 15% в неделю;\nакцию « Достижения » с фрибетами и эксклюзивными стилями за задания;\nбонус на экспрессы +20% к выигрышу;\nтурнирные розыгрыши до 50 000 ₽.", "Бонусы и акции Леон работают параллельно: новый игрок получает бездепозитный фрибет за регистрацию, активирует страховку первой ставки и одновременно может участвовать в розыгрышах и копить статус в Leon Family.", "В Леон одновременно действуют 2 активных бонуса для новых клиентов: бездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию и страховка первой ставки до 3 000 ₽ по промокоду STRAHOVKA."], "vbr": ["Приветственные бонусы Леон — это стартовый набор поощрений для новых игроков, включающий страховку первой ставки и фрибеты за регистрацию или первый депозит в приложении.", "Страховка первой ставки действует для купонов с коэффициентом от 1.60 до 3.00, а максимальный возврат достигает 25 000 ₽.", "Страховка первой ставки (ставка от 2 000 ₽, кэф 1.60–3.00).", "Промокоды Леон — это специальный бонусный ключ, который активирует фрибеты или страховку первой ставки при регистрации или пополнении счёта."]}, "ставка коэффициент": {"legalbet": ["Основной вариант — приветственный фрибет 1500 ₽ по промокоду Леон BLOG1500: код вводится при регистрации, для отыгрыша нужна ставка с коэффициентом от 1.8, на отыгрыш отводится 3 дня, депозит не требуется.", "На отыгрыш даётся 7 дней ставкой с коэффициентом от 1.7.", "Бонус Leon при регистрации оформляется вводом промокода BLOG1500 в регистрационную форму: новому игроку начисляется 1500 рублей для ставок с коэффициентом от 1.8."], "bookmaker-ratings": ["Страховка возвращает проигранную ставку бонусом: вы делаете ставку от 1 000 ₽ с коэффициентом от 1.50, и при проигрыше получаете возврат до 3 000 ₽ на бонусный счёт.", "Сделать первую ставку\nот 1 000 ₽ с коэффициентом от 1.50\nбездеп 1 000 ₽ доступен и без пополнения.", "Страховка первой ставки до 3 000 ₽ — это второй бонус, который активируется по промокоду STRAHOVKA: минимальный депозит для неё от 50 ₽, ставка от 1 000 ₽ с коэффициентом от 1.50, срок действия — до 83 дней.", "Вы делаете ставку от 1 000 ₽ с коэффициентом от 1.50, и если она не заходит, букмекер возвращает сумму на бонусный счёт по промокоду STRAHOVKA.", "Возвращённая страховкой сумма приходит на бонусный счёт и отыгрывается по правилу 1x — её нужно прокрутить через ставки с коэффициентом из диапазона 1.50–2.50 ."], "vbr": ["Дополнительно можно активировать фрибет 1000 ₽ по промокоду VBRSPORT, если выполнено условие — квалифицирующая ставка с коэффициентом не ниже 1.70.", "Сделайте первую ставку с коэффициентом от 1.60 до 3.00.", "Используйте фрибет по правилам: ставки с коэффициентом 1.50–3.00.", "Бриллиантовый кэф — ставка от 1500 ₽, коэффициент от 1.40;", "Сделайте квалифицирующую ставку с коэффициентом от 1.70, чтобы активировать фрибет."]}, "приветственный фрибет": {"legalbet": ["Промокод Леон BLOG1500 даёт приветственный фрибет 1500 рублей с коэффициентом от 1.8 для новых игроков, а отыгрыш отводится 7 дней; альтернатива — страховка первой ставки до 3000 ₽, которая возвращается бонусом при проигрыше пари.", "Основной вариант — приветственный фрибет 1500 ₽ по промокоду Леон BLOG1500: код вводится при регистрации, для отыгрыша нужна ставка с коэффициентом от 1.8, на отыгрыш отводится 3 дня, депозит не требуется.", "Приветственный фрибет в Leon оформляется за три шага: регистрация, ввод промокода Леон и первая ставка — предложение доступно только новым игрокам и выбирается одно, приветственные бонусы не суммируются."], "betonmobile": ["Основные правила для приветственного фрибета:\n- Срок действия: используйте бонус течение 72 часов."], "bookmaker-ratings": ["Дополнительно за первое пополнение начисляется приветственный фрибет 3 000 ₽ по промокоду RBLIGA2.", "Лучшие бонусы Леон\n👉 Приветственный фрибет за депозит и ставку.", "Фрибеты 3000 ₽ «Леон»: приветственный фрибет 3000 ₽ за депозит и первую ставку в лайве.", "Приветственный фрибет за депозит\nдепозит от 1 000 ₽ + первая ставка по промокоду RBLIGA2.", "Бк Леон даёт 7 типов бонусов и акций в 2026 году:\nбездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию;\nстраховку первой ставки до 3 000 ₽ по промокоду STRAHOVKA ;\nприветственный фрибет 3 000 ₽ за первый депозит;\nкешбэк по программе лояльности Leon Family до 15% в неделю;\nакцию « Достижения » с фрибетами и эксклюзивными стилями за задания;\nбонус на экспрессы +20% к выигрышу;\nтурнирные розыгрыши до 50 000 ₽."]}, "хороший бонус": {"betonmobile": ["⚡ Лучшие бонусы БК Леон на сегодня.", "Лучшие бонусы БК Леон — по каким критериям оценивать."], "bookmaker-ratings": ["Лучшие бонусы Леон\n👉 Приветственный фрибет за депозит и ставку.", "Лучшие бонусы.", "Лучшие бонусы Леон 2026.", "Какие лучшие бонусы Леон?"]}, "фрибет рубль": {"legalbet": ["Промокод Леон BLOG1500 даёт приветственный фрибет 1500 рублей с коэффициентом от 1.8 для новых игроков, а отыгрыш отводится 7 дней; альтернатива — страховка первой ставки до 3000 ₽, которая возвращается бонусом при проигрыше пари."], "betonmobile": ["Фрибеты до 1 000 рублей в акции «Формула победы 24/7».", "Выше мы писали, что после регистрации можно получить до 40 фрибетов по 1 000 рублей каждый."], "bookmaker-ratings": ["Фрибеты 1000 ₽ Эксклюзивный промокод Леон на фрибет: 1000 рублей за первую ставку.", "Эксклюзивный промокод на фрибет 1000 рублей за первую ставку .", "Фрибеты 60 000 ₽ «День мечты»: годовой запас фрибетов на 60 000 рублей за ставки на спорт от БК «Леон».", "Фрибеты 100 000 ₽ «Леон Отпускает»: сертификаты на путешествие и фрибеты до 100 000 рублей за ставки на спорт от БК «Леон».", "Фрибеты 10 000 ₽ Суперкупоны и фрибеты на 10 000 рублей за выигрышные ставки на спорт от БК «Леон»."]}, "фрибет бонус": {"legalbet": ["- В разделе «Достижения» выполняются задания, а наградой идут фрибеты, бонусы и эксклюзивные стили оформления."], "bookmaker-ratings": ["Программы лояльности «Достижения» в БК «Леон»: фрибеты, бонусы и эксклюзивные стили профилей для игроков.", "Фрибеты 1000 ₽ Бонусы «Леон»: 10 фрибетов за депозит по 100 рублей в «Ставках 24/7».", "Кешбэк Leon Family\nдо 15% от проигрыша в неделю\nпо статусу лояльности\nавтоматически\n«Достижения»\nфрибеты, бонусы и эксклюзивные стили\nвсем клиентам\nвыполнение игровых заданий.", "Что такое «Достижения» в Леон\n«Достижения» — это игровая акция Леон, в которой вы выполняете задания и получаете фрибеты, бонусы и эксклюзивные стили оформления.", "Фрибеты 3000 ₽ Бонус «Леон»: 50-процентная страховка ставки на матч за Суперкубок УЕФА."], "vbr": ["Топ 5 фрибетов\n7 бонусов.", "Фрибет или бонус на баланс. ."]}, "приветственный бонус": {"legalbet": ["Бонус БК Леон делится на два контура: приветственный пакет для новых игроков (при регистрации выбирается только одно предложение, приветственные бонусы между собой не суммируются) и постоянные акции для уже зарегистрированных клиентов.", "Приветственный бонус Леон: фрибет по промокоду BLOG1500 и альтернативы.", "- В «Бонус-центре» отмечается одно предложение — приветственные бонусы между собой не суммируются.", "Отказаться от ещё не активированного приветственного бонуса можно, просто не выбирая ни одно предложение в «Бонус-центре» — тогда депозит остаётся обычными деньгами без условий отыгрыша, но и сам бонус в этом случае не начисляется.", "Суммирование приветственных бонусов: нет. ."], "betonmobile": ["Приветственный бонус Leon при регистрации до 40 000 рублей по промокоду BM40K. Фрибеты за регистрацию, депозит и первую ставку.", "Приветственный бонус Леон до 30 000 рублей по коду BM30K. Серия фрибетов за регистрацию, депозит и ставку.", "Приветственный бонус за регистрацию.", "Новые пользователи могут получить приветственный бонус БК Леон за создание аккаунта."], "bookmaker-ratings": ["Приветственные бонусы.", "Приветственный бонус 3000 ₽ Обзор.", "Приветственные бонусы 38 000 ₽ Промокод Марафонбет: до 38 000 рублей на первый депозит – RBMAX25.", "Приветственный бонус Леон — страховка и фрибет до 3 000 ₽.", "Приветственный бонус Леон дает страховку первой ставки до 3 000 ₽ и фрибета за первый депозит."], "vbr": ["Приветственные бонусы Леон — это стартовый набор поощрений для новых игроков, включающий страховку первой ставки и фрибеты за регистрацию или первый депозит в приложении.", "Все приветственные бонусы доступны только после прохождения идентификации, а их активация происходит в разделе «Бонус-центр».", "Как получить приветственный бонус БК ЛЕОН.", "Приветственные бонусы Леон доступны исключительно при регистрации и пополнении через мобильное приложение."]}, "бесплатный ставка": {"betonmobile": ["Фрибет — это бесплатная ставка, которую букмекер может выдавать в рамках акции.", "По моему опыту стоит упомянуть про коэффициенты, что да, у Леона они чуть ниже, чем в остальных легальных БК России, но огромное предложение бесплатных ставок в данном разделе выравнивают конкуренцию с другими букмекерами."], "bookmaker-ratings": ["Фрибет ставится одной бесплатной ставкой на киберспорт, а при выигрыше чистая прибыль зачисляется на основной счё т.\nЧем бездеп отличается от страховки и фрибета за депозит.", "Фрибет используется как бесплатная ставка с фиксированным номиналом: вы выбираете событие в купоне, указываете фрибет в качестве платёжного инструмента и подтверждаете пари.", "Фрибет ставится одной бесплатной ставкой, а при выигрыше чистая прибыль зачисляется на основной счёт."]}, "фрибет ставка": {"bookmaker-ratings": ["Фрибеты 15 000 000 ₽ Розыгрыш от БК Леон: путешествие на Мальдивы, ценные призы и фрибеты до 15 000 000 ₽ за ставки на спорт.", "Фрибеты 15 000 ₽ «Битва за трон»: розыгрыш призов и фрибетов до 15 000 ₽ за ставки на киберспорт и киберфутбол от БК «Леон».", "Фрибеты 3 200 000 ₽ «Золотая лихорадка» от БК Леон: розыгрыш призов и фрибетов до 3 000 000 ₽ за ставки на спорт.", "Фрибеты 10 000 ₽ «Киберзона»: розыгрыш призов и фрибетов до 10 000 ₽ за ставки на киберспорт и киберфутбол от БК «Леон»"], "vbr": ["Фрибет за ставку по VBRSPORT (кэф ≥ 1.70)."]}, "использовать бонус": {"betonmobile": ["Основные правила для приветственного фрибета:\n- Срок действия: используйте бонус течение 72 часов.", "Если смотреть отзывы в целом, чаще всего в положительную сторону отмечают:\n- регулярное появление новых акций;\n- понятную механику получения;\n- возможность использовать бонусы на популярные виды спорта.", "Как мы это делаем:\n- проверяем актуальные данные на сайте и в приложении букмекера;\n- самостоятельно используем бонус — проходим весь процесс от начала до конца."], "bookmaker-ratings": ["Новому игроку выгодно использовать бонусы последовательно: сначала бесплатный бездеп, затем — депозитные бонусы .", "Как использовать бонусы Леон."]}, "депозит ставка": {"betonmobile": ["Приветственный бонус Леон до 30 000 рублей по коду BM30K. Серия фрибетов за регистрацию, депозит и ставку."], "bookmaker-ratings": ["Лучшие бонусы Леон\n👉 Приветственный фрибет за депозит и ставку.", "Фрибеты 200 000 ₽ Фрибет Бетсити: до 200 000 рублей за первый депозит и ставки.", "Страховка возвращает проигранную первую ставку бонусом — для неё нужен депозит от 50 ₽ и ставка от 1 000 ₽.", "Страховка первой ставки до 3 000 ₽ — это второй бонус, который активируется по промокоду STRAHOVKA: минимальный депозит для неё от 50 ₽, ставка от 1 000 ₽ с коэффициентом от 1.50, срок действия — до 83 дней."]}, "ставка спорт": {"legalbet": ["Под этим H2 — три разные механики для действующих игроков:\n- Турниры и розыгрыши — сезонные соревнования по ставкам с призовым фондом фрибетами (например, до 500 000 ₽ за ставки на спорт или 10 фрибетов по 100 ₽ в играх 24/7); место в рейтинге определяет размер приза.", "Леон бк принимает ставки на спорт как с основного, так и с бонусного счёта — леон бк бонус засчитывается по тем же правилам, а леон ставки на киберспорт доступны и по основному, и по бонусному счёту.", "Леон официальный сайт — единственное место, где актуальный бк леон бонус и условия ставки на спорт по нему гарантированно совпадают с реальными.", "За рубежом аналог называют Leon Casino Bonus, хотя леон ставки на спорт в России регулируются отдельно от казино-версии."], "bookmaker-ratings": ["Фрибеты 15 000 000 ₽ Розыгрыш от БК Леон: путешествие на Мальдивы, ценные призы и фрибеты до 15 000 000 ₽ за ставки на спорт.", "Фрибеты 1 000 000 ₽ Фрибеты «Леон»: до 1 000 000 рублей за выигрышные ставки на спорт.", "Как начать делать ставки на спорт?", "Фрибеты 60 000 ₽ «День мечты»: годовой запас фрибетов на 60 000 рублей за ставки на спорт от БК «Леон».", "Фрибеты 100 000 ₽ «Леон Отпускает»: сертификаты на путешествие и фрибеты до 100 000 рублей за ставки на спорт от БК «Леон»."], "vbr": ["Один леон начисляется за каждые 100 ₽ в ставках на спорт или 200 ₽ в быстрых играх 24/7.", "Ставки на спорт."]}, "бонус фрибет": {"betonmobile": ["В БК Leon игрокам доступны десятки бонусов: фрибеты, кэшбэк, повышенные коэффициенты и акции для новых и постоянных клиентов.", "Например, при регистрации можно получить крупный бонус — до 40 000 ₽ фрибетами по промокоду BM40K.\n- Рекомендованные\n- Новые бонусы\n- По сумме\n- Истекающие."], "bookmaker-ratings": ["Да в Леон есть бездепозитный бонус: фрибет 1 000 ₽ на киберспорт за регистрацию."], "vbr": ["Чем выше ваш уровень, тем больше кэшбэк и призы: от стандартных бонусов до фрибетов за участие, подарков к дню рождения и акции «Пригласи друга» с вознаграждением до 18 000 ₽."]}, "регистрация пополнение": {"betonmobile": ["В одних случаях достаточно регистрации и пополнения счета, в других — нужно выполнить дополнительные действия, поэтому перед участием важно внимательно изучить правила."], "bookmaker-ratings": ["Бездепозитный бонус Леон — это фрибет 1 000 ₽ на киберспорт за регистрацию без пополнения счёта."], "vbr": ["Приветственные бонусы Леон доступны исключительно при регистрации и пополнении через мобильное приложение.", "Промокоды Леон — это специальный бонусный ключ, который активирует фрибеты или страховку первой ставки при регистрации или пополнении счёта."]}, "сделать первый": {"betonmobile": ["Создать аккаунт в приложении, внести депозит и сделать первую ставку (например, на футбол или киберспорт."], "bookmaker-ratings": ["Сделать первую ставку\nот 1 000 ₽ с коэффициентом от 1.50\nбездеп 1 000 ₽ доступен и без пополнения."], "vbr": ["Чтобы бонус начислился, достаточно сделать первую ставку от 2000 ₽ через мобильное приложение Леон.", "Сделайте первую ставку с коэффициентом от 1.60 до 3.00."]}, "леон сегодня": {"betonmobile": ["Актуальные бонусы Леон на сегодня.", "⚡ Лучшие бонусы БК Леон на сегодня."], "bookmaker-ratings": ["Все бонусы Леон на сегодня — 2026.", "Турнирные акции и розыгрыши Леон на сегодня."]}, "получать фрибет": {"bookmaker-ratings": ["Главный из них для новичка: страховка первой ставки до 3 000 ₽ по промокоду STRAHOVKA, а за регистрацию без депозита вы получаете фрибет 1 000 ₽ на киберспорт.", "Что такое «Достижения» в Леон\n«Достижения» — это игровая акция Леон, в которой вы выполняете задания и получаете фрибеты, бонусы и эксклюзивные стили оформления."], "vbr": ["Турниры Леон — это шанс получать фрибеты за активные ставки, очки считаются по коэффициентам и выигрышам, призы доходят до 20 000 ₽ и даже 2 000 000 ₽ в общих фондах.", "Активируйте участие, играйте с нужными коэффициентами и получайте фрибеты или часть призового фонда Леон."]}, "приложение леон": {"legalbet": ["- Регистрация проходит на сайте в браузере или в приложении Leon — анкета заполняется один раз.", "- Мобильное приложение Leon — те же акции плюс уведомления о старте новых.", "- Счёт открывается на сайте или в приложении Leon — фрибет за установку приложения доступен только в приложении.", "Фрибет в Leon оформляется через личный кабинет после регистрации: аккаунт создаётся на сайте или в приложении Leon (акция доступна только для новых игроков), одно приветственное предложение выбирается из доступных — приветственные бонусы не суммируются, — промокод вносится в разделе «Бонус-центр», и фрибет зачисляется в течение 24 часов.", "- Регистрационная анкета заполняется на сайте или в приложении Leon."], "bookmaker-ratings": ["Чтобы получить приветственный бонус, вам нужно зарегистрироваться на сайте leon.ru или в приложении Леон, ввести промокод и пройти идентификацию.", "Участие в акции «Достижения» идёт через раздел «Бонусы и акции» в личном кабинете на сайте leon.ru или в приложении Leon.", "Промокоды для турнирных акций обычно не требуются — достаточно поставить через сайт leon.ru или приложение Leon из подходящего раздела спорта.", "Куда нажимать в приложении Леон.", "Все бонусы Леон находятся в разделе «Бонусы и акции» в главном меню сайта leon.ru и приложения Leon."], "vbr": ["Чтобы бонус начислился, достаточно сделать первую ставку от 2000 ₽ через мобильное приложение Леон.", "Скачайте приложение Леон.", "Перейдите в раздел «Акции» или «Бонус-центр» на сайте или в приложении Леон.", "Перейдите на официальный сайт или в приложение Леон."]}, "личный кабинет": {"legalbet": ["Актуальный список акций Леон публикует в разделе «Акции» на сайте и в личном кабинете — предложения периодически обновляются и могут отличаться от описанных ниже по сумме и сроку действия.", "Если все условия выполнены, а бонус всё равно не пришёл, стоит сначала проверить статус начисления в разделе «Бонус-центр» личного кабинета.", "Баллы Leon Family начисляются за ставки и обмениваются на кешбэк или фрибет в зависимости от уровня программы лояльности:\n- Личный кабинет Leon Family открывается через официальный сайт Leon.", "Все три механики букмекерская контора Леон держит в одном личном кабинете.", "- Статус начисления проверяется в личном кабинете."], "betonmobile": ["После начисления фрибет отображается на отдельном счете в личном кабинете и активируется при выборе события, а итоговая выплата зависит от коэффициента исхода.", "Его можно посмотреть в личном кабинете в разделе Leon Family.", "Мы изучили этот раздел в личном кабинете: здесь отображаются текущий уровень и требования для следующей ступени — ориентироваться удобно.", "В личном кабинете можно установить лимиты на депозит и ограничить сумму пари.", "Да, некоторые бонусы можно активировать в личном кабинете."], "bookmaker-ratings": ["Все активные бонусы Leon видны в личном кабинете в разделе «Бонусы и акции» сразу после завершения идентификации.", "Точный минимальный коэффициент и срок действия купона указаны в правилах акции в разделе «Бонусы и акции» личного кабинета.", "Точные условия отыгрыша указаны в правилах акции в личном кабинете.", "Участие в акции «Достижения» идёт через раздел «Бонусы и акции» в личном кабинете на сайте leon.ru или в приложении Leon.", "Полный список текущих турниров обновляется в разделе «Бонусы и акции» в личном кабинете."], "vbr": ["Откройте раздел «Мои бонусы» в личном кабинете.", "Вводить код можно во время регистрации или в личном кабинете в разделе «Бонусы» / «Акции»."]}, "бонус экспресс": {"legalbet": ["- Турниры, «Достижения» и бонус на экспрессы — сезонные акции с призовым фондом фрибетами.", "Турниры, «Достижения» и бонус на экспрессы в Леон: кому подходят и как участвовать.", "- Бонус на экспрессы — надбавка до +20% к выигрышу за экспресс от 3 событий с коэффициентом каждого от 1.20.", "Доступ к турнирам, «Достижениям» и бонусу на экспрессы открывается сразу после подтверждения личности — отдельная заявка на каждую акцию не нужна."], "betonmobile": ["Бонус к экспрессам до +20%."], "bookmaker-ratings": ["Для действующих клиентов Leon кешбэк по программе лояльности Leon Family до 15% в неделю, фрибеты за задания в акции «Достижения», бонус на экспрессы +20% и турнирные розыгрыши до 50 000 ₽.", "Бонус на экспрессы\n+20% к выигрышу\nэкспресс от 3 событий с КФ от 1.20.", "Бк Леон даёт 7 типов бонусов и акций в 2026 году:\nбездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию;\nстраховку первой ставки до 3 000 ₽ по промокоду STRAHOVKA ;\nприветственный фрибет 3 000 ₽ за первый депозит;\nкешбэк по программе лояльности Leon Family до 15% в неделю;\nакцию « Достижения » с фрибетами и эксклюзивными стилями за задания;\nбонус на экспрессы +20% к выигрышу;\nтурнирные розыгрыши до 50 000 ₽.", "Действующие игроки БК Леон получают 4 типа бонусов: кешбэк Leon Family до 15% в неделю, фрибеты и эксклюзивные стили за задания в акции «Достижения», бонус на экспрессы +20% и турнирные розыгрыши до 50 000 ₽.", "Бонус на экспрессы Леон - что дают и кому подходят."]}, "леон фрибет": {"legalbet": ["Приветственный бонус Леон: фрибет по промокоду BLOG1500 и альтернативы.", "- Счёт открывается на сайте или в приложении Leon — фрибет за установку приложения доступен только в приложении."], "betonmobile": ["Бонусы БК Леон: все фрибеты и акции на октябрь 2026."], "bookmaker-ratings": ["Активировать промокод\n👉 До 20% к выигрышу на экспресс\n# Промокоды Леон # Все фрибеты Леон.", "Программы лояльности «Достижения» в БК «Леон»: фрибеты, бонусы и эксклюзивные стили профилей для игроков.", "Фрибеты 1000 ₽ Бонусы «Леон»: 10 фрибетов за депозит по 100 рублей в «Ставках 24/7».", "Фрибеты 1000 ₽ Эксклюзивный промокод Леон на фрибет: 1000 рублей за первую ставку.", "Бездепозитный бонус Леон — фрибет 1 000 ₽ за регистрацию."]}, "минимальный коэффициент": {"legalbet": ["Как отыграть бонус Леон и вывести выигрыш: вейджер и минимальный коэффициент.", "Служба поддержки Leon принимает обращения по бонусным вопросам — от применения промокода BLOG1500 до требования отыгрыша с минимальным коэффициентом 1.60 — через несколько каналов, перечисленных на официальном сайте букмекера.", "Отдельно подтверждаются величины, по которым бонус оценивается в сравнении: минимальный коэффициент для отыгрыша 1.60 и размер бонуса за приглашённого друга 18 000 ₽.", "Бонусы и бонусный баланс в Leon ставятся из отдельного бонусного счёта в обычном купоне: принимаются ставки типа «ординар» или «экспресс» минимум из двух событий с коэффициентом одного из исходов от 1.50 (для части фрибетов минимальный коэффициент снижен до 1.30)."], "betonmobile": ["- Минимальный коэффициент: высокий порог повышает риск."], "bookmaker-ratings": ["Минимальный коэффициент\n1.5.", "Точный минимальный коэффициент и срок действия купона указаны в правилах акции в разделе «Бонусы и акции» личного кабинета.", "Задания обновляются регулярно: сделать N ставок на конкретный спорт, поставить с минимальным коэффициентом, прокрутить определённую сумму.", "Минимальный коэффициент в большинстве акций — от 1.30, выданные фрибеты действуют ограниченный срок с момента начисления.", "Минимальный коэффициент для большинства фрибетов Leon — от 1.50, тип ставки — ординар, отыгрыш 1x."]}, "выполнение условие": {"legalbet": ["В итоге на счёте активируется одно предложение из приветственного пакета: леон бонусы начисляются автоматически после выполнения условий выбранной акции, без отдельной заявки."], "betonmobile": ["Требуется промокод и выполнение условий по обороту. .", "Основные особенности:\n- Когда начисляются: обычно после выполнения условий акции — например создания аккаунта по партнерской ссылке, достижении статуса или активной игры.", "Начисления происходят сразу после выполнения условий."], "bookmaker-ratings": ["После выполнения условия средства переходят на основной счёт и становятся доступны для вывода."], "vbr": ["До выполнения условий вывод средств недоступен."]}, "бездепозитный фрибет": {"legalbet": ["- Бездепозитный фрибет — 1000 ₽ без пополнения счёта.", "Бездепозитный фрибет Леон: 1000 ₽ без пополнения счёта.", "Бездепозитный фрибет Леон — фиксированные 1000 ₽ по промокоду BLOGFB, которые начисляются без единого пополнения счёта: достаточно зарегистрироваться и пройти идентификацию аккаунта.", "Для сравнения: это заметно скромнее бездепозитного фрибета Фонбет (случайный номинал до 15 000 ₽), зато у Leon сумма фиксированная и известна заранее, без элемента случайности колеса бонусов.", "Прямой аналог по формату — бездепозитный фрибет, который есть и у Leon, и у Фонбет: деньги начисляются без пополнения счёта, сразу после идентификации аккаунта."], "betonmobile": ["Бездепозитный фрибет до 15 000 ₽."], "bookmaker-ratings": ["Бездепозитный фрибет на киберспорт\n1 000 ₽\nрегистрация без депозита.", "Бк Леон даёт 7 типов бонусов и акций в 2026 году:\nбездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию;\nстраховку первой ставки до 3 000 ₽ по промокоду STRAHOVKA ;\nприветственный фрибет 3 000 ₽ за первый депозит;\nкешбэк по программе лояльности Leon Family до 15% в неделю;\nакцию « Достижения » с фрибетами и эксклюзивными стилями за задания;\nбонус на экспрессы +20% к выигрышу;\nтурнирные розыгрыши до 50 000 ₽.", "Бонусы и акции Леон работают параллельно: новый игрок получает бездепозитный фрибет за регистрацию, активирует страховку первой ставки и одновременно может участвовать в розыгрышах и копить статус в Leon Family.", "В Леон одновременно действуют 2 активных бонуса для новых клиентов: бездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию и страховка первой ставки до 3 000 ₽ по промокоду STRAHOVKA.", "Бездепозитный фрибет 1 000 ₽, страховка ставки до 3 000 ₽ и приветственный фрибет 3 000 ₽ за депозит — это три разных продукта Leon, которые работают параллельно."]}, "нужно отыграть": {"betonmobile": ["Проще всего ориентироваться так: если для вывода средств нужно отыграть сумму, в 3–5 раз превышающую размер суммы пополнения, и на это дают всего 3 дня, шанс выполнить условия заметно ниже."], "bookmaker-ratings": ["Это отличает страховку от чистого фрибета: фрибет ставится одним купоном, а страховку нужно отыграть ставками.", "Страховку нужно отыграть по правилу 1x ставками с коэффициентом 1.50–2.50 , кешбэк после начисления можно сразу поставить или вывести по правилам Leon."]}, "проиграть первый": {"betonmobile": ["Беттор может проиграть свой первый депозит из-за неудачного исхода, а короткие сроки отыгрыша и высокий оборот повышают шанс на ошибку."], "bookmaker-ratings": ["Страховка возвращает проигранную первую ставку бонусом — для неё нужен депозит от 50 ₽ и ставка от 1 000 ₽.", "По страховке ставки Леон возвращает проигранную первую ставку бонусом — на сумму до 3 000 ₽."]}, "программа леон": {"betonmobile": ["Мы регулярно проверяем информацию о бонусной программе Леон, чтобы она соответствовала официальным источникам."], "bookmaker-ratings": ["Бонусная программа Leon — одна из самых широких на рынке: букмекер предлагает больше 10 акций одновременно.", "В этом разделе видны:\nваши активные бонусы и доступные купоны;\nтекущие задания акции «Достижения»;\nстатус и процент кешбэка в программе Leon Family;\nкаталог наград для обмена баллов;\nусловия каждой акции с кнопкой активации."]}, "бонус букмекер": {"betonmobile": ["Сравнение бонусов Леон с бонусами других букмекеров."], "bookmaker-ratings": ["Доступ к прогнозам и бонусам букмекеров в режиме 24/7.", "Бонусы букмекеров."]}, "кешбэк страховка": {"betonmobile": ["Кешбэк и страховка ставок.", "Кешбэк и страховка — разные бонусы, но оба снижают итоговый риск."], "bookmaker-ratings": ["Выбор зависит от стратегии: крупный фрибет на старте vs накопительный кешбэк со страховкой."]}, "депозитный бонус": {"bookmaker-ratings": ["Новому игроку выгодно использовать бонусы последовательно: сначала бесплатный бездеп, затем — депозитные бонусы ."], "vbr": ["Депозитные бонусы и кэш-бонусы: суммы, вейджеры, коэффициенты.", "Условия депозитных бонусов Леон."]}, "открыть раздел": {"betonmobile": ["Перед участием стоит открыть раздел «Бонус-центр» и сверить детали: процент кэшбека, ограничения по выплатам и сроки действия предложения.", "- Открыть раздел «Достижения»."], "vbr": ["Откройте раздел «Мои бонусы» в личном кабинете."]}, "действовать игрок": {"legalbet": ["Под этим H2 — три разные механики для действующих игроков:\n- Турниры и розыгрыши — сезонные соревнования по ставкам с призовым фондом фрибетами (например, до 500 000 ₽ за ставки на спорт или 10 фрибетов по 100 ₽ в играх 24/7); место в рейтинге определяет размер приза.", "Кому подходит: действующим игрокам, которые уже ставят регулярно и готовы выполнять дополнительные условия (минимум событий в экспрессе, участие в конкретном турнире) ради надбавки — новичкам эти механики на старте недоступны или невыгодны."], "betonmobile": ["Бонусы для действующих игроков."], "bookmaker-ratings": ["Бонусы и акции БК Леон в 2026 году — это 7 типов вознаграждений для новых и действующих игроков букмекера.", "Действующим игрокам 12.", "Действующие игроки БК Леон получают 4 типа бонусов: кешбэк Leon Family до 15% в неделю, фрибеты и эксклюзивные стили за задания в акции «Достижения», бонус на экспрессы +20% и турнирные розыгрыши до 50 000 ₽.", "Для действующих игроков отдельные промокоды на текущие акции публикуются в разделе «Бонусы и акции» личного кабинета и в push-уведомлениях приложения Leon."], "vbr": ["Программа лояльности и фрибеты для действующих игроков."]}, "условие акция": {"legalbet": ["Возвращённая по страховке сумма — это бонусные средства, а не деньги на вывод: на них распространяются те же правила отыгрыша, что и на другие бонусы Leon (коэффициент и срок использования указаны в условиях акции).", "Средства оказываются на основном счёте после расчёта пари — по условиям акции оно должно быть рассчитано в течение 14 дней."], "betonmobile": ["Основные особенности:\n- Когда начисляются: обычно после выполнения условий акции — например создания аккаунта по партнерской ссылке, достижении статуса или активной игры.", "Основные причины:\n- указаны неверные личные данные при регистрации;\n- обнаружено использование нескольких аккаунтов;\n- условия акции выполнены не полностью;\n- выявлены подозрительные игровые действия."], "bookmaker-ratings": ["Регистрация на leon.ru. идентификация через ЕЦУПИС. автоматическое начисление бездепозитного фрибета 1 000 ₽ на бонусный счёт. ставка купоном на киберспорт с коэффициентом из условий акции. зачисление чистой прибыли на основной счёт при выигрыше.", "Каждое событие в купоне должно идти с коэффициентом от 1.20 — только такие исходы засчитываются в условие акции.", "Если букмекер меняет условия акции — мы обновляем страницу."], "vbr": ["Делайте ставки по условиям акции и следите за очками в рейтинге."]}, "единый цупис": {"betonmobile": ["Компания принимает интерактивные ставки через Единый ЦУПИС."], "bookmaker-ratings": ["Деятельность Leon регулируется ФНС России на основании лицензии № Л027-00108-77/00395488, букмекер подключён к Единому ЦУПИС — это гарантия легальности и защита прав игрока.", "Деятельность Leon регулируется ФНС России на основании лицензии № Л027-00108-77/00395488, букмекер подключён к Единому ЦУПИС, юридическое лицо — ООО «Леон», лицензия выдана в 2011 году."]}, "депозит первый": {"betonmobile": ["Приветственный бонус Leon при регистрации до 40 000 рублей по промокоду BM40K. Фрибеты за регистрацию, депозит и первую ставку."], "bookmaker-ratings": ["Фрибеты 3000 ₽ «Леон»: приветственный фрибет 3000 ₽ за депозит и первую ставку в лайве.", "Приветственный фрибет за депозит\nдепозит от 1 000 ₽ + первая ставка по промокоду RBLIGA2."]}, "пополнить счёт": {"betonmobile": ["Создать профиль и пополнить счет минимум на 500 ₽. .", "Инструкция:\n- Пополните счет: вносить депозит можно удобным платежным методом — от 500 ₽."], "vbr": ["Пополните счёт от 1000 ₽."]}, "выполнение задание": {"betonmobile": ["Фрибеты и призы за выполнение заданий и игровую активность.", "Букмекер Леон регулярно проводит акции, конкурсы, может разыгрывать фрибеты и запускать игровые активности, в которых беттор получает вознаграждение за выполнение заданий."], "bookmaker-ratings": ["После активации программа автоматически отслеживает выполнение заданий и начисляет награды."]}, "указать правило": {"betonmobile": ["Точная информация всегда указана в правилах конкретного предложения, поэтому перед участием лучше заранее изучить условия."], "bookmaker-ratings": ["Точный минимальный коэффициент и срок действия купона указаны в правилах акции в разделе «Бонусы и акции» личного кабинета.", "Точные условия отыгрыша указаны в правилах акции в личном кабинете."]}, "лояльность леон": {"legalbet": ["Кешбэк и программа лояльности Leon Family: уровни и кому подходит.", "Программа лояльности Leon Family делит игроков на уровни — от Iron 1 до Diamond — по месячному обороту ставок: чем выше уровень, тем больше кешбэк и фрибет при повышении статуса."], "betonmobile": ["Программа лояльности Leon Family."], "bookmaker-ratings": ["Для действующих клиентов Leon кешбэк по программе лояльности Leon Family до 15% в неделю, фрибеты за задания в акции «Достижения», бонус на экспрессы +20% и турнирные розыгрыши до 50 000 ₽.", "Программы лояльности 15 % Leon Family: кэшбэк до 15% и привилегии для игроков БК «Леон».", "Бк Леон даёт 7 типов бонусов и акций в 2026 году:\nбездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию;\nстраховку первой ставки до 3 000 ₽ по промокоду STRAHOVKA ;\nприветственный фрибет 3 000 ₽ за первый депозит;\nкешбэк по программе лояльности Leon Family до 15% в неделю;\nакцию « Достижения » с фрибетами и эксклюзивными стилями за задания;\nбонус на экспрессы +20% к выигрышу;\nтурнирные розыгрыши до 50 000 ₽.", "По программе лояльности Leon Family вы получаете кешбэк до 15% от еженедельного проигрыша на счёт."], "vbr": ["Программа лояльности Леон — это система поощрений для активных пользователей."]}, "улучшить коэффициент": {"betonmobile": ["Улучшенные коэффициенты на матчи."], "bookmaker-ratings": ["Улучшенные коэффициенты Улучшенные коэффициенты на топовые матчи от БК «Леон»."]}, "условие активация": {"betonmobile": ["Подробнее о размере, правилах использования и условиях активации мы рассказали ниже."], "bookmaker-ratings": ["Условие активации\n🥇 Страховка первой ставки\nдо 3 000 ₽\nновым клиентам\nрегистрация + промокод STRAHOVKA + ставка от 1 000 ₽.", "Ниже — разбор каждого бонуса с условиями активации, сроками и тем, кому он подходит."]}, "бонусный программа": {"betonmobile": ["Бонусная программа «Достижения».", "Мы регулярно проверяем информацию о бонусной программе Леон, чтобы она соответствовала официальным источникам."], "bookmaker-ratings": ["Бонусная программа Leon — одна из самых широких на рынке: букмекер предлагает больше 10 акций одновременно."]}, "срок действие": {"legalbet": ["Актуальный список акций Леон публикует в разделе «Акции» на сайте и в личном кабинете — предложения периодически обновляются и могут отличаться от описанных ниже по сумме и сроку действия.", "- Акция уже завершилась — у большинства бонусов Leon ограниченный срок действия, и после его окончания промокод или кнопка активации в «Бонус-центре» перестают работать.", "Бонус БК Леон сильнее всего подходит новичкам: акция рассчитана только для новых игроков, а приветственные предложения не суммируются между собой, и срок действия фрибета ограничен 3 днями.", "Срок действия акции фрибета — 3 дня.", "- Если ближайшие дни не отведены под ставки — фрибет имеет срок действия 3 дня и после него сгорает."], "betonmobile": ["Перед участием стоит открыть раздел «Бонус-центр» и сверить детали: процент кэшбека, ограничения по выплатам и сроки действия предложения.", "- Срок действия бонуса: короткий период требует быстрой активности.", "Основные правила для приветственного фрибета:\n- Срок действия: используйте бонус течение 72 часов.", "Они автоматически аннулируются после окончания срока действия."], "bookmaker-ratings": ["Точный минимальный коэффициент и срок действия купона указаны в правилах акции в разделе «Бонусы и акции» личного кабинета.", "Страховка первой ставки до 3 000 ₽ — это второй бонус, который активируется по промокоду STRAHOVKA: минимальный депозит для неё от 50 ₽, ставка от 1 000 ₽ с коэффициентом от 1.50, срок действия — до 83 дней.", "Минимальный депозит для активации всего 50 ₽, срок действия предложения до 83 дней.", "По каждому типу бонуса мы сверяем 6 параметров:\nразмер бонуса и максимальную сумму;\nаудиторию — новые или действующие клиенты;\nтип активации — промокод или автоматически;\nтребование депозита и его минимальную сумму;\nсрок действия купона;\nусловия отыгрыша и минимальный коэффициент."]}, "фрибет промокод": {"legalbet": ["Коротко по видам — подробности и «кому подходит» каждый формат ниже, в отдельных разделах:\n- Фрибет по промокоду — до 1500 ₽ за регистрацию и первую ставку.", "Приветственный бонус Леон: фрибет по промокоду BLOG1500 и альтернативы.", "Основной вариант — приветственный фрибет 1500 ₽ по промокоду Леон BLOG1500: код вводится при регистрации, для отыгрыша нужна ставка с коэффициентом от 1.8, на отыгрыш отводится 3 дня, депозит не требуется."], "betonmobile": ["Например, при регистрации можно получить крупный бонус — до 40 000 ₽ фрибетами по промокоду BM40K.\n- Рекомендованные\n- Новые бонусы\n- По сумме\n- Истекающие."], "bookmaker-ratings": ["Дополнительно за первое пополнение начисляется приветственный фрибет 3 000 ₽ по промокоду RBLIGA2.", "Фрибеты 3000 ₽ Промокод Леон: приветственная страховка ставки до 3000 рублей – STRAHOVKA.", "Фрибеты 10 000 ₽ Промокод Винлайн: до 10 000 ₽ фрибетами за депозиты для новых игроков – RBGO1.", "Приветственный фрибет по промокоду RBLIGA2 начисляется за первое пополнение от 1 000 ₽ и первую ставку в лайве."], "vbr": ["Дополнительно можно активировать фрибет 1000 ₽ по промокоду VBRSPORT, если выполнено условие — квалифицирующая ставка с коэффициентом не ниже 1.70."]}, "использовать фрибет": {"legalbet": ["Использовать фрибет можно на киберспорт и игры из раздела «Ставки 24/7» — не на весь список видов спорта."], "betonmobile": ["Можно ли использовать фрибеты в мобильном приложении?"], "bookmaker-ratings": ["Как использовать фрибет."], "vbr": ["Используйте фрибеты по условиям отыгрыша.", "Используйте фрибет по правилам: ставки с коэффициентом 1.50–3.00."]}, "вывод средство": {"legalbet": ["- Если интересен только вывод средств без оборота — бонус требует отыгрыша, и до его выполнения деньги остаются бонусными."], "betonmobile": ["Проще всего ориентироваться так: если для вывода средств нужно отыграть сумму, в 3–5 раз превышающую размер суммы пополнения, и на это дают всего 3 дня, шанс выполнить условия заметно ниже.", "За вывод средств комиссия не взимается."], "vbr": ["Пока условия не выполнены, вывод средств с бонусного баланса заблокирован.", "До выполнения условий вывод средств недоступен."]}, "мобильный приложение": {"legalbet": ["- Промокод или акция активированы в неверном канале — часть предложений доступна только в мобильном приложении и не срабатывает в браузерной версии.", "- Мобильное приложение Leon — те же акции плюс уведомления о старте новых."], "betonmobile": ["Можно ли использовать фрибеты в мобильном приложении?", "Да, все действия доступны как на сайте, так и в мобильном приложении."], "vbr": ["Чтобы бонус начислился, достаточно сделать первую ставку от 2000 ₽ через мобильное приложение Леон.", "При пополнении счёта от 1000 ₽ в мобильном приложении начисляется фрибет 3333 ₽.", "Приветственные бонусы Леон доступны исключительно при регистрации и пополнении через мобильное приложение."]}, "пройти идентификация": {"legalbet": ["Бездепозитный фрибет Леон — фиксированные 1000 ₽ по промокоду BLOGFB, которые начисляются без единого пополнения счёта: достаточно зарегистрироваться и пройти идентификацию аккаунта.", "Основные причины:\n- Не пройдена идентификация аккаунта или указаны неверные личные данные при регистрации — без этого не начисляется ни один бонус из пакета."], "betonmobile": ["Чтобы принять участие в ней, нужно:\n- Зарегистрироваться и пройти идентификацию."], "bookmaker-ratings": ["Бездепозитный означает, что для активации вам не нужно вносить деньги — достаточно зарегистрироваться на leon.ru и пройти идентификацию через ЕЦУПИС.", "Чтобы получить приветственный бонус, вам нужно зарегистрироваться на сайте leon.ru или в приложении Леон, ввести промокод и пройти идентификацию.", "Пройти идентификацию\nчерез Госуслуги, Сбер ID, T-ID или ППС.", "Для его активации вам не нужно пополнять счёт, достаточно зарегистрироваться на leon.ru и пройти идентификацию через ЕЦУПИС."]}, "чистый прибыль": {"legalbet": ["Зачисляется чистая прибыль без номинала.", "Чистая прибыль по формуле (номинал × коэффициент) − номинал. .", "При выигрыше по фрибету зачисляется только чистая прибыль без номинала — сумма самого бонуса на основной счёт не переходит.", "Важно: на баланс зачисляется не номинал фрибета, а только чистая прибыль по формуле (коэффициент − 1) × номинал.", "Например, фрибет 1000 ₽ при коэффициенте 1.70 даёт чистую прибыль 700 ₽ ((1.70 − 1) × 1000), а не 1700 ₽ — реальная «цена» фрибета всегда меньше номинала и зависит от коэффициента ставки."], "betonmobile": ["- Как получить выигрыш: при успешном прогнозе зачисляется только чистая прибыль без номинала фрибета.", "- Расчет: При выигрыше зачисляется чистая прибыль.", "Ставка оказалась выигрышной, чистая прибыль составила 850 ₽."], "bookmaker-ratings": ["Фрибет ставится одной бесплатной ставкой на киберспорт, а при выигрыше чистая прибыль зачисляется на основной счё т.\nЧем бездеп отличается от страховки и фрибета за депозит.", "Регистрация на leon.ru. идентификация через ЕЦУПИС. автоматическое начисление бездепозитного фрибета 1 000 ₽ на бонусный счёт. ставка купоном на киберспорт с коэффициентом из условий акции. зачисление чистой прибыли на основной счёт при выигрыше.", "После выигрыша на основной счёт зачисляется чистая прибыль (выигрыш минус номинал фрибета) — сам фрибет в выплату не входит.", "Фрибет ставится одной бесплатной ставкой, а при выигрыше чистая прибыль зачисляется на основной счёт."], "vbr": ["Выигрыш с фрибета — это чистая прибыль, которую можно вывести после расчёта."]}, "пополнение счёт": {"legalbet": ["- Бездепозитный фрибет — 1000 ₽ без пополнения счёта.", "Более скромная альтернатива — фрибет 500 ₽ за первое пополнение счёта по отдельному промокоду BLOG500 (коэффициент от 1.8), но срок на отыгрыш здесь короче — всего 1 день.", "Бездепозитный фрибет Леон: 1000 ₽ без пополнения счёта.", "Бездепозитный фрибет Леон — фиксированные 1000 ₽ по промокоду BLOGFB, которые начисляются без единого пополнения счёта: достаточно зарегистрироваться и пройти идентификацию аккаунта.", "Прямой аналог по формату — бездепозитный фрибет, который есть и у Leon, и у Фонбет: деньги начисляются без пополнения счёта, сразу после идентификации аккаунта."], "betonmobile": ["В одних случаях достаточно регистрации и пополнения счета, в других — нужно выполнить дополнительные действия, поэтому перед участием важно внимательно изучить правила."], "bookmaker-ratings": ["Бездепозитный бонус Леон — это фрибет 1 000 ₽ на киберспорт за регистрацию без пополнения счёта.", "За регистрацию без депозита Леон даёт фрибет 1 000 ₽ на киберспорт — это гарантированная сумма для каждого нового клиента, прошедшего идентификацию, без обязательного пополнения счёта.", "Леон за регистрацию без депозита даёт фрибет 1 000 ₽ на киберспорт — его получает каждый новый клиент, прошедший идентификацию через ЕЦУПИС, без обязательного пополнения счёта."], "vbr": ["При пополнении счёта от 1000 ₽ в мобильном приложении начисляется фрибет 3333 ₽.", "Бонус за депозит Леон — это способ увеличить баланс после пополнения счёта.", "Промокоды Леон — это специальный бонусный ключ, который активирует фрибеты или страховку первой ставки при регистрации или пополнении счёта."]}, "сайт приложение": {"legalbet": ["- Счёт открывается на сайте или в приложении Leon — фрибет за установку приложения доступен только в приложении.", "Фрибет в Leon оформляется через личный кабинет после регистрации: аккаунт создаётся на сайте или в приложении Leon (акция доступна только для новых игроков), одно приветственное предложение выбирается из доступных — приветственные бонусы не суммируются, — промокод вносится в разделе «Бонус-центр», и фрибет зачисляется в течение 24 часов.", "- Регистрационная анкета заполняется на сайте или в приложении Leon."], "betonmobile": ["Как создать аккаунт новым игрокам и забрать фрибет:\n- Откройте сайт или приложение на Android/iOS: нажмите «Регистрация» на главной странице БК Леон.", "Как мы это делаем:\n- проверяем актуальные данные на сайте и в приложении букмекера;\n- самостоятельно используем бонус — проходим весь процесс от начала до конца.", "Поддержка работает круглосуточно, а основной канал связи — онлайн-чат на сайте или в приложении и в мобильной версии."], "vbr": ["Перейдите в раздел «Акции» или «Бонус-центр» на сайте или в приложении Леон.", "Перейдите на официальный сайт или в приложение Леон."]}, "леон регистрация": {"legalbet": ["Бонус БК Леон за регистрацию: промокод, фрибеты и кешбэк в 2026 году.", "Как получить бонус в леоне при регистрации?", "Бонус Leon при регистрации оформляется вводом промокода BLOG1500 в регистрационную форму: новому игроку начисляется 1500 рублей для ставок с коэффициентом от 1.8."], "betonmobile": ["Приветственный бонус Leon при регистрации до 40 000 рублей по промокоду BM40K. Фрибеты за регистрацию, депозит и первую ставку."], "bookmaker-ratings": ["Как получить бонус Леон при регистрации.", "Какой бонус дает Леон за регистрацию — бездеп 1 000 ₽ и страховка до 3 000 ₽.", "Какой бонус даёт Леон за регистрацию без депозита?", "Леон за регистрацию без депозита даёт фрибет 1 000 ₽ на киберспорт — его получает каждый новый клиент, прошедший идентификацию через ЕЦУПИС, без обязательного пополнения счёта."]}, "основной счёт": {"legalbet": ["- Формат вознаграждения выбирается из предложенных: деньги на основной счёт или фрибет.", "Отыгрыш в Леон засчитывается только по пари с коэффициентом от 1.60, и бонус за регистрацию переводится на основной счёт лишь после выполнения оборота в отведённый акцией срок.", "Дальше — типовые ситуации при отыгрыше:\n- Если оборот выполнен полностью — средства зачисляются на основной счёт и становятся доступны к выводу.", "Если деньги выводятся до того, как оборот закрыт, неотыгранная часть бонуса и связанный с ним неиспользованный фрибет аннулируются — вывести можно только то, что уже отыграно и переведено на основной счёт.", "При выигрыше по фрибету зачисляется только чистая прибыль без номинала — сумма самого бонуса на основной счёт не переходит."], "bookmaker-ratings": ["Регистрация на leon.ru. идентификация через ЕЦУПИС. автоматическое начисление бездепозитного фрибета 1 000 ₽ на бонусный счёт. ставка купоном на киберспорт с коэффициентом из условий акции. зачисление чистой прибыли на основной счёт при выигрыше.", "После выполнения условия средства переходят на основной счёт и становятся доступны для вывода.", "После выигрыша на основной счёт зачисляется чистая прибыль (выигрыш минус номинал фрибета) — сам фрибет в выплату не входит.", "Фрибет ставится одной бесплатной ставкой, а при выигрыше чистая прибыль зачисляется на основной счёт."], "vbr": ["После отыгрыша бонус переводится на основной счёт автоматически.", "Получите выигрыш на основной счёт."]}, "фрибет первый": {"legalbet": ["Более скромная альтернатива — фрибет 500 ₽ за первое пополнение счёта по отдельному промокоду BLOG500 (коэффициент от 1.8), но срок на отыгрыш здесь короче — всего 1 день.", "Если пари отменено или рассчитано с коэффициентом 1.00, сумма бонуса возвращается на аккаунт для повторного использования, и срок возврата у разных акций разный: у фрибета за первое пополнение счёта — 24 часа, у бездепозитного фрибета и у фрибетов за участие в турнирах — 7 дней, у фрибета за участие в игре «Достижения» — 30 дней."], "betonmobile": ["Серия фрибетов за первые ставки в специальном разделе."], "bookmaker-ratings": ["Бк Леон даёт 7 типов бонусов и акций в 2026 году:\nбездепозитный фрибет 1 000 ₽ на киберспорт за регистрацию;\nстраховку первой ставки до 3 000 ₽ по промокоду STRAHOVKA ;\nприветственный фрибет 3 000 ₽ за первый депозит;\nкешбэк по программе лояльности Leon Family до 15% в неделю;\nакцию « Достижения » с фрибетами и эксклюзивными стилями за задания;\nбонус на экспрессы +20% к выигрышу;\nтурнирные розыгрыши до 50 000 ₽.", "Приветственный бонус Леон дает страховку первой ставки до 3 000 ₽ и фрибета за первый депозит."], "vbr": ["В 2025 году страховка по промокоду временно не доступна, но фрибет 1000 ₽ за первый депозит остаётся активным примером базовой акции."]}, "условие отыгрыш": {"legalbet": ["Отказаться от ещё не активированного приветственного бонуса можно, просто не выбирая ни одно предложение в «Бонус-центре» — тогда депозит остаётся обычными деньгами без условий отыгрыша, но и сам бонус в этом случае не начисляется.", "Ответственная игра в Leon означает, что бонус рассматривается как маркетинговый инструмент с условиями отыгрыша, а не как источник дохода: участие в акциях доступно только зарегистрированным совершеннолетним игрокам, и каждое предложение требует реальных ставок, которые можно проиграть."], "bookmaker-ratings": ["Точные условия отыгрыша указаны в правилах акции в личном кабинете.", "По каждому типу бонуса мы сверяем 6 параметров:\nразмер бонуса и максимальную сумму;\nаудиторию — новые или действующие клиенты;\nтип активации — промокод или автоматически;\nтребование депозита и его минимальную сумму;\nсрок действия купона;\nусловия отыгрыша и минимальный коэффициент.", "Условия отыгрыша и минимальные коэффициенты делают бонусы непредсказуемым источником дохода."], "vbr": ["Используйте фрибеты по условиям отыгрыша."]}, "пригласить друг": {"legalbet": ["- Бонус за приглашённого друга — от 500 до 18 000 ₽ фрибетами, сумма растёт вместе с депозитом приглашённого.", "Отдельно подтверждаются величины, по которым бонус оценивается в сравнении: минимальный коэффициент для отыгрыша 1.60 и размер бонуса за приглашённого друга 18 000 ₽."], "betonmobile": ["- 🎁 До 18 000 ₽ фрибетами за приглашённого друга."], "bookmaker-ratings": ["Фрибеты 18 000 ₽ Фрибет БК «Леон»: до 18 000 рублей за каждого приглашенного друга."], "vbr": ["Чем выше ваш уровень, тем больше кэшбэк и призы: от стандартных бонусов до фрибетов за участие, подарков к дню рождения и акции «Пригласи друга» с вознаграждением до 18 000 ₽.", "Пригласи друга."]}, "участие акция": {"legalbet": ["Ответственная игра в Leon означает, что бонус рассматривается как маркетинговый инструмент с условиями отыгрыша, а не как источник дохода: участие в акциях доступно только зарегистрированным совершеннолетним игрокам, и каждое предложение требует реальных ставок, которые можно проиграть."], "bookmaker-ratings": ["Участие в акции «Достижения» идёт через раздел «Бонусы и акции» в личном кабинете на сайте leon.ru или в приложении Leon.", "Участие в турнирных розыгрышах Леон идёт автоматически — вы делаете ставку на оговорённое событие или серию событий, и система засчитывает её как участие в акции."], "vbr": ["Подтвердите участие в акции в разделе «Бонус-центр» или «Мои бонусы»."]}, "экспресс событие": {"legalbet": ["- Бонус на экспрессы — надбавка до +20% к выигрышу за экспресс от 3 событий с коэффициентом каждого от 1.20."], "betonmobile": ["Доступно только для экспрессов от 3 событий. ."], "bookmaker-ratings": ["Бонус на экспрессы\n+20% к выигрышу\nэкспресс от 3 событий с КФ от 1.20.", "Для любителей ординаров бонус не работает — он привязан строго к экспрессам от 3 событий."]}, "регистрация промокод": {"legalbet": ["Бонус БК Леон за регистрацию: промокод, фрибеты и кешбэк в 2026 году."], "betonmobile": ["Ответов: 5\n- 🎁 До 40 000 ₽ при регистрации по промокоду BM40K. 🔥 Успей получить!", "- 🎁 До 30 000 ₽ при регистрации по промокоду BM30K.\n- 🎁 Фрибет 1 000 ₽ всем новым игрокам."], "bookmaker-ratings": ["Условие активации\n🥇 Страховка первой ставки\nдо 3 000 ₽\nновым клиентам\nрегистрация + промокод STRAHOVKA + ставка от 1 000 ₽."]}, "пошаговый инструкция": {"legalbet": ["Как получить и активировать бонус Леон: пошаговая инструкция."], "betonmobile": ["Как получить бонус в БК Леон — пошаговая инструкция.", "Ниже — простая пошаговая инструкция."], "bookmaker-ratings": ["Пошаговая инструкция для начинающих."]}, "выше уровень": {"legalbet": ["Программа лояльности Leon Family делит игроков на уровни — от Iron 1 до Diamond — по месячному обороту ставок: чем выше уровень, тем больше кешбэк и фрибет при повышении статуса."], "betonmobile": ["Принцип простой: чем больше оборот за месяц, тем выше уровень."], "vbr": ["Чем выше ваш уровень, тем больше кэшбэк и призы: от стандартных бонусов до фрибетов за участие, подарков к дню рождения и акции «Пригласи друга» с вознаграждением до 18 000 ₽.", "Чем активнее вы играете, тем выше уровень и кэшбэк — леоны превращаются в реальные призы и фрибеты без скрытых условий."]}, "получить бонус": {"legalbet": ["Как получить бонус в бк леон?", "Как получить бонус код в бк леон?", "Как получить бонус в леоне при регистрации?"], "betonmobile": ["Как получить бонус в БК Леон — пошаговая инструкция."], "bookmaker-ratings": ["Получить бонус\n312\nактиваций.", "Как получить бонус Леон при регистрации."], "vbr": ["Получите бонус и используйте его для ставок."]}, "новый игрок": {"legalbet": ["Промокод Леон BLOG1500 даёт приветственный фрибет 1500 рублей с коэффициентом от 1.8 для новых игроков, а отыгрыш отводится 7 дней; альтернатива — страховка первой ставки до 3000 ₽, которая возвращается бонусом при проигрыше пари.", "Бонус БК Леон делится на два контура: приветственный пакет для новых игроков (при регистрации выбирается только одно предложение, приветственные бонусы между собой не суммируются) и постоянные акции для уже зарегистрированных клиентов.", "Кому подходит: новым игрокам, которые готовы сразу сделать ставку с конкретным коэффициентом (1500 ₽ при кэфе от 1.8 — более выгодный вариант по сумме, если такая ставка уже запланирована).", "- Условия выбранной акции выполняются в её срок; бонусы при регистрации доступны только новым игрокам.", "Бонус БК Леон сильнее всего подходит новичкам: акция рассчитана только для новых игроков, а приветственные предложения не суммируются между собой, и срок действия фрибета ограничен 3 днями."], "betonmobile": ["Доступно новым игрокам раздела «Ставки 24/7», действует только на отдельные виды событий. .", "- 🎁 До 30 000 ₽ при регистрации по промокоду BM30K.\n- 🎁 Фрибет 1 000 ₽ всем новым игрокам.", "Как создать аккаунт новым игрокам и забрать фрибет:\n- Откройте сайт или приложение на Android/iOS: нажмите «Регистрация» на главной странице БК Леон."], "bookmaker-ratings": ["Новым игрокам 15.", "Фрибеты 10 000 ₽ Промокод Винлайн: до 10 000 ₽ фрибетами за депозиты для новых игроков – RBGO1.", "Бонусы и акции Леон работают параллельно: новый игрок получает бездепозитный фрибет за регистрацию, активирует страховку первой ставки и одновременно может участвовать в розыгрышах и копить статус в Leon Family.", "Новому игроку выгодно использовать бонусы последовательно: сначала бесплатный бездеп, затем — депозитные бонусы ."], "vbr": ["Приветственные бонусы Леон — это стартовый набор поощрений для новых игроков, включающий страховку первой ставки и фрибеты за регистрацию или первый депозит в приложении."]}, "ординар экспресс": {"legalbet": ["- Ставка не того типа — засчитываются только «ординар» и «экспресс», системные ставки и ставки из раздела «Ставки 24/7» в большинстве акций не учитываются.", "Бонусы и бонусный баланс в Leon ставятся из отдельного бонусного счёта в обычном купоне: принимаются ставки типа «ординар» или «экспресс» минимум из двух событий с коэффициентом одного из исходов от 1.50 (для части фрибетов минимальный коэффициент снижен до 1.30).", "Отыгрыш проходит ставкой «ординар» или «экспресс» с коэффициентом одного из исходов от 1.50 (для части фрибетов — от 1.30), а при выигрыше зачисляется только чистая прибыль без номинала."], "betonmobile": ["- Где можно применять: оформить пари на большинство популярных видов спорта, доступных в линии БК (ординар или экспресс)."], "vbr": ["Разрешены ординары и экспрессы, без ограничений по типу исхода.", "Условия: квалифицирующие ставки от 100 ₽, учитываются ординары и экспрессы с исходами турнира."]}, "кабинет раздел": {"legalbet": ["- Промокод (например, BLOG1500 или 2KSTART) вносится в поле при регистрации либо активируется в личном кабинете в разделе «Бонус-центр».", "Бонусный счёт активируется в личном кабинете в разделе «Бонус-центр», переключением источника средств в купоне.", "- Для уже созданного аккаунта активация промокодов на фрибеты выполняется в личном кабинете в разделе «Бонус-центр»."], "betonmobile": ["Его можно посмотреть в личном кабинете в разделе Leon Family."], "bookmaker-ratings": ["Все активные бонусы Leon видны в личном кабинете в разделе «Бонусы и акции» сразу после завершения идентификации."], "vbr": ["Вводить код можно во время регистрации или в личном кабинете в разделе «Бонусы» / «Акции»."]}, "зачисляться чистый": {"legalbet": ["Зачисляется чистая прибыль без номинала.", "При выигрыше по фрибету зачисляется только чистая прибыль без номинала — сумма самого бонуса на основной счёт не переходит.", "Отыгрыш проходит ставкой «ординар» или «экспресс» с коэффициентом одного из исходов от 1.50 (для части фрибетов — от 1.30), а при выигрыше зачисляется только чистая прибыль без номинала.", "Бонус Leon не выводится напрямую как деньги: на вывод попадает только результат ставки, сделанной за счёт бонуса, причём при выигрыше по фрибету зачисляется только чистая прибыль без номинала."], "betonmobile": ["- Как получить выигрыш: при успешном прогнозе зачисляется только чистая прибыль без номинала фрибета.", "- Расчет: При выигрыше зачисляется чистая прибыль."], "bookmaker-ratings": ["После выигрыша на основной счёт зачисляется чистая прибыль (выигрыш минус номинал фрибета) — сам фрибет в выплату не входит."]}, "ответственный игра": {"legalbet": ["Ответственная игра / Дисклеймер.", "Ответственная игра в Leon означает, что бонус рассматривается как маркетинговый инструмент с условиями отыгрыша, а не как источник дохода: участие в акциях доступно только зарегистрированным совершеннолетним игрокам, и каждое предложение требует реальных ставок, которые можно проиграть."], "betonmobile": ["Ответственная игра и самоконтроль."], "bookmaker-ratings": ["Ответственная игра и легальность бк Леон."]}, "номинал фрибет": {"legalbet": ["Номинал фрибета.", "Важно: на баланс зачисляется не номинал фрибета, а только чистая прибыль по формуле (коэффициент − 1) × номинал."], "betonmobile": ["- Как получить выигрыш: при успешном прогнозе зачисляется только чистая прибыль без номинала фрибета."], "bookmaker-ratings": ["После выигрыша на основной счёт зачисляется чистая прибыль (выигрыш минус номинал фрибета) — сам фрибет в выплату не входит."]}, "коэффициент исход": {"legalbet": ["Бонусы и бонусный баланс в Leon ставятся из отдельного бонусного счёта в обычном купоне: принимаются ставки типа «ординар» или «экспресс» минимум из двух событий с коэффициентом одного из исходов от 1.50 (для части фрибетов минимальный коэффициент снижен до 1.30).", "Отыгрыш проходит ставкой «ординар» или «экспресс» с коэффициентом одного из исходов от 1.50 (для части фрибетов — от 1.30), а при выигрыше зачисляется только чистая прибыль без номинала."], "betonmobile": ["После начисления фрибет отображается на отдельном счете в личном кабинете и активируется при выборе события, а итоговая выплата зависит от коэффициента исхода."], "bookmaker-ratings": ["Каждое событие в купоне должно идти с коэффициентом от 1.20 — только такие исходы засчитываются в условие акции."]}, "служба поддержка": {"legalbet": ["Служба поддержки и контакты.", "Служба поддержки Leon принимает обращения по бонусным вопросам — от применения промокода BLOG1500 до требования отыгрыша с минимальным коэффициентом 1.60 — через несколько каналов, перечисленных на официальном сайте букмекера."], "betonmobile": ["В большинстве случаев проблему можно решить после обращения в службу поддержки."], "bookmaker-ratings": ["Если у вас возникнут вопросы, Служба поддержки «Рейтинга Букмекеров» будет рада помочь вам разобраться."]}, "бонус разный": {"legalbet": ["Бонус за регистрацию, бонус при регистрации и бк леон бонус — разные акции?", "Игроки ищут Леон бонус разными способами: кто-то вводит в поиске леон ру, кто-то — leon бонус или сразу leon casino bonus."], "betonmobile": ["Бонусы у разных букмекеров отличаются форматом начисления, суммой депозита и требованиями для получения."], "bookmaker-ratings": ["Промокод Leon и приветственный бонус — это не два разных продукта, а одно и то же: промокод служит ключом активации конкретного бонуса."]}, "раздел бонус-центр": {"legalbet": ["Если все условия выполнены, а бонус всё равно не пришёл, стоит сначала проверить статус начисления в разделе «Бонус-центр» личного кабинета.", "- Промокод (например, BLOG1500 или 2KSTART) вносится в поле при регистрации либо активируется в личном кабинете в разделе «Бонус-центр».", "Бонусный счёт активируется в личном кабинете в разделе «Бонус-центр», переключением источника средств в купоне.", "- Для уже созданного аккаунта активация промокодов на фрибеты выполняется в личном кабинете в разделе «Бонус-центр».", "Фрибет в Leon оформляется через личный кабинет после регистрации: аккаунт создаётся на сайте или в приложении Leon (акция доступна только для новых игроков), одно приветственное предложение выбирается из доступных — приветственные бонусы не суммируются, — промокод вносится в разделе «Бонус-центр», и фрибет зачисляется в течение 24 часов."], "betonmobile": ["Перед участием стоит открыть раздел «Бонус-центр» и сверить детали: процент кэшбека, ограничения по выплатам и сроки действия предложения."], "vbr": ["Все приветственные бонусы доступны только после прохождения идентификации, а их активация происходит в разделе «Бонус-центр».", "Подтвердите участие в акции в разделе «Бонус-центр» или «Мои бонусы»."]}, "леон бонус": {"legalbet": ["В итоге на счёте активируется одно предложение из приветственного пакета: леон бонусы начисляются автоматически после выполнения условий выбранной акции, без отдельной заявки.", "Леон бк бонус, леон букмекерская контора и букмекерская контора леон — три формулировки одного и того же легального оператора.", "Бонус за регистрацию, бонус при регистрации и бк леон бонус — разные акции?", "Леон бонус и leon бонус (в английской раскладке) обозначают одно и то же приветственное предложение; леон бонусы в целом делятся на разовые и постоянные.", "Игроки ищут Леон бонус разными способами: кто-то вводит в поиске леон ру, кто-то — leon бонус или сразу leon casino bonus."], "betonmobile": ["Сравнение бонусов Леон с бонусами других букмекеров."], "bookmaker-ratings": ["Где взять промокод Леон на бонусы?"]}};
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+const fmtNum = n => n.toLocaleString('ru-RU').replace(/,/g, ' ');
+const compIds = PAGES.filter(p => p.type === 'comp').map(p => p.id);
+const compPages = PAGES.filter(p => p.type === 'comp');
+
+BIGRAMS.forEach(b => {
+  b.cf = compIds.reduce((s, id) => s + (b[id] || 0), 0);
+  b.weightedCf = b.cf;  // SERP-веса не задаются: оставляем как cf
+  b.cov = compIds.reduce((s, id) => s + ((b[id] || 0) > 0 ? 1 : 0), 0);
+  const avgComp = b.cf / compIds.length;
+  const ofShare = b.of / (b.of + Math.max(avgComp, 0.5));
+  b.gapScore = b.weightedCf * (1 - ofShare);
+  let cnt = 0;
+  compIds.forEach(id => {
+    if ((PMI[id] || []).some(([bg]) => bg === b.bg)) cnt++;
+  });
+  b.pmiCount = cnt;
+  b.pmiStars = cnt >= 4 ? 2 : cnt >= 2 ? 1 : 0;
+});
+
+$$('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.tab-btn').forEach(b => b.classList.remove('active'));
+    $$('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('#panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+function renderSummary() {
+  $('#tb-summary').innerHTML = PAGES.map(p => {
+    const isOur = p.type === 'our';
+    const href = p.full_url || `https://${p.source}`;
+    const mColor = p.method === 'custom_selector' ? 'var(--our)'
+                 : p.method === 'main_zone_walk' ? 'var(--accent)'
+                 : 'var(--text-soft)';
+    const dumpLink = p.dump_file
+      ? ` · <a href="dump/${encodeURIComponent(p.dump_file)}" target="_blank" style="color:var(--accent);">текст</a>`
+      : '';
+    const cov = p.coverage;
+    const covPct = (cov == null) ? '—' : Math.round(cov * 100) + '%';
+    const covColor = (cov == null) ? 'var(--text-mute)'
+                   : cov >= 0.80 ? 'var(--our)'
+                   : cov >= 0.60 ? 'var(--warn)' : 'var(--danger)';
+    return `
+    <tr${isOur ? ' style="background:rgba(63,185,80,0.10);"' : ''}>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          ${isOur ? '<span class="tag our"><span class="tag-dot"></span>наша</span>' : ''}
+          <a href="${href}" target="_blank" title="${href}" style="color:var(--accent);text-decoration:none;font-family:var(--mono);font-size:12px;word-break:break-all;">${p.source}</a>
+        </div>
+      </td>
+      <td class="right num">${fmtNum(p.chars)}</td>
+      <td class="right num">${fmtNum(p.tokens)}</td>
+      <td class="right num">${fmtNum(p.sentences)}</td>
+      <td class="right num">${fmtNum(p.uniq)}</td>
+      <td class="right num muted">${fmtNum(p.n2plus || 0)}</td>
+      <td class="right num" style="color:${covColor};" title="извлечено слов / видимо в &lt;main&gt;">${covPct}</td>
+      <td class="mono" style="font-size:11px;"><span style="color:${mColor};" title="кодировка: ${p.encoding || '?'}">${p.method || '—'}</span>${dumpLink}</td>
+    </tr>
+  `;
+  }).join('');
+}
+
+let gapSort = { key: 'gapScore', dir: 'desc' };
+const selectedBigrams = new Set();
+
+function gapVisible() {
+  const search = $('#gap-search').value.trim().toLowerCase();
+  const zeroOnly    = $('#tg-zero-only input').checked;
+  return BIGRAMS.filter(b => {
+    if (search && !b.bg.toLowerCase().includes(search)) return false;
+    if (zeroOnly    && b.of > 0)             return false;
+    return true;
+  });
+}
+
+function sortBigrams(arr) {
+  const k = gapSort.key;
+  const dir = gapSort.dir === 'asc' ? 1 : -1;
+  return arr.slice().sort((a, b) => {
+    if (k === 'bg') return a.bg.localeCompare(b.bg, 'ru') * dir;
+    return ((a[k] ?? 0) - (b[k] ?? 0)) * dir;
+  });
+}
+
+function renderGap() {
+  const visible = gapVisible();
+  const ncomp = compIds.length;
+  const maxGapScore = Math.max(...BIGRAMS.map(b => b.gapScore), 1);
+  const maxCf = Math.max(...BIGRAMS.map(b => b.cf), 1);
+
+  const isGrouped = document.querySelector('#tg-group input').checked;
+  const showAll = document.querySelector('#tg-all input').checked;
+  const container = document.getElementById('clusters-container');
+
+  if (!isGrouped) {
+    // PLAIN MODE: top-30 по gapScore (или все, если showAll)
+    const sorted = sortBigrams(visible);
+    const limit = showAll ? sorted.length : 30;
+    const shown = sorted.slice(0, limit);
+    if (shown.length === 0) {
+      container.innerHTML = '<div class="muted" style="padding:24px;text-align:center;">Ничего не найдено по фильтрам</div>';
+      return;
+    }
+    const limitNote = showAll
+      ? `Показаны все <b>${sorted.length}</b> биграмм`
+      : `Показаны топ-<b>30</b> из <b>${sorted.length}</b> по разрыву`;
+    container.innerHTML = `
+      <div class="cluster">
+        <div class="cluster-head" style="cursor: default;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="cluster-title">Точки роста</span>
+          </div>
+          <div class="cluster-meta">${limitNote}</div>
+        </div>
+        <div class="cluster-body">
+          <table>
+            <thead><tr>
+              <th class="check-cell"></th>
+              <th class="sortable ${gapSort.key==='bg' ? 'sort-'+gapSort.dir : ''}" data-sort="bg">Биграмма</th>
+              <th class="right sortable ${gapSort.key==='gapScore' ? 'sort-'+gapSort.dir : ''}" data-sort="gapScore" title="Во сколько раз меньше у нас по сравнению со средним конкурентом, нормированно на 1000 слов">Разрыв</th>
+              <th class="right sortable ${gapSort.key==='cf' ? 'sort-'+gapSort.dir : ''}" data-sort="cf" title="Среднее число упоминаний у одного конкурента">У них (сред.)</th>
+              <th class="right sortable ${gapSort.key==='of' ? 'sort-'+gapSort.dir : ''}" data-sort="of">У нас</th>
+              <th class="center sortable ${gapSort.key==='cov' ? 'sort-'+gapSort.dir : ''}" data-sort="cov">Охват</th>
+              <th>Распределение</th>
+              <th class="center">Примеры</th>
+            </tr></thead>
+            <tbody>${shown.map(b => renderGapRow(b, maxGapScore, maxCf, ncomp)).join('')}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    bindGapHandlers();
+    return;
+  }
+
+  // GROUPED MODE
+  const byCluster = {};
+  visible.forEach(b => {
+    const c = b.cluster || "other";
+    (byCluster[c] = byCluster[c] || []).push(b);
+  });
+  const clusterOrder = CLUSTERS
+    .map(c => ({
+      ...c,
+      bigrams: byCluster[c.id] || [],
+      sumGap: (byCluster[c.id] || []).reduce((s, b) => s + b.gapScore, 0),
+    }))
+    .filter(c => c.bigrams.length > 0)
+    .sort((a, b) => b.sumGap - a.sumGap);
+  if (clusterOrder.length === 0) {
+    container.innerHTML = '<div class="muted" style="padding:24px;text-align:center;">Ничего не найдено по фильтрам</div>';
+    return;
+  }
+  container.innerHTML = clusterOrder.map((c, ci) => {
+    const sortedBigrams = sortBigrams(c.bigrams);
+    const collapsed = ci > 4;
+    return `
+      <div class="cluster${collapsed ? ' collapsed' : ''}" data-cluster="${c.id}">
+        <div class="cluster-head">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="cluster-arrow">▼</span>
+            <span class="cluster-title">${c.title}</span>
+          </div>
+          <div class="cluster-meta">
+            <span>биграмм: <b>${c.bigrams.length}</b></span>
+            <span>∑ разрыв: <b>${c.sumGap.toFixed(0)}</b></span>
+          </div>
+        </div>
+        <div class="cluster-body">
+          <table>
+            <thead><tr>
+              <th class="check-cell"></th>
+              <th class="sortable ${gapSort.key==='bg' ? 'sort-'+gapSort.dir : ''}" data-sort="bg">Биграмма</th>
+              <th class="right sortable ${gapSort.key==='gapScore' ? 'sort-'+gapSort.dir : ''}" data-sort="gapScore" title="Во сколько раз меньше у нас по сравнению со средним конкурентом, нормированно на 1000 слов">Разрыв</th>
+              <th class="right sortable ${gapSort.key==='cf' ? 'sort-'+gapSort.dir : ''}" data-sort="cf" title="Среднее число упоминаний у одного конкурента">У них (сред.)</th>
+              <th class="right sortable ${gapSort.key==='of' ? 'sort-'+gapSort.dir : ''}" data-sort="of">У нас</th>
+              <th class="center sortable ${gapSort.key==='cov' ? 'sort-'+gapSort.dir : ''}" data-sort="cov">Охват</th>
+              <th>Распределение</th>
+              <th class="center">Примеры</th>
+            </tr></thead>
+            <tbody>${sortedBigrams.map(b => renderGapRow(b, maxGapScore, maxCf, ncomp)).join('')}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }).join('');
+  bindGapHandlers();
+}
+
+function renderGapRow(b, maxGapScore, maxCf, ncomp) {
+  const dots = Array.from({length: ncomp}, (_, i) =>
+    `<span class="cov-dot${i < b.cov ? ' on' : ''}"></span>`).join('');
+  // Разрыв: ×N↓ если у нас меньше, ×N↑ если больше, (нет у нас) если of=0
+  let gapCell, gapColor;
+  if (b.direction === 'absent') {
+    gapCell = '(нет у нас)';
+    gapColor = 'var(--danger)';
+  } else if (b.direction === 'down') {
+    gapCell = `×${b.ratio.toFixed(1)}↓`;
+    gapColor = 'var(--gap)';
+  } else if (b.direction === 'up') {
+    gapCell = `×${b.ratio.toFixed(1)}↑`;
+    gapColor = 'var(--our)';
+  } else {
+    gapCell = '≈';
+    gapColor = 'var(--text-mute)';
+  }
+  const gapTip = b.direction === 'absent'
+    ? `у нас 0; средний конкурент ${b.avg_comp_norm.toFixed(1)}/1000 слов`
+    : `у нас ${b.of} (${b.our_norm.toFixed(1)}/1000); средний конкурент ${b.avg_comp_norm.toFixed(1)}/1000`;
+  // Распределение по конкурентам (нормировано /1k) + детект перекоса
+  const compNorms = compPages.map(p => (b[p.id] || 0) / Math.max(p.tokens, 1) * 1000);
+  const present = compNorms.filter(v => v > 0).slice().sort((x, y) => x - y);
+  const med = present.length
+    ? (present.length % 2 ? present[(present.length - 1) / 2]
+       : (present[present.length / 2 - 1] + present[present.length / 2]) / 2)
+    : 0;
+  const medDir = b.our_norm <= 0 ? 'absent'
+               : b.our_norm < med ? 'down'
+               : b.our_norm > med ? 'up' : 'equal';
+  // перекос: заголовок (по среднему) и медиана расходятся в направлении
+  const skewed = b.direction !== 'absent' && present.length >= 2 && b.direction !== medDir;
+  const vmax = Math.max(...compNorms, b.our_norm, 0.0001);
+  const distDots = compPages.map(p => {
+    const v = (b[p.id] || 0) / Math.max(p.tokens, 1) * 1000;
+    if (v <= 0) return '';
+    return `<span class="dist-dot" style="left:${(v / vmax * 100).toFixed(1)}%" title="${p.label}: ${v.toFixed(1)}/1k"></span>`;
+  }).join('');
+  const distMe = `<span class="dist-me" style="left:${(b.our_norm / vmax * 100).toFixed(1)}%" title="мы: ${b.our_norm.toFixed(1)}/1k"></span>`;
+  const checked = selectedBigrams.has(b.bg);
+  const hasCtx = !!(CONTEXTS[b.bg] && Object.keys(CONTEXTS[b.bg]).length);
+  return `
+    <tr class="gap-row${checked ? ' checked' : ''}" data-bg="${b.bg}">
+      <td class="check-cell center"><input type="checkbox" class="gap-check" data-bg="${b.bg}" ${checked ? 'checked' : ''}></td>
+      <td><span class="bg-label">${b.bg}</span></td>
+      <td class="right">
+        <span class="gap-score-cell" style="color:${gapColor};${b.direction==='absent'?'font-style:italic;':''}" title="${gapTip}">${gapCell}</span>${skewed ? `<span class="skew-badge" title="перекос: среднее конкурентов задрано одним выбросом, по медиане у нас не отставание — смотри распределение">⚖</span>` : ''}
+      </td>
+      <td class="right mono num muted" title="среднее у одного конкурента (всего ${b.cf} у ${ncomp} конкурентов)">${b.avg_comp_abs}</td>
+      <td class="right mono num" style="color:${b.of === 0 ? 'var(--danger)' : b.of < 3 ? 'var(--warn)' : 'var(--our)'}">${b.of}</td>
+      <td class="center">
+        <span class="cov-cell">
+          <span class="cov-dots">${dots}</span>
+          <span class="mono faint">${b.cov}/${ncomp}</span>
+        </span>
+      </td>
+      <td>
+        <div class="dist"><div class="dist-track"></div>${distDots}${distMe}</div>
+      </td>
+      <td class="center">${hasCtx ? `<button class="ctx-btn" data-bg="${b.bg}" title="Показать примеры предложений">▾</button>` : '<span class="faint">—</span>'}</td>
+    </tr>
+  `;
+}
+
+function bindGapHandlers() {
+  // CONTEXT button toggle
+  document.querySelectorAll('.ctx-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const bg = btn.dataset.bg;
+      const tr = btn.closest('tr');
+      const next = tr.nextElementSibling;
+      // если уже развёрнут — свернуть
+      if (next && next.classList.contains('ctx-row') && next.dataset.bg === bg) {
+        next.remove();
+        btn.classList.remove('open');
+        btn.textContent = '▾';
+        return;
+      }
+      // удалить другие развёрнутые в этой таблице
+      tr.parentNode.querySelectorAll('tr.ctx-row').forEach(r => r.remove());
+      tr.parentNode.querySelectorAll('.ctx-btn.open').forEach(b => { b.classList.remove('open'); b.textContent = '▾'; });
+      // вставить новую строку с контекстами
+      const ctxs = CONTEXTS[bg] || {};
+      const html = renderContextsBlock(bg, ctxs);
+      const colspan = tr.querySelectorAll('td').length;
+      const ctxRow = document.createElement('tr');
+      ctxRow.className = 'ctx-row';
+      ctxRow.dataset.bg = bg;
+      ctxRow.innerHTML = `<td colspan="${colspan}">${html}</td>`;
+      tr.after(ctxRow);
+      btn.classList.add('open');
+      btn.textContent = '▴';
+    });
+  });
+
+  $$('.cluster-head').forEach(head => {
+    head.addEventListener('click', () => {
+      head.closest('.cluster').classList.toggle('collapsed');
+    });
+  });
+  $$('#clusters-container thead th.sortable').forEach(th => {
+    th.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const key = th.dataset.sort;
+      if (gapSort.key === key) gapSort.dir = gapSort.dir === 'asc' ? 'desc' : 'asc';
+      else { gapSort.key = key; gapSort.dir = key === 'bg' ? 'asc' : 'desc'; }
+      renderGap();
+    });
+  });
+  $$('.gap-check').forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (cb.checked) selectedBigrams.add(cb.dataset.bg);
+      else selectedBigrams.delete(cb.dataset.bg);
+      cb.closest('tr').classList.toggle('checked', cb.checked);
+      updateSelectedCount();
+    });
+  });
+}
+
+
+function renderContextsBlock(bgText, ctxs) {
+  const [w1, w2] = bgText.split(' ');
+  const stem1 = w1.length > 4 ? w1.substring(0, w1.length - 2) : w1;
+  const stem2 = w2.length > 4 ? w2.substring(0, w2.length - 2) : w2;
+  const re = new RegExp(`(\\p{L}*${stem1}\\p{L}*\\s+\\p{L}*${stem2}\\p{L}*)`, 'iu');
+  function hl(text) {
+    return text.replace(re, '<mark>$1</mark>');
+  }
+  // Сначала наша страница, потом конкуренты
+  const ourPage = PAGES.find(p => p.type === 'our');
+  const order = [ourPage.id, ...PAGES.filter(p => p.type === 'comp').map(p => p.id)];
+  const blocks = order.map(pid => {
+    const page = PAGES.find(p => p.id === pid);
+    const examples = ctxs[pid] || [];
+    const isOur = page.type === 'our';
+    const head = `<div class="ctx-page-head ${isOur ? 'our' : ''}">${isOur ? '🟢 ' : ''}${page.label} · ${page.source}</div>`;
+    if (examples.length === 0) {
+      return `<div class="ctx-page">${head}<div class="ctx-empty">не встречается</div></div>`;
+    }
+    const items = examples.map(ex => `<div class="ctx-example">${hl(ex)}</div>`).join('');
+    return `<div class="ctx-page">${head}${items}</div>`;
+  });
+  return `<div class="ctx-wrap">${blocks.join('')}</div>`;
+}
+
+function updateSelectedCount() {
+  const n = selectedBigrams.size;
+  $('#selected-count').textContent = `Выбрано: ${n}`;
+  $('#btn-copy').disabled = n === 0;
+  $('#btn-dl-md').disabled = n === 0;
+  $('#btn-dl-doc').disabled = n === 0;
+}
+
+$('#gap-search').addEventListener('input', renderGap);
+['#tg-zero-only', '#tg-group', '#tg-all'].forEach(sel => {
+  const lbl = $(sel);
+  const cb = lbl.querySelector('input');
+  cb.addEventListener('change', () => {
+    lbl.classList.toggle('on', cb.checked);
+    renderGap();
+  });
+});
+
+$('#btn-select-top30').addEventListener('click', () => {
+  const isGrouped = document.querySelector('#tg-group input').checked;
+  const showAll = document.querySelector('#tg-all input').checked;
+  const sorted = sortBigrams(gapVisible());
+  const target = (isGrouped || showAll) ? sorted : sorted.slice(0, 30);
+  target.forEach(b => selectedBigrams.add(b.bg));
+  renderGap();
+  updateSelectedCount();
+});
+
+$('#btn-clear').addEventListener('click', () => {
+  selectedBigrams.clear();
+  renderGap();
+  updateSelectedCount();
+});
+
+// ============================================================
+// ТЗ копирайтеру: копирование и скачивание (.md / .doc)
+// ============================================================
+
+function collectTZData() {
+  const ourUrl = META.our_url_display || '—';
+  const ourHref = META.our_full_url || (META.our_url_display ? 'https://' + META.our_url_display : '');
+  const competitors = PAGES.filter(p => p.type === 'comp').map((p, i) => ({
+    num: i + 1,
+    source: p.source,
+    href: p.full_url || `https://${p.source}`,
+  }));
+  const selectedBgs = BIGRAMS
+    .filter(b => selectedBigrams.has(b.bg))
+    .sort((a, b) => b.gapScore - a.gapScore);
+  const gapStr = (b) => {
+    if (b.direction === 'absent') return '(нет у нас)';
+    if (b.direction === 'down') return `×${b.ratio.toFixed(1)}↓`;
+    if (b.direction === 'up')   return `×${b.ratio.toFixed(1)}↑`;
+    return '≈';
+  };
+  return {
+    ourUrl, ourHref, competitors, selectedBgs,
+    ncomp: compIds.length,
+    date: META.date || '',
+    topic: META.topic || '',
+    gapStr,
+  };
+}
+
+function tzToMarkdown(d) {
+  let md = `# ТЗ копирайтеру: расширение тематического покрытия\n\n`;
+  md += `**Страница:** [${d.ourUrl}](${d.ourHref})\n`;
+  md += `**Дата анализа:** ${d.date}\n\n`;
+  md += `## Что показал анализ\n\n`;
+  md += `Сравнили словарь нашей страницы с ${d.competitors.length} страницами конкурентов на ту же тему. `;
+  md += `Анализировали биграммы (пары соседних слов) с нормировкой на длину текста. `;
+  md += `Выявили ${d.selectedBgs.length} фраз, по которым мы отстаём — у нас они встречаются `;
+  md += `в разы реже на 1000 слов, чем в среднем у конкурентов.\n\n`;
+  md += `**Конкуренты-эталоны:**\n\n`;
+  d.competitors.forEach(c => {
+    md += `${c.num}. [${c.source}](${c.href})\n`;
+  });
+  md += `\n## Список биграмм с разрывом\n\n`;
+  md += `«Разрыв» — во сколько раз реже эта биграмма встречается у нас, нормировано на 1000 слов текста.\n\n`;
+  md += `| Биграмма | Разрыв | У них (сред.) | У нас | Охват |\n| --- | ---: | ---: | ---: | :---: |\n`;
+  d.selectedBgs.forEach(b => {
+    md += `| ${b.bg} | ${d.gapStr(b)} | ${b.avg_comp_abs} | ${b.of} | ${b.cov}/${d.ncomp} |\n`;
+  });
+  md += `\n## Что нужно сделать\n\n`;
+  md += `1. **Ознакомиться с подачей контента у конкурентов** — пройти по ссылкам выше, посмотреть как они раскрывают тему: структура блоков, заголовки H2/H3, формат подачи, объём текста.\n\n`;
+  md += `2. **Изучить контексты использования биграмм** — к этому ТЗ прилагается xlsx-файл с результатами анализа. На листе «**Контексты**» приведены конкретные предложения из текстов конкурентов для каждой биграммы. Это даёт представление об уместных конструкциях и формулировках.\n\n`;
+  md += `3. **Проанализировать наш текст** — открыть [${d.ourUrl}](${d.ourHref}) и оценить, в какие существующие блоки можно естественно добавить недостающие фразы.\n\n`;
+  md += `4. **Добавить недостающие биграммы равномерно** — распределить по тексту, не вкручивать все в один абзац. Цель: повысить плотность темы до уровня конкурентов (см. колонки «У них» и «У нас» в таблице).\n\n`;
+  md += `5. **Если биграмма не вписывается в текущий текст без его уродования** — это сигнал, что у нас не хватает целого тематического блока. Тогда дописать новый раздел: посмотреть, как этот блок организован у конкурентов, и адаптировать под наш стиль.\n`;
+  return md;
+}
+
+function tzToHtml(d) {
+  const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
+  const gapCell = (b) => {
+    const s = d.gapStr(b);
+    if (b.direction === 'absent') return `<td style="color:#c0392b;font-style:italic;text-align:right;">${s}</td>`;
+    if (b.direction === 'down')   return `<td style="color:#c0392b;font-weight:bold;text-align:right;font-family:Consolas,'Courier New',monospace;">${s}</td>`;
+    if (b.direction === 'up')     return `<td style="color:#27ae60;font-weight:bold;text-align:right;font-family:Consolas,'Courier New',monospace;">${s}</td>`;
+    return `<td style="text-align:right;">${s}</td>`;
+  };
+
+  let html = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>ТЗ копирайтеру — ${esc(d.topic)}</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #000; margin: 24pt; }
+  h1 { font-size: 18pt; font-weight: bold; margin-top: 0; margin-bottom: 12pt; }
+  h2 { font-size: 14pt; font-weight: bold; margin-top: 18pt; margin-bottom: 8pt; color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 4pt; }
+  h3 { font-size: 12pt; font-weight: bold; margin-top: 14pt; margin-bottom: 6pt; }
+  p { margin: 6pt 0; }
+  a { color: #2980b9; text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; margin: 12pt 0; font-size: 10pt; }
+  th, td { border: 1px solid #95a5a6; padding: 6pt 8pt; vertical-align: top; }
+  th { background-color: #ecf0f1; font-weight: bold; text-align: left; }
+  td.center { text-align: center; }
+  ol { padding-left: 24pt; }
+  ol li { margin: 8pt 0; }
+  strong { font-weight: bold; }
+  .meta { color: #555; font-size: 10pt; margin: 4pt 0; }
+</style>
+</head>
+<body>
+<h1>ТЗ копирайтеру: расширение тематического покрытия</h1>
+<p class="meta"><strong>Страница:</strong> ${link(d.ourHref, d.ourUrl)}</p>
+<p class="meta"><strong>Дата анализа:</strong> ${esc(d.date)}</p>
+
+<h2>Что показал анализ</h2>
+<p>Сравнили словарь нашей страницы с ${d.competitors.length} страницами конкурентов на ту же тему. Анализировали биграммы (пары соседних слов) с нормировкой на длину текста. Выявили <strong>${d.selectedBgs.length} фраз</strong>, по которым мы отстаём — у нас они встречаются в разы реже на 1000 слов, чем в среднем у конкурентов.</p>
+<p><strong>Конкуренты-эталоны:</strong></p>
+<ol>`;
+  d.competitors.forEach(c => {
+    html += `<li>${link(c.href, c.source)}</li>`;
+  });
+  html += `</ol>
+
+<h2>Список биграмм с разрывом</h2>
+<p>«Разрыв» — во сколько раз реже эта биграмма встречается у нас, нормировано на 1000 слов текста.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Биграмма</th>
+      <th style="text-align:right;">Разрыв</th>
+      <th style="text-align:right;">У них (сред.)</th>
+      <th style="text-align:right;">У нас</th>
+      <th style="text-align:center;">Охват</th>
+    </tr>
+  </thead>
+  <tbody>`;
+  d.selectedBgs.forEach(b => {
+    html += `<tr>
+      <td>${esc(b.bg)}</td>
+      ${gapCell(b)}
+      <td style="text-align:right;font-family:Consolas,'Courier New',monospace;">${b.avg_comp_abs}</td>
+      <td style="text-align:right;font-family:Consolas,'Courier New',monospace;">${b.of}</td>
+      <td class="center">${b.cov}/${d.ncomp}</td>
+    </tr>`;
+  });
+  html += `</tbody>
+</table>
+
+<h2>Что нужно сделать</h2>
+<ol>
+  <li><strong>Ознакомиться с подачей контента у конкурентов</strong> — пройти по ссылкам выше, посмотреть как они раскрывают тему: структура блоков, заголовки H2/H3, формат подачи, объём текста.</li>
+  <li><strong>Изучить контексты использования биграмм</strong> — к этому ТЗ прилагается xlsx-файл с результатами анализа. На листе <strong>«Контексты»</strong> приведены конкретные предложения из текстов конкурентов для каждой биграммы. Это даёт представление об уместных конструкциях и формулировках.</li>
+  <li><strong>Проанализировать наш текст</strong> — открыть ${link(d.ourHref, d.ourUrl)} и оценить, в какие существующие блоки можно естественно добавить недостающие фразы.</li>
+  <li><strong>Добавить недостающие биграммы равномерно</strong> — распределить по тексту, не вкручивать все в один абзац. Цель: повысить плотность темы до уровня конкурентов (см. колонки «У них» и «У нас» в таблице).</li>
+  <li><strong>Если биграмма не вписывается в текущий текст без его уродования</strong> — это сигнал, что у нас не хватает целого тематического блока. Тогда дописать новый раздел: посмотреть, как этот блок организован у конкурентов, и адаптировать под наш стиль.</li>
+</ol>
+</body>
+</html>`;
+  return html;
+}
+
+function tzFileNameBase() {
+  const slug = (META.topic || 'analysis').replace(/[^a-zA-Zа-яА-Я0-9_\-]/g, '_');
+  return `TZ_${slug}_${META.date || ''}`;
+}
+
+// ============================================================
+// v2 ТЗ: блок для встраивания в общее ТЗ по доработке контента
+// Особенности:
+//  - без сравнения с конкурентами (не фреймит)
+//  - словоформы вместо лемм
+//  - целевой диапазон "сейчас → нужно" без указания "у них"
+//  - примеры "сейчас" / "вариант" с подсветкой биграммы
+// ============================================================
+
+function highlightBigram(text, bgTuple, wrap) {
+  // bgTuple = ["w1", "w2"] (леммы)
+  // wrap = { open, close } — обёртка вокруг найденного фрагмента
+  const stem = (w) => w.length > 4 ? w.slice(0, Math.max(4, w.length - 2)) : w;
+  const s1 = stem(bgTuple[0]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const s2 = stem(bgTuple[1]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`(\\b\\w*${s1}\\w*\\s+\\w*${s2}\\w*\\b)`, 'iu');
+  return text.replace(re, `${wrap.open}$1${wrap.close}`);
+}
+
+function getBigramTuple(b) {
+  // bg хранится как строка "w1 w2", разбиваем
+  return b.bg.split(' ');
+}
+
+function getExamples(b) {
+  // Возвращает { ourExample: string|null, variantExample: string|null }
+  const ctxs = CONTEXTS[b.bg] || {};
+  const ourPage = PAGES.find(p => p.type === 'our');
+  const compPages = PAGES.filter(p => p.type === 'comp');
+  const ourExample = ourPage && ctxs[ourPage.id] && ctxs[ourPage.id].length ? ctxs[ourPage.id][0] : null;
+  // Для "варианта" — первый найденный пример у любого конкурента (без атрибуции)
+  let variantExample = null;
+  for (const p of compPages) {
+    if (ctxs[p.id] && ctxs[p.id].length) {
+      variantExample = ctxs[p.id][0];
+      break;
+    }
+  }
+  return { ourExample, variantExample };
+}
+
+function tzToMarkdownV2(d) {
+  let md = `## Биграммы для усиления тематического покрытия\n\n`;
+  md += `При работе над разделами учтите, что на странице недостаточно представлены ключевые фразы по теме. `;
+  md += `Добавить их естественно в текст в подходящих **словоформах** (примеры формулировок ниже). `;
+  md += `Цифры — текущее количество упоминаний на странице и целевое значение для страницы такого размера в этой нише.\n\n`;
+  md += `**Важно:** цифры — ориентир, не план «добить любой ценой». Если фраза не помещается в текст без потери качества — это сигнал переработать раздел или дописать новый H2, а не вкручивать слова насильно.\n\n`;
+
+  md += `### Какие фразы добавить\n\n`;
+  md += `| Фраза | Сейчас | Нужно (~) | Добавить |\n| --- | ---: | ---: | ---: |\n`;
+  d.selectedBgs.forEach(b => {
+    const form = b.natural_form || b.bg;
+    const delta = b.delta_abs > 0 ? `+${b.delta_abs}` : '—';
+    md += `| ${form} | ${b.of} | ~${b.target_abs} | ${delta} |\n`;
+  });
+  md += `\n### Примеры формулировок\n\n`;
+
+  d.selectedBgs.forEach(b => {
+    const tuple = getBigramTuple(b);
+    const ex = getExamples(b);
+    const form = b.natural_form || b.bg;
+    md += `**${form}**\n`;
+    if (ex.ourExample) {
+      const hl = highlightBigram(ex.ourExample, tuple, { open: '**', close: '**' });
+      md += `- сейчас на странице: *${hl}*\n`;
+    } else {
+      md += `- сейчас на странице: *(не встречается)*\n`;
+    }
+    if (ex.variantExample) {
+      const hl = highlightBigram(ex.variantExample, tuple, { open: '**', close: '**' });
+      md += `- вариант: *${hl}*\n`;
+    }
+    md += `\n`;
+  });
+  return md;
+}
+
+function tzToHtmlV2(d) {
+  const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const HL_OPEN = '<<<HL>>>';
+  const HL_CLOSE = '<<</HL>>>';
+  const wrapHl = (s) => esc(s)
+    .replace(/&lt;&lt;&lt;HL&gt;&gt;&gt;/g, '<strong style="background-color:#fff4a3;padding:0 2px;">')
+    .replace(/&lt;&lt;&lt;\/HL&gt;&gt;&gt;/g, '</strong>');
+
+  let html = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Биграммы для усиления тематического покрытия — ${esc(d.topic)}</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #000; margin: 24pt; }
+  h2 { font-size: 14pt; font-weight: bold; margin-top: 0; margin-bottom: 12pt; color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 4pt; }
+  h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; margin-bottom: 8pt; color: #34495e; }
+  p { margin: 6pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12pt 0; font-size: 10pt; }
+  th, td { border: 1px solid #95a5a6; padding: 6pt 8pt; vertical-align: top; }
+  th { background-color: #ecf0f1; font-weight: bold; text-align: left; }
+  td.r { text-align: right; font-family: Consolas, 'Courier New', monospace; }
+  ul { padding-left: 20pt; margin: 4pt 0 10pt; }
+  ul li { margin: 4pt 0; }
+  strong { font-weight: bold; }
+  .form { font-weight: bold; color: #2c3e50; }
+  .note { background-color: #fef9e7; border-left: 4px solid #f4d03f; padding: 8pt 12pt; margin: 8pt 0; font-size: 10pt; }
+  .muted { color: #888; font-style: italic; }
+</style>
+</head>
+<body>
+
+<h2>Биграммы для усиления тематического покрытия</h2>
+
+<p>При работе над разделами учтите, что на странице недостаточно представлены ключевые фразы по теме. Добавить их естественно в текст в подходящих <strong>словоформах</strong> (примеры формулировок ниже). Цифры — текущее количество упоминаний на странице и целевое значение для страницы такого размера в этой нише.</p>
+
+<div class="note"><strong>Важно:</strong> цифры — ориентир, не план «добить любой ценой». Если фраза не помещается в текст без потери качества — это сигнал переработать раздел или дописать новый H2, а не вкручивать слова насильно.</div>
+
+<h3>Какие фразы добавить</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Фраза</th>
+      <th style="text-align:right;">Сейчас</th>
+      <th style="text-align:right;">Нужно (~)</th>
+      <th style="text-align:right;">Добавить</th>
+    </tr>
+  </thead>
+  <tbody>`;
+  d.selectedBgs.forEach(b => {
+    const form = b.natural_form || b.bg;
+    const delta = b.delta_abs > 0 ? `+${b.delta_abs}` : '—';
+    html += `<tr><td>${esc(form)}</td><td class="r">${b.of}</td><td class="r">~${b.target_abs}</td><td class="r">${delta}</td></tr>`;
+  });
+  html += `</tbody></table>
+
+<h3>Примеры формулировок</h3>
+`;
+  d.selectedBgs.forEach(b => {
+    const tuple = getBigramTuple(b);
+    const ex = getExamples(b);
+    const form = b.natural_form || b.bg;
+    html += `<p class="form">${esc(form)}</p>\n<ul>`;
+    if (ex.ourExample) {
+      const hl = highlightBigram(ex.ourExample, tuple, { open: HL_OPEN, close: HL_CLOSE });
+      html += `<li><em>сейчас на странице:</em> «${wrapHl(hl)}»</li>`;
+    } else {
+      html += `<li><em>сейчас на странице:</em> <span class="muted">не встречается</span></li>`;
+    }
+    if (ex.variantExample) {
+      const hl = highlightBigram(ex.variantExample, tuple, { open: HL_OPEN, close: HL_CLOSE });
+      html += `<li><em>вариант:</em> «${wrapHl(hl)}»</li>`;
+    }
+    html += `</ul>`;
+  });
+  html += `
+
+</body>
+</html>`;
+  return html;
+}
+
+// Унифицированный диспатчер: возвращает (md, html) по выбранной версии
+function generateTZ(format) {
+  const data = collectTZData();
+  const version = document.getElementById('tz-version').value;
+  if (version === 'block') {
+    if (format === 'md') return tzToMarkdownV2(data);
+    if (format === 'html') return tzToHtmlV2(data);
+  } else {
+    if (format === 'md') return tzToMarkdown(data);
+    if (format === 'html') return tzToHtml(data);
+  }
+}
+
+function downloadFile(content, filename, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 100);
+}
+
+$('#btn-copy').addEventListener('click', async () => {
+  if (selectedBigrams.size === 0) return;
+  const md = generateTZ('md');
+  try {
+    await navigator.clipboard.writeText(md);
+    const ver = document.getElementById('tz-version').value === 'block' ? 'блок' : 'полное';
+    showToast(`✓ Скопировано ${selectedBigrams.size} биграмм (${ver})`);
+  } catch (e) {
+    showToast('Не удалось скопировать — попробуйте вручную', true);
+    console.log(md);
+  }
+});
+
+$('#btn-dl-md').addEventListener('click', () => {
+  if (selectedBigrams.size === 0) return;
+  const md = generateTZ('md');
+  const suffix = document.getElementById('tz-version').value === 'block' ? '_block' : '';
+  downloadFile(md, `${tzFileNameBase()}${suffix}.md`, 'text/markdown;charset=utf-8');
+  showToast(`✓ Скачано: ${tzFileNameBase()}${suffix}.md`);
+});
+
+$('#btn-dl-doc').addEventListener('click', () => {
+  if (selectedBigrams.size === 0) return;
+  const html = generateTZ('html');
+  const suffix = document.getElementById('tz-version').value === 'block' ? '_block' : '';
+  downloadFile(html, `${tzFileNameBase()}${suffix}.doc`, 'application/msword');
+  showToast(`✓ Скачано: ${tzFileNameBase()}${suffix}.doc`);
+});
+
+function showToast(msg, isErr=false) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.style.borderColor = isErr ? 'var(--danger)' : 'var(--our)';
+  t.style.color = isErr ? 'var(--danger)' : 'var(--our)';
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function renderCards(containerSel, dataSet) {
+  $(containerSel).innerHTML = PAGES.map(p => {
+    const items = dataSet[p.id] || [];
+    return `
+      <div class="mini-card">
+        <div class="mini-head">
+          <span class="mini-title">${p.label}</span>
+          ${p.type === 'our'
+            ? '<span class="tag our"><span class="tag-dot"></span>наша</span>'
+            : `<span class="tag comp"><span class="tag-dot"></span>конкурент</span>`}
+        </div>
+        <div class="mini-list">
+          ${items.map(([bg, score]) => `
+            <div class="mini-item">
+              <span class="bg">${bg}</span>
+              <span class="score">${score.toFixed(2)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderHeatmap() {
+  // топ-30 по gapScore — это и есть карта провалов
+  const top = BIGRAMS.slice().sort((a, b) => b.gapScore - a.gapScore).slice(0, 30);
+
+  const norm = (cnt, p) => 1000 * cnt / Math.max(p.tokens, 1);
+  // Макс нормы для шкалы конкурентов
+  let maxNorm = 0;
+  top.forEach(b => compPages.forEach(p => {
+    const v = norm(b[p.id] || 0, p);
+    if (v > maxNorm) maxNorm = v;
+  }));
+  // Макс дефицит для нашей шкалы (avg_comp_per_1000 - our_per_1000)
+  const ourPage = PAGES.find(p => p.type === 'our');
+  let maxDeficit = 0;
+  top.forEach(b => {
+    const avgCompNorm = compPages.reduce((s, p) => s + norm(b[p.id]||0, p), 0) / compPages.length;
+    const ourNorm = norm(b.of || 0, ourPage);
+    const deficit = Math.max(0, avgCompNorm - ourNorm);
+    if (deficit > maxDeficit) maxDeficit = deficit;
+  });
+
+  const bucket = (v, max) => {
+    if (v === 0 || max === 0) return 0;
+    const r = v / max;
+    if (r < 0.15) return 1;
+    if (r < 0.30) return 2;
+    if (r < 0.50) return 3;
+    if (r < 0.75) return 4;
+    return 5;
+  };
+
+  document.getElementById('th-heat').innerHTML = '<tr>' +
+    '<th>Биграмма</th>' +
+    '<th class="right">Разрыв</th>' +
+    PAGES.map(p => `<th class="center" title="${p.source}" style="${
+      p.type === 'our' ? 'color:var(--our);font-weight:600;' : ''
+    }">${p.label.replace(/_/g, ' ')}${
+      p.type === 'our' ? ' <span style="font-size:9px;font-weight:400;opacity:0.7;">(наша)</span>' : ''
+    }</th>`).join('') +
+  '</tr>';
+
+  document.getElementById('tb-heat').innerHTML = top.map(b => {
+    const ourNorm = norm(b.of || 0, ourPage);
+    const avgCompNorm = compPages.reduce((s, p) => s + norm(b[p.id]||0, p), 0) / compPages.length;
+    const deficit = Math.max(0, avgCompNorm - ourNorm);
+    // ourBucket: 0 = нет дефицита (наша норма ≥ среднего конкурента), 1-5 — растёт по дефициту
+    const ourBucket = ourNorm >= avgCompNorm ? 0 : bucket(deficit, maxDeficit);
+    // Дельта: во сколько раз наша норма меньше/больше среднего конкурента
+    let deltaLabel = '';
+    if (avgCompNorm > 0 && ourNorm < avgCompNorm) {
+      const ratio = avgCompNorm / Math.max(ourNorm, 0.0001);
+      if (ratio >= 100) {
+        deltaLabel = `<span class="heat-delta">×0</span>`;
+      } else if (ratio >= 1.5) {
+        deltaLabel = `<span class="heat-delta">×${ratio.toFixed(1)}↓</span>`;
+      }
+    } else if (ourNorm > avgCompNorm && ourNorm > 0) {
+      const ratio = ourNorm / Math.max(avgCompNorm, 0.0001);
+      if (ratio >= 1.5) {
+        deltaLabel = `<span class="heat-delta" style="color:var(--our);">×${ratio.toFixed(1)}↑</span>`;
+      }
+    }
+    return `
+      <tr>
+        <td class="td-mono">${b.bg}</td>
+        <td class="right mono num" style="color:${b.direction==='absent'?'var(--danger)':'var(--gap)'};${b.direction==='absent'?'font-style:italic;':''}">${
+          b.direction === 'absent' ? '(нет)' :
+          b.direction === 'down' ? `×${b.ratio.toFixed(1)}↓` :
+          b.direction === 'up' ? `×${b.ratio.toFixed(1)}↑` : '≈'
+        }</td>
+        ${PAGES.map(p => {
+          if (p.type === 'our') {
+            const cls = `heat heat-our-${ourBucket}`;
+            const tip = `у нас ${b.of||0} (${ourNorm.toFixed(1)}/1000 слов); средний конкурент ${avgCompNorm.toFixed(1)}/1000`;
+            return `<td style="padding:2px 4px"><span class="${cls}" title="${tip}">${(b.of||0)}${deltaLabel}</span></td>`;
+          } else {
+            const cnt = b[p.id] || 0;
+            const v = norm(cnt, p);
+            const bk = bucket(v, maxNorm);
+            return `<td style="padding:2px 4px"><span class="heat heat-${bk}" title="${v.toFixed(1)}/1000 слов">${cnt}</span></td>`;
+          }
+        }).join('')}
+      </tr>
+    `;
+  }).join('');
+}
+
+
+
+// ============================================================
+// DATA-DRIVEN HEADER & DIAG (новое в bigram_analysis.py)
+// ============================================================
+const META = DASHBOARD_DATA.meta || {};
+const DIAG = DASHBOARD_DATA.diag || {};
+const EXPLAINER = DASHBOARD_DATA.explainer || [];
+
+function renderHeader() {
+  // Clickable URL нашей страницы в заголовке
+  const ourUrl = META.our_url_display || '';
+  const ourHref = META.our_full_url || (ourUrl ? 'https://' + ourUrl : '');
+  const linkHtml = ourHref
+    ? `<a href="${ourHref}" target="_blank" style="color:var(--em);text-decoration:none;border-bottom:1px dashed var(--em-soft,rgba(210,168,255,0.4));" title="${ourHref}">${ourUrl}</a>`
+    : `<span class="em">${ourUrl || '(не определён)'}</span>`;
+  document.getElementById('page-title').innerHTML =
+    `Тематическое покрытие ${linkHtml}`;
+  document.getElementById('page-subtitle').textContent = META.subtitle || '';
+
+  // Динамический title вкладки браузера
+  document.title = `Bigram · ${META.topic || ourUrl || 'analysis'}`;
+
+  // H-meta: только параметры расчёта (не дублируем заголовок)
+  const meta = document.getElementById('h-meta');
+  meta.innerHTML = `
+    <span>тема: <b>${META.topic || '—'}</b></span>
+    <span>min_freq: <b>${META.min_freq || 2}</b></span>
+    <span>top_n: <b>${META.top_n || 300}</b></span>
+    <span>сгенерировано: <b>${META.date || ''}</b></span>
+  `;
+}
+
+function renderDiag() {
+  const cells = [
+    { label: 'Покрытие словаря', val: DIAG.coverage_pct + '%', color: DIAG.coverage_color, sub: DIAG.coverage_sub },
+    { label: 'Объём vs медиана', val: DIAG.density_pct + '%',  color: DIAG.density_color,  sub: DIAG.density_sub  },
+    { label: 'Точек роста',      val: DIAG.gap_count,          color: DIAG.gap_color,      sub: DIAG.gap_sub      },
+  ];
+  const grid = document.getElementById('diag-grid');
+  grid.innerHTML = cells.map(c => `
+    <div class="diag-cell ${c.color}">
+      <div class="diag-label">${c.label}</div>
+      <div class="diag-val ${c.color} num">${c.val}</div>
+      <div class="diag-sub">${c.sub}</div>
+    </div>
+  `).join('') + `
+    <div class="diag-summary">
+      <div class="diag-verdict">${DIAG.verdict || ''}</div>
+      <div class="diag-detail">${DIAG.verdict_detail || ''}</div>
+    </div>
+  `;
+}
+
+function renderStatGrid() {
+  const stats = [
+    { label: 'Страниц',           val: PAGES.length,                      cls: 'accent',    sub: `1 наша + ${PAGES.length - 1} конкурентов` },
+    { label: 'Слов всего',        val: PAGES.reduce((s,p)=>s+p.tokens,0), cls: '',          sub: 'после лемматизации' },
+    { label: 'Уникальных биграмм', val: DIAG.n_uniq_universe || 0,         cls: '',          sub: 'все биграммы с частотой ≥ 2 хоть у кого-то' },
+    { label: 'Точек роста',       val: DIAG.gap_count,                    cls: 'gap-color', sub: 'с разрывом > 1' },
+  ];
+  document.getElementById('stat-grid').innerHTML = stats.map(s => `
+    <div class="stat-cell">
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-val ${s.cls} num">${s.val.toLocaleString('ru-RU').replace(/,/g,' ')}</div>
+      <div class="stat-sub">${s.sub}</div>
+    </div>
+  `).join('');
+}
+
+function renderTabCounts() {
+  document.getElementById('tab-count-summary').textContent = PAGES.length;
+  document.getElementById('tab-count-gap').textContent = BIGRAMS.length;
+}
+
+function renderExplainer() {
+  document.getElementById('explainer-grid').innerHTML = EXPLAINER.map(e => `
+    <div>
+      <h4>${e.title}</h4>
+      ${e.paragraphs.map(p => p.startsWith('!') ? `<p class="explainer-formula">${p.slice(1)}</p>` : `<p>${p}</p>`).join('')}
+    </div>
+  `).join('');
+}
+
+
+// Run all renders
+renderHeader();
+renderDiag();
+renderStatGrid();
+renderTabCounts();
+renderExplainer();
+renderSummary();
+renderGap();
+renderHeatmap();
+updateSelectedCount();
+</script>
+</body>
+</html>

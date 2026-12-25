@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/Users/vasilijpotanihin/AI agent content/scripts/run_pipeline.py", line 428, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/scripts/run_pipeline.py", line 388, in main
+    result = sm.run(args.page_slug, niche_config, stop_after_block=stop_after)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/orchestrator/state_machine.py", line 133, in run
+    artifact = self._run_block(
+               ^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/orchestrator/state_machine.py", line 246, in _run_block
+    return runner(page_slug, artifacts[PipelineBlock.B], revision, **extra_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/orchestrator/production_agents.py", line 400, in block_c_runner
+    artifact, semantic_warnings = block_c_pipeline.build_block_c_artifact(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_c/pipeline.py", line 931, in build_block_c_artifact
+    draft = passage_writer.write_passage(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/block_c/passage_writer_agent.py", line 770, in write_passage
+    result = headless_claude_mod.call_structured(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/headless_claude.py", line 229, in call_structured
+    return model_transport.run_with_fallback(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/model_transport.py", line 188, in run_with_fallback
+    raise last_exc
+  File "/Users/vasilijpotanihin/AI agent content/agents/model_transport.py", line 180, in run_with_fallback
+    return attempt_fn(model, attempt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vasilijpotanihin/AI agent content/agents/headless_claude.py", line 184, in _attempt
+    raise HeadlessClaudeError(
+agents.headless_claude.HeadlessClaudeError: `claude -p` (claude-sonnet-5) завершился с кодом 1. stderr: ''

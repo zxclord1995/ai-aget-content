@@ -1,0 +1,32 @@
+{
+  "entity_frame": {
+    "main_entity": "фрибет Балтбет",
+    "entity_type": "продукт",
+    "trigger": "поиск актуальных фрибетов (бесплатных ставок) БК Балтбет за регистрацию/без депозита перед ставкой на спорт",
+    "context": "YMYL-ниша беттинга: бренд-специфичная страница про фрибеты одного букмекера (Балтбет) внутри общего сета фрибетов, не hub по нескольким брендам"
+  },
+  "niche": {
+    "vertical": "беттинг",
+    "is_ymyl": true,
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false,
+    "page_type": "niche",
+    "product_pivot": "фрибет"
+  },
+  "target": {
+    "target_query": "балтбет фрибет",
+    "url_slug": "/bonus/sets/free-bet-bk-baltbet/",
+    "language": "ru",
+    "search_engines": [
+      "google",
+      "yandex"
+    ]
+  },
+  "inputs_available": {
+    "gsc_export": true,
+    "serp_highlights": false,
+    "competitors_list": true,
+    "wordstat_export": false
+  }
+}

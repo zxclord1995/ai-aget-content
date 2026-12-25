@@ -116,13 +116,30 @@ def atomic_facts(vertical: str, entity: str | None, *, limit: int = 25, include_
 
 
 def pfs_rows(vertical: str, entity: str | None, *, limit: int = 25, include_generic: bool = True) -> list[dict]:
-    """Форма schemas.block_a.PfsRow — то, с чем сверяется hallucination_audit.matches_pfs."""
-    facts = _load(vertical, entity)
+    """
+    Форма schemas.block_a.PfsRow — то, с чем сверяется hallucination_audit.matches_pfs.
+
+    scope (2026-09-28, PfsRowScope): факты entity (из library/<vertical>/<entity>/)
+    помечаются "entity" — построены из данных именно об этом бренде/продукте.
+    Факты _generic (entity=None) помечаются "niche_generic" — общая норма ниши,
+    не проверена для конкретной сущности страницы (см. докстринг PfsRowScope про
+    реальный найденный случай, когда общий факт с чужой страницы про "окно для
+    первого депозита" утёк в текст как будто это подтверждено для Балтбет).
+    """
+    tagged: list[tuple["FL.Fact", str]] = [(f, "entity") for f in _load(vertical, entity)] if entity is not None else [
+        (f, "niche_generic") for f in _load(vertical, None)
+    ]
     if include_generic and entity is not None:
-        facts += _load(vertical, None)
-    facts.sort(key=lambda f: (f.verification.value != "OSL", f.id))
+        tagged += [(f, "niche_generic") for f in _load(vertical, None)]
+    # entity-скоуп впереди niche_generic ДО отсечки по limit — иначе на нишах с
+    # длинной _generic-библиотекой (id "_generic/..." лексикографически раньше
+    # "<entity>/...") бренд-факты вытеснялись из топ-N общими нормами ниши ещё
+    # до того, как writer их увидел (реальный кейс, страница промокода Балтбет
+    # 2026-09-29: 25 из 25 строк a5_pfs были niche_generic, ни одной про сам
+    # Балтбет, хотя library/betting/baltbet/ уже содержала нужные факты).
+    tagged.sort(key=lambda pair: (pair[1] != "entity", pair[0].verification.value != "OSL", pair[0].id))
     rows: list[dict] = []
-    for f in facts[:limit]:
+    for f, scope in tagged[:limit]:
         rows.append(
             {
                 "parameter": f.predicate_label,
@@ -131,6 +148,7 @@ def pfs_rows(vertical: str, entity: str | None, *, limit: int = 25, include_gene
                 "confidence": 1.0 if f.verification.value == "OSL" else 0.9,
                 "duplicates_in_serp": f.consensus_count,
                 "source_consensus_count": f.consensus_count,
+                "scope": scope,
             }
         )
     return rows

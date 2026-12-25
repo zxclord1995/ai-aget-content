@@ -37,6 +37,31 @@ _UNIT_CANON.pop("гвоздь", None)
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
 _DIGIT_GROUP_RE = re.compile(r"^\d[\d   .,]*\d$|^\d$")
 
+# BACKLOG.md fact_library п.4: бинарные предикаты (cashout/sbp_support/...) у
+# экстрактора приходят то как "да", то как "поддерживается"/"есть" — один и тот
+# же факт от разных источников выглядит по-разному в facts.xlsx и не совпадает
+# как один и тот же ответ при сверке. Словарь общий с verify.py (там же был
+# определён исторически) — используется и здесь для канонизации value, и в
+# verify._consensus_key для консенсус-ключа, чтобы не разъезжались.
+_WS_RE = re.compile(r"\s+")
+_PUNCT_RE = re.compile(r"[^\w\s./+-]", re.UNICODE)
+YES_WORDS = {"да", "есть", "поддерживается", "доступно", "имеется", "yes", "true", "+"}
+NO_WORDS = {"нет", "отсутствует", "не поддерживается", "недоступно", "no", "false", "-"}
+
+# BACKLOG.md fact_library п.4: value — атомарное значение ("38", "да", "Кюрасао"),
+# не обрывок предложения ("Приложение доступно для скачивания непосредственно…").
+# rules/fact_extractor_rules.md уже просит модель класть короткую форму сюда —
+# порог ниже ловит случаи, когда модель всё равно положила фразу.
+#
+# 5, не 3 (как черновой набросок в BACKLOG.md) — на реальном прогоне
+# (legalbet.ru/Winline, 2026-09-29) порог 3 резал легитимные короткие
+# атомарные значения длиной в 4 слова: "ООО «Управляющая компания НКС»"
+# (legal_entity), "Москва, Пресненская наб., 8" (legal_address) — это не
+# обрывки предложений, а нормальные факты, которые просто длиннее 3 слов.
+# 5 всё ещё ловит реальный случай из этого пункта беклога ("Приложение
+# доступно для скачивания непосредственно с сайта" — 7 слов).
+VALUE_MAX_WORDS = 5
+
 _TRANSLIT = {
     "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e", "ж": "zh",
     "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o",
@@ -63,6 +88,28 @@ def canon_unit(unit: str | None) -> str | None:
         return None
     key = unit.strip().lower()
     return _UNIT_CANON.get(key, unit.strip())
+
+
+def canon_bool(text: str) -> str | None:
+    """Точная да/нет-формулировка ('поддерживается', 'есть', 'нет'...) -> 'да'/'нет'.
+    Не совпало (описательная фраза, число, что угодно другое) -> None, не бинарный факт."""
+    raw = _PUNCT_RE.sub(" ", text.strip().lower())
+    raw = _WS_RE.sub(" ", raw).strip()
+    if raw in YES_WORDS:
+        return "да"
+    if raw in NO_WORDS:
+        return "нет"
+    return None
+
+
+def _shorten_long_value(value: str) -> tuple[str, str | None]:
+    """value длиннее VALUE_MAX_WORDS слов — экстрактор положил фразу вместо
+    атомарного значения (BACKLOG.md fact_library п.4). Возвращает (обрезанное
+    значение, исходная фраза) — исходная фраза непустая только если обрезали."""
+    words = value.split()
+    if len(words) <= VALUE_MAX_WORDS:
+        return value, None
+    return " ".join(words[:VALUE_MAX_WORDS]) + "…", value
 
 
 def canon_number(value: str) -> str:
@@ -116,8 +163,18 @@ def valid_categories(taxonomy: dict) -> set[str]:
 
 
 def normalize_fact(
-    *, raw: "FL.RawFact", vertical: str, entity: str | None, taxonomy: dict, source_doc: "FL.SourceDoc"
+    *,
+    raw: "FL.RawFact",
+    vertical: str,
+    entity: str | None,
+    taxonomy: dict,
+    source_doc: "FL.SourceDoc",
+    warnings: list[str] | None = None,
 ) -> "FL.ExtractedFact":
+    """warnings — если передан список, в него добавляется предупреждение при
+    обрезке слишком длинного value (BACKLOG.md fact_library п.4); используется
+    build.py для BuildReport.warnings. Необязателен — старые вызовы (тесты)
+    продолжают работать без него."""
     category = raw.category if raw.category in valid_categories(taxonomy) else "OTHER"
     category, predicate, is_new = resolve_predicate(
         category=category, raw_key=raw.predicate_key, taxonomy=taxonomy
@@ -126,9 +183,24 @@ def normalize_fact(
     unit = canon_unit(raw.unit)
     value = canon_number(raw.value)
     value_text = (raw.value_text or "").strip() or None
-    if value_text is None and not _DIGIT_GROUP_RE.match(value):
-        # нечисловое короткое значение без явного value_text — оно и есть полное
-        value_text = value
+
+    if not _DIGIT_GROUP_RE.match(value):
+        as_bool = canon_bool(value)
+        if as_bool is not None:
+            # бинарный предикат — канон "да"/"нет" вместо "поддерживается"/"есть"/...,
+            # иначе один и тот же факт от разных источников выглядит по-разному
+            # в facts.xlsx (BACKLOG.md fact_library п.4).
+            value = as_bool
+        else:
+            if value_text is None:
+                # нечисловое короткое значение без явного value_text — оно и есть полное
+                value_text = value
+            value, original = _shorten_long_value(value)
+            if original is not None and warnings is not None:
+                warnings.append(
+                    f"{predicate}: value длиннее {VALUE_MAX_WORDS} слов "
+                    f'("{original}" -> "{value}"), полная фраза — в value_text'
+                )
 
     return FL.ExtractedFact(
         category=category,

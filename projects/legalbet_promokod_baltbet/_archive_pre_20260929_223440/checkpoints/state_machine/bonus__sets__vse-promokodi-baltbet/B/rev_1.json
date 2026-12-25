@@ -1,0 +1,764 @@
+{
+  "meta": {
+    "page_slug": "/bonus/sets/vse-promokodi-baltbet/",
+    "block": "B",
+    "revision": 1,
+    "generated_at": "2026-09-29T13:56:30.029999Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "niche"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "skeleton": [
+    {
+      "number": 1,
+      "heading": "Что такое промокод Балтбет: определение и принцип действия",
+      "level": "H2",
+      "gsc_axis_ref": "definitional",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "definitional",
+      "content_brief": "Определяет, что такое промокод как инструмент, и даёт легальный контекст: кто такой Балтбет как лицензированная БК и почему промокоды у легальных букмекеров вообще существуют. Не описывает конкретные суммы бонусов и не даёт инструкцию активации — это отдельные H2.",
+      "must_use_facts": [
+        "Легальность работы в РФ: работают по 244-ФЗ и подключены к ЕЦУПИС",
+        "Кто выдал лицензию: Легальные букмекеры России лицензируются ФНС, реестр позволяет проверить лицензию по номеру",
+        "Требование к регистрации юрлица: Исключительно юридические лица, зарегистрированные на территории Российской Федерации",
+        "Размер банковской гарантии БК: 500 000 000 ₽",
+        "Срок действия банковской гарантии: не менее чем пять лет"
+      ],
+      "key_theses": [
+        "Промокод — буквенно-цифровой код, активирующий бонусное предложение БК",
+        "Легальные БК в РФ работают по 244-ФЗ и подключены к ЕЦУПИС",
+        "Лицензию выдаёт ФНС, реестр позволяет проверить БК по номеру лицензии",
+        "БК обязана иметь банковскую гарантию от 500 000 000 ₽ сроком от 5 лет"
+      ],
+      "constraints": [
+        "Суммы и номиналы фрибета — у H2 'Какой фрибет дает промокод Балтбет'",
+        "Пошаговая активация кода — у H2 'Как ввести и активировать промокод Балтбет'",
+        "Риски нелегальных/секретных кодов — у H2 'Какой промокод Балтбет выбрать'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 2,
+      "heading": "Актуальный промокод Балтбет на сегодня: список действующих кодов",
+      "level": "H2",
+      "gsc_axis_ref": "актуальность",
+      "paa_cluster_ref": null,
+      "formula": "F4",
+      "impr_pct": 11.28,
+      "role": "content",
+      "axis_class": "MANDATORY_H2",
+      "fanout_axis_type": "trust",
+      "content_brief": "Каталог реально действующих на дату публикации кодов в табличном виде (код/бонус/условие/статус). Методику проверки актуальности сюда не переносить — она раскрыта в отдельном FAQ.",
+      "must_use_facts": [],
+      "key_theses": [
+        "Таблица содержит только коды, действующие на дату публикации страницы",
+        "У каждого кода отмечен тип бонуса и базовое условие получения"
+      ],
+      "constraints": [
+        "Регламент и периодичность проверки актуальности — у FAQ про проверку кодов",
+        "Каналы, где искать коды (сайт/приложение/соцсети) — у H2 'Где найти промокод Балтбет'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 3,
+      "heading": "Какой промокод Балтбет выбрать: официальный, партнерский или «секретный»",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": "F9",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "trust",
+      "content_brief": "Сравнивает три типа источников кодов по надёжности и объясняет риск нелегальных/непроверенных источников, отличая их от партнёрских (легальных) кодов.",
+      "must_use_facts": [
+        "Риски игрока у нелегального букмекера: нет защиты"
+      ],
+      "key_theses": [
+        "Официальный код — с сайта/приложения БК, партнёрский — от сертифицированных площадок",
+        "«Секретные» коды с непроверенных источников не гарантируют реальный бонус",
+        "У игрока нелегального/непроверенного источника нет защиты прав, в отличие от лицензированной БК"
+      ],
+      "constraints": [
+        "Механика разрешения споров с легальной БК (ЕЦУПИС/СРО/суд) — у H2 'Как отыграть и вывести выигрыш'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 4,
+      "heading": "Какой фрибет дает промокод Балтбет: суммы и условия по номиналам",
+      "level": "H2",
+      "gsc_axis_ref": "фрибет",
+      "paa_cluster_ref": null,
+      "formula": "F7",
+      "impr_pct": 6.06,
+      "role": "content",
+      "axis_class": "MANDATORY_H2",
+      "fanout_axis_type": "quantitative",
+      "content_brief": "Единственное место на странице с разбивкой фрибета по номиналам и объяснением, как считается прибыль с фрибета. Формат — сравнительная таблица номиналов/условий, не текстовый пересказ общей механики бонусов.",
+      "must_use_facts": [
+        "Формула прибыли по фрибету: (номинал × КФ) − номинал",
+        "Ограничение фрибета по видам спорта: только футбол/хоккей/теннис",
+        "Виды депозитных бонусов: фрибет за депозит, процентный бонус, кеш-бонус"
+      ],
+      "key_theses": [
+        "Прибыль с фрибета считается как (номинал × коэффициент) − номинал",
+        "Часть фрибетов ограничена видами спорта — обычно футбол, хоккей, теннис",
+        "Фрибет по промокоду — один из видов депозитного бонуса наряду с процентным и кеш-бонусом"
+      ],
+      "constraints": [
+        "Отыгрыш и вывод выигрыша по фрибету — у H2 'Как отыграть и вывести выигрыш'",
+        "Прочие форматы бонусов для действующих игроков (кешбэк, бустер) — у H2 'Промокоды Балтбет для действующих игроков'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 5,
+      "heading": "Где найти промокод Балтбет: сайт, приложение, соцсети и Telegram",
+      "level": "H2",
+      "gsc_axis_ref": "where_to_find_catalog",
+      "paa_cluster_ref": null,
+      "formula": "F6",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "comparative",
+      "content_brief": "Перечисляет каналы распространения кодов как источники, а не сами коды (те — в предыдущем H2). Формат каталога источников, не список конкретных промокодов.",
+      "must_use_facts": [],
+      "key_theses": [
+        "Официальный сайт и приложение Балтбет — основные источники кодов",
+        "Соцсети и Telegram-канал БК — дополнительный канал промо-акций",
+        "Партнёрские сайты публикуют коды по договорённости с БК"
+      ],
+      "constraints": [
+        "Сам список действующих кодов — у H2 'Актуальный промокод Балтбет на сегодня'",
+        "Скачивание приложения как процесс — у H2 'Как скачать приложение Балтбет и получить промокод'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 6,
+      "heading": "Промокод Балтбет без депозита: что это и как получить фрибет без пополнения счета",
+      "level": "H2",
+      "gsc_axis_ref": "без депозита",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": 1.02,
+      "role": "content",
+      "axis_class": "MANDATORY_MID",
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Объясняет специфику именно безлепозитного формата и обязательное условие — идентификацию, без которой любой, даже бездепозитный бонус, недоступен. Не повторяет общую механику welcome-бонуса с депозитом.",
+      "must_use_facts": [
+        "Требование идентификации по 244-ФЗ: Без верификации любой бонус, даже бездепозитный, не может быть использован в ставках"
+      ],
+      "key_theses": [
+        "Бездепозитный фрибет не требует пополнения счёта для получения",
+        "Без прохождения идентификации по 244-ФЗ бонус нельзя использовать в ставках, даже бездепозитный"
+      ],
+      "constraints": [
+        "Лимиты welcome-бонуса на аккаунт/документ — у H2 'Промокод Балтбет при регистрации'",
+        "Пошаговый ввод кода — у H2 'Как ввести и активировать промокод Балтбет'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 7,
+      "heading": "Промокоды Балтбет для действующих игроков: что доступно после регистрации",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": "F4",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "restrictive",
+      "content_brief": "Разбирает форматы бонусов, доступных уже зарегистрированным игрокам (кешбэк, страховка ставки, экспресс-бустер, персональный купон), в отличие от welcome-бонуса при регистрации.",
+      "must_use_facts": [
+        "Число форматов бонусов в нише: фрибет, депозитный бонус, кешбэк, страховка ставки, экспресс-бустер, персональный купон",
+        "Определение кеш-бонуса: 5-15 %",
+        "Определение процентного бонуса: 50-200 %",
+        "Доля неотыгранных бонусов: 70-80 %"
+      ],
+      "key_theses": [
+        "После регистрации доступны кешбэк, страховка ставки, экспресс-бустер, персональный купон",
+        "Кеш-бонус обычно составляет 5-15% от объёма ставок",
+        "Процентный бонус обычно составляет 50-200%",
+        "До 70-80% бонусов в нише в итоге остаются неотыгранными"
+      ],
+      "constraints": [
+        "Фрибет и его номиналы за регистрацию — у H2 'Какой фрибет дает промокод Балтбет'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 8,
+      "heading": "Почему промокод Балтбет не работает: типичные ошибки активации и что делать",
+      "level": "H2",
+      "gsc_axis_ref": "diagnostic",
+      "paa_cluster_ref": null,
+      "formula": "F5",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "conditional",
+      "content_brief": "Диагностика конкретных причин отказа кода (опечатка, истёкший срок, уже использованный лимит, отсутствие идентификации) и порядок действий игрока. Не повторяет шаги правильного ввода кода дословно.",
+      "must_use_facts": [],
+      "key_theses": [
+        "Частые причины: опечатка в коде, истёкший срок действия, повторная попытка получить бонус",
+        "Код не сработает без пройденной идентификации в ЦУПИС",
+        "При ошибке — сверить код с актуальным списком и обратиться в поддержку"
+      ],
+      "constraints": [
+        "Сам процесс ввода кода на сайте/в приложении — у H2 'Как ввести и активировать промокод Балтбет'",
+        "Актуальный список кодов для сверки — у H2 'Актуальный промокод Балтбет на сегодня'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 9,
+      "heading": "Как ввести и активировать промокод Балтбет: на сайте и в приложении",
+      "level": "H2",
+      "gsc_axis_ref": "activation_howto",
+      "paa_cluster_ref": null,
+      "formula": "F1",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "procedural",
+      "content_brief": "Пошаговая процедура: где физически вводится код при регистрации на сайте и в приложении, включая возрастной гейт и обязательную идентификацию в ЦУПИС. Не объясняет, какой бонус получит игрок (это выше) и не разбирает ошибки активации (это отдельный diagnostic-H2).",
+      "must_use_facts": [
+        "Общий порядок регистрации в легальной БК: сайт БК -> форма (имя/телефон/email/пароль/промокод) -> 18+ -> SMS-код -> отдельно идентификация в ЦУПИС",
+        "Минимальный возраст для ставок в РФ: 18"
+      ],
+      "key_theses": [
+        "Регистрация: сайт → форма (имя/телефон/email/пароль/промокод) → подтверждение 18+ → SMS-код",
+        "Идентификация в ЦУПИС проходит отдельным шагом после регистрации",
+        "Минимальный возраст для ставок в РФ — 18 лет"
+      ],
+      "constraints": [
+        "Почему код может не приняться при вводе — у H2 'Почему промокод Балтбет не работает'",
+        "Размер и условия начисляемого бонуса — у H2 'Промокод Балтбет при регистрации'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 10,
+      "heading": "Промокод Балтбет при регистрации: какой бонус получают новые игроки",
+      "level": "H2",
+      "gsc_axis_ref": "при регистрации",
+      "paa_cluster_ref": null,
+      "formula": "F1",
+      "impr_pct": 16.18,
+      "role": "content",
+      "axis_class": "MANDATORY_H2",
+      "fanout_axis_type": "next_step",
+      "content_brief": "Раскрывает именно welcome-бонус за регистрацию: лимиты выдачи и окно активации депозита. Не пересказывает саму процедуру ввода кода (это H2 про активацию) и не даёт номиналы фрибета по видам (это отдельный H2).",
+      "must_use_facts": [
+        "Лимит приветственных бонусов на аккаунт: 1",
+        "Ограничение приветственного бонуса одной выдачей на документ: один раз",
+        "Окно для первого депозита: 7-30 дней"
+      ],
+      "key_theses": [
+        "Приветственный бонус выдаётся один раз на аккаунт",
+        "Бонус привязан к одному документу — повторно на то же лицо не выдаётся",
+        "На первый депозит для активации бонуса даётся 7-30 дней"
+      ],
+      "constraints": [
+        "Требование идентификации для использования бонуса — у H2 'Промокод Балтбет без депозита'",
+        "Конкретные суммы фрибета по номиналам — у H2 'Какой фрибет дает промокод Балтбет'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 11,
+      "heading": "Как отыграть и вывести выигрыш, полученный по промокоду Балтбет",
+      "level": "H2",
+      "gsc_axis_ref": "wagering_withdrawal_howto",
+      "paa_cluster_ref": null,
+      "formula": "F3",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "next_step",
+      "content_brief": "Про сам процесс отыгрыша (ограничения по видам ставок/спорта на экспресс) и что делать, если БК задерживает выплату — куда жаловаться. Расчёт суммы оборота под депозит сюда не переносить — это отдельный узкий FAQ.",
+      "must_use_facts": [
+        "Число БК, разрешающих фрибет на экспресс: 8 из 15",
+        "Условия рассмотрения споров Арбитражем Legalbet: бесплатно, решает 60-70% безосновательных отказов",
+        "Срок ответа ЕЦУПИС на жалобу: 10 рабочих дней",
+        "Срок ответа СРО на жалобу: 30 дней",
+        "Условия рассмотрения спора в суде: госпошлина от 400 ₽, срок рассмотрения 2-6 месяцев"
+      ],
+      "key_theses": [
+        "Фрибет на экспресс разрешают не все БК — по нише это 8 из 15",
+        "При споре с БК можно обратиться в Арбитраж Legalbet бесплатно, он решает 60-70% необоснованных отказов",
+        "Жалобу можно направить в ЕЦУПИС (ответ за 10 рабочих дней) или СРО (ответ за 30 дней)",
+        "Крайняя инстанция — суд: пошлина от 400 ₽, срок рассмотрения 2-6 месяцев"
+      ],
+      "constraints": [
+        "Расчёт требуемого оборота под депозит — только в отдельном FAQ про разбор оборота",
+        "Формула прибыли фрибета — у H2 'Какой фрибет дает промокод Балтбет'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 12,
+      "heading": "Как скачать приложение Балтбет и получить промокод",
+      "level": "H2",
+      "gsc_axis_ref": "app_download_howto",
+      "paa_cluster_ref": null,
+      "formula": "F1",
+      "impr_pct": null,
+      "role": "content",
+      "axis_class": null,
+      "fanout_axis_type": "next_step",
+      "content_brief": "Про сам процесс скачивания и установки приложения как отдельный канал получения промокода/бонуса за установку. Не дублирует общий список каналов (сайт/соцсети/Telegram) из предыдущего H2 про поиск кодов.",
+      "must_use_facts": [
+        "Число БК с фрибетом за установку приложения: 7 из 15"
+      ],
+      "key_theses": [
+        "Часть БК в нише даёт отдельный фрибет за установку приложения — 7 из 15",
+        "Промокод можно ввести сразу в форме регистрации внутри приложения"
+      ],
+      "constraints": [
+        "Общий перечень каналов поиска кодов (сайт/соцсети/Telegram) — у H2 'Где найти промокод Балтбет'",
+        "Сам процесс ввода кода в приложении — у H2 'Как ввести и активировать промокод Балтбет'"
+      ],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 13,
+      "heading": "Сравнение промокод Балтбет с другими вариантами",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "product_comparison",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 14,
+      "heading": "Преимущества и недостатки промокод Балтбет",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "pros_cons",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 15,
+      "heading": "Служба поддержки и контакты",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "support_contacts",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 16,
+      "heading": "Когда не стоит брать",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "decision_when_not",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 17,
+      "heading": "Часто задаваемые вопросы",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 18,
+      "heading": "Методология проверки промокод Балтбет",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 19,
+      "heading": "Ответственная игра",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    },
+    {
+      "number": 20,
+      "heading": "Источники",
+      "level": "H2",
+      "gsc_axis_ref": null,
+      "paa_cluster_ref": null,
+      "formula": null,
+      "impr_pct": null,
+      "role": "baseline",
+      "axis_class": null,
+      "fanout_axis_type": null,
+      "content_brief": null,
+      "must_use_facts": [],
+      "key_theses": [],
+      "constraints": [],
+      "bold_anchor_1": null,
+      "bold_anchor_2": null,
+      "bold_anchor_3": null,
+      "forecast_keys": null,
+      "covering_block": null,
+      "source_of_idea": null,
+      "status": null,
+      "check_t7": null,
+      "mainkey_formula": null
+    }
+  ],
+  "validation": {
+    "v1_results": [
+      {
+        "heading": "Актуальный промокод Балтбет на сегодня: список действующих кодов",
+        "axis_class": "MANDATORY_H2",
+        "is_valid": true
+      },
+      {
+        "heading": "Какой фрибет дает промокод Балтбет: суммы и условия по номиналам",
+        "axis_class": "MANDATORY_H2",
+        "is_valid": true
+      },
+      {
+        "heading": "Промокод Балтбет без депозита: что это и как получить фрибет без пополнения счета",
+        "axis_class": "MANDATORY_MID",
+        "is_valid": true
+      },
+      {
+        "heading": "Промокод Балтбет при регистрации: какой бонус получают новые игроки",
+        "axis_class": "MANDATORY_H2",
+        "is_valid": true
+      }
+    ],
+    "v2_axis_coverage": [
+      {
+        "axis_name": "при регистрации",
+        "impr_pct": 16.18,
+        "covered_by": "Промокод Балтбет при регистрации: какой бонус получают новые игроки"
+      },
+      {
+        "axis_name": "фрибет",
+        "impr_pct": 6.06,
+        "covered_by": "Какой фрибет дает промокод Балтбет: суммы и условия по номиналам"
+      },
+      {
+        "axis_name": "актуальность",
+        "impr_pct": 11.28,
+        "covered_by": "Актуальный промокод Балтбет на сегодня: список действующих кодов"
+      }
+    ],
+    "v3_keep_conversion_coverage": [],
+    "v4_structural_balance": {
+      "definitional_count": 1,
+      "catalog_with_f7_table_count": 1,
+      "procedural_count": 1,
+      "conditional_count": 1,
+      "keep_conversion_count": 0,
+      "niche_differentiator_count": 0
+    }
+  },
+  "faq_outline": [
+    {
+      "question": "Что делать, если забыл ввести промокод при регистрации — можно ли активировать его позже?",
+      "content_brief": "Краевой случай, которого нет в H2 про ввод кода: код не был введён на этапе регистрации. Кратко объяснить, что промокод обычно можно применить только в момент регистрации и постфактум активировать нельзя, либо указать иной актуальный порядок, без пересказа полного алгоритма ввода.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Чем «секретные» промокоды Балтбет отличаются от обычных партнёрских и не опасно ли их использовать?",
+      "content_brief": "Более узкий вопрос, чем сравнение в H2 про выбор типа кода: конкретно про маркировку 'секретный' как маркетинговый приём и на что смотреть, чтобы не попасть на фейковый код с сомнительного сайта.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Есть ли промокод Балтбет конкретно на 5000 или 8000 рублей?",
+      "content_brief": "Отвечает на точечный числовой запрос без подтверждённых данных о таких суммах у бренда: объяснить, что конкретный номинал меняется и указывать несуществующую фиксированную сумму нельзя, отправить к актуальному списку кодов, не подтверждая и не опровергая конкретные цифры без факта.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Как часто вы проверяете, что промокоды Балтбет ещё действуют, и что происходит со страницей после окончания акции?",
+      "content_brief": "[ДИФФЕРЕНЦИАТОР, 300-500 символов] Регламент проверки: сверка с официальными правилами акции и карточкой оффера БК, периодичность пересмотра, перенос истёкших кодов в архив с пометкой, у каждого кода — дата и статус последней проверки. Не разворачивать в общую механику промокодов.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Можно ли самому проверить, что промокод ещё действует, ещё до регистрации в Балтбет?",
+      "content_brief": "[ДИФФЕРЕНЦИАТОР, 300-500 символов] Проверяемый алгоритм самопроверки: как поле ввода/анкета реагирует на принятый код, сверка условий со страницей правил акции, что означает отсутствие поля промокода в форме. Без выдуманных экранных формулировок, только логика проверки.",
+      "must_use_facts": []
+    },
+    {
+      "question": "Сколько реально нужно поставить, чтобы отыграть бонус по промокоду?",
+      "content_brief": "[ДИФФЕРЕНЦИАТОР, 300-500 символов] Методика пересчёта: депозит × множитель оборота = требуемый суммарный оборот, и почему при маленьком депозите бонусные баллы могут не дойти до порога использования. Только методика расчёта, не повторять сам процесс вывода выигрыша.",
+      "must_use_facts": []
+    }
+  ],
+  "subintent_coverage": {
+    "core_total": 14,
+    "core_closed": 10,
+    "peripheral_total": 16,
+    "peripheral_closed": 6,
+    "uncovered_core_phrasings": [
+      "Этот код точно рабочий на сегодня или уже протух?",
+      "Я уже зарегистрировался без кода — можно применить его задним числом?",
+      "Нужна ли верификация и ЦУПИС, чтобы получить бонус и деньги",
+      "Какой из доступных промокодов выгоднее лично мне"
+    ]
+  },
+  "baseline_sections": [
+    {
+      "section_type": "FAQ",
+      "heading": "Часто задаваемые вопросы",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Методология проверки",
+      "heading": "Методология проверки промокод Балтбет",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Ответственная игра / Дисклеймер",
+      "heading": "Ответственная игра",
+      "is_present": true,
+      "required": true
+    },
+    {
+      "section_type": "Источники",
+      "heading": "Источники",
+      "is_present": true,
+      "required": true
+    }
+  ],
+  "product_ymyl_5_1f": {},
+  "decision_support_5_1h": {
+    "when_not_to_take": null,
+    "scenario_table": null
+  },
+  "table_headings": [
+    "Какой фрибет дает промокод Балтбет: суммы и условия по номиналам",
+    "Актуальный промокод Балтбет на сегодня: список действующих кодов"
+  ]
+}

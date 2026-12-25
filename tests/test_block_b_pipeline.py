@@ -69,6 +69,42 @@ def _row(**kwargs) -> "B.SkeletonRow":
     return B.SkeletonRow(**defaults)
 
 
+# ---------------------------------------------------------------------------
+# _to_skeleton_row — key_theses/constraints (2026-09-30, по прямому запросу
+# оператора: content_brief один не давал писателю Block C ни конкретных
+# обязательных утверждений, ни явных границ с соседними H2)
+# ---------------------------------------------------------------------------
+
+
+def test_to_skeleton_row_carries_key_theses_and_constraints_from_brief():
+    content_row = SBA.SkeletonContentRow(
+        heading="Что такое промокод БетБум", fanout_axis_type="definitional", formula="F3",
+    )
+    brief = OBA.OutlineRowBrief(
+        heading="Что такое промокод БетБум",
+        content_brief="Базовое определение.",
+        key_theses=["код не создаёт бонус сам по себе", "форматов бонусов шесть"],
+        constraints=["не суммы фрибета — это в другом H2"],
+        must_use_facts=["Число форматов бонусов: 6"],
+    )
+    row = block_b_pipeline._to_skeleton_row(
+        content_row, number=1, axes_by_name={},
+        brief_by_heading={brief.heading: brief}, valid_intent_ids=frozenset(),
+    )
+    assert row.key_theses == ["код не создаёт бонус сам по себе", "форматов бонусов шесть"]
+    assert row.constraints == ["не суммы фрибета — это в другом H2"]
+
+
+def test_to_skeleton_row_defaults_key_theses_and_constraints_to_empty_without_brief():
+    content_row = SBA.SkeletonContentRow(
+        heading="Заголовок без брифа", fanout_axis_type="definitional", formula="F3",
+    )
+    row = block_b_pipeline._to_skeleton_row(
+        content_row, number=1, axes_by_name={}, brief_by_heading={}, valid_intent_ids=frozenset(),
+    )
+    assert row.key_theses == [] and row.constraints == []
+
+
 def test_validate_v1_flags_invalid_axis_class_for_h2():
     skeleton = [
         _row(number=1, heading="Растворить в LEAD, а не H2", axis_class=B.AxisClass1_4h.GLOBAL_TOPIC),
@@ -173,6 +209,7 @@ def test_assemble_full_skeleton_order_matches_rule_5_1f():
         B.SkeletonSectionRole.PRODUCT_COMPARISON,
         B.SkeletonSectionRole.PROS_CONS,
         B.SkeletonSectionRole.SUPPORT_CONTACTS,
+        B.SkeletonSectionRole.FAILURE_DIAGNOSIS,
         B.SkeletonSectionRole.DECISION_WHEN_NOT,
         B.SkeletonSectionRole.BASELINE,
         B.SkeletonSectionRole.BASELINE,
@@ -333,9 +370,9 @@ def test_gate_b_to_c_passes_on_real_data_with_correct_structure():
         outline_builder=OBA.StubOutlineBuilderClient(),
     )
     assert gate_b.status == GateStatus.PASSED, gate_b.reason
-    # Полный Skeleton включает content + 5.1f + 5.1h + 5.1d, без дублей заголовков
+    # Полный Skeleton включает content + 5.1f + 5.1j + 5.1h + 5.1d, без дублей заголовков
     assert artifact_b.exact_duplicate_headings == []
-    assert len(artifact_b.skeleton) == 5 + 3 + 1 + 4  # content + 5.1f + 5.1h + baseline(YMYL+гэмблинг)
+    assert len(artifact_b.skeleton) == 5 + 3 + 1 + 1 + 4  # content + 5.1f + 5.1j + 5.1h + baseline(YMYL+гэмблинг)
 
     # round-trip через JSON — артефакт валиден сам по себе
     dumped = artifact_b.model_dump(mode="json")

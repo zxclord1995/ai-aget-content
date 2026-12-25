@@ -378,10 +378,13 @@ def test_passage_writer_receives_enriched_context_and_format_is_persisted():
     # 2. формат: эвристика по заголовку
     assert kw_def["passage_format"] == "short_definition"
     assert kw_proc["passage_format"] == "procedure"
-    # 1. фрагменты конкурентов по оси
-    assert kw_proc["competitor_excerpts"] and "поле «У меня есть промокод»" in kw_proc["competitor_excerpts"][0][1]
-    # 3. структурированные атрибуты
-    assert any("15 000 ₽" in ln for ln in kw_proc["attribute_lines"])
+    # 3. структурированные атрибуты — throttled (2026-09-29): каждая attribute-
+    # строка A.12 уходит только ПЕРВОМУ пассажу, которому досталась, не всем
+    # разом (реальный кейс — см. pipeline.py::_attribute_rows_for docstring),
+    # поэтому здесь она у kw_def (первый content-раздел по порядку skeleton),
+    # а kw_proc её уже не получает.
+    assert any("15 000 ₽" in ln for ln in kw_def["attribute_lines"])
+    assert not any("15 000 ₽" in ln for ln in kw_proc["attribute_lines"])
     # 4. обязательные вопросы
     assert any("как получить промокод" in q.lower() for q in kw_proc["must_answer_questions"])
     # 5. позиция читателя / уже пройденное
@@ -389,8 +392,9 @@ def test_passage_writer_receives_enriched_context_and_format_is_persisted():
     assert "Что такое промокод бетбум" in kw_proc["already_covered_headings"]
     # 6. диапазон длины
     assert kw_proc["len_band"] and kw_proc["len_band"][0] < kw_proc["len_band"][1]
-    # 7. запрет-лист (темы соседних H2)
-    assert "Что такое промокод бетбум" in kw_proc["do_not_say"]
+    # 7. соседние разделы — через sibling_briefs (do_not_say с 2026-09-29 их больше
+    # не дублирует, см. passage_context.build_passage_context)
+    assert any(h == "Что такое промокод бетбум" for h, _ in kw_proc["sibling_briefs"])
 
     # формат персистится в артефакте
     fmts = {p.h2_ref: p.passage_format for p in artifact.passages}
@@ -574,8 +578,9 @@ def test_coverage_analyst_brief_reaches_writer_and_sets_format():
     assert artifact.passages[0].passage_format.value == "procedure"
 
 
-def test_coverage_analyst_absent_falls_back_to_string_excerpts():
-    """Без coverage_analyst — старый путь: строковый срез + эвристика формата."""
+def test_coverage_analyst_absent_falls_back_to_heuristic_format():
+    """Без coverage_analyst — нет ни брифа, ни (с 2026-09-29) сырого среза
+    конкурентов в промпте писателя, формат решает эвристика по заголовку."""
     block_a = _make_synthetic_block_a()
     block_a.a6_csm = A.FlexibleSection(available=True, data={"competitors": [{
         "competitor_name": "Metaratings",
@@ -603,7 +608,6 @@ def test_coverage_analyst_absent_falls_back_to_string_excerpts():
     kw = passage_client.kwargs_by_heading["Что такое промокод бетбум"]
     assert kw["passage_format"] == "short_definition"  # эвристика
     assert not kw.get("coverage_brief_text")
-    assert kw["competitor_excerpts"] and "комбинация букв" in kw["competitor_excerpts"][0][1]
 
 
 def test_passage_draft_tables_are_converted_to_table_blocks_with_real_content():
@@ -1277,6 +1281,25 @@ def test_key_facts_from_block_a_default_limit_covers_more_than_old_20():
     })
     facts = block_c_pipeline._key_facts_from_block_a(block_a)
     assert len(facts) == 50  # все 50 вошли, не обрезано на 20
+
+
+def test_key_facts_from_block_a_marks_niche_generic_scope():
+    """
+    2026-09-28, реальный прогон legalbet_promokod_baltbet: PfsRow.scope=niche_generic
+    (общий факт ниши, не про конкретный бренд) должен явно помечаться в тексте
+    key_facts — иначе writer не отличит его от entity-факта и честно припишет
+    бренду страницы то, что не подтверждено именно для него.
+    """
+    block_a = _make_synthetic_block_a()
+    block_a.a5_pfs = A.FlexibleSection(available=True, data={
+        "rows": [
+            {"parameter": "Мин. депозит", "value": "10 ₽", "scope": "entity"},
+            {"parameter": "Окно для первого депозита", "value": "7-30 дней", "scope": "niche_generic"},
+        ]
+    })
+    facts = block_c_pipeline._key_facts_from_block_a(block_a)
+    assert "Мин. депозит: 10 ₽" in facts
+    assert "[общее по нише, не подтверждено для бренда] Окно для первого депозита: 7-30 дней" in facts
 
 
 # ---------------------------------------------------------------------------

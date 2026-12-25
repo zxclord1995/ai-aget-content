@@ -1,0 +1,498 @@
+<title>Аудит free-bet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: одна колонка-отчёт ~960px, сводка сверху, затем таблица осей, затем списки рекомендаций */
+:root{
+  --bg:#f5f7f6; --surface:#ffffff; --ink:#15211c; --muted:#5b6b64; --line:#dde5e1;
+  --accent:#17714f; --accent-soft:#e2f1ea;
+  --bad:#b3372b; --bad-soft:#fbe9e6; --warn:#9a6a00; --warn-soft:#fbf1d9; --ok:#2d7a3e; --ok-soft:#e5f3e7;
+  --f-display:"Unbounded","Onest",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --surface:#161e1b; --ink:#e4ece8; --muted:#93a39c; --line:#26322d;
+  --accent:#5cc79a; --accent-soft:#1a2f26;
+  --bad:#f08a7e; --bad-soft:#3a1f1c; --warn:#e3b54f; --warn-soft:#33290f; --ok:#79cf8c; --ok-soft:#1a2e1f;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --surface:#161e1b; --ink:#e4ece8; --muted:#93a39c; --line:#26322d;
+  --accent:#5cc79a; --accent-soft:#1a2f26;
+  --bad:#f08a7e; --bad-soft:#3a1f1c; --warn:#e3b54f; --warn-soft:#33290f; --ok:#79cf8c; --ok-soft:#1a2e1f;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+a{color:var(--accent)}
+header{display:flex;flex-direction:column;gap:12px}
+.url{font-family:var(--f-mono);font-size:14px;color:var(--accent);word-break:break-all}
+.lead{font-size:17px;max-width:68ch}
+.meta{color:var(--muted);font-size:13px;max-width:80ch}
+section{display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;flex-direction:column;gap:6px}
+.sec-head p{color:var(--muted);max-width:72ch}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.kpi b{font-family:var(--f-mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.finding{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.finding .n{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.finding p{color:var(--muted);font-size:14px}
+
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;font-weight:600;color:var(--muted);background:var(--bg);position:sticky;top:0;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c,th.c{text-align:center}
+.src{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.low{color:var(--bad);font-weight:600}
+.dim{color:var(--muted)}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.cols > div{min-width:0;display:flex;flex-direction:column;gap:10px}
+ul.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+ul.list li::marker{color:var(--accent)}
+.phrases{display:flex;flex-wrap:wrap;gap:8px}
+.phrase{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:14px;display:flex;gap:8px;align-items:baseline}
+.phrase em{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+.compare{display:grid;grid-template-columns:1fr;gap:10px}
+.line{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline}
+.line .lbl{font-size:12px;font-family:var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.line.now .txt{color:var(--muted)}
+.line.new{border-color:var(--accent);background:var(--accent-soft)}
+@media (max-width:520px){.line{grid-template-columns:1fr;gap:4px}}
+
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.month{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.month b{font-family:var(--f-mono);font-size:18px;font-variant-numeric:tabular-nums}
+.month span{font-size:12px;color:var(--muted)}
+@media (max-width:520px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.chip.dim{background:var(--line);color:var(--muted)}
+.sm{font-size:12px}
+.split{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--line)}
+.split span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.why td:first-child{white-space:nowrap}
+.why table{min-width:760px}
+.decision{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">SEO-аудит · Block A · 22 октября 2026</span>
+  <h1>Аудит страницы «Фрибеты»</h1>
+  <span class="url">legalbet.ru/bonus/sets/free-bet/</span>
+  <p class="lead">Все обязательные темы выдачи на странице уже есть. Рост — в формулировках: главные запросы («за регистрацию», «конторы с фрибетом», «где дают») почти не звучат дословно в title, заголовках и тексте. Из-за этого хвост запросов забирают другие страницы legalbet: каннибализация подтверждена по живой выдаче Google.</p>
+  <p class="meta">Данные: GSC за 3 месяца (20.07–19.10.2026), Block A пайплайна, конкуренты: Мета, Рейтинг букмекеров, Ставка ТВ и 2 страницы из живой выдачи.</p>
+</header>
+
+<section>
+  <div class="kpis">
+    <div class="kpi"><b>2 594</b><span>кликов за 3 месяца</span></div>
+    <div class="kpi"><b>245 тыс.</b><span>показов, 1000 запросов</span></div>
+    <div class="kpi"><b>16,9 → 12,6</b><span>средняя позиция, июль → октябрь</span></div>
+    <div class="kpi"><b>88%</b><span>показов идут через FAQ-сниппет</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Главное</h2>
+  </div>
+  <div class="findings">
+    <div class="finding"><span class="n">Title</span><h3>Главной оси нет в title</h3><p>«За регистрацию» — 31% показов. В title её нет, в тексте она встречается в 1,5–3 раза реже, чем у конкурентов.</p></div>
+    <div class="finding"><span class="n">Формулировки</span><h3>«С фрибетом» и «где дают» почти отсутствуют</h3><p>«Конторы с фрибетом» (12 тыс. показов) и «где дают фрибет» (8,5 тыс.) — 0 вхождений в тексте.</p></div>
+    <div class="finding"><span class="n">Контент</span><h3>Нет рейтинга фрибетов по критериям</h3><p>Рейтинг по депозиту, сумме и отыгрышу есть у всех трёх конкурентов, у нас — только сравнение двух БК (Fonbet и BETBOOM).</p></div>
+    <div class="finding"><span class="n">Каннибализация</span><h3>Хвост забирают свои же страницы</h3><p>По 85 из 114 запросов отчёта free-bet нет в топ-30 Google, вместо неё стоит другая страница legalbet. <a href="#cannibal">Подробнее</a></p></div>
+    <div class="finding"><span class="n">Структура</span><h3>Дубли разделов</h3><p>Три блока «лучшие / список БК», два про новые фрибеты, «без депозита» повторяется в H2 и H3.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Покрытие осей семантики</h2>
+    <p>Оси с меткой A1 выделил Block A. «GSC» — частые модификаторы из запросов, которые Block A отдельной осью не выделил. Один запрос может попадать в несколько осей, поэтому доли не складываются в 100%. Плотность — упоминаний на 1000 слов.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Ось</th><th>Источник</th><th class="num">Показы</th><th class="num">Доля</th><th class="num">CTR</th><th class="num">Поз.</th>
+        <th class="c">Title</th><th class="c">H1</th><th class="num">H2/H3</th>
+        <th class="num">Наш</th><th class="num">Мета</th><th class="num">РБ</th><th class="num">Ставка</th><th>Оценка</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b>за регистрацию</b></td><td class="src">A1 · обяз. H2</td><td class="num">76 373</td><td class="num">31,2%</td><td class="num">1,0%</td><td class="num">7,1</td><td class="c no">—</td><td class="c yes">✓</td><td class="num">2/7</td><td class="num low">5,8</td><td class="num">15,7</td><td class="num">9,1</td><td class="num">10,2</td><td><span class="chip bad">слабо</span></td></tr>
+        <tr><td><b>с фрибетом</b> <span class="dim">(конторы / бк / букмекеры с)</span></td><td class="src">GSC</td><td class="num">50 308</td><td class="num">20,5%</td><td class="num">0,5%</td><td class="num">7,4</td><td class="c no">—</td><td class="c no">—</td><td class="num">1/4</td><td class="num">1,2</td><td class="num">1,0</td><td class="num">1,2</td><td class="num">1,7</td><td><span class="chip bad">слабо</span></td></tr>
+        <tr><td><b>список БК с фрибетом</b></td><td class="src">A1 · обяз. H2</td><td class="num">45 886</td><td class="num">18,7%</td><td class="num">1,0%</td><td class="num">7,8</td><td class="c no">—</td><td class="c no">—</td><td class="num">2/1</td><td class="num low">4,4</td><td class="num">8,5</td><td class="num">15,7</td><td class="num">8,6</td><td><span class="chip bad">слабо</span></td></tr>
+        <tr><td><b>где дают / где есть</b></td><td class="src">GSC</td><td class="num">28 397</td><td class="num">11,6%</td><td class="num">0,1%</td><td class="num">9,5</td><td class="c no">—</td><td class="c no">—</td><td class="num">1/1</td><td class="num low">0,3</td><td class="num">0,3</td><td class="num">0,1</td><td class="num">0,7</td><td><span class="chip bad">слабо</span></td></tr>
+        <tr><td>ставки с фрибетом</td><td class="src">A1 · обяз. MID</td><td class="num">20 933</td><td class="num">8,5%</td><td class="num">0,3%</td><td class="num">8,1</td><td class="c yes">✓</td><td class="c no">—</td><td class="num">0/1</td><td class="num">2,4</td><td class="num">0,0</td><td class="num">1,2</td><td class="num">0,4</td><td><span class="chip ok">норма</span></td></tr>
+        <tr><td><b>бесплатные фрибеты</b></td><td class="src">GSC</td><td class="num">18 217</td><td class="num">7,4%</td><td class="num">0,1%</td><td class="num">7,8</td><td class="c no">—</td><td class="c no">—</td><td class="num">0/1</td><td class="num low">1,7</td><td class="num">6,8</td><td class="num">4,9</td><td class="num">5,4</td><td><span class="chip bad">слабо</span></td></tr>
+        <tr><td>без депозита</td><td class="src">A1 · конверсия</td><td class="num">15 162</td><td class="num">6,2%</td><td class="num">0,1%</td><td class="num">20,8</td><td class="c no">—</td><td class="c yes">✓</td><td class="num">1/4</td><td class="num">5,9</td><td class="num">7,2</td><td class="num">2,8</td><td class="num">8,2</td><td><span class="chip warn">не усиливать</span></td></tr>
+        <tr><td>актуальность <span class="dim">(сегодня, октябрь)</span></td><td class="src">A1 · конверсия</td><td class="num">9 120</td><td class="num">3,7%</td><td class="num">0,6%</td><td class="num">8,6</td><td class="c yes">✓</td><td class="c no">—</td><td class="num">2/1</td><td class="num">3,6</td><td class="num">2,1</td><td class="num">2,4</td><td class="num">3,6</td><td><span class="chip ok">норма</span></td></tr>
+        <tr><td>как получить</td><td class="src">A1 · конверсия</td><td class="num">7 971</td><td class="num">3,3%</td><td class="num">0,1%</td><td class="num">7,5</td><td class="c no">—</td><td class="c no">—</td><td class="num">2/3</td><td class="num">8,1</td><td class="num">22,6</td><td class="num">9,4</td><td class="num">9,1</td><td><span class="chip ok">норма</span></td></tr>
+        <tr><td>лучшие / самый большой</td><td class="src">GSC</td><td class="num">6 147</td><td class="num">2,5%</td><td class="num">0,1%</td><td class="num">9,2</td><td class="c no">—</td><td class="c no">—</td><td class="num">2/1</td><td class="num">4,2</td><td class="num">5,1</td><td class="num">4,9</td><td class="num">3,4</td><td><span class="chip ok">норма</span></td></tr>
+        <tr><td>новые БК / новые фрибеты</td><td class="src">GSC</td><td class="num">5 757</td><td class="num">2,3%</td><td class="num">0,3%</td><td class="num">6,4</td><td class="c no">—</td><td class="c no">—</td><td class="num">2/1</td><td class="num">1,5</td><td class="num">0,7</td><td class="num">0,4</td><td class="num">0,9</td><td><span class="chip ok">норма</span></td></tr>
+        <tr><td>новым игрокам</td><td class="src">A1 · конверсия</td><td class="num">5 574</td><td class="num">2,3%</td><td class="num">0,4%</td><td class="num">5,7</td><td class="c no">—</td><td class="c no">—</td><td class="num">0/1</td><td class="num">4,9</td><td class="num">4,1</td><td class="num">5,2</td><td class="num">5,8</td><td><span class="chip ok">норма</span></td></tr>
+        <tr><td>за депозит / пополнение</td><td class="src">GSC</td><td class="num">4 313</td><td class="num">1,8%</td><td class="num">0,0%</td><td class="num">17,1</td><td class="c no">—</td><td class="c no">—</td><td class="num">1/2</td><td class="num">11,2</td><td class="num">21,9</td><td class="num">12,3</td><td class="num">15,8</td><td><span class="chip ok">норма</span></td></tr>
+        <tr><td>промокод</td><td class="src">GSC</td><td class="num">1 869</td><td class="num">0,8%</td><td class="num">0,1%</td><td class="num">14,3</td><td class="c no">—</td><td class="c no">—</td><td class="num">1/0</td><td class="num">5,9</td><td class="num">12,0</td><td class="num">3,7</td><td class="num">3,0</td><td><span class="chip ok">норма</span></td></tr>
+        <tr><td>действующим / старым игрокам</td><td class="src">GSC</td><td class="num">1 847</td><td class="num">0,8%</td><td class="num">0,0%</td><td class="num">10,9</td><td class="c no">—</td><td class="c no">—</td><td class="num">0/4</td><td class="num">2,0</td><td class="num">0,3</td><td class="num">0,4</td><td class="num">0,9</td><td><span class="chip ok">норма</span></td></tr>
+        <tr><td>сайты</td><td class="src">GSC</td><td class="num">1 585</td><td class="num">0,6%</td><td class="num">0,4%</td><td class="num">6,8</td><td class="c no">—</td><td class="c no">—</td><td class="num">0/0</td><td class="num">1,4</td><td class="num">2,7</td><td class="num">1,5</td><td class="num">1,6</td><td><span class="chip ok">норма</span></td></tr>
+        <tr><td>приложение</td><td class="src">GSC</td><td class="num">1 181</td><td class="num">0,5%</td><td class="num">0,0%</td><td class="num">10,7</td><td class="c no">—</td><td class="c no">—</td><td class="num">0/1</td><td class="num">2,4</td><td class="num">4,4</td><td class="num">2,2</td><td class="num">1,6</td><td><span class="chip ok">норма</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">Объём текста: у нас 5,9 тыс. слов, Мета 2,9 тыс., РБ 6,7 тыс., Ставка 7,6 тыс. «Без депозита» не усиливать: позиция 20,8, и под эти запросы есть отдельная страница <span class="mono">/freebet-za-registraciu-bez-deposita/</span> — вероятна каннибализация, стоит проверить в GSC.</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Фразы из GSC, которых нет в тексте</h2>
+    <p>Вершины семантики из Block A: в тексте страницы нет ни одного точного вхождения. Число — показы за 3 месяца.</p>
+  </div>
+  <div class="phrases">
+    <span class="phrase">конторы с фрибетом <em>12 130</em></span>
+    <span class="phrase">где дают фрибет за регистрацию <em>4 238</em></span>
+    <span class="phrase">букмекеры с фрибетом <em>4 739</em></span>
+    <span class="phrase">где дают фрибеты <em>4 287</em></span>
+    <span class="phrase">фрибет за регистрацию в букмекерских <em>2 186</em></span>
+    <span class="phrase">бк дают фрибет за регистрацию <em>2 054</em></span>
+    <span class="phrase">фрибет при регистрации <em>1 496</em></span>
+    <span class="phrase">фрибет за регистрацию без депозита <em>1 457</em></span>
+    <span class="phrase">букмекерские конторы где дают фрибет <em>981</em></span>
+    <span class="phrase">фрибет от бк <em>942</em></span>
+    <span class="phrase">где получить фрибет за регистрацию <em>902</em></span>
+    <span class="phrase">бесплатный фрибет <em>802</em></span>
+    <span class="phrase">где можно получить фрибет <em>761</em></span>
+  </div>
+  <p class="meta">Часть этих формулировок есть в FAQ-вопросах, но не в заголовках разделов и не в тексте ответов.</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Title и description</h2>
+    <p>У Меты, РБ и Ставки «за регистрацию» стоит в начале title. Конкуренты пишут в description суммы: «до 15 000 ₽», «от 100 до 15 000 рублей».</p>
+  </div>
+  <div class="compare">
+    <div class="line now"><span class="lbl">Title сейчас</span><span class="txt">Фрибеты букмекерских контор на ставки на спорт сегодня, октябрь 2026</span></div>
+    <div class="line new"><span class="lbl">Вариант</span><span class="txt">Фрибеты за регистрацию в БК — букмекерские конторы с фрибетом на октябрь 2026</span></div>
+    <div class="line now"><span class="lbl">Description</span><span class="txt">Актуальный список работающих фрибетов за регистрацию в букмекерских конторах и не только. Есть фрибеты старым игрокам, помощь в спорных ситуациях с фрибетами букмекеров. Все это – Legalbet.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Что добавить и что почистить</h2></div>
+  <div class="cols">
+    <div>
+      <h3>Добавить</h3>
+      <ul class="list">
+        <li><b>Рейтинг фрибетов по критериям:</b> минимальный депозит, максимальная сумма, условия отыгрыша. Есть у всех трёх конкурентов.</li>
+                <li><b>Порядок обращения</b>, если фрибет не начислили или аннулировали: поддержка БК → ЕЦУПИС → регулятор.</li>
+        <li><b>Виды фрибетов:</b> за приглашение друга, за задания, за установку приложения, страховка ставки отдельным видом.</li>
+        <li><b>Сроки действия фрибета:</b> у нас 2 упоминания, у Ставки 12.</li>
+        <li><b>FAQ:</b> фрибет в лайв; не успел отыграть в срок; повторная регистрация ради фрибета; где взять фрибет, если везде зарегистрирован; почему приходит только чистый выигрыш.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Почистить</h3>
+      <ul class="list">
+        <li>Объединить «Лучшие действующие фрибеты», «Какие фрибеты лучшие на сегодняшний день?» и «Какие БК дают фрибет за регистрацию: список».</li>
+        <li>Объединить «Новые бонусы в букмекерских конторах» и «Где искать новые фрибеты?».</li>
+        <li>H2 «Фрибеты без депозита» дублирует H3 в «Видах фрибетов».</li>
+        <li>«Сравнение условий: Fonbet и BETBOOM» заменить общей таблицей по всем БК, как у Меты и Ставки.</li>
+        <li>Убрать «без депозита» из H1, оставить короткий блок со ссылкой на отдельную страницу.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="sec-head">
+    <span class="eyebrow">План оптимизации · согласован 22.10.2026</span>
+    <h2>План оптимизации страницы</h2>
+    <p>Текст не переписываем: только точечные правки, новые блоки и мета. Полная версия с формулировками «было → стало», таблицами и текстами новых блоков — в docx для копирайтера.</p>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Текст и структура</h3>
+      <ul class="list">
+        <li><b>H1:</b> «Фрибеты за регистрацию в букмекерских конторах» (без «без депозита»).</li>
+        <li><b>Переименовать 5 заголовков</b>, главный — «Где дают фрибет за регистрацию: букмекерские конторы с фрибетом на октябрь 2026».</li>
+        <li><b>Новый H2 «Рейтинг фрибетов по условиям»</b> вместо «Сравнение условий: Fonbet и BETBOOM»: три статичные таблицы (минимальный депозит, максимальная сумма, условия отыгрыша) из базы бонусов Legalbet, только долгосрочные приветственные акции.</li>
+        <li><b>«Виды фрибетов»:</b> две строки в существующую таблицу — приведи друга, страховка, за задания, за установку приложения.</li>
+        <li><b>Новый H3 «Что делать, если фрибет не начислили»:</b> порядок обращения, пункт про СРО — [проверить].</li>
+        <li><b>FAQ:</b> 5 новых вопросов.</li>
+        <li><b>8 вставок фраз</b> в существующие абзацы и 2 фактические поправки (вейджер x5–x10, максимум 100 000 ₽).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Мета и каннибалы</h3>
+      <ul class="list">
+        <li><b>Title:</b> «Фрибеты за регистрацию: букмекерские конторы с фрибетом на октябрь 2026».</li>
+        <li><b>Description:</b> «Где дают фрибет за регистрацию: 15 букмекерских контор с фрибетом на октябрь 2026. Бесплатные ставки до 200 000 ₽, условия отыгрыша и промокоды.»</li>
+        <li><b>301 на free-bet после проверки GSC:</b> /freebet-za-registraciu/, /bk-s-fribetom/, /bukmekery-s-fribetom-novye/.</li>
+        <li><b>Деоптимизация:</b> убрать «где дают фрибет» из title и H2 у страниц без депозита и за депозит, сократить витрину фрибетов на /bonus/, сместить статью «Где дают фрибеты» в информационный интент, убрать «фрибет» из H1 /rating-bonus/.</li>
+        <li><b>Перелинковка:</b> анкоры «фрибеты за регистрацию», «где дают фрибет», «бк с фрибетом» — только на free-bet.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="meta">Документ: <span class="mono">projects/legalbet_free_bet/final/free-bet_plan_optimizacii.docx</span>. Для решений по 301 нужны GSC-экспорты за 3 месяца по трём страницам-кандидатам и статье «Где дают фрибеты».</p>
+</section>
+
+<section id="bigrams">
+  <div class="sec-head">
+    <span class="eyebrow">Биграммы · bigram_analysis · наша страница против Меты, РБ и Ставки</span>
+    <h2>Биграммный анализ</h2>
+    <p>Пары соседних слов после лемматизации и удаления стоп-слов, в «естественной» форме. Общий словарь темы — биграммы, которые есть у всех трёх конкурентов минимум по 2 раза. Цель — сколько раз биграмма должна встречаться у нас с учётом длины текста.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b class="low">22%</b><span>покрытие общего словаря: 19 из 87 биграмм на уровне медианы конкурентов или выше</span></div>
+    <div class="kpi"><b>92%</b><span>объём текста от медианы конкурентов (3 691 слово против 3 995)</span></div>
+    <div class="kpi"><b>276</b><span>биграмм с отставанием; топ-30 закрывают 36% разрыва</span></div>
+    <div class="kpi"><b>32</b><span>биграмм есть у всех трёх конкурентов, у нас ни одной</span></div>
+  </div>
+  <div class="note">Проблема не в объёме: текста почти столько же, сколько у конкурентов. Словарь смещён. Топ пропусков совпадает с осями GSC: «бесплатные ставки», «фрибет за регистрацию», «букмекерских контор», «получить фрибет», «дают фрибет». А перебор идёт в карточках турниров и розыгрышей: «фрибеты … рублей» у нас 71 раз против 22 в среднем.</div>
+  <div class="cols">
+    <div>
+      <h3>Топ-20 недобора</h3>
+      <div class="table-wrap">
+        <table style="min-width:520px">
+          <thead><tr><th>Биграмма</th><th class="num">У нас</th><th class="num">Цель</th><th class="num">Добавить</th><th class="num">Мета</th><th class="num">РБ</th><th class="num">Ставка</th></tr></thead>
+          <tbody>
+<tr><td>бесплатные ставки</td><td class="num low">9</td><td class="num">27</td><td class="num">+18</td><td class="num">13</td><td class="num">26</td><td class="num">36</td></tr>
+<tr><td>фрибет регистрацию</td><td class="num low">14</td><td class="num">30</td><td class="num">+16</td><td class="num">27</td><td class="num">14</td><td class="num">25</td></tr>
+<tr><td>фрибет депозита</td><td class="num low">13</td><td class="num">21</td><td class="num">+8</td><td class="num">10</td><td class="num">14</td><td class="num">35</td></tr>
+<tr><td>букмекерских контор</td><td class="num low">11</td><td class="num">23</td><td class="num">+12</td><td class="num">16</td><td class="num">21</td><td class="num">19</td></tr>
+<tr><td>новым игрокам</td><td class="num low">17</td><td class="num">20</td><td class="num">+3</td><td class="num">7</td><td class="num">22</td><td class="num">28</td></tr>
+<tr><td>получить фрибет</td><td class="num low">14</td><td class="num">27</td><td class="num">+13</td><td class="num">31</td><td class="num">5</td><td class="num">13</td></tr>
+<tr><td>первый депозит</td><td class="num low">11</td><td class="num">18</td><td class="num">+7</td><td class="num">16</td><td class="num">9</td><td class="num">13</td></tr>
+<tr><td>депозит ставки</td><td class="num low">1</td><td class="num">6</td><td class="num">+5</td><td class="num">0</td><td class="num">15</td><td class="num">6</td></tr>
+<tr><td>приветственный бонус</td><td class="num low">2</td><td class="num">8</td><td class="num">+6</td><td class="num">5</td><td class="num">5</td><td class="num">12</td></tr>
+<tr><td>программы лояльности</td><td class="num low">2</td><td class="num">8</td><td class="num">+6</td><td class="num">4</td><td class="num">17</td><td class="num">1</td></tr>
+<tr><td>лучшие фрибеты</td><td class="num low">1</td><td class="num">7</td><td class="num">+6</td><td class="num">3</td><td class="num">11</td><td class="num">4</td></tr>
+<tr><td>пополнение счета</td><td class="num low">3</td><td class="num">8</td><td class="num">+5</td><td class="num">5</td><td class="num">9</td><td class="num">5</td></tr>
+<tr><td>дают фрибет</td><td class="num low">3</td><td class="num">9</td><td class="num">+6</td><td class="num">9</td><td class="num">6</td><td class="num">3</td></tr>
+<tr><td>новым клиентам</td><td class="num low">4</td><td class="num">7</td><td class="num">+3</td><td class="num">3</td><td class="num">9</td><td class="num">7</td></tr>
+<tr><td>ставок рублей</td><td class="num low">1</td><td class="num">5</td><td class="num">+4</td><td class="num">1</td><td class="num">9</td><td class="num">4</td></tr>
+<tr><td>фрибет фонбет</td><td class="num low">3</td><td class="num">6</td><td class="num">+3</td><td class="num">2</td><td class="num">9</td><td class="num">6</td></tr>
+<tr><td>первую ставку</td><td class="num low">5</td><td class="num">7</td><td class="num">+2</td><td class="num">3</td><td class="num">7</td><td class="num">9</td></tr>
+<tr><td>рублей первый</td><td class="num low">1</td><td class="num">6</td><td class="num">+5</td><td class="num">4</td><td class="num">8</td><td class="num">1</td></tr>
+<tr><td>бездепозитный фрибет</td><td class="num low">6</td><td class="num">9</td><td class="num">+3</td><td class="num">7</td><td class="num">6</td><td class="num">7</td></tr>
+<tr><td>сумма бонуса</td><td class="num low">1</td><td class="num">6</td><td class="num">+5</td><td class="num">5</td><td class="num">6</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>Есть у всех трёх конкурентов, у нас 0</h3>
+      <p class="meta">Числа — вхождения у Меты · РБ · Ставки.</p>
+      <div class="phrases">
+<span class="phrase">могут получить <em>1·7·4</em></span>
+<span class="phrase">течение дней <em>1·2·7</em></span>
+<span class="phrase">регистрация верификация <em>4·3·2</em></span>
+<span class="phrase">пройти регистрацию <em>3·4·2</em></span>
+<span class="phrase">сумма депозита <em>3·3·2</em></span>
+<span class="phrase">поставить фрибет <em>3·2·2</em></span>
+<span class="phrase">бесплатные пари <em>1·5·1</em></span>
+<span class="phrase">день рождения <em>1·3·3</em></span>
+<span class="phrase">получают фрибеты <em>2·1·4</em></span>
+<span class="phrase">бонус рублей <em>3·1·2</em></span>
+<span class="phrase">фрибет день <em>1·3·2</em></span>
+<span class="phrase">гарантированный фрибет <em>1·1·4</em></span>
+<span class="phrase">регистрацию фрибет <em>1·4·1</em></span>
+<span class="phrase">подтверждения личности <em>1·1·4</em></span>
+<span class="phrase">ставки определенные <em>1·3·1</em></span>
+<span class="phrase">фрибет сумму <em>1·3·1</em></span>
+<span class="phrase">условий например <em>3·1·1</em></span>
+<span class="phrase">депозита получить <em>1·2·2</em></span>
+<span class="phrase">например фрибеты <em>1·1·3</em></span>
+<span class="phrase">фрибет минимальному <em>3·1·1</em></span>
+      </div>
+      <h3>Перебор</h3>
+      <div class="table-wrap">
+        <table style="min-width:420px">
+          <thead><tr><th>Биграмма</th><th class="num">У нас</th><th class="num">Среднее конк.</th><th class="num">Мета</th><th class="num">РБ</th><th class="num">Ставка</th></tr></thead>
+          <tbody>
+<tr><td>фрибеты рублей</td><td class="num">71</td><td class="num">21.7</td><td class="num">7</td><td class="num">50</td><td class="num">8</td></tr>
+<tr><td>betboom фрибеты</td><td class="num">17</td><td class="num">3.0</td><td class="num">1</td><td class="num">5</td><td class="num">3</td></tr>
+<tr><td>ставок фрибет</td><td class="num">16</td><td class="num">2.7</td><td class="num">1</td><td class="num">4</td><td class="num">3</td></tr>
+<tr><td>лига ставок</td><td class="num">24</td><td class="num">11.0</td><td class="num">2</td><td class="num">23</td><td class="num">8</td></tr>
+<tr><td>ставки спорт</td><td class="num">11</td><td class="num">3.0</td><td class="num">0</td><td class="num">8</td><td class="num">1</td></tr>
+<tr><td>winline фрибеты</td><td class="num">9</td><td class="num">2.3</td><td class="num">2</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><td>рублей новым</td><td class="num">8</td><td class="num">2.3</td><td class="num">1</td><td class="num">5</td><td class="num">1</td></tr>
+<tr><td>фрибеты ставки</td><td class="num">9</td><td class="num">4.0</td><td class="num">2</td><td class="num">7</td><td class="num">3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta">«Фрибеты … рублей», «BetBoom фрибеты», «Лига Ставок» набиваются карточками турниров («Турнир Лиги Ставок: фрибеты до 50 000 рублей…»), а не текстом про механику фрибетов.</p>
+    </div>
+  </div>
+  <div>
+    <h3>Что сделать</h3>
+    <ul class="list">
+      <li>Добрать главные пары в тексте разделов, а не списком: «бесплатные ставки» (+18), «фрибет за регистрацию» (+16), «получить фрибет» (+13), «букмекерских контор» (+12), «фрибет за депозит» (+8), «первый депозит» (+7).</li>
+      <li>Пропуски по механике закрываются разделами, которые уже предложены выше: шаги получения («пройти регистрацию», «регистрация и верификация», «внести депозит», «сумма депозита»), сроки («в течение дней»), рейтинг («рейтинг фрибетов», «лучшие фрибеты», «выбрать фрибет»), виды («гарантированный фрибет», «день рождения», «установку приложения»).</li>
+      <li>Сократить ленту турниров и розыгрышей в основной зоне или вынести её ниже текста: сейчас она задаёт словарь страницы.</li>
+    </ul>
+  </div>
+  <p class="meta">Полный дашборд и все контексты: <span class="mono">projects/legalbet_free_bet/bigrams/dashboard.html</span> и <span class="mono">analysis.xlsx</span>.</p>
+</section>
+
+<section id="cannibal">
+  <div class="sec-head">
+    <span class="eyebrow">Каннибализация · Google RU · снимок 22.10.2026</span>
+    <h2>Отчёт о каннибализации подтверждается</h2>
+    <p>Проверил все 114 запросов из отчёта по живой выдаче Google через xmlriver: десктоп топ-30, плюс мобильный топ-20 по 17 самым частотным. По 85 запросам free-bet нет в топ-30, а вместо неё стоит другая страница legalbet. Ещё в 5 запросах наша другая страница стоит выше free-bet.</p>
+  </div>
+  <div class="split" role="img" aria-label="Распределение частотности: free-bet лучшая 25%, другая выше 3%, free-bet нет при другой нашей 70%, нас нет 2%">
+    <span style="width:25.2%;background:var(--ok)"></span><span style="width:3.3%;background:var(--warn)"></span><span style="width:70%;background:var(--bad)"></span><span style="width:1.5%;background:var(--muted)"></span>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--ok)"></i>free-bet — лучшая наша страница: 20 запросов, 25% частотности</span>
+    <span><i style="background:var(--warn)"></i>другая наша выше free-bet: 5 запросов, 3%</span>
+    <span><i style="background:var(--bad)"></i>free-bet нет, стоит другая наша: 85 запросов, 70%</span>
+    <span><i style="background:var(--muted)"></i>legalbet нет в топ-30: 4 запроса, 2%</span>
+  </div>
+  <div class="note">Google чередует наши страницы. Один и тот же запрос на десктопе и мобильных показывает разные URL legalbet: «букмекеры с фрибетом» — free-bet #6 на десктопе, Betcity #11 на мобильных; «фрибет» — на десктопе free-bet нет, на мобильных она #5. Это согласуется с отчётом, где каннибализация по большинству запросов была 1–2 дня из 7. Оговорка: это снимок одного дня.</div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Какие кластеры теряет free-bet</h2>
+    <p>Головные запросы free-bet держит: «фрибеты» #2, «фрибет за регистрацию», «фрибеты за регистрацию», «фрибеты бк» — #3. Теряет хвост.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Кластер</th><th class="num">Запросов</th><th class="num">Частотность</th><th class="num">free-bet лучшая</th><th>Кто забирает чаще всего</th></tr></thead>
+      <tbody>
+        <tr><td><b>где дают / где есть / в каких БК</b></td><td class="num">50</td><td class="num">14 920</td><td class="num low">2</td><td class="mono sm">…/freebet-za-registraciu/ 4 780 · /bonus/ 3 630 · …/bez-deposita/ 1 940 · школа: где дают фрибеты 1 850</td></tr>
+        <tr><td>конторы / бк / букмекеры с фрибетом</td><td class="num">21</td><td class="num">8 630</td><td class="num">9</td><td class="mono sm">free-bet 5 490 · главная 1 330 · …/vse-promokodi/ 500</td></tr>
+        <tr><td>общие: фрибеты бк, ставки, бесплатные</td><td class="num">22</td><td class="num">5 700</td><td class="num">7</td><td class="mono sm">free-bet 2 650 · /bonus/ 1 870</td></tr>
+        <tr><td><b>за регистрацию / при регистрации</b></td><td class="num">19</td><td class="num">5 570</td><td class="num low">2</td><td class="mono sm">…/freebet-za-deposit/ 1 420 · …/freebet-za-registraciu/ 1 080 · …/bez-deposita/ 980</td></tr>
+        <tr><td>без депозита</td><td class="num">2</td><td class="num">1 050</td><td class="num">0</td><td class="mono sm">…/freebet-za-registraciu-bez-deposita/ 1 050</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">«Без депозита» — не каннибализация: эти запросы правильно забирает отдельная страница. Отчёт считает целевой free-bet для всех 114 запросов, здесь он ошибается.</p>
+</section>
+
+<section class="why">
+  <div class="sec-head">
+    <h2>Почему каннибалы забирают запросы</h2>
+    <p>Главная причина одна: фразы «где дают» у free-bet нет ни в title, ни в одном H2 (0,2 упоминания на 1000 слов). У всех основных каннибалов она есть в title или H2.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Страница</th><th class="num">Запросов</th><th class="num">Частотн.</th><th>Почему</th></tr></thead>
+      <tbody>
+        <tr><td class="mono sm">/bonus/</td><td class="num">25</td><td class="num">6 450</td><td>Родительский раздел в главном меню. 48 из 67 карточек бонусов те же, что на free-bet, 18% текста совпадает дословно. Есть H2 «Фрибеты» и «В каких БК дают бонусы». Google видит её как более сильную версию free-bet.</td></tr>
+        <tr><td class="mono sm">…/freebet-za-registraciu/</td><td class="num">16</td><td class="num">5 920</td><td>Title «Фрибеты за регистрацию в букмекерских конторах: где дают приветственный фрибет», H2 «Где дают фрибеты за регистрацию сегодня». «За регистрацию» — 17,3 на 1000 слов против 3,0 у free-bet. Сама free-bet ставит на неё 10 ссылок с анкором «Фрибеты за регистрацию». Тот же шаблон разделов, что у free-bet.</td></tr>
+        <tr><td class="mono sm">…/freebet-za-registraciu-bez-deposita/</td><td class="num">15</td><td class="num">4 300</td><td>Title «…где дают бездепозитный фрибет в букмекерских конторах», H2 «Букмекерские конторы с фрибетом без депозита» и «Где дают фрибет без депозита». Забирает и общие запросы «где дают фрибет при регистрации», «бк где дают фрибет».</td></tr>
+        <tr><td class="mono sm">школа: где дают фрибеты</td><td class="num">5</td><td class="num">1 850</td><td>Точная фраза в title и H1: «Где дают бесплатные фрибеты…», «Где дают фрибеты новым и действующим игрокам». Самая высокая плотность «где дают» среди всех страниц (1,9 на 1000 слов).</td></tr>
+        <tr><td class="mono sm">…/freebet-za-deposit/</td><td class="num">4</td><td class="num">1 420</td><td>Title «…где дают фрибет за пополнение счета в букмекерских конторах». Забирает чужой интент: «букмекерские конторы с фрибетом за регистрацию» #3, «ставки с фрибетом за регистрацию» #2. По тексту причина не очевидна, вероятно общий шаблон и «где дают… в букмекерских конторах» в title.</td></tr>
+        <tr><td class="mono sm">/rating-bonus/</td><td class="num">4</td><td class="num">900</td><td>Title «Букмекерские конторы, дающие бонус при регистрации… фрибет», H1 «Букмекеры с приветственным бонусом и фрибетом». Забирает «бк с приветственным фрибетом» #2.</td></tr>
+        <tr><td class="mono sm">…/privedi-druga/</td><td class="num">5</td><td class="num">1 150</td><td>Тонкая страница (695 слов), стоит на 9–15 местах только там, где нет free-bet. Это симптом, а не причина.</td></tr>
+        <tr><td class="mono sm">главная</td><td class="num">3</td><td class="num">1 580</td><td>«Ставки на спорт с фрибетом» — общий коммерческий запрос, главная сильнее по ссылочному весу.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Топ-20 запросов отчёта: живая выдача</h2>
+    <p>«Десктоп» и «Мобильные» — лучшая наша страница выше free-bet или вместо неё. Прочерк в мобильных — не проверялось.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Запрос</th><th class="num">Частотн.</th><th>Отчёт</th><th class="num">Дней</th><th class="num">free-bet</th><th>Десктоп: другая наша</th><th>Мобильные: лучшая наша</th><th>Итог</th></tr></thead>
+      <tbody>
+<tr><td>где дают фрибет за регистрацию</td><td class="num">2 600</td><td>обгон</td><td class="num">29%</td><td class="num">—</td><td class="mono sm">…/freebet-za-registraciu/ #6</td><td class="mono sm">…/freebet-za-registraciu/ #7</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>букмекеры с фрибетом</td><td class="num">2 200</td><td>перехват</td><td class="num">14%</td><td class="num">6</td><td class="mono sm">—</td><td class="mono sm">…/free-bet-bk-betcity/ #11</td><td><span class="chip ok">free-bet лучшая</span></td></tr>
+<tr><td>ставки на спорт с фрибетом</td><td class="num">1 300</td><td>обгон</td><td class="num">14%</td><td class="num">—</td><td class="mono sm">/ #7</td><td class="mono sm">/ #7</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>бк с фрибетом</td><td class="num">1 100</td><td>перехват</td><td class="num">29%</td><td class="num">6</td><td class="mono sm">—</td><td class="mono sm">…/privedi-druga/ #15</td><td><span class="chip ok">free-bet лучшая</span></td></tr>
+<tr><td>фрибеты за регистрацию без депозита</td><td class="num">900</td><td>обгон</td><td class="num">100%</td><td class="num">—</td><td class="mono sm">…/freebet-za-registraciu-bez-deposita/ #4</td><td class="mono sm">…/freebet-za-registraciu-bez-deposita/ #3</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>где дают фрибеты</td><td class="num">900</td><td>обгон</td><td class="num">43%</td><td class="num">—</td><td class="mono sm">школа: где дают фрибеты #7</td><td class="mono sm">…/privedi-druga/ #9</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>где дают фрибет</td><td class="num">800</td><td>обгон</td><td class="num">29%</td><td class="num">—</td><td class="mono sm">/bonus/ #6</td><td class="mono sm">/shkola-bettinga/chto-takoe-fribet-v-fonbete/ #11</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>где дают фрибеты за регистрацию</td><td class="num">800</td><td>обгон</td><td class="num">14%</td><td class="num">—</td><td class="mono sm">…/freebet-za-registraciu/ #7</td><td class="mono sm">нет legalbet</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>букмекерские конторы с фрибетом за регистрацию</td><td class="num">700</td><td>перехват</td><td class="num">14%</td><td class="num">—</td><td class="mono sm">…/freebet-za-deposit/ #3</td><td class="mono sm">бк/…/bukmekery-s-fribetom-novye/ #10</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>фрибет бк</td><td class="num">700</td><td>перехват</td><td class="num">14%</td><td class="num">3</td><td class="mono sm">—</td><td class="mono sm">free-bet #3</td><td><span class="chip ok">free-bet лучшая</span></td></tr>
+<tr><td>фрибеты в букмекерских конторах</td><td class="num">600</td><td>перехват</td><td class="num">43%</td><td class="num">—</td><td class="mono sm">/bonus/ #2</td><td class="mono sm">free-bet #10</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>фрибеты при регистрации</td><td class="num">600</td><td>обгон</td><td class="num">29%</td><td class="num">—</td><td class="mono sm">…/freebet-za-registraciu-bez-deposita/ #9</td><td class="mono sm">/shkola-bettinga/chto-takoe-fribet-v-fonbete/ #7</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>бк конторы с фрибетом</td><td class="num">500</td><td>перехват</td><td class="num">29%</td><td class="num">—</td><td class="mono sm">…/vse-promokodi/ #6</td><td class="mono sm">нет legalbet</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>бесплатный фрибет</td><td class="num">500</td><td>перехват</td><td class="num">14%</td><td class="num">6</td><td class="mono sm">—</td><td class="mono sm">free-bet #5</td><td><span class="chip ok">free-bet лучшая</span></td></tr>
+<tr><td>ставки с фрибетом</td><td class="num">500</td><td>перехват</td><td class="num">14%</td><td class="num">6</td><td class="mono sm">—</td><td class="mono sm">…/depozit-bonus/ #8</td><td><span class="chip ok">free-bet лучшая</span></td></tr>
+<tr><td>ставки с фрибетом за регистрацию</td><td class="num">450</td><td>обгон</td><td class="num">100%</td><td class="num">—</td><td class="mono sm">…/freebet-za-deposit/ #2</td><td class="mono sm">—</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>в каких бк дают фрибет за регистрацию</td><td class="num">450</td><td>обгон</td><td class="num">29%</td><td class="num">—</td><td class="mono sm">/bonus/ #6</td><td class="mono sm">—</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>где дают фрибет при регистрации</td><td class="num">450</td><td>обгон</td><td class="num">29%</td><td class="num">—</td><td class="mono sm">…/freebet-za-registraciu-bez-deposita/ #8</td><td class="mono sm">—</td><td><span class="chip bad">free-bet нет</span></td></tr>
+<tr><td>букмекер с фрибетом</td><td class="num">450</td><td>перехват</td><td class="num">14%</td><td class="num">3</td><td class="mono sm">—</td><td class="mono sm">—</td><td><span class="chip ok">free-bet лучшая</span></td></tr>
+<tr><td>фрибет регистрация</td><td class="num">450</td><td>обгон</td><td class="num">14%</td><td class="num">—</td><td class="mono sm">…/freebet-za-registraciu/ #7</td><td class="mono sm">—</td><td><span class="chip bad">free-bet нет</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Что делать с каннибализацией</h2></div>
+  <div class="decision">
+    <b>Решение за вами: free-bet и /freebet-za-registraciu/</b>
+    <span>Страницы дублируют шаблон и карточки и делят главную ось «за регистрацию». Free-bet сильнее на головных запросах (#3 против #9 по «фрибеты за регистрацию»), freebet-za-registraciu сильнее на «где дают… за регистрацию». Варианты: склеить freebet-za-registraciu в free-bet через 301 или оставить её узкой витриной только приветственных фрибетов и убрать из free-bet дублирующий блок. Перед решением нужен GSC-экспорт по /freebet-za-registraciu/: сколько трафика она приносит сама.</span>
+  </div>
+  <ul class="list">
+    <li><b>Free-bet:</b> добавить «где дают» в title и H2. Например, заменить «Какие букмекерские конторы дают фрибет за регистрацию: список…» на «Где дают фрибет за регистрацию: букмекерские конторы с фрибетом на октябрь 2026».</li>
+    <li><b>/bonus/:</b> в блоке «Фрибеты» оставить несколько карточек и ссылку на free-bet с анкором «все фрибеты букмекерских контор», не дублировать витрину из 48 тех же предложений.</li>
+    <li><b>Шаблонные sets-страницы</b> (за депозит, без депозита): убрать общее «где дают фрибет… в букмекерских конторах» из title, оставить только свой признак: «за депозит», «без депозита».</li>
+    <li><b>Статья «Где дают фрибеты…»:</b> сместить title в информационный интент (гайд, а не список БК) и поставить в начале ссылку на free-bet с анкором «где дают фрибеты».</li>
+    <li><b>/rating-bonus/ и /bk-s-fribetom/:</b> развести с free-bet по интенту (рейтинг БК, а не список фрибетов). В /bk-s-fribetom/ обновить H2 «…в 2025 году».</li>
+    <li><b>Перелинковка:</b> анкоры «фрибеты за регистрацию», «где дают фрибет» вести на ту страницу, которую выберете владельцем оси, а не на обе.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Динамика GSC по месяцам</h2>
+    <p>Октябрь неполный — данные по 19 число.</p>
+  </div>
+  <div class="months">
+    <div class="month"><span>Июль (с 20-го)</span><b>476</b><span>кликов · поз. 16,9</span></div>
+    <div class="month"><span>Август</span><b>1 066</b><span>кликов · поз. 16,3</span></div>
+    <div class="month"><span>Сентябрь</span><b>910</b><span>кликов · поз. 13,6</span></div>
+    <div class="month"><span>Октябрь (по 19-е)</span><b>736</b><span>кликов · поз. 12,6</span></div>
+  </div>
+  <div class="note">88% показов — FAQ-сниппет (Q&amp;A rich results). Из-за этого средние позиции 3–7 выглядят лучше, чем есть: «фрибеты от букмекеров» — позиция 2,8, 1 104 показа, 0 кликов. При правках не ломать FAQ-блок и его разметку.</div>
+</section>
+
+<footer>
+  <span>Ограничения: Block A прогнан через headless-режим (у OpenRouter закончился баланс). Блоки «Люди также спрашивают» и featured snippets из живой выдачи не собрались. Покрытие считалось по корням слов без лемматизатора — цифры ориентировочные.</span>
+  <span>Биграммы: bigram_analysis (лемматизация pymorphy3), наша страница против Меты, РБ и Ставки, 22.10.2026.</span>
+  <span>Каннибализация: Google через xmlriver, Россия, 22.10.2026, десктоп топ-30 (постранично), мобильные топ-20 по 17 запросам. Позиции на страницах 2–3 приблизительные (±1–2): собраны склейкой страниц выдачи.</span>
+  <span class="mono">projects/legalbet_free_bet/ · checkpoints/state_machine/bonus__sets__free-bet/A/rev_1.json · cannibal/</span>
+</footer>
+
+</div>

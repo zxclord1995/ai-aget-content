@@ -380,6 +380,27 @@ class BlockA4PaaMap(BaseModel):
 # ---------------------------------------------------------------------------
 
 
+class PfsRowScope(str, Enum):
+    """
+    2026-09-28, реальный прогон legalbet_promokod_baltbet: fact_library всегда
+    домешивает library/<vertical>/_generic/facts.jsonl (общие факты ниши, не про
+    конкретный бренд) в a5_pfs наравне с entity-специфичными строками — ничто в
+    самой строке PfsRow не отличало "подтверждено для ЭТОГО бренда" от "общая
+    норма индустрии, взятая с чужой общей страницы". Итог на живом прогоне:
+    triplet_generator честно перенёс общий факт ("окно для первого депозита
+    7-30 дней" — с общей страницы sport.vbr.ru/bonuses/, ни разу не о Балтбет) в
+    текст про Балтбет конкретно, Hallucination Audit (3.11) его не подтвердил
+    (UNVERIFIED) — не потому что факт неверный вообще, а потому что он не про
+    ЭТОТ бренд. ENTITY — то же самое, что уже было раньше (OSL/SERP-consensus в
+    pfs_builder.py, entity-специфичные строки fact_library) — построено ИЗ данных
+    об этом конкретном бренде/продукте, даже если сам метод сбора шумный.
+    NICHE_GENERIC — единственный источник сегодня: fact_library _generic слой.
+    """
+
+    ENTITY = "entity"
+    NICHE_GENERIC = "niche_generic"
+
+
 class PfsRow(BaseModel):
     """
     15-25 строк ground-truth фактов из Official Source Layer.
@@ -399,6 +420,13 @@ class PfsRow(BaseModel):
     )
     usage_locations: list[NonEmptyStr] | None = Field(
         None, description='v8.2-патч: "где использовать", напр. ["LEAD", "H2 На фрибет", "FAQ"]'
+    )
+    scope: PfsRowScope = Field(
+        PfsRowScope.ENTITY,
+        description="entity (по умолчанию) — факт построен из данных именно об этом бренде/"
+        "продукте (OSL/SERP-consensus в pfs_builder.py, entity-факты fact_library). "
+        "niche_generic — общая норма ниши (fact_library _generic), не проверена для "
+        "конкретной сущности страницы — см. докстринг PfsRowScope.",
     )
 
 

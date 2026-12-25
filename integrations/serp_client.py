@@ -148,6 +148,16 @@ def fetch_google_serp(
                 # rq=PAA, google_first_position=Featured Snippet (<zeroposition>), es=Extended
                 # Snippet — GET-параметр приоритетнее галочек в личном кабинете (api-about).
                 "additional": "rq,google_first_position,es",
+                # highlights=1 (2026-09-29, реальный кейс — a9/a10 пустые на прогоне Балтбета):
+                # ОТДЕЛЬНЫЙ параметр верхнего уровня, НЕ значение внутри additional= — без
+                # него xmlriver не оборачивает title/snippet в CDATA с <hlword>, весь text_bold/
+                # title_bold ниже молча остаётся None. Подтверждено вживую и документацией
+                # xmlriver.com/apidoc/api-about/ ("При передаче highlights=1 тайтл и сниппет
+                # заключаются в <![CDATA[...]]> и содержат тег <hlword>"). Раньше отсутствие
+                # этого параметра не роняло прогон (a9_predicate_map/a10_bold_families
+                # молча оставались available=True с пустыми списками — не ошибка, а тихий
+                # недобор данных), только через content_bold-производные артефакты.
+                "highlights": 1,
             },
             timeout=timeout_s,
         )

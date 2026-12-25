@@ -1,0 +1,3112 @@
+{
+  "meta": {
+    "page_slug": "/bonus/sets/free-bet-bk-baltbet/",
+    "block": "A",
+    "revision": 1,
+    "generated_at": "2026-10-14T11:47:25.650411Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "niche"
+  },
+  "niche_config": {
+    "entity_frame": {
+      "main_entity": "фрибет Балтбет",
+      "entity_type": "продукт",
+      "trigger": "поиск актуальных фрибетов (бесплатных ставок) БК Балтбет за регистрацию/без депозита перед ставкой на спорт",
+      "context": "YMYL-ниша беттинга: бренд-специфичная страница про фрибеты одного букмекера (Балтбет) внутри общего сета фрибетов, не hub по нескольким брендам"
+    },
+    "niche": {
+      "vertical": "беттинг",
+      "is_ymyl": true,
+      "is_geo_page": false,
+      "geo_frame": null,
+      "optimize_for_aio": false,
+      "use_bold_anchor_overlay": false,
+      "page_type": "niche",
+      "product_pivot": "фрибет",
+      "excluded_topics": [],
+      "long_dash_max": 10,
+      "yo_letter_max": 0
+    },
+    "target": {
+      "target_query": "балтбет фрибет",
+      "url_slug": "/bonus/sets/free-bet-bk-baltbet/",
+      "language": "ru",
+      "search_engines": [
+        "google",
+        "yandex"
+      ]
+    },
+    "inputs_available": {
+      "gsc_export": true,
+      "serp_highlights": false,
+      "competitors_list": true,
+      "wordstat_export": false
+    }
+  },
+  "pivot_decision": {
+    "needs_own_page": true,
+    "fanout_axes": [
+      {
+        "axis_type": "definitional",
+        "reformulation": "что такое фрибет Балтбет"
+      }
+    ],
+    "unique_entities_pct_vs_cluster": null
+  },
+  "a1_gsc_axes": {
+    "available": true,
+    "source": "gsc_ui_export+classifier_agent",
+    "schema_hint": "BlockA1GscAxes",
+    "data": {
+      "core_vertex_query": "балтбет фрибеты",
+      "gsc_period_days": 28,
+      "total_impr": 78056,
+      "query_count": 143,
+      "axes": [
+        {
+          "axis_name": "без депозита",
+          "axis_keywords": [
+            "без",
+            "депозита"
+          ],
+          "impr_sum": 15661,
+          "impr_pct": 20.06,
+          "morph_groups": [
+            "без",
+            "депозита"
+          ],
+          "second_pass_reclassified": false,
+          "competitor_coverage_n": 3,
+          "class_1_4h": "MANDATORY_H2"
+        },
+        {
+          "axis_name": "за регистрацию",
+          "axis_keywords": [
+            "за",
+            "регистрацию"
+          ],
+          "impr_sum": 12708,
+          "impr_pct": 16.28,
+          "morph_groups": [
+            "за",
+            "регистрацию"
+          ],
+          "second_pass_reclassified": false,
+          "competitor_coverage_n": 3,
+          "class_1_4h": "MANDATORY_H2"
+        },
+        {
+          "axis_name": "промокод",
+          "axis_keywords": [
+            "промокод"
+          ],
+          "impr_sum": 2282,
+          "impr_pct": 2.92,
+          "morph_groups": [
+            "промокод"
+          ],
+          "second_pass_reclassified": false,
+          "competitor_coverage_n": 2,
+          "class_1_4h": "NICHE_DIFFERENTIATOR"
+        },
+        {
+          "axis_name": "условия",
+          "axis_keywords": [
+            "условия"
+          ],
+          "impr_sum": 1585,
+          "impr_pct": 2.03,
+          "morph_groups": [
+            "условия"
+          ],
+          "second_pass_reclassified": false,
+          "competitor_coverage_n": 3,
+          "class_1_4h": "MANDATORY_MID"
+        },
+        {
+          "axis_name": "как получить и вывести",
+          "axis_keywords": [
+            "получить",
+            "фрибет"
+          ],
+          "impr_sum": 5492,
+          "impr_pct": 7.04,
+          "morph_groups": [
+            "получить",
+            "фрибет"
+          ],
+          "second_pass_reclassified": false,
+          "competitor_coverage_n": 3,
+          "class_1_4h": "MANDATORY_H2"
+        },
+        {
+          "axis_name": "размер фрибета",
+          "axis_keywords": [
+            "фрибет",
+            "300"
+          ],
+          "impr_sum": 433,
+          "impr_pct": 0.55,
+          "morph_groups": [
+            "фрибет",
+            "300"
+          ],
+          "second_pass_reclassified": false,
+          "competitor_coverage_n": 2,
+          "class_1_4h": "FAQ_ONLY"
+        },
+        {
+          "axis_name": "актуальность",
+          "axis_keywords": [
+            "сегодня"
+          ],
+          "impr_sum": 357,
+          "impr_pct": 0.46,
+          "morph_groups": [
+            "сегодня"
+          ],
+          "second_pass_reclassified": false,
+          "competitor_coverage_n": 3,
+          "class_1_4h": "KEEP_CONVERSION"
+        },
+        {
+          "axis_name": "новым игрокам",
+          "axis_keywords": [
+            "новым",
+            "игрокам"
+          ],
+          "impr_sum": 431,
+          "impr_pct": 0.55,
+          "morph_groups": [
+            "новым",
+            "игрокам"
+          ],
+          "second_pass_reclassified": true,
+          "competitor_coverage_n": 2,
+          "class_1_4h": "FAQ_ONLY"
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a2_catalog": {
+    "available": true,
+    "source": "bbbold_serp_tool+a5_pfs",
+    "schema_hint": "BlockA2Catalog",
+    "data": {
+      "source_query": "балтбет фрибет",
+      "clusters": [
+        {
+          "cluster_id": "T20",
+          "cluster_name": "Чужие промокоды (конкурентные БК/агрегаторы)",
+          "frequency_tier": "НЕ упоминать",
+          "main_words": [
+            "BETBOOM",
+            "BETBOOSTRB",
+            "BETSPORTS",
+            "BETTERY",
+            "BM40K",
+            "CASHBACK",
+            "FONBET",
+            "META25K",
+            "OLIMPBET",
+            "RBBBET25",
+            "RBGO1",
+            "RBMAKS",
+            "RBMAX",
+            "RBMAX25",
+            "SPORTS",
+            "SPORTS20",
+            "SPORTS2K",
+            "SPORTSBONUS",
+            "SPORTSCUP",
+            "SPORTSRU",
+            "SPRTS",
+            "STAVKATV",
+            "STRAHOVKA",
+            "VBRSPORT",
+            "WIN200",
+            "WINLINE"
+          ]
+        }
+      ],
+      "official_source_domain": null
+    },
+    "notes": null
+  },
+  "a3_citation_groups": {
+    "available": true,
+    "source": "gsc_ui_export+citation_group_builder",
+    "schema_hint": "BlockA3CitationGroups",
+    "data": {
+      "top_bigrams": [
+        {
+          "phrase": "балтбет фрибет",
+          "n_words": 2,
+          "impr_sum": 29825
+        },
+        {
+          "phrase": "baltbet фрибет",
+          "n_words": 2,
+          "impr_sum": 7001
+        },
+        {
+          "phrase": "получить фрибет",
+          "n_words": 2,
+          "impr_sum": 6766
+        },
+        {
+          "phrase": "фрибет балтбет",
+          "n_words": 2,
+          "impr_sum": 6332
+        },
+        {
+          "phrase": "балтбет промокод",
+          "n_words": 2,
+          "impr_sum": 5346
+        },
+        {
+          "phrase": "балтбет бонус",
+          "n_words": 2,
+          "impr_sum": 3785
+        },
+        {
+          "phrase": "бк балтбет",
+          "n_words": 2,
+          "impr_sum": 3699
+        },
+        {
+          "phrase": "фрибеты балтбет",
+          "n_words": 2,
+          "impr_sum": 2001
+        },
+        {
+          "phrase": "балтбет условия",
+          "n_words": 2,
+          "impr_sum": 1441
+        },
+        {
+          "phrase": "условия фрибета",
+          "n_words": 2,
+          "impr_sum": 1403
+        },
+        {
+          "phrase": "промокод балтбет",
+          "n_words": 2,
+          "impr_sum": 659
+        },
+        {
+          "phrase": "фрибет бк",
+          "n_words": 2,
+          "impr_sum": 596
+        },
+        {
+          "phrase": "фрибет новым",
+          "n_words": 2,
+          "impr_sum": 431
+        },
+        {
+          "phrase": "новым игрокам",
+          "n_words": 2,
+          "impr_sum": 431
+        },
+        {
+          "phrase": "фрибет baltbet",
+          "n_words": 2,
+          "impr_sum": 393
+        }
+      ],
+      "top_trigrams": [
+        {
+          "phrase": "фрибет за регистрацию",
+          "n_words": 3,
+          "impr_sum": 13127
+        },
+        {
+          "phrase": "регистрацию без депозита",
+          "n_words": 3,
+          "impr_sum": 8798
+        },
+        {
+          "phrase": "фрибет без депозита",
+          "n_words": 3,
+          "impr_sum": 6593
+        },
+        {
+          "phrase": "балтбет как получить",
+          "n_words": 3,
+          "impr_sum": 5747
+        },
+        {
+          "phrase": "промокод на фрибет",
+          "n_words": 3,
+          "impr_sum": 4992
+        },
+        {
+          "phrase": "бонус за регистрацию",
+          "n_words": 3,
+          "impr_sum": 3408
+        },
+        {
+          "phrase": "бк балтбет фрибет",
+          "n_words": 3,
+          "impr_sum": 3054
+        },
+        {
+          "phrase": "фрибет при регистрации",
+          "n_words": 3,
+          "impr_sum": 2294
+        },
+        {
+          "phrase": "балтбет условия фрибета",
+          "n_words": 3,
+          "impr_sum": 1403
+        },
+        {
+          "phrase": "балтбет за регистрацию",
+          "n_words": 3,
+          "impr_sum": 1124
+        },
+        {
+          "phrase": "регистрацию как получить",
+          "n_words": 3,
+          "impr_sum": 1108
+        },
+        {
+          "phrase": "фрибет в балтбет",
+          "n_words": 3,
+          "impr_sum": 914
+        },
+        {
+          "phrase": "фрибет бк балтбет",
+          "n_words": 3,
+          "impr_sum": 596
+        },
+        {
+          "phrase": "балтбет при регистрации",
+          "n_words": 3,
+          "impr_sum": 492
+        },
+        {
+          "phrase": "балтбет фрибет новым",
+          "n_words": 3,
+          "impr_sum": 431
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a4_paa_map": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a5_pfs": {
+    "available": true,
+    "source": "fact_library/betting",
+    "schema_hint": null,
+    "data": {
+      "rows": [
+        {
+          "parameter": "Число категорий заданий в системе достижений",
+          "value": "6 категорий заданий, в каждой по 20 уровней",
+          "source_url": "legalbet_source_vse-promokodi-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Диапазон коэффициентов для использования фрибета",
+          "value": "от 1.40 до 100.00",
+          "source_url": "legalbet_source_vse-promokodi-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Размер фрибета на день рождения по VIP-уровню",
+          "value": "Золото 5000₽, Изумруд 10000₽, Рубин 25000₽, Алмаз 50000₽",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Срок действия фрибета на день рождения",
+          "value": "14 дней",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Срок активации бонуса",
+          "value": "7 дней",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Случайное определение суммы бонуса",
+          "value": "Сумма фрибета определяется случайным образом: 1000, 2000 или 3000 рублей",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Совместимость бонуса с другими акциями",
+          "value": "Бонус не суммируется с эксклюзивным предложением Legalbet, доступна только одна приветственная акция",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Максимальное число событий в ставке для отыгрыша",
+          "value": "10 событий",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Минимальный баланс баллов для использования фрибета",
+          "value": "На счету должно оставаться не менее 20000 баллов для оформления бесплатной ставки",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Диапазон коэффициентов для отыгрыша бонуса",
+          "value": "Коэффициент каждого события от 1.60 до 10.00",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Курс конвертации бонусных баллов в рубли",
+          "value": "1000 бонусных баллов эквивалентны 1 рублю фрибета",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Срок действия бонуса",
+          "value": "2 дней",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Минимальный размер фрибета от депозита",
+          "value": "20 ₽",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Ставка кешбэка от депозита по VIP-уровню",
+          "value": "Алмаз 1-9: 7%, Алмаз 10: 10%",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Срок использования фрибета от депозита",
+          "value": "7 дней",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Размер фрибета за первый депозит",
+          "value": "100% фрибет на первый депозит, максимум 25 000 рублей",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Условия депозита для получения фрибета по уровням",
+          "value": "300 ₽ для фрибета 1000 ₽; 500 ₽ для фрибета 2000 ₽; 700 ₽ для фрибета 3000 ₽",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Размер бонуса за установку приложения",
+          "value": "25 000 ₽",
+          "source_url": "legalbet_source_mobilnoe-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 3,
+          "source_consensus_count": 3,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Размер фрибета за первый депозит",
+          "value": "25 000 ₽",
+          "source_url": "legalbet_source_vse-promokodi-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Ставка кешбэка по программе лояльности",
+          "value": "Кешбэк фрибетами («Ставка купоном») до 8%, 60 уровней, выплаты от 1 до 4 раз в месяц",
+          "source_url": "legalbet_source_vse-promokodi-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Минимальная сумма депозита для получения бонуса",
+          "value": "300 ₽",
+          "source_url": "legalbet_source_vse-promokodi-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Фрибет за ставки на хоккей",
+          "value": "120 ₽",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Программа лояльности",
+          "value": "до 100",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Фрибет за выполнение заданий",
+          "value": "250 000 ₽",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Срок действия акции",
+          "value": "107 дней",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Доступность акции только новым игрокам",
+          "value": "Акция доступна только для новых игроков",
+          "source_url": "legalbet_source_baltbet-100-fribet-na-pervij-depozit.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Размер фрибета за регистрацию",
+          "value": "Фрибет до 3000 рублей за регистрацию и депозит",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Размер фрибета за ставки на конкретный вид спорта",
+          "value": "Фрибет 100 рублей за ставки на хоккей",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Размер приветственного бонуса",
+          "value": "25 000 ₽",
+          "source_url": "legalbet_source_registratciya.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Число приветственных бонусов на выбор",
+          "value": "несколько",
+          "source_url": "legalbet_source_registratciya.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Текущая версия приложения",
+          "value": "3.14.2",
+          "source_url": "legalbet_source_skachat-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Размер приложения для iOS",
+          "value": "126.7 МБ",
+          "source_url": "legalbet_source_skachat-prilozhenie-ios.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Языки интерфейса приложения",
+          "value": "Русский язык",
+          "source_url": "legalbet_source_skachat-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Минимальная версия iOS",
+          "value": "13.0",
+          "source_url": "legalbet_source_registratciya.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Разработчик приложения",
+          "value": "ООО «САНТОРИН»",
+          "source_url": "legalbet_source_skachat-prilozhenie-ios.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Год основания / запуска бренда",
+          "value": "2003",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Вход по отпечатку/Face ID",
+          "value": "да",
+          "source_url": "legalbet_source_skachat-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Продажа/выкуп ставки (cash out)",
+          "value": "да",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Экспресс дня",
+          "value": "да",
+          "source_url": "legalbet_source_registratciya.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Ставки в лайве",
+          "value": "да",
+          "source_url": "legalbet_source_operator-overview-bk-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Пуш-уведомления о событиях",
+          "value": "да",
+          "source_url": "legalbet_source_skachat-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Быстрая ставка в один клик",
+          "value": "да",
+          "source_url": "legalbet_source_skachat-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Встроенная статистика и центр ставок",
+          "value": "да",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Обязательность идентификации для получения бонуса",
+          "value": "да",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Требуется ли паспорт при регистрации в приложении",
+          "value": "да",
+          "source_url": "legalbet_source_registratciya.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Число/суть шагов установки APK",
+          "value": "Зайдите на официальный сайт; Откройте страницу загрузки; Скачайте установочный файл; Установите приложение",
+          "source_url": "legalbet_source_skachat-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Наличие в App Store",
+          "value": "нет",
+          "source_url": "legalbet_source_skachat-prilozhenie-ios.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Есть ли приложение в Google Play",
+          "value": "нет",
+          "source_url": "legalbet_source_mobilnoe-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Откуда ставится iOS-версия",
+          "value": "App Store",
+          "source_url": "legalbet_source_mobilnoe-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Есть ли приложение в RuStore",
+          "value": "да",
+          "source_url": "legalbet_source_registratciya.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Нужно ли включать «установку из неизвестных источников»",
+          "value": "да",
+          "source_url": "legalbet_source_mobilnoe-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "ЕЦУПИС / тип ЦУПИС",
+          "value": "Единый ЦУПИС",
+          "source_url": "self_legalbet_promokod_baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 3,
+          "source_consensus_count": 3,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Легальность работы в РФ",
+          "value": "да",
+          "source_url": "legalbet_source_operator-overview-bk-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Правовое основание деятельности",
+          "value": "ФЗ №244-ФЗ",
+          "source_url": "legalbet_source_operator-overview-bk-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Дата выдачи лицензии",
+          "value": "01.10.2010",
+          "source_url": "legalbet_source_operator-overview-bk-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Членство в СРО",
+          "value": "нет данных о членстве в СРО",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Минимальная ставка",
+          "value": "20 ₽",
+          "source_url": "self_legalbet_promokod_baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Минимальный депозит",
+          "value": "300 ₽",
+          "source_url": "https://legalbet.ru/shkola-bettinga/",
+          "confidence": 0.9,
+          "duplicates_in_serp": 2,
+          "source_consensus_count": 2,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Заявленный пользователем лимит на ставку",
+          "value": "Лимиты выше, чем у других, до 300 тысяч (из отзыва пользователя)",
+          "source_url": "legalbet_source_skachat-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Размер линии (число турниров/событий)",
+          "value": "широкая",
+          "source_url": "legalbet_source_operator-overview-bk-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Оценка киберспортивной линии",
+          "value": "слабая",
+          "source_url": "legalbet_source_registratciya.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Уровень маржи",
+          "value": "Высокая маржа на популярные виды спорта, кроме тенниса",
+          "source_url": "legalbet_source_registratciya.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Диапазон сумм фрибета за достижения",
+          "value": "200-250000 ₽",
+          "source_url": "self_legalbet_promokod_baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Число категорий в программе достижений",
+          "value": "6",
+          "source_url": "self_legalbet_promokod_baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Число уровней в каждой категории достижений",
+          "value": "20",
+          "source_url": "self_legalbet_promokod_baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Раздел «Пари от нейросетей»",
+          "value": "да",
+          "source_url": "legalbet_source_operator-overview-bk-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Размер приложения после установки на Android",
+          "value": "105 МБ",
+          "source_url": "legalbet_source_skachat-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Требуемое свободное место на устройстве",
+          "value": "80 МБ",
+          "source_url": "legalbet_source_skachat-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Тип лицензии загрузки приложения",
+          "value": "Бесплатная",
+          "source_url": "legalbet_source_skachat-prilozhenie-android.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Эксклюзивные акции внутри приложения",
+          "value": "нет",
+          "source_url": "legalbet_source_skachat-prilozhenie-ios.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Тип лицензии приложения",
+          "value": "Бесплатная",
+          "source_url": "legalbet_source_skachat-prilozhenie-ios.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Курс конвертации бонусных баллов",
+          "value": "0.001 ₽",
+          "source_url": "self_legalbet_promokod_baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Статус акции",
+          "value": "Акция помечена как истекшая на дату публикации",
+          "source_url": "legalbet_source_baltbet-fribet-do-3000-rublej-za-registratciyu.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Частота выдачи фрибета от кешбэка по VIP-уровню",
+          "value": "Бронза1-Серебро4: 1 раз в месяц; Серебро5-Золото9: 2 раза в месяц; Серебро10-Рубин4: 3 раза в месяц; Рубин8-Алмаз10: 4 раза в месяц",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Срок рассмотрения запроса документов",
+          "value": "6 месяцев",
+          "source_url": "legalbet_source_operator-overview-bk-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Число жалоб на букмекера",
+          "value": "573",
+          "source_url": "legalbet_source_operator-overview-bk-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Число решённых жалоб",
+          "value": "30",
+          "source_url": "legalbet_source_operator-overview-bk-baltbet.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Расчётный период кешбэка от депозита",
+          "value": "неделя",
+          "source_url": "legalbet_source_baltbet-programma-loyalnosti.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Комиссия за пополнение мобильным платежом",
+          "value": "8-11,5 %",
+          "source_url": "legalbet_source_kak-delat-stavki-instruktciya.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        },
+        {
+          "parameter": "Время зачисления депозита",
+          "value": "С банковской карты средства зачисляются в течение нескольких минут, с электронного кошелька — мгновенно",
+          "source_url": "legalbet_source_kak-delat-stavki-instruktciya.html",
+          "confidence": 0.9,
+          "duplicates_in_serp": 1,
+          "source_consensus_count": 1,
+          "scope": "entity"
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a6_csm": {
+    "available": true,
+    "source": "local_saved_pages+classifier_agent",
+    "schema_hint": "BlockA6Csm",
+    "data": {
+      "competitors": [
+        {
+          "competitor_name": "baltbet.ru",
+          "main_url": "https://baltbet.ru/campaigns",
+          "semantic_count": 0,
+          "structural_count": 0,
+          "body_text": "Вернуться на старую версию",
+          "headings": [],
+          "structural_completeness": "full"
+        },
+        {
+          "competitor_name": "bookmaker-ratings.ru",
+          "main_url": "https://bookmaker-ratings.ru/bonusy-bukmeker/baltbet/freebet-baltbet/",
+          "semantic_count": 26,
+          "structural_count": 1,
+          "body_text": "Главная.\nБонусы.\nБонусы Балтбет.\nСодержание.\nВсе актуальные фрибеты в БК Балтбет на сегодня.\nУзнайте, как получить фрибет в Балтбет — бесплатную ставку за регистрацию от букмекерской конторы для новых и старых игроков. Подробно рассказываем, кому доступен бонус, как его активировать и какие условия отыгрыша действуют в 2026 год.\nОбновлено: 5 Окт, 15:34\n🔥 600 рублей фрибетами от Балтбет.\nАктивировать\n💎 Кэшбэк в виде фрибетов за ставки\n👉 Промокоды Балтбет 2026 Все бонусы Балтбет.\nФильтры.\nНовым игрокам 4.\nДействующим игрокам 3.\nДоступные фрибеты 4.\nПо вагеру.\nПо новизне.\nПо сумме бонуса.\nСортировка.\nБез депозита\n600 ₽.\nПриветственные фрибеты Балтбет: 6 × 100 ₽ за выполнение заданий.\nПолучить бонус\n739 активаций\n50 000 ₽.\nФрибет в БК «Балтбет» за приглашенных друзей: кэшбэк до 50 000 рублей.\nУчаствовать\n84 активации\n«VIP статус Baltbet»: кэшбэк и дополнительные привилегии за ставки в программе лояльности от БК «Балтбет»\n2 692 активации\n1 000 000 ₽.\nФрибеты Балтбет: до 1 000 000 рублей за выигрышные экспресс-ставки.\nДругие бонусы БК Балтбет.\nСмотреть все.\nСм. все.\nЭксклюзив.\nУсловия.\nПриветственные бонусы 25 000 ₽ Эксклюзивный бонус «Балтбет»: до 25 000 рублей новым игрокам.\nСкопировать промокод.\nRBBBET25\n1307\nактиваций.\nОцените.\nДругие фрибеты 126.\nПромокод BETBOOM: эксклюзивный фрибет на 1000 рублей для новых игроков за регистрацию.\nBETBOOSTRB.\nФрибет БК BETBOOM: до 10 000 рублей за приглашение новых игроков\n2 870 активаций.\nРозыгрыш от BetBoom: 1 000 000 рублей в виде фрибетов за участие в квизе.\nПромокод Фонбет на бесплатную ставку для новых игроков.\nРБМАКС.\nБездепозитный фрибет Фонбет: от 100 до 15 000 рублей за регистрацию по промокоду.\nRBMAKS.\nФонбет: Промокод при регистрации на фрибет до 15 000 р – RBMAX.\nRBMAX\n5 Загрузить еще.\nЛучшие бонусы от РБ 5.\nФрибет Бетсити: до 200 000 рублей за первый депозит и ставки.\nWIN200\n631 активация.\nПромокод Марафонбет: до 38 000 рублей на первый депозит – RBMAX25.\nRBMAX25.\nПромокод Леон: приветственная страховка ставки до 3000 рублей – STRAHOVKA.\nSTRAHOVKA.\nПромокод Винлайн: до 10 000 ₽ фрибетами за депозиты для новых игроков – RBGO1.\nRBGO1.\nАвтор.\nДенис Шкуренко.\nРуководитель раздела бонусов.\nПодписаться.\nБолее 15 лет опыта работы в медиа. Написал более сотни статей на букмекерскую тему, отыграл более 200 бонусов в БК.\nИнформацию проверил: Андрей Бодров Главный редактор.\nВ приложении удобнее.\nДоступ к прогнозам и бонусам букмекеров в режиме 24/7.\nСкачать.\nОтзывы о бонусах БК Балтбет 93\n5 Надежный.\nПополнил счёт на 5000 кусков мгновенно зачислили и дали фрибет 600₽! Приложение просто огонь: никаких лагов, интерфейс быстрый. Ставки на кибер (Dota 2, CS2) принимает моментально, без задержек. Вывод – просто сказка: буквально 10 минут и деньги уже на кошельке. Всё чётко, быстро, без проблем! Рекомендую!\nМаратик Братик\n4.9 Надежный.\nУ этого Бука маржа ниже на локальные чемпионаты. Особенно заметно в кибере - коэффициенты реально вкуснее. Вывод средств работает быстрее, чем у конкурентов. Интерфейс проще. Фрибеты начисляют без бюрократии.\nСерафим Царев.\nСобрал экспресс на футболе, ставка зашла как надо! Кэфы норм, линия широкая, особенно в лайве. Приложение после апдейта летает, бонусы за активность тоже приятно радуют.\nЮлий Деревянко.\nПожалуй, единственный адекватный букмекер в России. Нравится, что не следуют монополии бк гигантов. Да, коэффициент у них отличается от других бк, с их общим провайдером, но зато он честный и без подмен. Спорные пари рассчитывают возвратом а не пытаются подмять их под себя трактуя на свой лад правила. Но, будьте внимательны, при выводе средств они еще берут комиссию в счет ндфл, т.е. ндфл у них не входит в стоймость ставки как у других бк. Акций только мало и они мизерные.\nЕвгений Баринов.\nСтавлю давно и все устраивает, насыпают бонусов как постояннику, быстро принимают ставки и так же быстро выводят выигрыш на карту.\nАркадий Калина.\nВ Балбет ставлю довольно давно. После обновлений приложение стало удобнее, но иногда сбои все же бывают. Бонусы радуют, особенно для тех, кто давно играет. В целом букмекер неплохой, если не считать пару минусов.\nЛёха Генич.\nВообще был далек от ставок, друг подбил. Сам он давно клиент Балтбет. Очень доволен. Ставит с умом, смотрит статистику. Ну я попробовал, решил от одного раза ничего не случится. После регистрации дали приветственный бонус-три бесплатные ставки. Моя ставка сыграла. Довольный такой был. Теперь время от времени поигрываю. Здесь нормально. БК менять не планирую.\nАрман Казиев.\nЯ давно играю в этой букмекерской компании и хочу отметить, что все здесь всегда на высоте. Аналитический отдел работает отлично! Мне нравится, что компания постоянно улучшает свои предложения для клиентов, а также регулярно проводит акции и предлагает бонусы. Это позволяет получать больше выгоды от ставок.\nОливер Стоун.\nБалтбет - это просто находка для любителей спорта! Мне довелось опробовать немало букмекерских контор, но Балтбет превзошел все ожидания. Все на высшем уровне: удобное и понятное мобильное приложение, пункты приема ставок, расположенные по всему городу - все продумано до мелочей. А еще они так заботятся о своих клиентах, что даже мне, старичку, присылают индивидуальные бонусы! Спасибо Балтбет за такой подход!\nАлександр Шастудинов.\nВ Балтбет я всегда нахожу что-то новое для себя! Открывая для себя каждый раз разные виды спорта, не могу не отметить их щедрые бонусы и акции, которые они делают для новых клиентов и «старой гвардии». Такой подход только стимулирует ставить и делает игру еще интереснее.\nВиктор Листьев.\nВам может быть интересно.\nКакие бывают.\nБонусы?\nПервые шаги в ставках.\nБонусы букмекеров.\nКак обыграть букмекера и можно ли на этом зарабатывать.\nКак начать делать ставки на спорт? Пошаговая инструкция для начинающих.\nПодпишись на бонусы Балтбет.\nПодписаться Подписка на все БК.\nЧто такое фрибет в БК «Балтбет».\nФрибет «Балтбет» – специальный бонус для всех игроков, от новичков до профессионалов. Выдаетсяя за совершение простых действий, которые занимают не более 5-10 минут. Этот бонус считается самым популярным среди пользователей.\nБукмекеры делят фрибеты на несколько типов. Одни выдаются за регистрацию в конторе, другие – за участие в срочной акции, третьи – за первый депозит и тд. Эти виды бонусных ставок представлены и в БК «Балтбет». Более подробно узнать об этих и других фрибетах можно в статье «РБ» .\nБК «Балтбет» не выделяется количеством фрибетов на фоне конкурентов на российском рынке. Она нередко запускает акции, посвященные крупным событиям, но имеет только три постоянных бонуса, включая программу лояльности. При этом зачастую контора выдвигает клиентам простые условия отыгрыша.\nБК Балтбет часто устраивает акции, посвященным событиям в мире бокса, смешанных единоборств и футбола, а также киберспорта. По статистике, чаще клиенты бились за 50 тысяч рублей, но недавно компания разыграла миллион – за зашедшие экспрессы.\nЧем отличается фрибет от остальных бонусов.\nВ отличие от других бонусов, Baltbet фрибет можно легко конвертировать в реальные деньги. На сайте и в мобильных приложениях БК регулярно появляются акции таких категорий.\nКонтора предоставляет возможность увеличить игровой баланс за выполнение определенных заданий. Иногда бесплатные пари начисляются в индивидуальном порядке. Например, за активное размещение ставок, проведение депозитов или серию успешных пари.\nКакие виды фрибетов доступны игрокам.\nБалтбет фрибет-2026 доступен в разных вариациях:\nдля новых участников пари (за регистрацию и депозит);\nучастие в специальных акциях;\nперсональные подарки бетторам;\nбесплатные пари, приуроченные к крупным спортивным событиям.\nУ каждого бонуса есть свой номинал и правила, по которым он должен использоваться. Например, Балтбет фрибет за регистрацию-2026 может составить до 600 рублей. А для отыгрыша бонуса нужно использовать одиночные ставки с коэффициентом от 1,40.\nКак игроку получить фрибет в Балтбет.\nВ букмекерской компании «Балтбет» новые пользователи могут получить до 600 рублей после регистрации. Пошаговая инструкция по получению фрибетов:\n1 шаг.\nАктивация бонуса.\nДо начала регистрации активируйте бонус.\nРегистрация.\nЗарегистрируйтесь на сайте или через мобильное приложение БК «Балтбет».\nИдентификация.\nПройдите процедуру идентификации.\nФрибет доступен только после прохождения идентификации. Участие в акции прекращается автоматически, если игрок уже воспользовался барабаном, прошло 7 дней с момента регистрации или букмекер завершил промо.\nЗа что начисляются фрибеты.\nКонтора предоставляет подарки этой категории игрокам, которые активно размещают ставки и проводят депозиты. Такие клиенты получают персональные уведомления о начислении бонуса (по почте, SMS или в личном кабинете).\nИспользуя промокод на три фрибета при регистрации в Балтбет, участник пари тоже получает вознаграждение данной категории. В других случаях бесплатные ставки раздаются в рамках временных акций – участие в них нужно подтвердить в одноименном разделе сайта.\nКак правильно отыграть фрибет в Baltbet.\nВ качестве примера рассмотрим периодически проходящий в Baltbet розыгрыш бесплатных ставок. По условиям акции новые клиенты и уже зарегистрированные бетторы могут испытать удачу, чтобы выиграть фрибеты на общую сумму до 23 млн рублей.\nЧтобы претендовать на подарок, нужно:\nЗарегистрировать учетную запись в БК.\nПройти авторизацию в личный кабинет.\nПосетить раздел «Балтпресс».\nРазмещать ставки в формате экспресс с суммой от 300 рублей.\nКаждая квалифицирующая ставка увеличивает шансы на выигрыш приза. Размер бесплатного пари, которое получает игрок Балтбет, зависит от его статуса:\nСтатус.\nРазмер фрибета (рубли)\n25 000\n8-30\n1 000 000.\nПравила.\nРассказываем, как поставить фрибет на Балт бет после получения. В ходе отыгрыша бонуса используются одиночные ставки. Ограничения по коэффициентам – от 1,60 или выше. Если бесплатное пари оказывается выигрышным, игрок получает на основной баланс чистую прибыль по ставке.\nБалтбет фрибет: условия использования\n📌 Фрибеты, полученные в рамках приветственной акции БК «Балтбет», предоставляются номиналом 100 рублей за выполнение каждого из заданий. При этом важно учитывать, что при выигрыше бесплатной ставки на игровой счет зачисляется только чистая прибыль – сам номинал бонуса не выплачивается.\nСрок действия каждого подарочного пари составляет 7 дней с момента его начисления. Использовать бесплатную ставку можно как в линии, так и в лайве. Один фрибет можно применить только для одного пари, разделение суммы не предусмотрено.\nДля активации и использования бонусов в БК «Балтбет» необходимо соблюдать следующие условия:\nВозрастное ограничение . Бонусы доступны только пользователям старше 18 лет.\nРегистрация и идентификация . Необходимо создать аккаунт на официальном сайте или в приложении и пройти полную верификацию личности.\nОдин аккаунт – один бонус. Каждый пользователь может участвовать в акции только с одной учетной записи. Мультиаккаунтинг запрещен.\nСвоевременная активация . Бонус нужно активировать в установленные сроки – часто это делается при регистрации или до первого пополнения счета.\nСоблюдение условий акции . У каждого бонуса есть свои правила – минимальный депозит, допустимые типы ставок, ограничение по коэффициенту и срок действия.\nЧестная игра . Использование бонусов должно соответствовать правилам компании. В случае нарушений «Балтбет» имеет право аннулировать бонус и его результаты.\nПеред активацией рекомендуется внимательно изучить условия конкретной акции на сайте букмекера, чтобы избежать ошибок при получении подарочных пари.\nЕсть ли бездепозитный фрибет в Балтбет.\nВ БК «Балтбет» предусмотрен бездепозитный бонус, который доступен в рамках приветственной акции для новых пользователей. Для участия необходимо зарегистрироваться и пройти идентификацию на сайте букмекера.\nПосле регистрации игроку доступно выполнение 6 заданий в течение 7 дней. За каждое выполненное задание начисляется фрибет номиналом 100 ₽. Таким образом, новый клиент может получить до 6 бесплатных ставок на общую сумму до 600 ₽. Для каждого фрибета могут действовать различные условия использования.\nСпособы вывода фрибетов в БК «Балтбет».\nЕсли условия по отыгрышу фрибета были выполнены, клиент БК может вывести полученную прибыль одним из методов финансовых переводов, которые предлагает букмекер:\nПлатежная система.\nСумма (рубли).\nКомиссия.\nСроки.\nVISA и MasterCard\nот 100 до 595 000\n1 – 3 дн.\nМИР.\nЮmoney\n1 – 3 ч.\nКошелек ЦУПИС.\nБанковский перевод.\nЧтобы заявка на списание средств обработалась корректно и в установленные сроки, для выплаты выигрыша желательно использовать тот же метод, которым проводился последний депозит.\nПреимущества и недостатки фрибетов Балтбет.\nПлюсы.\nМинусы.\nВозможность получить дополнительные средства на основной баланс.\nНевысокие номиналы фрибетов для игроков с низким рангом.\nЛояльные условия по отыгрышу.\nВозможность пользоваться бонусом только раз в сутки.\nРегулярные акции данной категории.\nПочему Балтбет не начислил фрибет?\nЕсли фрибет в БК «Балтбет» не был начислен, возможны следующие причины:\nНе выполнены условия акции. Например, не соблюден минимальный коэффициент, сумма ставки или не выполнено задание полностью.\nПревышен срок выполнения задания. У большинства акций есть ограниченное время – например, 7 дней после регистрации.\nНе активирован бонус. Некоторые акции требуют активации до начала участия – при регистрации или перед выполнением заданий.\nОтсутствует идентификация. Начисление бонусов невозможно без прохождения полной верификации личности.\nТехнический сбой. Иногда бонус может не начислиться из-за временных проблем на стороне платформы.\nНарушение правил. Мультиаккаунтинг, использование недостоверных данных или иные нарушения условий БК могут привести к отказу в начислении бонуса.\nФрибет уже использован или истек срок действия. У каждого бонуса есть срок годности, после которого он аннулируется.\nЕсли вы уверены, что все условия были соблюдены, рекомендуется обратиться в службу поддержки БК для уточнения причины.\nЗачем букмекеры дают подарочные пари?\nПодарочные пари (или фрибеты) – это инструмент привлечения и удержания клиентов, который активно используют многие букмекерские компании. Они позволяют новым игрокам попробовать сервис без риска собственных средств (иногда – даже без обязательного депозита), а действующим – получать дополнительные возможности для игры.\nС помощью фрибетов букмекеры решают несколько задач:\nпривлекают внимание к своим акциям и платформе в целом; стимулируют регистрацию и первые депозиты;\nповышают вовлеченность пользователей в период активности или специальных событий;\nпоощряют лояльных клиентов и возвращают тех, кто давно не играл.\nДля букмекеров – это способ выстроить долгосрочные отношения с аудиторией.\nFAQ.\nКакие еще бонусы, кроме фрибетов, доступны в Балтбет?\nКлиентам БК также доступно участие в программе лояльности. Полный список активных бонусов можно узнать здесь .\nЧто делать, если фрибет не работает?\nВозможно, этот Baltbet фрибет уже неактивен. Нужно уточнить срок действия подарка.\nКак получить промокод на три фрибета при регистрации в Балтбет?\nПройдите регистрацию и верификацию в БК. Зайдите в личный кабинет и откройте меню активных акций. Выберите нужное предложение и активируйте участие, выполнив описанные условия программы.\nСколько фрибетов доступно новому игроку?\nНовые участники пари могут рассчитывать на фрибеты всех активных акций.\nУ каких еще букмекеров есть выгодный фрибет?\nСписок всех букмекерских контор, предлагающих бесплатные ставки, собран по ссылке .\nКакие фрибеты лучшие в БК Балтбет\n🤑 До 600 руб. фрибет за регистрацию. 💸 Успей забрать!\n🚀 Кэшбэк фрибетами за ставки по программу лояльности.\nЕсли у вас возникнут вопросы, Служба поддержки «Рейтинга Букмекеров» будет рада помочь вам разобраться. Рабочее время с 10 до 22 ежедневно:\nТелефон\n8 800 777 76 76.\nВремя ответа 1 мин.\nE-mail\nsupport@bookmaker-ratings.ru.\nЖивой чат.\nНаписать в чат.\nИстекшие 22.\nНедоступен\n«Балтбет» разыгрывает фрибеты и другие призы в честь начала Australian Open!\nВсе бонусы.\nФрибет за ставки на матчи ЧМ-2026 от БК «Балтбет».\nФрибет без депозита от «Балтбет»: до 3000 рублей для новых игроков.\nФрибет от 200 рублей за ставки на ОИ-2026 от БК «Балтбет».\nФрибет от 200 рублей за ставки на кёрлинг от БК «Балтбет».\nФрибет от 200 рублей за ставки на лыжные гонки от БК «Балтбет».\nФрибет от 150 рублей за выигрышные ставки на биатлон от БК «Балтбет».\nФрибет за ставки на хоккей от БК «Балтбет».\nФрибет за проданные ставки от БК «Балтбет».\nФрибет за экспресс-ставки на футбол от БК «Балтбет».\nФрибет от 150 рублей за выигрышные ставки на киберфутбол от БК «Балтбет».\nФрибет за экспресс-ставки на хоккей от БК «Балтбет»",
+          "headings": [
+            {
+              "heading_text": "Все актуальные фрибеты в БК Балтбет на сегодня",
+              "level": 1,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "актуальность"
+            },
+            {
+              "heading_text": "Доступные фрибеты 4",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "актуальность"
+            },
+            {
+              "heading_text": "Другие бонусы БК Балтбет",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Другие фрибеты 126",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "актуальность"
+            },
+            {
+              "heading_text": "Лучшие бонусы от РБ 5",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Отзывы о бонусах БК Балтбет",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Что такое фрибет в БК «Балтбет»",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Чем отличается фрибет от остальных бонусов",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Какие виды фрибетов доступны игрокам",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "актуальность"
+            },
+            {
+              "heading_text": "Как игроку получить фрибет в Балтбет",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "как получить и вывести"
+            },
+            {
+              "heading_text": "За что начисляются фрибеты",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "за регистрацию"
+            },
+            {
+              "heading_text": "Как правильно отыграть фрибет в Baltbet",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Правила",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Балтбет фрибет: условия использования",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Есть ли бездепозитный фрибет в Балтбет",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "без депозита"
+            },
+            {
+              "heading_text": "Способы вывода фрибетов в БК «Балтбет»",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "как получить и вывести"
+            },
+            {
+              "heading_text": "Преимущества и недостатки фрибетов Балтбет",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Почему Балтбет не начислил фрибет?",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Зачем букмекеры дают подарочные пари?",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "FAQ",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Какие еще бонусы, кроме фрибетов, доступны в Балтбет?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Что делать, если фрибет не работает?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Как получить промокод на три фрибета при регистрации в Балтбет?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "промокод"
+            },
+            {
+              "heading_text": "Сколько фрибетов доступно новому игроку?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "новым игрокам"
+            },
+            {
+              "heading_text": "У каких еще букмекеров есть выгодный фрибет?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Какие фрибеты лучшие в БК Балтбет",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "размер фрибета"
+            },
+            {
+              "heading_text": "Истекшие 22",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "актуальность"
+            }
+          ],
+          "structural_completeness": "full"
+        },
+        {
+          "competitor_name": "projects/legalbet_freebet_baltbet/input/competitor_stavka_tv.html",
+          "main_url": "projects/legalbet_freebet_baltbet/input/competitor_stavka_tv.html",
+          "semantic_count": 19,
+          "structural_count": 5,
+          "body_text": "Бонусы Балтбет Балтбет фрибеты 2026. Как получить фрибет в Балтбет\n47 115 06:51, 11 ноября 2024 13:52, 8 октября 2026.\nБалтбет фрибеты 2026. Как получить фрибет в Балтбет.\nФрибет до 8000 ₽ частями без депозита + за выполнение заданий\n300 ₽ Мин. размер выигрыша\n2 700 ₽ Макс. размер выигрыша\n31 дек в 23:59 Завершится.\nЗАБРАТЬ.\nХарактеристики бонуса.\nФрибеты.\nВид приза.\nНовым игрокам.\nДля кого.\nРегистрация.\nЗа что.\nСайт, Приложение.\nГде.\nПроверено СТАВКА ТВ Да.\nСложность Средняя.\nБалтбет фрибет за регистрацию — приветственный бонус букмекерской конторы, для получения которого нужно выполнить шесть последовательных заданий. За каждое начисляется отдельный фрибет номиналом 100 ₽. Максимальный возможный выигрыш по всей акции составляет 8000 ₽.\nСодержание.\nУзнай больше про фрибеты Балтбет на нашей специальной странице.\nБУКМЕКЕР.\nПРЕДЛОЖЕНИЕ.\nЖМИ👇.\nНовый фрибет 3000 ₽ 🔥.\nЗАБРАТЬ ✅\n1000 ₽ без депозита.\nОт 1000 ₽ после регистрации.\nФрибет 1000 ₽\n5 фрибетов от 500 ₽\n10 фрибетов по 1000 ₽.\nКак получить фрибет Балтбет при регистрации\n✅Зарегистрироваться в букмекерской конторе.\nПройти идентификацию и получить первый фрибет на 100 ₽.\nПополнить счет на 100 ₽ или 300 ₽ в зависимости от индивидуального задания и получить второй фрибет на 100 ₽.\nЗаключить ординар от 100 ₽ с коэффициентом от 1.40 и забрать третий фрибет на 100 ₽.\nПоставить экспресс от 50 ₽ с общим коэффициентом от 1.60, чтобы забрать четвертый фрибет на 100 ₽.\nОформить системную ставку или комбинированное пари с коэффициентом каждого исхода от 1.60 и получить пятый фрибет на 100 ₽.\nВыиграть ординар или экспресс от 50 ₽ с коэффициентом от 1.80 и забрать последний шестой фрибет на 100 ₽.\nВыполнить все задания нужно последовательно в течение 7 дней .\nКалькулятор фрибетов в БК Балтбет.\nПростой инструмент для игроков: показывает итоговую прибыль с фрибета и помогает планировать ставки.\nКалькулятор фрибетов.\nСумма фрибета (от 100 до 100), ₽ Коэффициент (от 1.4 до 3.1).\nЧистый выигрыш\n₽ 100.\nВыплата 200 ₽ забрать фрибет до 8000₽.\nЧто можно получить.\nЗа выполнение каждого задания начисляется приветственное пари номиналом 100 ₽.\nМаксимальный выигрыш по каждому бонусу составляет:\nпервое пари — до 300 ₽\nвторое пари — до 500 ₽\nтретье пари — до 900 ₽\nчетвертое пари — до 900 ₽\nпятое пари — до 2700 ₽\nшестое пари — до 2700 ₽.\nОбщий максимальный выигрыш по акции — до 8000 ₽.\nУсловия.\nДополнительно важно учитывать следующие правила:\nучаствовать можно только один раз\nпредложение доступно исключительно новым пользователям\nсрок выполнения всех заданий составляет 7 дней с момента открытия раздела акции\nставки, сделанные в ППС, за бонусные баллы, с бонусным коэффициентом, по купону или проданные, в акции не учитываются.\nФрибеты Балтбет для действующих игроков.\nДля уже зарегистрированных игроков букмекер регулярно запускает предложения с фрибетами – от временных до регулярных в рамках программы лояльности. Обычно для начисления бесплатного пари пользователям нужно выполнять определенные задания по ставкам.\nВот список постоянных акций, где можно поучаствовать.\nАкции с фрибетами за выполнение заданий . Обычно они носят краткосрочный характер и проходят от 2 до 5 дней. Например, игроку нужно выиграть подряд 3 пари типа ординар в лайве на теннис. За это он получает фрибет.\nПрограмма лояльности «Бонусная система» . Здесь нужно делать ставки и зарабатывать бонусы за свои достижения. За выполнение заданий (например, выигрыш определенной суммы ординарами или экспрессами) игрок повышает уровень и получает награды от 200 до 250 000 рублей.\nVIP-статус: кэшбэк до 8% фрибетом . Для участия требуется делать ставки на спорт с любым коэффициентом от 1.10 и зарабатывать баллы для повышения VIP-уровня. VIP-статус в БК присваивается навсегда за объем ставок и дает право на регулярный кэшбэк до 8%.\nАкция «Двойной гол». Акция для поклонников футбола дает возможность получить фрибет от 50 ₽ за 2 выигранные ставкии подряд от 100 ₽ с начальным коэффициентом от 1.30. На успешное прохождение испытания дается 1 день.\nАкция «Хоккейная тройка». Предложение для любителей хоккея позволяет забрать фрибет от 120 рублей за 3 ставки на этот вид спорта от 200 ₽ с минимальным коэффициентом 1.70, при этом исход не важен. Выполнить условия важно в течение 1 дня.\nАкция «Победный розыгрыш». Фрибет от 100 рублей начисляется за 3 ставки от 150 ₽ с минимальным коэффициентом 1.40. Справиться с этим заданием игроку предстоит всего за 10 часов.\nГде найти фрибеты БК Балтбет.\nОфициальный сайт Балтбет (раздел «Акции»). Это главное место, где публикуются все текущие предложения. Именно тут можно найти акции типа «Балтпресс» или «Бонусная система».\nСоциальные сети БК Baltbet. В соцсетях нельзя получить фрибет напрямую, но это ключевой источник информации о старте новых промо и розыгрышей. Здесь можно найти анонсы новых акций с бесплатными ставками. Иногда букмекер проводит конкурсы (например, на прогноз в футбольном матче), где призами выступают фрибеты.\nТематические сайты (спортивные порталы). Здесь размещается информация по всем основным бонусам БК для новых и постоянных клиентов, а также подробно разбираются условия акций, что помогает игрокам лучше понять правила.\nПочему Балтбет на дал фрибет: причины.\nВот распространенные причины, по которым букмекер может не начислить фрибет.\nНе выполнены условия акции. Это самая частая причина. Каждая акция имеет строгие правила. Например, для приветственного фрибета депозит не нужен, но другие акции могут предполагать такое условие.\nБонус еще не начислен. Сроки зачисления не всегда мгновенны. Поэтому стоит набраться терпения. Иногда начисление может занять от пары минут до нескольких часов.\nНе пройдена верификация. Фрибет не будет начислен, если игрок не подтвердил личные данные. Это обязательное условие для получения большинства бонусов.\nНаличие мультиаккаунта. Создание нескольких учетных записей одним лицом ведет к блокировке всех бонусов.\nТехнический сбой. В редких случаях возможна ошибка в работе сайта или приложения.\nРекомендуем еще раз перечитать все условия акции, чтобы убедиться в правильности выполнения всех пунктов. Если проблема не решается, стоит обратиться в службу поддержки. Это самый эффективный способ. Через онлайн-чат четко и вежливо опиши проблему: укажи название акции, свои действия и приложи скриншоты (если это возможно).\nМнение эксперта СТАВКА ТВ.\nВлад Новиков.\nГлавный редактор.\nБалтбет вернул всеми любимый фрибет до 8000 ₽ — ну, тот самый, который на деле превращается в шесть приветственных пари по 100 ₽. Звучит не так красиво, зато акция бессрочная и может подойти новым игрокам, которые все равно планировали регистрироваться и тестить букмекера.\nМеханика не самая простая: нужно пройти цепочку из 6 заданий за 7 дней. Там идентификация, пополнение, ординар, экспресс, система и выигрышная ставка — после каждого этапа открывается приветственное пари на 100 ₽, а дальше уже можно пытаться выжать максимум из предложенных исходов.\nАкция специфическая, но полностью списывать ее тоже не стоит. Да, реальный номинал бонусов — 600 ₽, а 8000 ₽ — это максимальный возможный выигрыш при идеальном раскладе. Но если вы новый игрок и хотите постепенно познакомиться с Балтбетом, пройти задания можно, тем более первый фрибет на 100 ₽ даю без депозита просто за прохождение идентификации.\nВопросы и ответы.\nОтветим на самые важные вопросы, которые касаются фрибетов в БК Балтбет.\nЧто такое фрибет Балтбет?\nФрибет в букмекерской конторе Балтбет – это бесплатная ставка, которая начисляется игрокам в рамках различных акций. Номинальная сумма фрибета (например, 100 рублей) используется для заключения пари, но при проигрыше собственные средства клиента не списываются. При выигрыше на счет поступает чистая прибыль – разница между выигранной суммой и номиналом бонуса.\nДает ли Балтбет фрибет без депозита?\nДа, БК действительно выдает бездепозитный фрибет. Основной способ – участие в приветственной акции «Приветственные пари», где фрибет на 100 рублей начисляется после регистрации и успешного прохождения верификации аккаунта.\nСколько фрибетов можно получить в Балтбет?\nБалтбет дает шесть фрибетов с общим выигрышем до 8000 рублей.\nКак получить фрибет в Балтбет действующим игрокам?\nПостоянные клиенты могут получать бонусы, активно участвуя в акциях. Например, в «Балтпресс» бесплатные ставки выдаются за выигранные экспрессы. Также букмекер периодически запускает временные акции с фрибетами за выполнение заданий по ставкам в течение определенного периода времени.\nКакие условия отыгрыша фрибета в Балтбет?\nОсновные условия: необходимость выбора исходов из ограниченного списка событий и лимиты на коэффициенты.\nПочему Балтбет не дал фрибет после выполнения условий?\nНаиболее частые причины: нарушение порядка выполнения заданий (например, пополнение счета до активации соответствующего этапа), несоответствие ставок требованиям (коэффициент, тип пари), техническая задержка. При возникновении проблемы следует обратиться в саппорт БК с указанием всех деталей.\nМожно ли вывести фрибет в Балтбет?\nНет, вывод фрибета невозможен. Бонус можно использовать только для заключения ставки. Если пари окажется выигрышным, вывести можно чистую прибыль (выигрыш за вычетом номинала фрибета). Например, при использовании бесплатной ставки 100 ₽ и выигрыше 300 ₽ вывести можно 200 ₽.\nОбязательно ли проходить верификацию в Балтбет?\nДа, верификация (идентификация) обязательна для получения любых бонусов, включая фрибеты, и последующего вывода средств. Это требование законодательства РФ. Процедура проходит онлайн через личный кабинет путем загрузки документов или через портал Госуслуги.\nКакие лучшие фрибеты в Балтбет?\nОтветов: 3\n🔥Фрибет до 8000 ₽ за регистрацию.\n🎯Фрибет от 100 ₽ за серию заданий.\n⚡Фрибет до 1 000 000 ₽ за экспресс-ставки.\nПолезные ссылки\n📌 Подборки бонусов: Фрибеты без депозита. Промокоды на фрибет. Фрибеты действующим игрокам. Фрибет за депозит. Рейтинг букмекеров. Бонусы букмекеров\n💰 Фрибеты по букмекерам: Фрибет Фонбет. Фрибет Бетбум. Фрибет Беттери. Фрибет Пари. Фрибет Бет-М. Фрибет Леон. Фрибет Лига Ставок. Фрибет Бетсити. Фрибет Мелбет. Фрибет Тенниси. Фрибет Марафонбет. Фрибет Винлайн. Фрибет Олимпбет. Фрибет Зенит. Фрибет 24 Бет\n#welcome.\nПреимущества и недостатки.\nВозможность получить 6 приветственных пари по 100 рублей.\nПотенциальный выигрыш - 8000 рублей.\nБольшинство заданий имеют простые условия.\nАкция только для новых игроков.\nСобытия и исходы для использования приветственных пари выбирает букмекер.\nБалтбет.\nБалтбет — букмекер с корнями в офлайне: сеть пунктов приема ставок (ППС) есть во многих городах России. Компания работает с 2003 года и дейс. Обзор БК\n№11 в рейтинге пользователей Отзывы.\nОценка приложения 55 баллов из 100 по мнению редакции Приложение.\nОбновлено 08.10.2026.\nВиктор Титов\n4.63 16.\nДругие бонусы БК Балтбет.\nДо 12 окт\n#current +1.\nБалтбет 1 000₽.\nРозыгрыш фрибетов по 1000 ₽ за подписку на канал MAX в БК Балтбет\nзабрать.\nРазмер бонуса 1 000 ₽\nдля кого Действующим игрокам.\nПризовой фонд 10 000 ₽\nсложность Легкая.\nУсловия Подробнее.\nРозыгрыш фрибетов на 10 000 ₽ в Telegram-канале Балтбет.\nУчаствовать.\nГде Социальные сети.\nПризовых мест 10\n#prizes +1.\nБАЛТПРЕСС: розыгрыш купонов до 1 000 000 рублей от Балтбета\nучаствовать.\nНеобходимый депозит 300 ₽.\nМин. размер выигрыша 100 ₽\nсложность Средняя.\nЗа что Депозит, Активность.\nМакс. размер выигрыша 1 000 000 ₽.\nДо 31 дек.\nФрибет за приглашение друзей в БК Балтбет.\nЗабрать.\nМакс. размер выигрыша 50 000 ₽\nсложность Высокая\n#cashback +2.\nАкция VIP-статус в БК Балтбет.\nЗа что Активность.\nНеобходимый депозит 150 000 ₽\n#loyalty +1.\nБонусная система в БК Балтбет.\nГде Сайт, Приложение.\nУсловия Подробнее Ко всем бонусам БК Балтбет.\nПомните: ставки на спорт несут в себе финансовые риски.\nПеред тем как начать игру, оцените все возможные последствия и действуйте ответственно.\nОтзывы о Балтбет фрибеты 2026. Как получить фрибет в Балтбет\n3 человека оставили отзывы Отзыв\n2 отзыва\n1 отзыв\nпопулярные новые старые.\nАртём Царёв к 13 июн в 13:47\nчтобы поставить, просят депнуть 300р+. ограничение по кфу до 1.8. даже если фрибет выиграет, у вас с 90% шансом аннулируют выигрыш. в поддержке конкретных причин не предоставляют. короче не рекомендую однозначно.\nОтветить 0\n1 0.\nНиколай Меркулов к 10 дек 2025 в 08:38\nсамый непонятный фрибет из тех, что я вообще видел. спасибо ставка тв что описали детально. Я забрал и попоробую по фану отыграть.\nБомж с рублевки к 4 апр 2023 в 20:16.\nПлюсы. Интересная система с рандомной ставкой Минусы. Не дали фрибет. Написал в поддержку пусть разбираются",
+          "headings": [
+            {
+              "heading_text": "Балтбет фрибеты 2026 | Как получить фрибет в Балтбет",
+              "level": 1,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "как получить и вывести"
+            },
+            {
+              "heading_text": "Содержание",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Как получить фрибет Балтбет при регистрации",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "за регистрацию"
+            },
+            {
+              "heading_text": "Калькулятор фрибетов в БК Балтбет",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "размер фрибета"
+            },
+            {
+              "heading_text": "Что можно получить",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "размер фрибета"
+            },
+            {
+              "heading_text": "Условия",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Фрибеты Балтбет для действующих игроков",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "новым игрокам"
+            },
+            {
+              "heading_text": "Где найти фрибеты БК Балтбет",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "промокод"
+            },
+            {
+              "heading_text": "Почему Балтбет на дал фрибет: причины",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Мнение эксперта СТАВКА ТВ",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Вопросы и ответы",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Что такое фрибет Балтбет?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Дает ли Балтбет фрибет без депозита?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "без депозита"
+            },
+            {
+              "heading_text": "Сколько фрибетов можно получить в Балтбет?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "размер фрибета"
+            },
+            {
+              "heading_text": "Как получить фрибет в Балтбет действующим игрокам?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "новым игрокам"
+            },
+            {
+              "heading_text": "Какие условия отыгрыша фрибета в Балтбет?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Почему Балтбет не дал фрибет после выполнения условий?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Можно ли вывести фрибет в Балтбет?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "как получить и вывести"
+            },
+            {
+              "heading_text": "Обязательно ли проходить верификацию в Балтбет?",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Какие лучшие фрибеты в Балтбет?",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "актуальность"
+            },
+            {
+              "heading_text": "Преимущества и недостатки",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Балтбет",
+              "level": 4,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Другие бонусы БК Балтбет",
+              "level": 3,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "актуальность"
+            },
+            {
+              "heading_text": "Отзывы о Балтбет фрибеты 2026 | Как получить фрибет в Балтбет",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            }
+          ],
+          "structural_completeness": "full"
+        },
+        {
+          "competitor_name": "projects/legalbet_freebet_baltbet/input/competitor_sports_ru.html",
+          "main_url": "projects/legalbet_freebet_baltbet/input/competitor_sports_ru.html",
+          "semantic_count": 11,
+          "structural_count": 7,
+          "body_text": "Спортс.\nСтавки на спорт.\nРейтинг бонусов.\nВсе фрибеты в БК Балтбет на октябрь 2026.\nОбновлено: 10 октября 15:54 Максимилиан Алфимов Редактор раздела «Ставки».\nФрибеты Балтбет.\nЗдесь собраны все фрибеты БК Балтбет для новых и активных игроков на сегодня, октябрь 2026 года.\nВыбрать бонус.\nС наибольшей суммой.\nС наименьшей суммой.\nИстекающие.\nСначала новые.\nПопулярные.\nФрибеты Балтбет (5).\nУчастие в азартных играх может привести к возникновению зависимости от азартных игр.\nРеклама 18+\n20 000 ₽.\nПриветственный бонус Балтбет: до 20 000 рублей за первый депозит Подробнее\nдля новых за регистрацию фрибет\n3129 воспользовались\nsportsm ЗАБРАТЬ БОНУС.\nДействует еще 78 дней и 12 часов\nдо 50 000 ₽.\nКэшбэк «Балтбет»: пригласи друзей и получи кэшбэк до 50% с каждого заключенного ими пари Подробнее\nновый кэшбек программа лояльности.\nЗАБРАТЬ БОНУС.\nБессрочная акция\nдо 8%.\nVIP статус в БК «Балтбет» – фрибеты и кешбэк до 8% активным игрокам после достижения новых уровней Подробнее\nдля действующих кэшбек программа лояльности.\nСезоны в БК «Балтбет» – выполняйте задания и получайте промокоды на фрибеты до 15 000 рублей Подробнее\nдля действующих фрибет.\nЗАБРАТЬ ФРИБЕТ.\nФрибеты активным игрокам в бонусной системе БК «Балтбет» – до 250 000 рублей на пари Подробнее.\nДействует еще 1174 дня и 12 часов.\nДругие бонусы Балтбет\n5 000 000 ₽.\nЛотереи в БК «Балтбет» – суперпризы от 5 до 80 млн рублей Подробнее.\nКУПИТЬ БИЛЕТ.\nПриветственный бонус Балтбет: до 8 000 рублей за выполнение заданий Подробнее.\nИстекшие фрибеты Балтбет.\nПриветственный фрибет до 3000 рублей от БК «Балтбет» – за регистрацию и без депозита! Подробнее.\nИстекшая акция\n«БалтЧемп26» – фрибеты до 100 000 рублей за ставки на ЧМ-2026 в БК «Балтбет» Подробнее.\nАкция «ФИФА-квартет» – заключите 4 экспресса из 2-х событий на футбол и получите фрибет в БК «Балтбет» Подробнее.\nУЧАСТВОВАТЬ\nот 100 ₽.\nАкция «Балтпресс» – ежемесячный розыгрыш фрибетов за успешные экспрессы в БК «Балтбет» Подробнее\n99 ₽\n«Десятиминтука» – фрибет за десять стовок на хоккейные матчи в БК «Балтбет» Подробнее\n«Тройной дриблинг» – фрибет за 3 ставки на баскетбол в БК «Балтбет» Подробнее\n«7-й номер» – фрибет за 7 выигранных пари типа ординар в линии на футбол в БК «Балтбет» Подробнее.\nДелай ставки на киберфутбол с определенными параметрами и выигрывай фрибет в БК «Балтбет» Подробнее.\nСДЕЛАТЬ СТАВКУ\n«Тройной розыгрыш» – фрибет за 3 выигрышных пари типа ординар в лайве на теннис в БК «Балтбет» Подробнее\n«Фарм побед» – фрибет за пять ставок на киберспорт в БК «Балтбет» Подробнее\n«Комбо-стратегия» – фрибет за 4 экспресса из 2-x событий на киберспорт в БК «Балтбет» Подробнее.\nЗаключай два пари на волейбол в указанный период и получай фрибет в БК «Балтбет» Подробнее\n«Тройка нападающих» – фрибет за 3 выигранных ординара на футбол в БК «Балтбет» Подробнее.\nСделай 3 ставки из 3-х событий на хоккей в течение трех дней и получи фрибет от БК «Балтбет» Подробнее.\nПолучай фрибеты за участие в акции «Не жди – продавай!» - заключая пари и продавая их в БК «Балтбет» Подробнее\n«ВысТРИл» – фрибет за 3 выигранных подряд ставки в лайве на киберспорт в БК «Балтбет» Подробнее\n«Балтпресс» - делай ставки на экспресс от 300 рублей и выигрывай фрибет до 1 млн рублей в БК «Балтбет» Подробнее\n«Шесть шайб» – фрибет за 6 выигранных ставок на хоккей в БК «Балтбет» Подробнее\n«5-й гейм» – фрибет за 5 пари на теннис в БК «Балтбет» Подробнее.\nДелай ставки на теннисные матчи в режиме реального времени и получай фрибеты в БК «Балтбет» Подробнее\n«Три приема» – фрибет за 3 последовательно выигрышных пари типа ординар на волейбол в БК «Балтбет» Подробнее.\nФрибет до 3 000 рублей от БК «Балтбет» и Спортс\" – в тесте по истории Лиги чемпионов Подробнее.\nИстекшая акция Все бонусы.\nДругие подборки бонусов.\nПромокоды FONBET.\nБез депозита.\nБездепозитный фрибет Фонбет: до 15 000 рублей за регистрацию Подробнее\nбез депозита для новых за регистрацию.\nSPORTS ЗАБРАТЬ ФРИБЕТ.\nМиллионы фрибетов в ежедневных турнирах FONBET КУБОК – призы от 500 до 500 000 рублей Подробнее.\nSPORTSCUP УЧАСТВОВАТЬ.\nФрибеты «Фонбет» активным игрокам в программе лояльности VIP CASHBACK – до 20% каждую неделю Подробнее\nдля действующих программа лояльности фрибет.\nBETSPORTS ЗАБРАТЬ БОНУС.\nДействует еще 228 дней и 12 часов Смотреть все бонусы из подборки.\nБонусы BETBOOM.\nЭксклюзив Спортса\".\nФрибет BETBOOM: до 10 000 рублей за регистрацию и первые ставки Подробнее\nот 1 000 ₽.\nФрибет BETBOOM: от 1000 до 200 000 рублей за ставки на спорт в акции «Быстрее всех» Подробнее\nлегкий отыгрыш возобновляемый для действующих.\nФрибет BETBOOM: от 500 до 60000 рублей за ставки на хоккей в акции «Шайбы фрибетов» Подробнее\nпопулярно для действующих фрибет.\nДействует еще 1 день и 12 часов.\nФрибет BETBOOM: до 50 000 рублей за ставки на теннис в акции «Шанхайский фрибет» Подробнее\nдля действующих фрибет за ставки\n«Умножь фрибет» – увеличь сумму фрибетов на бонусном балансе BETBOOM до 199 800 Подробнее\nувеличение фрибета для действующих фрибет.\nУМНОЖИТЬ.\nBETBOOM Pass – портал в мир фрибетов, игровых скинов и эксклюзивного мерча за выполнение заданий Подробнее\nскины для действующих фрибет.\nФрибеты без депозита.\nФрибет BETBOOM: до 10 000 рублей за приглашение друга Подробнее\nфрибет.\nБездепозитный фрибет Леон: 1000 рублей за регистрацию Подробнее\nбез депозита для новых фрибет.\nSPORTSRU ЗАБРАТЬ ФРИБЕТ.\nПриветственный бонус PARI: до 20 000 рублей за первый депозит Подробнее.\nSPORTS20 ЗАБРАТЬ ФРИБЕТ.\nФрибет Лига Ставок: до 8 000 рублей за регистрацию и первые ставки Подробнее.\nSPORTSBONUS ЗАБРАТЬ ФРИБЕТ.\nПриветственный фрибет Винлайн: до 10 000 рублей за регистрацию и депозит Подробнее\nза депозит для новых за регистрацию.\nSPRTS ЗАБРАТЬ ФРИБЕТ.\nДействует еще 442 дня и 12 часов Смотреть все бонусы из подборки.\nБонусы без депозита.\nРозыгрыш фрибетов от 1000 рублей и других призов в соцсетях БЕТСИТИ – за подписку и задания Подробнее\nбез депозита фрибет.\nФрибет OLIMPBET: 2 000 рублей за подписку на Telegram-канал Подробнее.\nФрибет Марафон: 1000 рублей за подписку на Telegram-канал Подробнее.\nВсе.\nПриветственный фрибет БЕТСИТИ: 2 000 рублей за депозит и первую ставку Подробнее.\nSPORTS2K ЗАБРАТЬ ФРИБЕТ.\nПриветственный фрибет BETTERY: 2 000 рублей за первый депозит Подробнее.\nПриветственный фрибет БЕТСИТИ: до 200 000 рублей за депозит и первые ставки Подробнее.\nФрибеты WINLINE\n«VIP Клуб» – кешбэк до 100% от суммы ставок по программе лояльности БК WINLINE Подробнее\n«Бонус Клуб» – фрибет от 1 000 до 10 000 рублей каждый месяц по программе лояльности БК WINLINE Подробнее.\nWinBall – приумножай свой фрибет до 250 000 в мини-игре от WINLINE Подробнее.\nИГРАТЬ\n«Счастливый день» – фрибеты каждый вторник в мобильном приложении WINLINE! Подробнее.\nРозыгрыш от 500 до 150 00 фрибетов в Турнире BetRace Nardball от WINLINE Подробнее.\nБессрочная акция Смотреть все бонусы из подборки.\nМатериалы о букмекерах.\nКак удалить аккаунт в OLIMPBET.\nКак продать ставку в WINLINE\n+10.\nКак удалить аккаунт в WINLINE: подробный гайд.\nКак пройти верификацию в БЕТСИТИ\n«Балтбет»: мобильная версия сайта.\nКак вывести деньги из «Балтбет»: способы оплаты, требования к заявке, скорость зачисления.\nСтратегия Д’Аламбера (Даламбера) в ставках.\nЧто такое Тотал больше 2,5 (ТБ 2,5).\nПриветственный бонус.\nБукмекер «Балтбет» предлагает новым клиентам приветственный бонус с эксклюзивным промокодом sportsm :\nПриветственный бонус до 20 000 рублей – за первый депозит и ставки.\nДля получения бонуса до 20 000 рублей необходимо зарегистрироваться, пройти идентификацию и пополнить счет. Затем требуется сделать ставки на сумму, в 10 раз превышающую первый депозит, с коэффициентом от 1.60. После выполнения условий баллы зачисляются в течение суток. Бонус дает возможность увеличить стартовый банк, но требует значительного объема пари для активации.\nТипы фрибетов в БК «Балтбет».\nФрибеты в БК «Балтбет» делятся на несколько типов, включая:\nФрибет за регистрацию, без депозита.\nФрибеты за регистрацию, первый депозит и ставки.\nФрибеты, выдаваемые в рамках специальных тематических акций.\nФрибеты за ставки для действующих клиентов.\nБК «Балтбет» предлагает различные виды фрибетов. Однако, в отличие от некоторых конкурентов на российском рынке, БК «Балтбет» не отличается большим количеством фрибетов. У нее есть всего три постоянных бонуса, включая программу лояльности, но они обычно имеют простые условия отыгрыша.\nКак получить фрибет в БК «Балтбет».\nВы можете получить фрибет в БК «Балтбет» следующими способами:\nЗарегистрировать учетную запись и пройти верификацию в личном кабинете.\nИспользовать активный промокод для начисления бесплатного пари.\nУчаствовать в действующих акциях БК.\nВоспользоваться специальными предложениями на сайтах партнеров.\nПодписаться на рассылку рекламных сообщений от букмекера.\nПравила использования фрибетов в БК «Балтбет».\nФрибеты в БК «Балтбет» имеют свои правила использования, включая следующие:\nФрибеты могут использоваться только для одиночных ставок.\nМинимальный коэффициент для ставки с использованием фрибета обычно составляет 1.60 или выше.\nФрибеты могут быть использованы на любые виды спорта.\nФрибеты должны быть использованы в установленный период.\nПример использования фрибета в БК «Балтбет».\nДля примера рассмотрим проводившийся в БК «Балтбет» розыгрыш фрибетов. По условиям акции, игроки могли выиграть фрибеты на общую сумму до 23 миллионов рублей. Чтобы претендовать на подарок, игроки должны были зарегистрировать учетную запись, пройти авторизацию в личном кабинете и размещать ставки в формате экспресс с суммой от 300 рублей. Каждая квалифицирующая ставка увеличивала шансы на получение фрибета, и его размер зависел от статуса игрока.\nКак отыграть фрибет в БК «Балтбет».\nДля отыгрыша фрибета в БК «Балтбет» необходимо следовать правилам, указанным для каждого конкретного бонуса. Обычно это требует размещения одиночных ставок с коэффициентом от 1.60 и выше. Если фрибет выигрывает, игрок получает на свой основной баланс чистую прибыль за вычетом номинала фрибета.",
+          "headings": [
+            {
+              "heading_text": "Все фрибеты в БК Балтбет на октябрь 2026",
+              "level": 1,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "актуальность"
+            },
+            {
+              "heading_text": "Другие бонусы Балтбет",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Истекшие фрибеты Балтбет",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "актуальность"
+            },
+            {
+              "heading_text": "Другие подборки бонусов",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Промокоды FONBET",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Бонусы BETBOOM",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Фрибеты без депозита",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "без депозита"
+            },
+            {
+              "heading_text": "Бонусы без депозита",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "без депозита"
+            },
+            {
+              "heading_text": "Все",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Фрибеты WINLINE",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Материалы о букмекерах",
+              "level": 2,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Приветственный бонус",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "за регистрацию"
+            },
+            {
+              "heading_text": "Типы фрибетов в БК «Балтбет»",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": null
+            },
+            {
+              "heading_text": "Как получить фрибет в БК «Балтбет»",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "как получить и вывести"
+            },
+            {
+              "heading_text": "Правила использования фрибетов в БК «Балтбет»",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Пример использования фрибета в БК «Балтбет»",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "условия"
+            },
+            {
+              "heading_text": "Как отыграть фрибет в БК «Балтбет»",
+              "level": 2,
+              "heading_class": "SEMANTIC",
+              "mapped_axis": "как получить и вывести"
+            },
+            {
+              "heading_text": "Подборки бонусов",
+              "level": 3,
+              "heading_class": "STRUCTURAL",
+              "mapped_axis": null
+            }
+          ],
+          "structural_completeness": "full"
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a7_vertices": {
+    "available": true,
+    "source": "gsc_ui_export+vertex_extractor",
+    "schema_hint": "BlockA7Vertices",
+    "data": {
+      "vertices": [
+        {
+          "vertex": "балтбет фрибеты",
+          "impr_sum": 11283,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет",
+          "impr_sum": 8973,
+          "n_queries": 10,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "baltbet фрибет",
+          "impr_sum": 7001,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет за регистрацию без",
+          "impr_sum": 5919,
+          "n_queries": 4,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет балтбет",
+          "impr_sum": 4993,
+          "n_queries": 8,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет как получить фрибет",
+          "impr_sum": 4381,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет за регистрацию",
+          "impr_sum": 4207,
+          "n_queries": 2,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет промокод на фрибет без",
+          "impr_sum": 3385,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет без депозита",
+          "impr_sum": 3074,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "бк балтбет фрибет",
+          "impr_sum": 2841,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет бонус за регистрацию без",
+          "impr_sum": 2443,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет при регистрации",
+          "impr_sum": 2290,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибеты балтбет",
+          "impr_sum": 1511,
+          "n_queries": 5,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет промокод на фрибет",
+          "impr_sum": 1499,
+          "n_queries": 2,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет условия фрибета",
+          "impr_sum": 1403,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет как получить фрибет за",
+          "impr_sum": 1366,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет за регистрацию как",
+          "impr_sum": 1124,
+          "n_queries": 2,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет бонус за регистрацию",
+          "impr_sum": 965,
+          "n_queries": 2,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет бк балтбет",
+          "impr_sum": 596,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибеты балтбет за регистрацию",
+          "impr_sum": 485,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет в балтбет",
+          "impr_sum": 478,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет за регистрацию без депозита",
+          "impr_sum": 440,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "как получить фрибет в балтбет",
+          "impr_sum": 436,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет новым игрокам",
+          "impr_sum": 431,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "как получить фрибет балтбет",
+          "impr_sum": 419,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет baltbet",
+          "impr_sum": 393,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет за регистрацию промокод",
+          "impr_sum": 295,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет балтбет при регистрации",
+          "impr_sum": 290,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет регистрация",
+          "impr_sum": 283,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет от балтбет",
+          "impr_sum": 270,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет приветственный бонус",
+          "impr_sum": 237,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет бонус при регистрации",
+          "impr_sum": 230,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет промокод",
+          "impr_sum": 221,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "бк балтбет фрибет за регистрацию",
+          "impr_sum": 213,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет бонусы при регистрации",
+          "impr_sum": 205,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "промокод балтбет при регистрации",
+          "impr_sum": 202,
+          "n_queries": 2,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет 700",
+          "impr_sum": 200,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет промокод фрибет",
+          "impr_sum": 199,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балбет фрибет",
+          "impr_sum": 184,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балт бет фрибет",
+          "impr_sum": 178,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет балтбет за регистрацию",
+          "impr_sum": 170,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "промокод балтбет на фрибет",
+          "impr_sum": 163,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "как получить фрибет на балтбет",
+          "impr_sum": 161,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет фрибет условия",
+          "impr_sum": 148,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет за регистрацию",
+          "impr_sum": 146,
+          "n_queries": 3,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "промокод на фрибет без депозита",
+          "impr_sum": 132,
+          "n_queries": 2,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "промокод балтбет на сегодня при",
+          "impr_sum": 123,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет бонус без депозита",
+          "impr_sum": 108,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет промокод на фрибет сегодня",
+          "impr_sum": 108,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет 3 бесплатные ставки",
+          "impr_sum": 100,
+          "n_queries": 3,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет на фрибет",
+          "impr_sum": 96,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет промокод",
+          "impr_sum": 92,
+          "n_queries": 5,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет на балтбет",
+          "impr_sum": 81,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет при регистрации",
+          "impr_sum": 63,
+          "n_queries": 2,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "бк балтбет",
+          "impr_sum": 42,
+          "n_queries": 2,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет бонус",
+          "impr_sum": 38,
+          "n_queries": 2,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет без депозита",
+          "impr_sum": 36,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет на",
+          "impr_sum": 9,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "на балтбет",
+          "impr_sum": 9,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет бонус за",
+          "impr_sum": 7,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "промокод балтбет",
+          "impr_sum": 6,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет за регистрацию без депозита",
+          "impr_sum": 5,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "фрибет за",
+          "impr_sum": 4,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "получить фрибет за регистрацию",
+          "impr_sum": 3,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "балтбет на фрибет без депозита",
+          "impr_sum": 2,
+          "n_queries": 1,
+          "primary_h2": ""
+        },
+        {
+          "vertex": "в балтбет",
+          "impr_sum": 2,
+          "n_queries": 1,
+          "primary_h2": ""
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a9_predicate_map": {
+    "available": true,
+    "source": "bbbold_serp_tool+predicate_extractor",
+    "schema_hint": "BlockA9PredicateMap",
+    "data": {
+      "entries": [
+        {
+          "vertex": "балтбет фрибеты",
+          "competitor_tf": 0,
+          "top_predicates": [],
+          "top_predicate_groups": [],
+          "top_objects": [],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "INPUT_PROCESS",
+            "IS_DEFINITION",
+            "OBTAIN",
+            "POSSIBILITY",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        },
+        {
+          "vertex": "балтбет фрибет",
+          "competitor_tf": 1,
+          "top_predicates": [
+            {
+              "predicate": "регистрацию",
+              "count": 10
+            }
+          ],
+          "top_predicate_groups": [
+            {
+              "group": "INPUT_PROCESS",
+              "weight": 10
+            }
+          ],
+          "top_objects": [],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "IS_DEFINITION",
+            "OBTAIN",
+            "POSSIBILITY",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        },
+        {
+          "vertex": "baltbet фрибет",
+          "competitor_tf": 0,
+          "top_predicates": [],
+          "top_predicate_groups": [],
+          "top_objects": [],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "INPUT_PROCESS",
+            "IS_DEFINITION",
+            "OBTAIN",
+            "POSSIBILITY",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        },
+        {
+          "vertex": "балтбет фрибет за регистрацию без",
+          "competitor_tf": 0,
+          "top_predicates": [],
+          "top_predicate_groups": [],
+          "top_objects": [],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "INPUT_PROCESS",
+            "IS_DEFINITION",
+            "OBTAIN",
+            "POSSIBILITY",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        },
+        {
+          "vertex": "фрибет балтбет",
+          "competitor_tf": 2,
+          "top_predicates": [
+            {
+              "predicate": "регистрации",
+              "count": 4
+            },
+            {
+              "predicate": "это",
+              "count": 2
+            }
+          ],
+          "top_predicate_groups": [
+            {
+              "group": "INPUT_PROCESS",
+              "weight": 4
+            },
+            {
+              "group": "IS_DEFINITION",
+              "weight": 2
+            }
+          ],
+          "top_objects": [
+            "бонус который предоставляется для заключения пари"
+          ],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "OBTAIN",
+            "POSSIBILITY",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        },
+        {
+          "vertex": "балтбет как получить фрибет",
+          "competitor_tf": 0,
+          "top_predicates": [],
+          "top_predicate_groups": [],
+          "top_objects": [],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "INPUT_PROCESS",
+            "IS_DEFINITION",
+            "OBTAIN",
+            "POSSIBILITY",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        },
+        {
+          "vertex": "балтбет фрибет за регистрацию",
+          "competitor_tf": 0,
+          "top_predicates": [],
+          "top_predicate_groups": [],
+          "top_objects": [],
+          "gap_predicate_groups": [
+            "ALTERNATIVE_RESULT",
+            "AUDIENCE_TARGET",
+            "EXISTENCE",
+            "EXPIRE",
+            "GIVE_VALUE",
+            "INPUT_PROCESS",
+            "IS_DEFINITION",
+            "OBTAIN",
+            "POSSIBILITY",
+            "PUBLISH_SOURCE",
+            "REQUIRE_CONDITION",
+            "TIME_VALIDITY",
+            "WORK_FUNCTION"
+          ],
+          "overlap_penalty_predicates": []
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a10_bold_families": {
+    "available": true,
+    "source": "bbbold_serp_tool+gsc_ui_export",
+    "schema_hint": "BlockA10BoldFamilies",
+    "data": {
+      "families": [],
+      "highlight_magnitudes": [
+        {
+          "term": "6 × 100 ₽ за выполнение заданий",
+          "magnitude": "fact",
+          "target_section_hint": "условия и размер фрибета"
+        },
+        {
+          "term": "6 бесплатных пари по 100 рублей",
+          "magnitude": "fact",
+          "target_section_hint": "условия и размер фрибета"
+        },
+        {
+          "term": "META25K",
+          "magnitude": "fact",
+          "target_section_hint": "таблица промокодов"
+        },
+        {
+          "term": "VBRSPORT",
+          "magnitude": "fact",
+          "target_section_hint": "таблица промокодов"
+        },
+        {
+          "term": "БАЛТБЕТ — старейшая букмекерская контора России",
+          "magnitude": "fact",
+          "target_section_hint": "лид / о БК"
+        },
+        {
+          "term": "БК «Балтбет» дарит фрибет за регистрацию без депозита",
+          "magnitude": "fact",
+          "target_section_hint": "лид / что даёт фрибет"
+        },
+        {
+          "term": "БК действительно выдает бездепозитный фрибет",
+          "magnitude": "fact",
+          "target_section_hint": "антифейк-проверка бездепа"
+        },
+        {
+          "term": "Балтбет фрибет: условия использования",
+          "magnitude": "fact",
+          "target_section_hint": "условия использования"
+        },
+        {
+          "term": "Бездеп можно получить за регистрацию нового аккаунта",
+          "magnitude": "intent",
+          "target_section_hint": "кому доступен (новые аккаунты)"
+        },
+        {
+          "term": "Бездепозитный фрибет за регистрацию",
+          "magnitude": "fact",
+          "target_section_hint": "H2 фрибет за регистрацию без депозита"
+        },
+        {
+          "term": "Бездепозитный фрибет — бонус, для получения которого не требуется вносить деньги",
+          "magnitude": "tech_link",
+          "target_section_hint": "определение механики бездепа"
+        },
+        {
+          "term": "Бездепы начисляются после выполнения определённых действий",
+          "magnitude": "tech_link",
+          "target_section_hint": "как начисляется фрибет"
+        },
+        {
+          "term": "Букмекерская компания «Балтбет» дарит новым клиентам три бесплатные ставки по 10",
+          "magnitude": "fact",
+          "target_section_hint": "размер и число фрибетов"
+        },
+        {
+          "term": "Букмекерская контора “БалтБет” принимает ставки на все основные виды спорта",
+          "magnitude": "fact",
+          "target_section_hint": "о БК / где играть фрибетом"
+        },
+        {
+          "term": "Ввести промокод STAVKATV при регистрации в Балтбет",
+          "magnitude": "action",
+          "target_section_hint": "пошаговая инструкция активации"
+        },
+        {
+          "term": "Выполняй задания и получай бесплатные пари",
+          "magnitude": "action",
+          "target_section_hint": "как получить фрибет: задания"
+        },
+        {
+          "term": "Действующие коды для получения бонусов ? без депозита",
+          "magnitude": "freshness",
+          "target_section_hint": "актуальные промокоды на сегодня"
+        },
+        {
+          "term": "Для новых клиентов после регистрации",
+          "magnitude": "intent",
+          "target_section_hint": "новые vs действующие игроки"
+        },
+        {
+          "term": "За каждое из выполненных заданий беттор получает фрибет 100 рублей",
+          "magnitude": "fact",
+          "target_section_hint": "размер фрибета за задание"
+        },
+        {
+          "term": "За регистрацию и первый депозит Балтбет начисляет фрибет до 25 000 ₽",
+          "magnitude": "fact",
+          "target_section_hint": "максимальная сумма бонуса"
+        },
+        {
+          "term": "Заключи 5 любых пари на футбол - получи фрибет",
+          "magnitude": "action",
+          "target_section_hint": "условия отыгрыша / шаги"
+        },
+        {
+          "term": "Зарегистрировать учетную запись и пройти верификацию в личном кабинете",
+          "magnitude": "action",
+          "target_section_hint": "пошаговая инструкция получения"
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a11_gap_map": {
+    "available": true,
+    "source": "bbbold_serp_tool+local_saved_pages+classifier_agent(detect_gaps+detect_consensus_topics)",
+    "schema_hint": "BlockA11GapMap",
+    "data": {
+      "h2_proposals": [
+        {
+          "heading": "Что происходит, если цепочка из 6 заданий прервалась: сгорают ли уже полученные фрибеты",
+          "rationale": "Все страницы топа описывают цепочку заданий как линейный успех («выполни 6 заданий — получи до 8000 ₽»), но ни одна не отвечает на главный практический страх игрока: задания последовательные и ограничены 7 днями, значит провал или просрочка одного шага блокирует остальные. Читателю нужно знать, остаются ли у него уже начисленные фрибеты, можно ли вернуться к цепочке позже и обнуляется ли участие (участвовать можно только один раз). Это не тривиально: вывод прямо следует из заявленных условий «последовательно», «7 дней», «один раз», но нигде не сведён в явный раздел.",
+          "evidence": "Проверено 10 страниц топа (включая 3 полнотекстовых: rb-раздел бонусов, СТАВКА ТВ, Sports). Везде есть перечень заданий и срок 7 дней, но ни на одной нет ни заголовка, ни абзаца про прерывание/просрочку цепочки и судьбу уже начисленных фрибетов.",
+          "status": "PENDING"
+        },
+        {
+          "heading": "Сколько собственных денег придётся прокрутить, чтобы дойти до шестого фрибета",
+          "rationale": "Весь топ позиционирует акцию как «бездепозитную» (600 ₽ / до 8000 ₽ без депозита), но в самом подробном описании условий задания явно требуют пополнения на 100-300 ₽ и затем ординара от 100 ₽, экспресса от 50 ₽, системной ставки и выигрышного пари от 50 ₽ — то есть реального оборота своих средств. Ни один конкурент не суммирует эту обязательную ставку собственных денег, из-за чего ярлык «без депозита» вводит в заблуждение. Раздел отвечает на поисковую интенцию «в чём подвох» и напрямую релевантен вершине.",
+          "evidence": "Проверено 10 страниц топа. Требования отдельных заданий встречаются (СТАВКА ТВ: депозит 100/300 ₽, ординар от 100 ₽, экспресс от 50 ₽), но ни на одной странице нет суммарной оценки собственных вложений/оборота; остальные 9 страниц ограничиваются формулировкой «без депозита».",
+          "status": "PENDING"
+        },
+        {
+          "heading": "Как отыграть фрибет Балтбет: требования к коэффициенту и срокам",
+          "rationale": "Отдельная тема механики отыгрыша (вейджер, минимальный коэффициент, срок на использование, что происходит с выигрышем), а не общие условия акции или способ получения/вывода, которые у нас уже есть.",
+          "evidence": "detect_consensus_topics: coverage=3; bookmaker-ratings.ru — «Как правильно отыграть фрибет в Baltbet», «Балтбет фрибет: условия использования»; competitor_stavka_tv.html — FAQ «Какие условия отыгрыша фрибета в Балтбет?» + раздел «Условия»; competitor_sports_ru.html — «Как отыграть фрибет в БК «Балтбет»», «Правила использования фрибетов»",
+          "status": "ACCEPTED"
+        },
+        {
+          "heading": "Виды фрибетов Балтбет: чем отличаются типы подарочных пари",
+          "rationale": "Классификация самих фрибетов (за регистрацию, за серию ставок, страховка/возврат, номиналы), а не условия получения конкретного бонуса — у нас этой типологии нет.",
+          "evidence": "detect_consensus_topics: coverage=3; bookmaker-ratings.ru — «Какие виды фрибетов доступны игрокам», «Чем отличается фрибет от остальных бонусов»; competitor_sports_ru.html — «Типы фрибетов в БК «Балтбет»»; competitor_stavka_tv.html — «Что можно получить» + «Калькулятор фрибетов в БК Балтбет»",
+          "status": "ACCEPTED"
+        },
+        {
+          "heading": "Другие бонусы Балтбет, кроме фрибетов",
+          "rationale": "Сравнительный обзор остальных акций БК (приветственный бонус, кэшбэк, повышенные коэффициенты) — альтернативы фрибету; ни один из уже покрытых пунктов не выходит за рамки самого фрибета.",
+          "evidence": "detect_consensus_topics: coverage=3; bookmaker-ratings.ru — «Другие бонусы БК Балтбет», FAQ «Какие еще бонусы, кроме фрибетов, доступны в Балтбет?»; competitor_stavka_tv.html — «Другие бонусы БК Балтбет»; competitor_sports_ru.html — «Другие бонусы Балтбет», «Приветственный бонус»",
+          "status": "ACCEPTED"
+        }
+      ],
+      "fact_proposal": {
+        "fact": "Лимит максимального выигрыша делает высокие коэффициенты бесполезными на первых заданиях: при фрибете 100 ₽ и потолке выплаты 300 ₽ по первому пари прирост прекращается на коэффициенте около 4.00 — выше ставить невыгодно; для второго пари (потолок 500 ₽) граница ~6.00, для третьего и четвёртого (900 ₽) ~10.00, и только на пятом-шестом (2700 ₽) потолок практически не ограничивает. Отсюда и вся арифметика акции: 6 × 100 ₽ = 600 ₽ номинала против заявленных «до 8000 ₽», то есть максимум в 13,3 раза больше суммы фрибетов, и достижим он лишь при коэффициентах у верхней границы на двух последних шагах.",
+        "rationale": "Это расчёт, а не новая цифра: он опирается только на опубликованные в топе значения (номинал 100 ₽, лимиты выигрыша 300/500/900/900/2700/2700 ₽, итог 8000 ₽). Конкуренты дают лимиты списком, но ни один не переводит их в практический вывод «до какого коэффициента имеет смысл ставить фрибет» — хотя именно это определяет стратегию игрока и косвенно подтверждается тем, что калькулятор одного из конкурентов ограничен коэффициентом 3.1.",
+        "evidence": "Проверено 10 страниц топа, включая 3 с полным текстом. Лимиты выигрыша по шести пари опубликованы (СТАВКА ТВ), итог 8000 ₽ упоминается на 4 страницах, но соотношение 600 ₽ → 8000 ₽ (×13,3) и порог «коэффициента безразличия» по каждому пари не встречаются ни на одной странице. Собственных цифр не вводилось — только производные от уже опубликованных конкурентами; перед публикацией лимиты требуют сверки с официальными правилами акции.",
+        "status": "PENDING"
+      }
+    },
+    "notes": null
+  },
+  "a12_attribute_map": {
+    "available": true,
+    "source": "a5_pfs+local_saved_pages+attribute_map_agent",
+    "schema_hint": "BlockA12AttributeMap",
+    "data": {
+      "rows": [
+        {
+          "attribute_class": 1,
+          "value": "фрибет",
+          "source": "competitor_consensus | консенсус: bookmaker-ratings.ru, stavka.tv, sports.ru"
+        },
+        {
+          "attribute_class": 2,
+          "value": "за регистрацию",
+          "source": "competitor_consensus | консенсус: bookmaker-ratings.ru, stavka.tv, sports.ru"
+        },
+        {
+          "attribute_class": 3,
+          "value": "без депозита",
+          "source": "competitor_consensus | консенсус: bookmaker-ratings.ru, stavka.tv"
+        },
+        {
+          "attribute_class": 4,
+          "value": "8 000 ₽",
+          "source": "competitor_consensus | консенсус: stavka.tv, sports.ru"
+        },
+        {
+          "attribute_class": 7,
+          "value": "сайт и приложение",
+          "source": "competitor_consensus | консенсус: stavka.tv, bookmaker-ratings.ru"
+        },
+        {
+          "attribute_class": 10,
+          "value": "6 заданий",
+          "source": "competitor_consensus | консенсус: stavka.tv, bookmaker-ratings.ru"
+        },
+        {
+          "attribute_class": 11,
+          "value": "новым и действующим игрокам",
+          "source": "competitor_consensus | консенсус: bookmaker-ratings.ru, stavka.tv, sports.ru"
+        }
+      ],
+      "unresolved_classes": [
+        5,
+        6,
+        8,
+        9
+      ]
+    },
+    "notes": null
+  },
+  "a13_question_map": {
+    "available": true,
+    "source": "gsc_ui_export+local_saved_pages",
+    "schema_hint": "BlockA13QuestionMap",
+    "data": {
+      "questions": [
+        {
+          "question_id": "Q1",
+          "question_normalized": "Как получить фрибет в балтбет?",
+          "source": "GSC",
+          "impr_gsc": 436,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q2",
+          "question_normalized": "Как получить фрибет балтбет?",
+          "source": "GSC",
+          "impr_gsc": 419,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q3",
+          "question_normalized": "Как получить фрибет на балтбет?",
+          "source": "GSC",
+          "impr_gsc": 161,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q4",
+          "question_normalized": "Как вывести фрибет балтбет?",
+          "source": "GSC",
+          "impr_gsc": 32,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q5",
+          "question_normalized": "Какой фрибет дает балтбет?",
+          "source": "GSC",
+          "impr_gsc": 16,
+          "answer_intent": "description",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q6",
+          "question_normalized": "Можно ли вывести фрибет?",
+          "source": "GSC",
+          "impr_gsc": 4,
+          "answer_intent": "description",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q7",
+          "question_normalized": "Можно ли выводить фрибеты?",
+          "source": "GSC",
+          "impr_gsc": 4,
+          "answer_intent": "description",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q8",
+          "question_normalized": "Как заработать в baltbet?",
+          "source": "GSC",
+          "impr_gsc": 3,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q9",
+          "question_normalized": "Как получить фрибеты балтбет?",
+          "source": "GSC",
+          "impr_gsc": 2,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q10",
+          "question_normalized": "Как выиграть в baltbet?",
+          "source": "GSC",
+          "impr_gsc": 2,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q11",
+          "question_normalized": "Как заработать в балтбет?",
+          "source": "GSC",
+          "impr_gsc": 2,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q12",
+          "question_normalized": "Что такое фрибет в БК «Балтбет»?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "definition",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q13",
+          "question_normalized": "Чем отличается фрибет от остальных бонусов?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "description",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q14",
+          "question_normalized": "Какие виды фрибетов доступны игрокам?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "list_set_membership",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q15",
+          "question_normalized": "Как игроку получить фрибет в Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q16",
+          "question_normalized": "Как правильно отыграть фрибет в Baltbet?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q17",
+          "question_normalized": "Есть ли бездепозитный фрибет в Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "description",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q18",
+          "question_normalized": "Почему Балтбет не начислил фрибет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "cause_explanation",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q19",
+          "question_normalized": "Зачем букмекеры дают подарочные пари?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "description",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q20",
+          "question_normalized": "Какие еще бонусы, кроме фрибетов, доступны в Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "list_set_membership",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q21",
+          "question_normalized": "Что делать, если фрибет не работает?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "cause_explanation",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q22",
+          "question_normalized": "Как получить промокод на три фрибета при регистрации в Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q23",
+          "question_normalized": "Сколько фрибетов доступно новому игроку?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "numerical_fact",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q24",
+          "question_normalized": "У каких еще букмекеров есть выгодный фрибет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "description",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q25",
+          "question_normalized": "Какие фрибеты лучшие в БК Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "list_set_membership",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q26",
+          "question_normalized": "Как получить фрибет Балтбет при регистрации?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q27",
+          "question_normalized": "Что можно получить?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q28",
+          "question_normalized": "Где найти фрибеты БК Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "location_fact",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q29",
+          "question_normalized": "Почему Балтбет на дал фрибет: причины?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "cause_explanation",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q30",
+          "question_normalized": "Что такое фрибет Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "definition",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q31",
+          "question_normalized": "Дает ли Балтбет фрибет без депозита?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "description",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q32",
+          "question_normalized": "Сколько фрибетов можно получить в Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q33",
+          "question_normalized": "Как получить фрибет в Балтбет действующим игрокам?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q34",
+          "question_normalized": "Какие условия отыгрыша фрибета в Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "list_set_membership",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q35",
+          "question_normalized": "Почему Балтбет не дал фрибет после выполнения условий?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "cause_explanation",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q36",
+          "question_normalized": "Можно ли вывести фрибет в Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "description",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q37",
+          "question_normalized": "Обязательно ли проходить верификацию в Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "description",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q38",
+          "question_normalized": "Какие лучшие фрибеты в Балтбет?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "list_set_membership",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q39",
+          "question_normalized": "Как получить фрибет в БК «Балтбет»?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        },
+        {
+          "question_id": "Q40",
+          "question_normalized": "Как отыграть фрибет в БК «Балтбет»?",
+          "source": "Competitor H2",
+          "impr_gsc": 0,
+          "answer_intent": "process_step_modal",
+          "target_h2_or_faq": null
+        }
+      ]
+    },
+    "notes": null
+  },
+  "a16_featured_snippets": {
+    "available": false,
+    "source": null,
+    "schema_hint": null,
+    "data": null,
+    "notes": null
+  },
+  "a17_intent_coverage": {
+    "available": true,
+    "source": "gsc_ui_export+csm+intent_library(betting)",
+    "schema_hint": "BlockA17IntentCoverage",
+    "data": {
+      "matrix": [
+        {
+          "intent_id": "diagnostic",
+          "description": "почему не работает / не начислили / отказали — диагностика проблемы с бонусом, промокодом, сервисом БК",
+          "default_formula": "F5",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.5,
+            "csr_coverage_count": 2.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "MANDATORY_MID",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [
+            "Почему Балтбет не начислил фрибет?",
+            "Почему Балтбет не дал фрибет после выполнения условий?"
+          ],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "definitional",
+          "description": "что такое / определение сущности",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.5,
+            "csr_coverage_count": 2.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "MANDATORY_H2",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [
+            "Что такое фрибет в БК «Балтбет»",
+            "Что такое фрибет Балтбет?"
+          ],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "activation_howto",
+          "description": "как получить/использовать/ввести бонус, фрибет или промокод — пошаговая активация",
+          "default_formula": "F1",
+          "signals": {
+            "gsc_impr_pct": 10.1056,
+            "csr_coverage": 0.75,
+            "csr_coverage_count": 3.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "MANDATORY_H2",
+          "matched_gsc_queries": [
+            "балтбет как получить фрибет",
+            "балтбет как получить фрибет за регистрацию",
+            "балтбет фрибет за регистрацию как получить",
+            "как получить фрибет в балтбет",
+            "как получить фрибет балтбет",
+            "как получить фрибет на балтбет",
+            "балтбет 3 бесплатные ставки как получить",
+            "балтбет бонус за регистрацию как активировать",
+            "как получить фрибеты балтбет"
+          ],
+          "matched_csr_headings": [
+            "Как получить промокод на три фрибета при регистрации в Балтбет?",
+            "Балтбет фрибеты 2026 | Как получить фрибет в Балтбет",
+            "Как получить фрибет Балтбет при регистрации",
+            "Как получить фрибет в Балтбет действующим игрокам?",
+            "Отзывы о Балтбет фрибеты 2026 | Как получить фрибет в Балтбет",
+            "Как получить фрибет в БК «Балтбет»"
+          ],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "wagering_withdrawal_howto",
+          "description": "как отыграть бонус/фрибет и как вывести выигрыш с него",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0487,
+            "csr_coverage": 0.5,
+            "csr_coverage_count": 2.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "MANDATORY_MID",
+          "matched_gsc_queries": [
+            "как вывести фрибет балтбет",
+            "балтбет как вывести фрибет"
+          ],
+          "matched_csr_headings": [
+            "Какие условия отыгрыша фрибета в Балтбет?",
+            "Как отыграть фрибет в БК «Балтбет»"
+          ],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "bonus_terms_conditions",
+          "description": "условия, правила и ограничения использования/получения бонуса или промокода",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.25,
+            "csr_coverage_count": 1.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [
+            "Балтбет фрибет: условия использования"
+          ],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "selection_guide",
+          "description": "как читателю выбрать бонус/фрибет/букмекера — критерии выбора",
+          "default_formula": "F8",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "comparison",
+          "description": "сравнение продукта (промокод/бонус/букмекер) с другими вариантами",
+          "default_formula": "F7",
+          "signals": {
+            "gsc_impr_pct": 0.0359,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [
+            "https://legalbet.ru/bonus/sets/vse-promokodi-baltbet/"
+          ],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "types_classification",
+          "description": "какие виды/типы бонусов, фрибетов или букмекеров существуют",
+          "default_formula": "F8",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.5,
+            "csr_coverage_count": 2.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "MANDATORY_MID",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [
+            "Какие виды фрибетов доступны игрокам",
+            "Типы фрибетов в БК «Балтбет»"
+          ],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "pros_and_cons",
+          "description": "плюсы и минусы / преимущества и недостатки продукта или БК",
+          "default_formula": "F8",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.5,
+            "csr_coverage_count": 2.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "MANDATORY_MID",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [
+            "Преимущества и недостатки фрибетов Балтбет",
+            "Преимущества и недостатки"
+          ],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "where_to_find_catalog",
+          "description": "где/в каких БК дают X, локативный каталог — самая сильная формула по 9.1 (F6)",
+          "default_formula": "F6",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.25,
+            "csr_coverage_count": 1.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [
+            "Где найти фрибеты БК Балтбет"
+          ],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "conditional_yes_no",
+          "description": "можно ли... — бинарный условный вопрос (да/нет + оговорки)",
+          "default_formula": "F5",
+          "signals": {
+            "gsc_impr_pct": 0.0102,
+            "csr_coverage": 0.25,
+            "csr_coverage_count": 1.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [
+            "можно ли вывести фрибет",
+            "можно ли выводить фрибеты"
+          ],
+          "matched_csr_headings": [
+            "Можно ли вывести фрибет в Балтбет?"
+          ],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "quantitative_limits",
+          "description": "сколько раз можно / срок действия / максимальная сумма — числовые лимиты",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "dispute_resolution",
+          "description": "куда обращаться в случае спора/конфликта/невыплаты",
+          "default_formula": "F5",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "rating_methodology",
+          "description": "как редакция формирует/проверяет рейтинг — методология, не гайд для читателя по выбору",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "license_verification",
+          "description": "проверка легальности и лицензии букмекера, роль ЦУПИС",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "legal_regulation",
+          "description": "закон/налоговое регулирование беттинга в РФ — не про конкретную лицензию",
+          "default_formula": "F3",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        },
+        {
+          "intent_id": "app_download_howto",
+          "description": "как скачать/установить/обновить мобильное приложение БК",
+          "default_formula": "F1",
+          "signals": {
+            "gsc_impr_pct": 0.0,
+            "csr_coverage": 0.0,
+            "csr_coverage_count": 0.0,
+            "paa_triggers": 0.0,
+            "bolds_matches": 0.0
+          },
+          "decision": "SKIP",
+          "matched_gsc_queries": [],
+          "matched_csr_headings": [],
+          "matched_paa_questions": [],
+          "matched_bold_phrases": []
+        }
+      ],
+      "page_intent_set": {
+        "diagnostic": "MANDATORY_MID",
+        "definitional": "MANDATORY_H2",
+        "activation_howto": "MANDATORY_H2",
+        "wagering_withdrawal_howto": "MANDATORY_MID",
+        "types_classification": "MANDATORY_MID",
+        "pros_and_cons": "MANDATORY_MID"
+      }
+    },
+    "notes": null
+  }
+}

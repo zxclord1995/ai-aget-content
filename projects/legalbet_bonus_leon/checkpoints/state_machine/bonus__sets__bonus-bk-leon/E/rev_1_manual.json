@@ -1,0 +1,3159 @@
+{
+  "meta": {
+    "page_slug": "/bonus/sets/bonus-bk-leon/",
+    "block": "E",
+    "revision": 1,
+    "generated_at": "2026-10-01T12:52:33.090218Z",
+    "master_prompt_version": "v6.6",
+    "retry_of_revision": null,
+    "page_type": "niche"
+  },
+  "active_overlays": {
+    "is_geo_page": false,
+    "optimize_for_aio": false,
+    "use_bold_anchor_overlay": false
+  },
+  "four_in_one_yandex_check": {
+    "citation_groups": {
+      "rows": [
+        {
+          "phrase": "бк леон",
+          "impr_sum": 20763,
+          "min_required": 5,
+          "found_count": 12,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "леон бонус",
+          "impr_sum": 9381,
+          "min_required": 3,
+          "found_count": 5,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "бонус код",
+          "impr_sum": 9267,
+          "min_required": 3,
+          "found_count": 5,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "букмекерская контора",
+          "impr_sum": 6254,
+          "min_required": 3,
+          "found_count": 6,
+          "headings_with_occurrence": [
+            "Турниры, «Достижения» и бонус на экспрессы в Леон: как участвовать"
+          ]
+        },
+        {
+          "phrase": "леон бк",
+          "impr_sum": 5871,
+          "min_required": 3,
+          "found_count": 4,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "официальный сайт",
+          "impr_sum": 4846,
+          "min_required": 3,
+          "found_count": 5,
+          "headings_with_occurrence": [
+            "Кешбэк и программа лояльности Leon Family: как начисляются баллы",
+            "Как отыграть бонус Леон и вывести выигрыш: вейджер и минимальный коэффициент"
+          ]
+        },
+        {
+          "phrase": "бонус леон",
+          "impr_sum": 4349,
+          "min_required": 3,
+          "found_count": 5,
+          "headings_with_occurrence": [
+            "Почему бонус Леон не начислился: разбор причин и что делать",
+            "Как получить и активировать бонус Леон: пошаговая инструкция"
+          ]
+        },
+        {
+          "phrase": "леон букмекерская",
+          "impr_sum": 4103,
+          "min_required": 3,
+          "found_count": 4,
+          "headings_with_occurrence": [
+            "Как отыграть бонус Леон и вывести выигрыш: вейджер и минимальный коэффициент"
+          ]
+        },
+        {
+          "phrase": "леон ру",
+          "impr_sum": 2914,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "леон бет",
+          "impr_sum": 2801,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "код леон",
+          "impr_sum": 2712,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "леон ставки",
+          "impr_sum": 2663,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "leon casino",
+          "impr_sum": 2508,
+          "min_required": 3,
+          "found_count": 6,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "leon бонус",
+          "impr_sum": 2415,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "леон бонусы",
+          "impr_sum": 2354,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": [
+            "Как получить и активировать бонус Леон: пошаговая инструкция"
+          ]
+        },
+        {
+          "phrase": "бонус за регистрацию",
+          "impr_sum": 4166,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": [
+            "Как отыграть бонус Леон и вывести выигрыш: вейджер и минимальный коэффициент"
+          ]
+        },
+        {
+          "phrase": "бонус при регистрации",
+          "impr_sum": 3511,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "бк леон бонус",
+          "impr_sum": 3061,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "леон букмекерская контора",
+          "impr_sum": 2468,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "бонус код леон",
+          "impr_sum": 2150,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "букмекерская контора леон",
+          "impr_sum": 1871,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": [
+            "Турниры, «Достижения» и бонус на экспрессы в Леон: как участвовать"
+          ]
+        },
+        {
+          "phrase": "леон бк бонус",
+          "impr_sum": 1854,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "бонусы при регистрации",
+          "impr_sum": 1759,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": [
+            "Как получить и активировать бонус Леон: пошаговая инструкция"
+          ]
+        },
+        {
+          "phrase": "леон официальный сайт",
+          "impr_sum": 1603,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": [
+            "Как отыграть бонус Леон и вывести выигрыш: вейджер и минимальный коэффициент"
+          ]
+        },
+        {
+          "phrase": "код при регистрации",
+          "impr_sum": 1417,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "леон приветственный бонус",
+          "impr_sum": 1382,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "leon casino bonus",
+          "impr_sum": 1215,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "ставки на спорт",
+          "impr_sum": 1195,
+          "min_required": 3,
+          "found_count": 4,
+          "headings_with_occurrence": [
+            "Какие бонусы и акции предлагает Леон: виды, суммы и условия"
+          ]
+        },
+        {
+          "phrase": "бк леон официальный",
+          "impr_sum": 1189,
+          "min_required": 3,
+          "found_count": 3,
+          "headings_with_occurrence": []
+        },
+        {
+          "phrase": "бонус бк леон",
+          "impr_sum": 1146,
+          "min_required": 3,
+          "found_count": 4,
+          "headings_with_occurrence": []
+        }
+      ]
+    },
+    "bert_fields": {
+      "fields": [
+        {
+          "field": "title",
+          "text_excerpt": "Бонус Леон за регистрацию в 2026 году: промокод BLOG1500 и фрибеты",
+          "query_words_expected": [
+            "бонус",
+            "леон"
+          ],
+          "query_words_found": [
+            "бонус",
+            "леон"
+          ]
+        },
+        {
+          "field": "headings_h1_h2_60w",
+          "text_excerpt": "Бонус БК Леон за регистрацию: промокод, фрибеты и кешбэк в 2026 году Какие бонусы и акции предлагает Леон: виды, суммы и условия Почему бонус Леон не начислился: разбор причин и что делать Турниры, «Достижения» и бонус на экспрессы в Леон: как участвовать Кешбэк и программа лояльности Leon Family: как начисляются баллы Как получить и активировать бонус Леон: пошаговая инструкция Как",
+          "query_words_expected": [
+            "бонус",
+            "леон"
+          ],
+          "query_words_found": [
+            "бонус",
+            "леон"
+          ]
+        },
+        {
+          "field": "first_60w_content",
+          "text_excerpt": "Бонус БК Леон за регистрацию в октябре 2026 года — это 1500 рублей по промокоду BLOG1500 с коэффициентом от 1.8 для новых игроков, а отыгрыш отводится 7 дней; альтернатива — фрибет за депозит и первую ставку размером 3000 ₽ без промокода. Леон делит бонусы на два контура: приветственный пакет для новых игроков (при регистрации выбирается только одно предложение, приветственные бонусы",
+          "query_words_expected": [
+            "бонус",
+            "леон"
+          ],
+          "query_words_found": [
+            "бонус",
+            "леон"
+          ]
+        },
+        {
+          "field": "meta_description",
+          "text_excerpt": "Бонус Леон за регистрацию в 2026 году: промокод BLOG1500, коэффициент от 1.8, фрибет 3000 ₽ за депозит и отыгрыш за 7 дней. Условия, сроки и альтернативы новым",
+          "query_words_expected": [
+            "бонус",
+            "леон"
+          ],
+          "query_words_found": [
+            "бонус",
+            "леон"
+          ]
+        }
+      ]
+    },
+    "sentence_based": {
+      "has_single_sentence_with_all_query_words": true,
+      "example_sentence": "Бонус Леон за регистрацию в 2026 году: промокод BLOG1500 и фрибеты"
+    },
+    "title_formula": {
+      "title": "Бонус Леон за регистрацию в 2026 году: промокод BLOG1500 и фрибеты",
+      "length_chars": 66,
+      "brand_in_first_third": false,
+      "capital_letters_ratio": 0.1277
+    }
+  },
+  "title_alignment": {
+    "narrowing_markers": [
+      "blog"
+    ],
+    "uncovered_markers": [
+      "blog"
+    ]
+  },
+  "topic_drift": {
+    "drifted_headings": [],
+    "total_blocks": 6
+  },
+  "consensus_check": {
+    "rows": [
+      {
+        "fact": "Промокод (официальный источник): BLOG1500",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "unique_trust",
+        "action": "Оставить, не верифицировать — это партнёрский/канальный промокод, аналог STRAHOVKA/RBLIGA2/VBRSPORT/BM40K у конкурентов, каждый источник имеет свой уникальный код",
+        "verified": false
+      },
+      {
+        "fact": "Активировать промокоды на фрибеты можно в личном кабинете в разделе «Бонус-центр»",
+        "occurrences_in_top10": 1,
+        "verdict": "partial_consensus",
+        "risk_level": "low",
+        "action": "Оставить как есть",
+        "verified": false
+      },
+      {
+        "fact": "Срок, за который должна быть рассчитана ставка по бонусу: 14 дней",
+        "occurrences_in_top10": 1,
+        "verdict": "partial_consensus",
+        "risk_level": "low",
+        "action": "Оставить, но уточнить точно к какому типу бонуса относится срок (у конкурента это привязано к депозитным/вейджерным бонусам, а не фрибету)",
+        "verified": false
+      },
+      {
+        "fact": "Эксклюзивный фрибет не суммируется с другими приветственными бонусами, новый игрок может выбрать только одно приветственное предложение",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "low",
+        "action": "Не блокировать, можно оставить, уточнить формулировку при возможности",
+        "verified": false
+      },
+      {
+        "fact": "Время зачисления бонуса: 24 часов",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "medium",
+        "action": "TODO: верифицировать срок зачисления по первоисточнику/партнёрке перед публикацией",
+        "verified": false
+      },
+      {
+        "fact": "Акция доступна только для новых игроков",
+        "occurrences_in_top10": 3,
+        "verdict": "full_consensus",
+        "risk_level": "low",
+        "action": "Оставить как есть",
+        "verified": false
+      },
+      {
+        "fact": "Акция только для новых игроков: да",
+        "occurrences_in_top10": 3,
+        "verdict": "full_consensus",
+        "risk_level": "low",
+        "action": "Дублирует предыдущий факт — оставить одну формулировку на странице, не дублировать",
+        "verified": false
+      },
+      {
+        "fact": "Срок возврата бонуса для повторного использования при отмене/коэффициенте 1.00: 7 дней",
+        "occurrences_in_top10": 0,
+        "verdict": "outside_consensus",
+        "risk_level": "high",
+        "action": "ОБЯЗАТЕЛЬНО верифицировать по официальным правилам букмекера перед публикацией — до верификации факт блокирует публикацию",
+        "verified": false
+      }
+    ]
+  },
+  "freshness": {
+    "byline_date": {
+      "value": "2026-10-01",
+      "raw_text": null
+    },
+    "semantic_date": {
+      "value": null,
+      "raw_text": null
+    },
+    "last_significant_update": {
+      "value": "2026-10-01",
+      "raw_text": null
+    },
+    "content_date": {
+      "value": "2026-10-01",
+      "raw_text": null
+    },
+    "footer_date": {
+      "value": "2026-10-01",
+      "raw_text": null
+    },
+    "new_h2_added_on_update": true,
+    "author_schema_present": false,
+    "content_attributions": []
+  },
+  "gap_checklist": [
+    {
+      "item_no": 1,
+      "description": "H2-предложение: Почему бонус Леон не начислился: разбор причин отказа и что делать",
+      "item_type": "предупреждение",
+      "passed": false
+    },
+    {
+      "item_no": 2,
+      "description": "H2-предложение: Как бонус и фрибет ведут себя при выводе денег и при отказе от бонуса",
+      "item_type": "предупреждение",
+      "passed": false
+    },
+    {
+      "item_no": 3,
+      "description": "H2-предложение: Страховка ставки в Леон: когда возвращают и как отыграть",
+      "item_type": "предупреждение",
+      "passed": false
+    },
+    {
+      "item_no": 4,
+      "description": "H2-предложение: Кешбэк и программа лояльности Leon Family",
+      "item_type": "предупреждение",
+      "passed": false
+    },
+    {
+      "item_no": 5,
+      "description": "H2-предложение: Условия отыгрыша: вейджер, минимальный коэффициент, вывод выигрыша",
+      "item_type": "предупреждение",
+      "passed": false
+    },
+    {
+      "item_no": 6,
+      "description": "H2-предложение: Бонусы Леон для действующих игроков",
+      "item_type": "предупреждение",
+      "passed": false
+    },
+    {
+      "item_no": 7,
+      "description": "H2-предложение: Турниры, розыгрыши и бонус на экспрессы",
+      "item_type": "предупреждение",
+      "passed": false
+    },
+    {
+      "item_no": 8,
+      "description": "Факт-предложение: Выплата по фрибету считается без возврата номинала: при фрибете 3 000 ₽ и коэффициенте 1,70 на баланс зачисляется чистая прибыль 2 100 ₽ ((1,70 − 1) × 3 000), а не 5 100 ₽ — то есть реальная «цена» фрибета 3 000 ₽ при разрешённом диапазоне кэфов 1,50–3,00 составляет от 1 500 до 6 000 ₽.",
+      "item_type": "предупреждение",
+      "passed": true
+    }
+  ],
+  "vertex_audit": {
+    "total_core_impr": 75801,
+    "rows": [
+      {
+        "vertex": "бк леон",
+        "impr_sum": 4167,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "леон бонус",
+        "impr_sum": 1339,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "leon бонус",
+        "impr_sum": 1151,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бонус леон",
+        "impr_sum": 1117,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "леон бк",
+        "impr_sum": 1088,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бонус при регистрации без депозита",
+        "impr_sum": 993,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код леон",
+        "impr_sum": 932,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон бет",
+        "impr_sum": 929,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бк леон бонус при регистрации",
+        "impr_sum": 873,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонусы бк леон",
+        "impr_sum": 861,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон приветственный бонус",
+        "impr_sum": 857,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бонус бк леон",
+        "impr_sum": 816,
+        "status": "OK_PRIMARY_EXACT",
+        "found_in": "primary (title/H1/lead)",
+        "action": null
+      },
+      {
+        "vertex": "леон бонус при регистрации",
+        "impr_sum": 802,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бонус за регистрацию",
+        "impr_sum": 723,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон акции",
+        "impr_sum": 722,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонусы леон",
+        "impr_sum": 677,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon bet бонус",
+        "impr_sum": 656,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бонусы",
+        "impr_sum": 652,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бк леон бонус",
+        "impr_sum": 607,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон букмекерская контора официальный сайт",
+        "impr_sum": 607,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон официальный сайт регистрация",
+        "impr_sum": 605,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon ru бонус",
+        "impr_sum": 587,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ставки бонус",
+        "impr_sum": 557,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бонус за регистрацию фрибет",
+        "impr_sum": 547,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон бонус за регистрацию",
+        "impr_sum": 544,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон вход бонус леон",
+        "impr_sum": 537,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "акции бк леон",
+        "impr_sum": 527,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон приветственный бонус",
+        "impr_sum": 525,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонусы леон бет",
+        "impr_sum": 504,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ставки на спорт официальный",
+        "impr_sum": 504,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бонус код при регистрации",
+        "impr_sum": 487,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора леон бонус за",
+        "impr_sum": 471,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон бонусы",
+        "impr_sum": 470,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бонусы при регистрации",
+        "impr_sum": 468,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон акции",
+        "impr_sum": 463,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонусы леон контора",
+        "impr_sum": 459,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код леон при регистрации",
+        "impr_sum": 455,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "сайт леон бк бонус леон",
+        "impr_sum": 454,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк регистрация зеркало бонус",
+        "impr_sum": 454,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус leon",
+        "impr_sum": 444,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бонусы в бк леон",
+        "impr_sum": 442,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк бонусы",
+        "impr_sum": 440,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "акции леон",
+        "impr_sum": 438,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бонус на первый депозит",
+        "impr_sum": 430,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк бонус за регистрацию",
+        "impr_sum": 426,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "как получить бонус в бк",
+        "impr_sum": 426,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская бонус",
+        "impr_sum": 422,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонусы букмекерской конторы леон",
+        "impr_sum": 419,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская контора бонус",
+        "impr_sum": 417,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон регистрация",
+        "impr_sum": 416,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус за регистрацию леон",
+        "impr_sum": 415,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк официальный сайт бонус",
+        "impr_sum": 415,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon бонус при регистрации",
+        "impr_sum": 398,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon бонус код",
+        "impr_sum": 391,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон какие бонусы при регистрации",
+        "impr_sum": 390,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк бонус при регистрации",
+        "impr_sum": 390,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код бк леон",
+        "impr_sum": 390,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская бонус за регистрацию",
+        "impr_sum": 385,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ру бонус",
+        "impr_sum": 385,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бет регистрация",
+        "impr_sum": 383,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ру",
+        "impr_sum": 372,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бонус код leon",
+        "impr_sum": 371,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон бонус без депозита",
+        "impr_sum": 361,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк бонус",
+        "impr_sum": 357,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бк леон бездепозитный бонус",
+        "impr_sum": 351,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код при регистрации в",
+        "impr_sum": 340,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon бонус за регистрацию",
+        "impr_sum": 339,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "фрибет леон",
+        "impr_sum": 334,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код leon при регистрации",
+        "impr_sum": 333,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бездепозитный бонус бк леон",
+        "impr_sum": 330,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon бк бонус",
+        "impr_sum": 325,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бездепозитный бонус леон",
+        "impr_sum": 320,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонусы при регистрации на леон",
+        "impr_sum": 319,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон как получить бонус",
+        "impr_sum": 315,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус за регистрацию в бк",
+        "impr_sum": 314,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон как получить бонус",
+        "impr_sum": 312,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon приветственный бонус",
+        "impr_sum": 312,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская контора бонус при",
+        "impr_sum": 311,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус на первый депозит леон",
+        "impr_sum": 308,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора леон бонусы",
+        "impr_sum": 306,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бонус для постоянных клиентов",
+        "impr_sum": 298,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон акции и бонусы",
+        "impr_sum": 295,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бонус на депозит",
+        "impr_sum": 285,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон бонус россия",
+        "impr_sum": 284,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон регистрация",
+        "impr_sum": 281,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код на бк леон",
+        "impr_sum": 280,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon регистрация бонус",
+        "impr_sum": 275,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон бонусы при регистрации",
+        "impr_sum": 272,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон промокод",
+        "impr_sum": 271,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская контора официальный",
+        "impr_sum": 266,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон фрибет за регистрацию без",
+        "impr_sum": 265,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бездепозитный бонус",
+        "impr_sum": 258,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ставки на спорт",
+        "impr_sum": 258,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "в бк леон",
+        "impr_sum": 257,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бк леон промокод при регистрации",
+        "impr_sum": 256,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon бонусы бк",
+        "impr_sum": 249,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус леон бк леон регистрация",
+        "impr_sum": 249,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон фрибет",
+        "impr_sum": 246,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бонус код",
+        "impr_sum": 244,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бонус за приложение",
+        "impr_sum": 241,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальный сайт леон ру",
+        "impr_sum": 238,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора леон официальный сайт",
+        "impr_sum": 236,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод леон бк",
+        "impr_sum": 236,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон официальный сайт",
+        "impr_sum": 234,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон ру официальный сайт",
+        "impr_sum": 232,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон официальный сайт",
+        "impr_sum": 232,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон без регистрации бонус леон",
+        "impr_sum": 229,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон фрибет при регистрации",
+        "impr_sum": 225,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон бонусы новым игрокам",
+        "impr_sum": 219,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская контора фрибет при",
+        "impr_sum": 219,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон регистрация на сайте",
+        "impr_sum": 217,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон горячая линия",
+        "impr_sum": 216,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон официальный",
+        "impr_sum": 215,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бк леон бонус код",
+        "impr_sum": 215,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокоды леон",
+        "impr_sum": 212,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ру официальный",
+        "impr_sum": 210,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "ставки леон",
+        "impr_sum": 208,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк leon",
+        "impr_sum": 204,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора леон регистрация",
+        "impr_sum": 204,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "регистрация леон бонус",
+        "impr_sum": 203,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "ставки леон официальный",
+        "impr_sum": 198,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк регистрация",
+        "impr_sum": 198,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "номер телефона леон",
+        "impr_sum": 198,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "сайт бк леон",
+        "impr_sum": 194,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код leon bet",
+        "impr_sum": 193,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон контора официальный сайт",
+        "impr_sum": 191,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "регистрация леон регистрация рф",
+        "impr_sum": 190,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон горячая линия номер",
+        "impr_sum": 189,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон служба поддержки номер",
+        "impr_sum": 189,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон промокод",
+        "impr_sum": 188,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон россия",
+        "impr_sum": 188,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальный сайт бк леон",
+        "impr_sum": 187,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон ру официальный сайт",
+        "impr_sum": 186,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бест букмекерская ставки",
+        "impr_sum": 185,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская контора",
+        "impr_sum": 185,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон ставки регистрация код леон",
+        "impr_sum": 184,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код на леон",
+        "impr_sum": 183,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "сайт леон букмекерская контора",
+        "impr_sum": 182,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус коды бк леон",
+        "impr_sum": 182,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon бездепозитный бонус",
+        "impr_sum": 181,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон фрибет за регистрацию",
+        "impr_sum": 180,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код для букмекерской конторы",
+        "impr_sum": 178,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод леон бет",
+        "impr_sum": 176,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальный сайт бк леон россия",
+        "impr_sum": 171,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон промокоды",
+        "impr_sum": 171,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "на леон",
+        "impr_sum": 170,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "bk леон",
+        "impr_sum": 166,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекер леон официальный сайт",
+        "impr_sum": 165,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код для леон букмекерская",
+        "impr_sum": 165,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код для леон",
+        "impr_sum": 165,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "войти в леон",
+        "impr_sum": 164,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон регистрация на сайте бесплатно",
+        "impr_sum": 163,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "зарегистрироваться в бк леон",
+        "impr_sum": 162,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод на леон",
+        "impr_sum": 161,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод леон",
+        "impr_sum": 159,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ставки",
+        "impr_sum": 158,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "регистрация на леон",
+        "impr_sum": 156,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон горячая линия",
+        "impr_sum": 154,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код леон фриспины",
+        "impr_sum": 153,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бк леон",
+        "impr_sum": 152,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонусный код леон",
+        "impr_sum": 152,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон промокод при регистрации",
+        "impr_sum": 151,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон регистрация код леон",
+        "impr_sum": 151,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код леон бк",
+        "impr_sum": 150,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская официальный сайт",
+        "impr_sum": 149,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код букмекерской конторы леон",
+        "impr_sum": 149,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon бк",
+        "impr_sum": 149,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк бонус код",
+        "impr_sum": 148,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "горячая линия леон",
+        "impr_sum": 148,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код в леон",
+        "impr_sum": 145,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон ру",
+        "impr_sum": 143,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ру бк",
+        "impr_sum": 143,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора леон",
+        "impr_sum": 143,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "регистрация леон россия",
+        "impr_sum": 141,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора леон бонус код",
+        "impr_sum": 139,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код при регистрации бк",
+        "impr_sum": 138,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон партнерская программа",
+        "impr_sum": 138,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон официальный регистрация",
+        "impr_sum": 137,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "фрибет бк леон",
+        "impr_sum": 137,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус коды леон",
+        "impr_sum": 137,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон промокод на фрибет",
+        "impr_sum": 135,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код на леон ру",
+        "impr_sum": 133,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код в бк леон",
+        "impr_sum": 133,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон телефон",
+        "impr_sum": 133,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон промокод на фрибет при",
+        "impr_sum": 132,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокоды бк леон",
+        "impr_sum": 131,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "как получить фрибет в леон",
+        "impr_sum": 131,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ру букмекерская контора официальный",
+        "impr_sum": 130,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон подарок на день",
+        "impr_sum": 127,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк промокод бонус леон",
+        "impr_sum": 127,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код контора леон",
+        "impr_sum": 125,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код для конторы леон",
+        "impr_sum": 124,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ру букмекерская",
+        "impr_sum": 123,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод леон при регистрации",
+        "impr_sum": 123,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "на бк леон",
+        "impr_sum": 123,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская официальный",
+        "impr_sum": 121,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "регистрация в бк леон промокод",
+        "impr_sum": 121,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора леон код",
+        "impr_sum": 121,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон фрибет условия",
+        "impr_sum": 121,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon леон регистрация",
+        "impr_sum": 120,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон промокод при регистрации leon",
+        "impr_sum": 118,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская",
+        "impr_sum": 118,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон фрибет 500",
+        "impr_sum": 118,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон как поставить с",
+        "impr_sum": 117,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код бк леон россия",
+        "impr_sum": 117,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон номер",
+        "impr_sum": 117,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальный сайт бк leon",
+        "impr_sum": 116,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус леон промокод",
+        "impr_sum": 116,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "регистрация леон",
+        "impr_sum": 116,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ру букмекерская контора",
+        "impr_sum": 115,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "регистрация бк леон",
+        "impr_sum": 115,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская регистрация",
+        "impr_sum": 114,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ставки на спорт бонус",
+        "impr_sum": 114,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon ru бонус код",
+        "impr_sum": 114,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк промокод",
+        "impr_sum": 113,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leon бк бонус код",
+        "impr_sum": 112,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ставки фрибет",
+        "impr_sum": 112,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код леон ставки",
+        "impr_sum": 111,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон ру официальный",
+        "impr_sum": 110,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код при регистрации леон",
+        "impr_sum": 110,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон букмекерская леон",
+        "impr_sum": 110,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк горячая линия",
+        "impr_sum": 109,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код леон букмекерская",
+        "impr_sum": 109,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код от леон",
+        "impr_sum": 109,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон фрибет",
+        "impr_sum": 109,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "горячая линия бк леон",
+        "impr_sum": 108,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекер",
+        "impr_sum": 108,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон фрибеты",
+        "impr_sum": 107,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус контора леон",
+        "impr_sum": 106,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская контора регистрация",
+        "impr_sum": 105,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекер леон",
+        "impr_sum": 104,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код leon ru",
+        "impr_sum": 104,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код для leon",
+        "impr_sum": 104,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон фрибет 500",
+        "impr_sum": 104,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон как поставить бонусные деньги",
+        "impr_sum": 103,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "горячая линия леон бк",
+        "impr_sum": 103,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон промокоды",
+        "impr_sum": 103,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "сайт леон",
+        "impr_sum": 102,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бонус коды leon",
+        "impr_sum": 102,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "фрибеты леон",
+        "impr_sum": 102,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код бк леон на",
+        "impr_sum": 101,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "ставки леон официальный сайт",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "войти в бк леон",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон регистрация россия",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон фрибет за регистрацию",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон промокод на фрибет",
+        "impr_sum": 100,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон на сегодня",
+        "impr_sum": 99,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "регистрация в бк леон",
+        "impr_sum": 99,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бк леон бонус код",
+        "impr_sum": 98,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "в леон",
+        "impr_sum": 93,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон служба поддержки",
+        "impr_sum": 91,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бет букмекерская",
+        "impr_sum": 89,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бет букмекерская контора",
+        "impr_sum": 89,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон горячая линия телефон",
+        "impr_sum": 86,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "код леон при регистрации",
+        "impr_sum": 85,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора бонус код",
+        "impr_sum": 85,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская леон",
+        "impr_sum": 85,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "как получить бонус в",
+        "impr_sum": 84,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерская контора леон официальный",
+        "impr_sum": 83,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон регистрация вход",
+        "impr_sum": 81,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк бонус леон",
+        "impr_sum": 79,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон на фрибет",
+        "impr_sum": 79,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон как получить",
+        "impr_sum": 79,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "фрибет в леон",
+        "impr_sum": 78,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон официальный сайт регистрация",
+        "impr_sum": 77,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон ставки регистрация",
+        "impr_sum": 75,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бк официальный сайт",
+        "impr_sum": 72,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "букмекерской конторы леон",
+        "impr_sum": 63,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "официальный сайт леон",
+        "impr_sum": 62,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон промокод при регистрации бонус",
+        "impr_sum": 57,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "при регистрации бк леон",
+        "impr_sum": 56,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон ставки на спорт",
+        "impr_sum": 55,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон номер",
+        "impr_sum": 55,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код леон при",
+        "impr_sum": 53,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон ставки",
+        "impr_sum": 52,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "конторы леон",
+        "impr_sum": 51,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "leonbets регистрация леон регистрация",
+        "impr_sum": 49,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код при регистрации",
+        "impr_sum": 49,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус на первый депозит",
+        "impr_sum": 40,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон регистрация вход",
+        "impr_sum": 40,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "регистрация в бк",
+        "impr_sum": 39,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон горячая",
+        "impr_sum": 39,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская контора бонус код",
+        "impr_sum": 37,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон фрибет за",
+        "impr_sum": 37,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон регистрация леон регистрация",
+        "impr_sum": 36,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон букмекерская контора фрибет",
+        "impr_sum": 33,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код",
+        "impr_sum": 33,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "код бк леон",
+        "impr_sum": 31,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон контора",
+        "impr_sum": 31,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бет фрибет",
+        "impr_sum": 29,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон вход",
+        "impr_sum": 28,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код на",
+        "impr_sum": 23,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк леон россия вход",
+        "impr_sum": 21,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бест",
+        "impr_sum": 21,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "код для конторы леон",
+        "impr_sum": 21,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "приветственный бонус",
+        "impr_sum": 18,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бонус на депозит",
+        "impr_sum": 17,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "при регистрации в леон",
+        "impr_sum": 17,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон код",
+        "impr_sum": 14,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон телефон",
+        "impr_sum": 14,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус при регистрации",
+        "impr_sum": 13,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "букмекерская контора бонус",
+        "impr_sum": 11,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод бк",
+        "impr_sum": 10,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "код леон",
+        "impr_sum": 9,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бонус леон бк",
+        "impr_sum": 8,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бк официальный сайт",
+        "impr_sum": 7,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "за регистрацию леон",
+        "impr_sum": 6,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон бетс",
+        "impr_sum": 5,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "контора леон",
+        "impr_sum": 5,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон официальный",
+        "impr_sum": 4,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "леон как",
+        "impr_sum": 4,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "промокод для леон",
+        "impr_sum": 3,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "сайт бк leon",
+        "impr_sum": 2,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус за регистрацию",
+        "impr_sum": 2,
+        "status": "OK_ALT",
+        "found_in": "body",
+        "action": null
+      },
+      {
+        "vertex": "бк леон букмекерская",
+        "impr_sum": 2,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "бонус код в",
+        "impr_sum": 2,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      },
+      {
+        "vertex": "леон при регистрации",
+        "impr_sum": 1,
+        "status": "MISSING",
+        "found_in": null,
+        "action": "Добавить вершину в текст (Шаг 9)"
+      }
+    ]
+  },
+  "canonical_predicate_report": {
+    "rows": [
+      {
+        "vertex": "бк леон",
+        "impr_rank": 1,
+        "canonical_groups_covered": 0,
+        "gap_predicate_used": false
+      },
+      {
+        "vertex": "бонус леон",
+        "impr_rank": 4,
+        "canonical_groups_covered": 0,
+        "gap_predicate_used": false
+      }
+    ]
+  },
+  "score_audit": {
+    "layers": [
+      {
+        "layer": "L1",
+        "applicable": true,
+        "score_pct": 77.78,
+        "top_issues": []
+      },
+      {
+        "layer": "L2",
+        "applicable": true,
+        "score_pct": 83.33,
+        "top_issues": []
+      },
+      {
+        "layer": "L3",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L4",
+        "applicable": true,
+        "score_pct": 100.0,
+        "top_issues": []
+      },
+      {
+        "layer": "L5",
+        "applicable": true,
+        "score_pct": 75.56,
+        "top_issues": []
+      },
+      {
+        "layer": "L8",
+        "applicable": false,
+        "score_pct": null,
+        "top_issues": []
+      },
+      {
+        "layer": "L9",
+        "applicable": true,
+        "score_pct": 16.67,
+        "top_issues": []
+      }
+    ]
+  },
+  "structural_baseline_checklist": {
+    "is_ymyl": true,
+    "baseline_4_sections_present": {
+      "FAQ": true,
+      "Методология проверки": true,
+      "Ответственная игра / Дисклеймер": true,
+      "Источники": true
+    },
+    "product_ymyl_3_h2_present": {},
+    "decision_support_2_h2_present": {
+      "when_not_to_take": false,
+      "scenario_table": false
+    }
+  },
+  "attribute_coverage": {
+    "is_ymyl": true,
+    "rows": [
+      {
+        "attribute_class": 1,
+        "value": "фрибет",
+        "location": "H2: Какие бонусы и акции предлагает Леон: виды, суммы и условия",
+        "status": "COVERED"
+      },
+      {
+        "attribute_class": 2,
+        "value": "первый депозит",
+        "location": null,
+        "status": "MISSING"
+      },
+      {
+        "attribute_class": 4,
+        "value": "до 18 000 ₽",
+        "location": "H2: Какие бонусы и акции предлагает Леон: виды, суммы и условия",
+        "status": "COVERED"
+      },
+      {
+        "attribute_class": 7,
+        "value": "leon.ru",
+        "location": "FAQ: Бонус за регистрацию, бонус при регистрации и бк леон бонус — разные акции? Где проверить официальный сайт Леон?",
+        "status": "COVERED"
+      },
+      {
+        "attribute_class": 9,
+        "value": "идентификация",
+        "location": "H2: Какие бонусы и акции предлагает Леон: виды, суммы и условия",
+        "status": "COVERED"
+      },
+      {
+        "attribute_class": 10,
+        "value": "регистрация → депозит → первая ставка",
+        "location": null,
+        "status": "MISSING"
+      },
+      {
+        "attribute_class": 11,
+        "value": "для новых и для действующих игроков",
+        "location": null,
+        "status": "MISSING"
+      }
+    ]
+  },
+  "internal_consistency": [],
+  "library_consistency": [],
+  "final_checklist": [
+    {
+      "item_id": "v8.2-word-count",
+      "category": "volume",
+      "description": "Объём текста в норме page_type='niche' (1200-2500 слов)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 2546 слов"
+    },
+    {
+      "item_id": "5.2-density-entities",
+      "category": "density",
+      "description": ">=6 distinct entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-numbers",
+      "category": "density",
+      "description": ">=5 чисел с unit/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-named",
+      "category": "density",
+      "description": ">=3 named entities/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "5.2-density-h2",
+      "category": "density",
+      "description": ">=2 H2/1000 слов",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "П22-eav-h2-with-number",
+      "category": "density",
+      "description": ">=40% content-H2 содержат число (SPEC legalbet П22, [ГИП] до калибровки)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 0%"
+    },
+    {
+      "item_id": "П22-eav-table-cells",
+      "category": "density",
+      "description": ">=30 ячеек таблиц/1000 слов (SPEC legalbet П22, [ГИП] до калибровки)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 11.39"
+    },
+    {
+      "item_id": "П22-eav-definitions",
+      "category": "density",
+      "description": ">=3 дефиниции ('— это'/'означает'/'называют') на 1000 слов (SPEC legalbet П22, [ГИП] до калибровки)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Фактически: 2.75"
+    },
+    {
+      "item_id": "2.8-technical-markers",
+      "category": "antipattern",
+      "description": "Без утёкших технических меток",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.6b-competitor-promo-codes",
+      "category": "antipattern",
+      "description": "0 чужих промокодов",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-metazachins",
+      "category": "antipattern",
+      "description": "Без метазачинов 'запрос X набирают N раз' (текст про тему, не про SEO-аналитику)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-no-query-stats",
+      "category": "antipattern",
+      "description": "Без числовой статистики поиска в публикуемом тексте",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-filler-placeholders",
+      "category": "antipattern",
+      "description": "Без фраз-заглушек вместо реальных данных ('уточняется на странице', 'редакция готовит' и т.п.)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.8c-quoted-keywords-norm",
+      "category": "antipattern",
+      "description": "Кавычки вокруг ключей <=5 на текст",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Найдено: 30"
+    },
+    {
+      "item_id": "SPEC-4.5-stop-words",
+      "category": "style",
+      "description": "Без канцелярита/AI-почерка ('обеспечивает', 'безусловно' и т.п., SPEC Часть 4 п.5)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "в целом"
+    },
+    {
+      "item_id": "SPEC-4.7-formal-conclusion",
+      "category": "style",
+      "description": "Без формального заключения ('таким образом', 'подводя итог', SPEC Часть 4 п.7)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "SPEC-4.8-long-dash-norm",
+      "category": "style",
+      "description": "Длинное тире (—) <= 10 — маркер AI-почерка сверх нормы (SPEC Часть 4 п.8)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Найдено: 87"
+    },
+    {
+      "item_id": "SPEC-4.8-yo-letter",
+      "category": "style",
+      "description": "Буква 'ё' <= 0 (норма — только в названиях брендов, проверить вручную)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Найдено: 59"
+    },
+    {
+      "item_id": "П21-homonym-disambiguation",
+      "category": "style",
+      "description": "Термины-омонимы (депозит/срок/коэффициент...) не смешаны под одним числом (SPEC П21)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "срок: ['3', '30', '7']; депозит: ['0', '000', '1000', '24', '3', '3000', '7']; коэффициент: ['0', '00', '1', '1.00', '1.30', '1.50', '1.60', '1.70', '1500', '2026', '3', '3000']; промокод: ['00', '1500', '2', '2026', '3000']"
+    },
+    {
+      "item_id": "Ф16-opposition-count",
+      "category": "triplets",
+      "description": "Минимум 2 явных опровержения ложного консенсуса конкурентов на странице (SPEC Ф16)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Реализовано: 0 из 1 кандидатов"
+    },
+    {
+      "item_id": "Ф12-accept-p",
+      "category": "density",
+      "description": "Accept(p): каждый пассаж добавляет >=2 новые сущности или >=1 новый факт-с-числом относительно уже написанной части (SPEC Ф12, без ΔSubIntent — см. accept_gate.py)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Без прироста: ['Как отыграть бонус Леон и вывести выигрыш: вейджер и минимальный коэффициент', 'FAQ: Как получить бонус код в бк леон?', 'FAQ: Как получить фрибет в Леон?', 'FAQ: Как получить бонус в леоне при регистрации?', 'Сравнение бонус БК Леон с другими вариантами', 'Преимущества и недостатки бонус БК Леон', 'Служба поддержки и контакты', 'Почему букмекер не начисляет бонус', 'Когда не стоит брать', 'Методология проверки', 'Ответственная игра / Дисклеймер', 'Источники']"
+    },
+    {
+      "item_id": "2.4-table-format-promised-but-missing",
+      "category": "structure",
+      "description": "Раздел с форматом comparison_table (роль 5.1f или эвристика по заголовку/формуле) реально получил TableBlock — формат не может молча остаться прозой",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.9-canonical-predicates-top7",
+      "category": "triplets",
+      "description": "Top-7 вершин: >=2/3 canonical predicate groups",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "5.1g-vertex-audit",
+      "category": "vertices",
+      "description": "MISSING-вершины < 5% impr ядра",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "3.12-attribute-coverage",
+      "category": "attributes",
+      "description": "Покрыто >= 9 из 11 классов атрибутов (YMYL)",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "5.1d-structural-baseline",
+      "category": "structure",
+      "description": "Обязательные baseline-секции присутствуют (YMYL)",
+      "item_type": "блокирующее",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "F-LEAK-1-date-consistency",
+      "category": "freshness",
+      "description": "bylineDate = semanticDate = lastSignificantUpdate",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "2.9-cross-passage-redundancy",
+      "category": "antipattern",
+      "description": "Тезисы не дублируются между H2/FAQ/baseline (containment шинглов < 30%)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "2.11-duplicate-sentences",
+      "category": "antipattern",
+      "description": "Нет предложений, повторяющихся дословно в разных секциях страницы",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.14-toc-score",
+      "category": "structure",
+      "description": "TOC с якорями для Pillar-страниц 10+ H2 (tocScore)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "9.1d-answer-type-coverage",
+      "category": "taxonomy",
+      "description": "Все content-H2 имеют определимый answer type (не UNSUPPORTED)",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": null
+    },
+    {
+      "item_id": "1.4m-igs-function-coverage",
+      "category": "taxonomy",
+      "description": "Покрыто >=6 из 8 IGS Function Types по странице",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Покрыто: 3/8"
+    },
+    {
+      "item_id": "9.9b-plural-bridge",
+      "category": "taxonomy",
+      "description": "LEAD содержит T_plural_context мостик '[ЕД] — один из N [МН]...'",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": null
+    },
+    {
+      "item_id": "1.4j-question-map-volume",
+      "category": "question-map",
+      "description": "A.13 содержит >=30 question phrases",
+      "item_type": "предупреждение",
+      "passed": true,
+      "notes": "Найдено: 69"
+    },
+    {
+      "item_id": "1.4j-paa-like-coverage",
+      "category": "question-map",
+      "description": "Все GSC-вопросы с impr>=100 (proxy PAA) закрыты в FAQ/H2",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": "Не закрыто: ['Как поставить бонусы на леоне?', 'Как поставить бонусный баланс в леоне?']"
+    },
+    {
+      "item_id": "1.4j-top10-question-coverage",
+      "category": "question-map",
+      "description": "Top-10 question phrases по impr имеют H2 или закрыты в FAQ",
+      "item_type": "блокирующее",
+      "passed": false,
+      "notes": "Не закрыто: ['Как поставить бонусы на леоне?', 'Как поставить бонусный баланс в леоне?', 'Как получить фрибет леон?', 'Как поставить фрибет в леоне?', 'Как поставить фрибет в бк леон?']"
+    },
+    {
+      "item_id": "CC.1-metric",
+      "category": "fspe-aio",
+      "description": "CC.1 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.25"
+    },
+    {
+      "item_id": "AIO.2-metric",
+      "category": "fspe-aio",
+      "description": "AIO.2 >= 0.8 (A.4 PAA-map недоступна)",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.4 PAA-map недоступна"
+    },
+    {
+      "item_id": "AIO.3-metric",
+      "category": "fspe-aio",
+      "description": "AIO.3 >= 0.8 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": false,
+      "notes": "Значение: 0.33"
+    },
+    {
+      "item_id": "GSC.1-metric",
+      "category": "fspe-aio",
+      "description": "GSC.1 >= 0.7 (см. Часть 9.12/9.13)",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "Значение: 0.0"
+    },
+    {
+      "item_id": "FSM.1-metric",
+      "category": "fspe-aio",
+      "description": "FSM.1 >= 1.0 (A.13 недоступна или пуста (нет FS в SERP-выгрузке))",
+      "item_type": "предупреждение",
+      "passed": null,
+      "notes": "A.13 недоступна или пуста (нет FS в SERP-выгрузке)"
+    }
+  ],
+  "human_gate": {
+    "status": "pending_verification",
+    "blocking_fact_refs": [
+      "Срок возврата бонуса для повторного использования при отмене/коэффициенте 1.00: 7 дней"
+    ],
+    "reviewer": null,
+    "resolved_at": null
+  },
+  "publication_status": "ready_blocked"
+}

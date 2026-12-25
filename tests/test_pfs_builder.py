@@ -130,6 +130,33 @@ def test_consensus_rows_excludes_codes_already_in_osl():
     assert result == []
 
 
+def test_consensus_rows_excludes_other_brand_names():
+    """
+    Реальный найденный случай (2026-09-28, прогон legalbet_promokod_baltbet):
+    страница про промокод "Балтбет", 5 конкурентов упомянули "BETBOOM" (другой
+    букмекер) где-то на своих страницах — консенсус-fallback подставил его как
+    "промокод Балтбет". other_brand_words — защита от именно этого класса бага
+    (тот же класс, что докстринг модуля уже описывает для инцидента BetBoom/Pari).
+    """
+    bodies = {
+        "a.ru": "BETBOOM даёт бонус", "b.ru": "Также BETBOOM", "c.ru": "BETBOOM топ БК",
+    }
+    result = PFS.build_serp_consensus_promo_code_rows(
+        competitor_body_texts_by_domain=bodies, other_brand_words={"BETBOOM"},
+    )
+    assert result == []
+
+
+def test_consensus_rows_keeps_real_code_alongside_excluded_brand():
+    bodies = {
+        "a.ru": "BETBOOM RBMAX", "b.ru": "BETBOOM RBMAX", "c.ru": "BETBOOM RBMAX",
+    }
+    result = PFS.build_serp_consensus_promo_code_rows(
+        competitor_body_texts_by_domain=bodies, other_brand_words={"BETBOOM"},
+    )
+    assert [r.value for r in result] == ["RBMAX"]
+
+
 # ---------------------------------------------------------------------------
 # build_pfs_rows — integration of both layers
 # ---------------------------------------------------------------------------
@@ -160,3 +187,12 @@ def test_build_pfs_rows_no_official_domain_falls_back_to_consensus_only():
     result = PFS.build_pfs_rows(serp_rows=[], official_domain=None, competitor_body_texts_by_domain=bodies)
     assert len(result) == 1
     assert result[0].value == "RBMAX"
+
+
+def test_build_pfs_rows_excludes_other_brand_words_end_to_end():
+    bodies = {"a.ru": "BETBOOM", "b.ru": "BETBOOM", "c.ru": "BETBOOM"}
+    result = PFS.build_pfs_rows(
+        serp_rows=[], official_domain=None, competitor_body_texts_by_domain=bodies,
+        other_brand_words={"BETBOOM"},
+    )
+    assert result == []
